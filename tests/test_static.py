@@ -170,3 +170,138 @@ def test_downloaded_file_is_a_valid_scoring_record(page: Page, form, dataset, tm
     assert done.returncode == 0, done.stderr
     names = [p.name for p in out.iterdir()]
     assert any(f"_{dataset}_{split_name}_" in n and not n.endswith(".supplement.json") for n in names), names
+
+
+# ------------------------------------------------------------------ step 2: keeping and opening work
+
+def download(page: Page, folder: Path) -> Path:
+    page.get_by_label("Heavy user", exact=True).check()
+    with page.expect_download() as info:
+        page.get_by_role("button", name="Download score", exact=True).click()
+    file = folder / info.value.suggested_filename
+    info.value.save_as(file)
+    return file
+
+
+def open_file(page: Page, file: Path):
+    with page.expect_file_chooser() as chooser:
+        page.get_by_role("button", name="Open a score file").click()
+    chooser.value.set_files(str(file))
+
+
+def uredi_urgency(page: Page, level: int, note: str):
+    """Open the Urgency section, pick a level and write a Reasoning note, as a person would."""
+    page.locator("#cardU .sec-head").click()
+    page.locator("#qb-U .opt-row").nth(level - 1).click()
+    page.locator("#why-U").fill(note)
+
+
+def chosen_urgency(page: Page) -> int:
+    return page.evaluate("[...document.querySelectorAll('#qb-U .opt-row')].findIndex(r => r.classList.contains('sel')) + 1")
+
+
+def test_uredi_keeps_answers_between_visits(page: Page):
+    open_form(page, "uredi", "ghcn-daily")
+    expect(page.locator("html[data-saved]")).to_have_count(1)
+    uredi_urgency(page, 2, "Kept by the test")
+    page.wait_for_timeout(700)
+
+    page.reload()
+    expect(page.locator("html[data-saved='opened']")).to_have_count(1)
+    notice = page.locator("#savedNotice")
+    expect(notice).to_contain_text("Put back your answers from")
+    expect(notice).to_contain_text("kept in this browser")
+    expect(notice).not_to_contain_text("Save replaces it")
+    expect(page.locator("#why-U")).to_have_value("Kept by the test")
+    assert chosen_urgency(page) == 2
+
+    # Another dataset has its own answers: nothing kept there yet.
+    open_form(page, "uredi", "aorc")
+    expect(page.locator("html[data-saved='none']")).to_have_count(1)
+    expect(page.locator("#why-U")).not_to_have_value("Kept by the test")
+
+
+def test_uredi_graph_tab_speaks_of_downloads(page: Page):
+    page.goto("uredi/index.html?dataset=ghcn-daily&tab=graph")
+    line = page.locator("#urediGraphState")
+    expect(line).to_contain_text("Download score is on the UReDI Calculator tab")
+    expect(line).not_to_contain_text("Save is on")
+
+
+def test_uredi_file_opens_in_a_fresh_browser(page: Page, browser, base_url, tmp_path: Path):
+    open_form(page, "uredi", "ghcn-daily")
+    expect(page.locator("html[data-saved]")).to_have_count(1)
+    uredi_urgency(page, 4, "Sent from my office")
+    file = download(page, tmp_path)
+
+    other = browser.new_context(base_url=base_url)
+    try:
+        fresh = other.new_page()
+        fresh.goto("index.html")
+        open_file(fresh, file)
+        expect(fresh).to_have_url(re.compile(r"/docs/uredi/index\.html\?dataset=ghcn-daily$"))
+        expect(fresh.locator("html[data-saved='opened']")).to_have_count(1)
+        expect(fresh.locator("#savedNotice")).to_contain_text("Opened your score file from")
+        expect(fresh.locator("#why-U")).to_have_value("Sent from my office")
+        assert chosen_urgency(fresh) == 4
+        expect(fresh.get_by_label("Heavy user", exact=True)).to_be_checked()
+        # The browser takes on the file's scorer ID (the user, 2026-12-14).
+        theirs = json.loads(file.read_text())["record"]["scorer_id"]
+        expect(fresh.locator("#savedNotice")).to_contain_text(f"Your scorer ID in this browser is now {theirs}")
+        expect(fresh.locator("#uredi-scorer-id")).to_have_value(theirs)
+
+        # From then on this browser keeps them.
+        fresh.reload()
+        expect(fresh.locator("#savedNotice")).to_contain_text("Put back your answers from")
+        expect(fresh.locator("#why-U")).to_have_value("Sent from my office")
+    finally:
+        other.close()
+
+
+def test_rstar_file_opens_on_the_calculator_from_any_page(page: Page, browser, base_url, tmp_path: Path):
+    open_form(page, "rstar", "ghcn-daily")
+    file = download(page, tmp_path)
+
+    other = browser.new_context(base_url=base_url)
+    try:
+        fresh = other.new_page()
+        # Opened from the UReDI page's button: the file says which form it is from.
+        open_form(fresh, "uredi", "aorc")
+        open_file(fresh, file)
+        expect(fresh).to_have_url(re.compile(r"/docs/calculator\.html\?dataset=ghcn-daily$"))
+        expect(fresh.locator("html[data-saved='opened']")).to_have_count(1)
+        notice = fresh.locator("#savedNotice")
+        expect(notice).to_contain_text("Opened your score file from")
+        expect(notice).not_to_contain_text("Save replaces it")
+        expect(fresh.get_by_label("Heavy user", exact=True)).to_be_checked()
+
+        # The browser takes on the file's scorer ID, and the next download carries it (the user, 2026-12-14).
+        theirs = json.loads(file.read_text())["record"]["scorer_id"]
+        expect(notice).to_contain_text(f"Your scorer ID in this browser is now {theirs}, the file's")
+        expect(fresh.locator("#scorer-id")).to_have_value(theirs)
+        (tmp_path / "again").mkdir()
+        again = download(fresh, tmp_path / "again")
+        assert json.loads(again.read_text())["record"]["scorer_id"] == theirs
+
+        # Opening it again in the same browser: the ID is already the file's, so the note doesn't say it again.
+        fresh.goto("index.html")
+        open_file(fresh, file)
+        expect(fresh.locator("html[data-saved]")).to_have_count(1)
+        expect(fresh.locator("#savedNotice")).not_to_contain_text("is now")
+    finally:
+        other.close()
+
+
+@pytest.mark.parametrize("content, message", [
+    ("not json at all", "This file isn't a score file"),
+    ('{"hello": 1}', "This isn't a score file from Download score."),
+    ('{"record": {"format": "precip-scoring-record", "dataset_id": "asos"}, "forms": {"rstar_scoring_page": {}}}',
+     "R* Vulnerability Scoring App page, which isn't in this copy"),
+])
+def test_open_refuses_other_files(page: Page, tmp_path: Path, content, message):
+    file = tmp_path / "other.json"
+    file.write_text(content)
+    page.goto("index.html")
+    open_file(page, file)
+    expect(page.locator(".static-open-error")).to_contain_text(message)
+    expect(page).to_have_url(re.compile(r"/docs/index\.html$"))

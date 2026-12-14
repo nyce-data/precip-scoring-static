@@ -23,3 +23,6 @@
   padding: 18px 16px 24px;
   text-align: center;
 }
+
+/* "Open a score file": its error under the buttons. #A32020 on white is 7.1:1. */
+.static-open-error { color: #A32020; font-weight: 600; margin: 8px 0 0; }

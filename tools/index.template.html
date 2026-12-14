@@ -22,6 +22,7 @@
     .start-choose select { font: inherit; font-size: 1rem; width: 100%; max-width: 32rem; padding: 6px 8px; border: 1px solid #5C7A8C; border-radius: 6px; background: #FFFFFF; color: var(--heading-text); }
     .start-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
     .start-buttons .btn { font-size: 1rem; padding: 8px 16px; }
+    .start-panel .static-open-error { color: #A32020; }
     .start-panel .start-error { color: #A32020; font-weight: 600; margin: 10px 0 0; }
     .start-choose.has-error select { border-color: #A32020; outline: 2px solid #A32020; }
   </style>
@@ -62,8 +63,8 @@
         <li>Email the file to the workshop organizer. Each form and dataset gives its own file.</li>
       </ol>
       <p>
-        The R* Scoring Calculator keeps your answers in this browser if you close the page. The UReDI Calculator
-        doesn't yet: download your score before you close or reload it.
+        Both forms keep your answers in this browser, so you can close a form and come back to it later on this
+        computer. They aren't sent anywhere until you download them and email the file.
       </p>
 
       <h2 id="choose-title">Choose a dataset</h2>
@@ -78,6 +79,13 @@
         </div>
         <p class="start-error" id="start-error" role="alert" hidden></p>
       </form>
+
+      <h2 id="open-title">Carry on from a score file</h2>
+      <p>
+        To carry on in another browser or on another computer, or to change a file you've already sent, open the file
+        here. It opens the right form and dataset with your answers; download it again when you're done.
+      </p>
+      <div class="start-buttons" id="static-open-here" role="group" aria-labelledby="open-title"></div>
       <noscript><p class="notice">The forms need JavaScript. Turn it on for this site, then reload the page.</p></noscript>
     </div>
   </main>
