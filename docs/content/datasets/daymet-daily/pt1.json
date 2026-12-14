@@ -1,0 +1,9 @@
+{
+  "question": "What is Daymet V4 R1 (Daily Surface Weather Data on a 1-km Grid for North America, Version 4 R1), where is it stored and served, what goes into it, and which organizations make it, with a focus on daily precipitation (RRS-1, D-2, DIRS-3, DIRS-4)?",
+  "searched_on": [
+    "What is every host and copy of Daymet V4 R1 daily, with its type, whether it is its own copy, its operator, currency, version and working routes, and which is the archive of record?",
+    "What kind of dataset is it, and what are its inputs: GHCN-Daily and other station sources by region, with dates and shares, and elevation data?",
+    "What are the method, the annual update, the measured and computed values, and the schedule? What do the DOI and a coverage check show, and how does V4 R1 differ from V4, V3 and the monthly and annual summaries?",
+    "What are the roles of ORNL research staff, ORNL DAAC, NASA, DOE and contractors, and which staff and systems belong to the DAAC and which to the Daymet team?"
+  ]
+}

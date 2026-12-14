@@ -1,0 +1,374 @@
+{
+  "schema_version": "0.1",
+  "id": "gpcp-daily",
+  "identification": {
+    "full_name": "NOAA Climate Data Record (CDR) of the Global Precipitation Climatology Project (GPCP) Daily Version 3.3",
+    "abbreviations": [
+      "GPCP Daily",
+      "GPCP V3.3 Daily",
+      "GPCPDAY"
+    ],
+    "version": "V3.3",
+    "doi": "10.25921/9b5m-ka77",
+    "doi_url": "https://doi.org/10.25921/9b5m-ka77",
+    "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+    "publication_date": "2025-08-05",
+    "data_provider": "University of Maryland (computes the NCEI copy); the NASA MEaSUREs GPCP team at NASA Goddard, the University of Maryland and the University of Arizona (develops V3); NOAA NCEI and NASA GES DISC (archives)",
+    "dataset_type": "Gridded merged satellite-gauge precipitation analysis",
+    "description": "The companion to the GPCP Monthly analysis: globally complete daily precipitation on a 0.5° grid from January 1998, with each day scaled so the month adds up to the GPCP Monthly. The files hold the daily precipitation rate and the probability that it falls as liquid. V3.3 is the current version. It replaces V3.2 (0.5°, June 2000 to September 2021) and the 1° One-Degree Daily V1.3 (October 1996 on), which NCEI labels superseded.",
+    "other_dois": [
+      {
+        "doi": "10.5067/MEASURES/GPCP/DATA307",
+        "issuer": "NASA GES DISC",
+        "note": "NASA GES DISC dataset DOI (GPCPDAY 3.3, released 2025-02-12)"
+      }
+    ],
+    "doi_note": "NOAA NCEI's CDR record DOI for V3.3 (2025-08-05), which the full name, publisher, publication date and citation here describe. NASA GES DISC's copy has its own DOI, 10.5067/MEASURES/GPCP/DATA307 (under Other DOIs).",
+    "citation": "Adler, Robert; Gu, Guojun; Behrangi, Ali; Huffman, George; Bolvin, David; Nelkin, Eric; and NOAA CDR Program. 2025. NOAA Climate Data Record (CDR) of the Global Precipitation Climatology Project (GPCP) Daily Version 3.3. [indicate subset used]. National Centers for Environmental Information. https://doi.org/10.25921/9b5m-ka77. Accessed [date].",
+    "citation_source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C01726/html"
+  },
+  "archives": [
+    {
+      "name": "NOAA NCEI",
+      "role": "primary",
+      "description": "Primary official archive and distribution center for the NOAA CDR"
+    },
+    {
+      "name": "NASA GES DISC",
+      "role": "primary",
+      "description": "NASA archive copy of GPCP Daily V3.3; issues the dataset DOI 10.5067/MEASURES/GPCP/DATA307"
+    },
+    {
+      "name": "Amazon Web Services (AWS)",
+      "role": "mirror",
+      "description": "NCEI serves its V3.3 CDR files from S3 (archive.data.noaa.gov), and NASA serves V3.3 from Earthdata Cloud (AWS us-west-2). NOAA's open-data bucket noaa-cdr-precip-gpcp-daily-pds holds the 1° V1.3 files."
+    },
+    {
+      "name": "Google Cloud",
+      "role": "mirror",
+      "description": "NOAA's open-data bucket noaa-cdr-precip-gpcp-daily, linked from NCEI's 1° V1.3 product page"
+    },
+    {
+      "name": "NASA Goddard Space Flight Center (GSFC)",
+      "role": "project",
+      "description": "Part of the NASA MEaSUREs team that develops GPCP V3 works here; NASA GES DISC is at Goddard"
+    },
+    {
+      "name": "Copernicus Climate Data Store (ECMWF)",
+      "role": "mirror",
+      "description": "Redistributes V3.3 (data to 31 December 2025, updated about twice a year) and V1.3 (to March 2024)"
+    },
+    {
+      "name": "ESGF obs4MIPs (ORNL and NERSC nodes)",
+      "role": "mirror",
+      "description": "Holds a V3.3 daily copy (version v20260220) from January 1998"
+    },
+    {
+      "name": "NSF NCAR GDEX",
+      "role": "mirror",
+      "description": "Holds V1.3 (d728007, to November 2024) and V3.2 (d728009); no V3.3"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "NOAA NCEI V3.3 dataset landing page (DOI)",
+      "url": "https://doi.org/10.25921/9b5m-ka77",
+      "role": "primary",
+      "type": "doi",
+      "purpose": "NCEI's landing page for the V3.3 CDR"
+    },
+    {
+      "name": "NOAA NCEI V3.3 files (S3)",
+      "url": "https://archive.data.noaa.gov/climatedatarecords#UMD_ESSIC/GPCP/Daily/GPCP-D-CDR_01B-35/",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "NCEI's V3.3 CDR files (\"AWS S3 Download\" in NCEI's record)"
+    },
+    {
+      "name": "NASA GES DISC V3.3 dataset page",
+      "url": "https://disc.gsfc.nasa.gov/datasets/GPCPDAY_3.3/summary",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "NASA's V3.3 page; downloads need a free Earthdata Login"
+    },
+    {
+      "name": "NASA GES DISC V3.3 files",
+      "url": "https://data.gesdisc.earthdata.nasa.gov/data/GPCP/GPCPDAY.3.3/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "HTTPS directory of the V3.3 files (Earthdata Login)"
+    },
+    {
+      "name": "NASA GES DISC dataset record (CMR)",
+      "url": "https://cmr.earthdata.nasa.gov/search/concepts/C3405928682-GES_DISC.html",
+      "role": "alternative",
+      "type": "metadata",
+      "purpose": "NASA metadata record for V3.3, with its DOI 10.5067/MEASURES/GPCP/DATA307"
+    },
+    {
+      "name": "NOAA NCEI download directory (V1.3 files)",
+      "url": "https://www.ncei.noaa.gov/data/global-precipitation-climatology-project-gpcp-daily/access/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Holds only the 1° V1.3 files (gpcp_v01r03_…), not V3.3"
+    },
+    {
+      "name": "NOAA AWS bucket (V1.3 files)",
+      "url": "https://noaa-cdr-precip-gpcp-daily-pds.s3.amazonaws.com/index.html",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "Holds the 1° V1.3 files (gpcp_v01r03_…)"
+    },
+    {
+      "name": "NOAA Google Cloud bucket (V1.3 files)",
+      "url": "https://console.cloud.google.com/storage/browser/noaa-cdr-precip-gpcp-daily",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "Linked from NCEI's V1.3 product page"
+    },
+    {
+      "name": "NOAA NCEI GPCP Daily CDR page",
+      "url": "https://www.ncei.noaa.gov/products/climate-data-records/precipitation-gpcp-daily",
+      "role": "documentation",
+      "type": "landing-page",
+      "purpose": "NCEI's product page; it describes the 1° V1.3 record (October 1996 on), and its download, Google and Amazon links serve V1.3 files"
+    },
+    {
+      "name": "GPCP Daily V3.3 metadata record",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC01726",
+      "role": "documentation",
+      "type": "metadata",
+      "purpose": "Detailed metadata, coverage and lineage"
+    },
+    {
+      "name": "GPCP V3.3 Daily README",
+      "url": "https://measures.gesdisc.eosdis.nasa.gov/data/GPCP/GPCPDAY.3.3/doc/README.GPCPV3.3_Daily.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "File contents, variables and units"
+    },
+    {
+      "name": "GPCP V3.3 Daily ATBD",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "How the data are made"
+    }
+  ],
+  "access_note": "NCEI's download directory and its Google and AWS buckets hold only the 1° V1.3 files. The V3.3 files are on NCEI's S3 archive (archive.data.noaa.gov) and at NASA GES DISC, which needs a free Earthdata Login. NCEI's product page warns that its move to the cloud may delay archiving, updates and orders.",
+  "people": {
+    "curator": {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "organization": "NOAA NCEI",
+      "role": "Data archive and stewardship"
+    },
+    "leads": [
+      {
+        "name": "Robert F. Adler",
+        "organization": "University of Maryland, College Park",
+        "role": "Principal Investigator"
+      }
+    ],
+    "contributors": [
+      "George J. Huffman",
+      "Jian-Jian Wang",
+      "Mathew Sapiano",
+      "Guojun Gu",
+      "Ali Behrangi",
+      "David Bolvin",
+      "Eric Nelkin"
+    ],
+    "note": "The V3.3 daily analysis is computed at the University of Maryland and submitted to NOAA NCEI for archive and distribution."
+  },
+  "instruments": {
+    "summary": "Passive microwave radiometers, infrared imagers, GPM constellation sensors (through IMERG) and GPCC rain gauges",
+    "categories": [
+      {
+        "name": "Passive microwave (PMW) satellite sensors",
+        "type": "satellite passive microwave",
+        "role": "Estimates precipitation from microwave radiances"
+      },
+      {
+        "name": "SSM/I – Special Sensor Microwave/Imager",
+        "type": "satellite passive microwave",
+        "role": "Microwave precipitation observations"
+      },
+      {
+        "name": "SSMIS – Special Sensor Microwave Imager/Sounder",
+        "type": "satellite passive microwave",
+        "role": "Successor to SSM/I"
+      },
+      {
+        "name": "GPM constellation sensors",
+        "type": "satellite passive microwave and radar",
+        "role": "Satellite precipitation estimates brought in through IMERG"
+      },
+      {
+        "name": "Geostationary infrared (IR) imagers",
+        "type": "satellite infrared",
+        "role": "Cloud characteristics and precipitation estimates from IR brightness temperatures"
+      },
+      {
+        "name": "GridSat IR",
+        "type": "satellite infrared",
+        "role": "Extends daily coverage back to January 1998"
+      },
+      {
+        "name": "Rain gauges (GPCC)",
+        "type": "in-situ gauge",
+        "role": "Ground-based observations for calibration and merging"
+      }
+    ],
+    "input_products": [
+      "IMERG Version 07B Final Run",
+      "GridSat infrared observations",
+      "GPCP monthly precipitation analysis",
+      "GPCC gauge data"
+    ],
+    "legacy_inputs": {
+      "version": "V1.3",
+      "items": [
+        "SSM/I and SSMIS microwave radiometers",
+        "Geostationary and low-Earth-orbit infrared imagers",
+        "TOVS (TIROS Operational Vertical Sounder)",
+        "AIRS (Atmospheric Infrared Sounder)",
+        "Surface rain-gauge analyses"
+      ]
+    },
+    "note": "A merged satellite-and-gauge product, not a single instrument. Some entries are instrument families or data products rather than single instruments. Our own web research (GPCP part 6) found that V3.3 used IMERG V07 Late, not Final, for October–December 2025, because IMERG V07 Final ends in September 2025."
+  },
+  "temporal": {
+    "start": "1998-01",
+    "start_note": "V3.2 started in June 2000. For V3.3's first years (to 6 February 2000) its IMERG V07 input takes its geostationary infrared from GridSat-B1.",
+    "end": "present",
+    "end_note": "Not real time. The newest data are for 31 December 2025 (NASA CMR, read November and December 2026).",
+    "frequency": "Daily",
+    "update_frequency": "Monthly in NCEI's record; NASA expects to return to quarterly updates once the infrared calibration is settled",
+    "latency": null
+  },
+  "spatial": {
+    "coverage": "Global",
+    "extent": {
+      "lat_min": -90,
+      "lat_max": 90,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "0.5° × 0.5°",
+    "grid": {
+      "spacing_deg": 0.5,
+      "dimensions": "720 × 360",
+      "type": "Cylindrical Equal Distance"
+    }
+  },
+  "data_format": {
+    "format": "NetCDF4 (daily files), CF and ACDD conventions",
+    "variable": "precip (daily precipitation); probability_liquid_phase",
+    "units": "mm/day"
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing",
+    "evidence": [
+      "NCEI's V3.3 CDR record gives the time period as 1998-01-01 to present, with monthly maintenance",
+      "NASA's record says V3.3 is the current version and older versions are superseded",
+      "Production paused in 2024 while NCEI recalibrated the GridSat infrared input (\"paused at March 2024\" in the release notes; September 2024 in NASA's catalog)",
+      "The record was then extended to 31 December 2025 during 2026; October–December 2025 used IMERG V07 Late because IMERG V07 Final ended at September 2025"
+    ],
+    "purpose": "A basis for analyzing precipitation means and variations, from global to regional scales, at daily resolution, using both satellite and in situ observations."
+  },
+  "versions": [
+    {
+      "version": "V3.3",
+      "status": "current",
+      "doi": "10.25921/9b5m-ka77",
+      "resolution": "0.5° × 0.5°",
+      "start": "1998-01",
+      "note": "January 1998 to December 2025 so far. NASA GES DISC's copy has DOI 10.5067/MEASURES/GPCP/DATA307 (2025-02-12)."
+    },
+    {
+      "version": "V3.2",
+      "status": "superseded",
+      "doi": "10.5067/MEASURES/GPCP/DATA305",
+      "resolution": "0.5° × 0.5°",
+      "start": "2000-06",
+      "note": "June 2000 to September 2021 (its last data)."
+    },
+    {
+      "version": "V1.3 (One-Degree Daily)",
+      "status": "superseded",
+      "doi": "10.7289/V5RX998Z",
+      "resolution": "1° × 1°",
+      "start": "1996-10",
+      "note": "NCEI labels it superseded by V3.3 but still adds files (data to 31 August 2026, added November 2026)."
+    },
+    {
+      "version": "V1.2 (One-Degree Daily)",
+      "status": "superseded",
+      "doi": null,
+      "resolution": "1° × 1°",
+      "start": "1998-10"
+    }
+  ],
+  "related_products": null,
+  "references": [
+    {
+      "title": "NOAA NCEI – Precipitation - GPCP Daily CDR page (describes the 1° V1.3)",
+      "url": "https://www.ncei.noaa.gov/products/climate-data-records/precipitation-gpcp-daily",
+      "type": "landing-page"
+    },
+    {
+      "title": "NOAA – GPCP Daily V3.3 metadata and source information",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC01726",
+      "type": "metadata"
+    },
+    {
+      "title": "NOAA – GPCP Daily V3.3 lineage and source datasets",
+      "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC01726/html",
+      "type": "metadata"
+    },
+    {
+      "title": "GPCP Version 3.3: A Refined Global View of Precipitation from Satellite and Gauge Observations",
+      "url": "https://journals.ametsoc.org/view/journals/hydr/aop/JHM-D-26-0048.1/JHM-D-26-0048.1.xml",
+      "type": "paper",
+      "doi": "10.1175/JHM-D-26-0048.1"
+    },
+    {
+      "title": "NASA – GPCP One-Degree Daily V1.3 Technical Note",
+      "url": "https://esgf.nccs.nasa.gov/esgdoc/GPCP_precip_1DD-V1.3_TechNote_180510.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA Earthdata – GPCP Daily V3.2 (GPCPDAY 3.2) catalog page",
+      "url": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-gpcpday-3.2",
+      "doi": "10.5067/MEASURES/GPCP/DATA305",
+      "type": "catalog"
+    },
+    {
+      "title": "AGU Fall Meeting 2022 abstract (2022AGUFMIN22B0307L) – GPCP V3.2 monthly 1983–present and daily June 2000–present",
+      "url": "https://scixplorer.org/abs/2022AGUFMIN22B0307L/abstract",
+      "type": "abstract"
+    },
+    {
+      "title": "NASA CMR – GPCP Precipitation Level 3 Daily 0.5-Degree V3.3 (GPCPDAY) record",
+      "url": "https://cmr.earthdata.nasa.gov/search/concepts/C3405928682-GES_DISC.html",
+      "type": "catalog"
+    },
+    {
+      "title": "NASA GES DISC – README for GPCP V3.3 Daily",
+      "url": "https://measures.gesdisc.eosdis.nasa.gov/data/GPCP/GPCPDAY.3.3/doc/README.GPCPV3.3_Daily.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA GES DISC – ATBD for GPCP V3.3 Daily",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA GES DISC – GPCP V3.3 Release Notes",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/Release_Notes.GPCPV3.3.pdf",
+      "type": "documentation"
+    }
+  ]
+}

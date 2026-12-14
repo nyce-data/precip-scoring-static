@@ -1,0 +1,10 @@
+{
+  "question": "How resilient is NSF NCAR's Geoscience Data Exchange (GDEX, formerly the Research Data Archive, RDA) as a home for data, judged by its copies and sites (RRS-1, D-2), integrity and certification (RRS-2), disaster recovery (RRS-3), storage and access systems with their funding and staff (D-3), and track record through past disruptions (RRS-5), leaving out NCAR's 2025–2026 restructuring and court case?",
+  "searched_on": [
+    "Where do GDEX's primary storage and backups sit, is a second copy kept at a separate site and checked, and is any other copy of NARR 3-hourly complete and verified (RRS-1, D-2)?",
+    "How often does GDEX run fixity or checksum checks, and does it hold CoreTrustSeal or ISO 16363 certification (RRS-2)?",
+    "Does GDEX have a disaster recovery or continuity plan, and when was it last tested, with what results (RRS-3)?",
+    "How are GDEX's storage and access systems designed, who pays for them, and how many staff run them (D-3)?",
+    "What is GDEX's track record through the change from RDA to GDEX, NCAR's storage and supercomputer moves (the end of HPSS), and the 2018–2019 and 2025 shutdowns, with dates and any data lost (RRS-5)?"
+  ]
+}

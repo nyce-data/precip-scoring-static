@@ -1,0 +1,813 @@
+{
+ "dataset_id": "gpm-2adpr",
+ "has_graph": true,
+ "hub": {
+  "id": "gpm-2adpr",
+  "label": "GPM 2A-DPR",
+  "name": "GPM 2A-DPR V08 (GPM DPR Level 2A precipitation profiles)",
+  "organization": "NASA and JAXA"
+ },
+ "branches": [
+  {
+   "id": "organizations",
+   "label": "Organizations and funders",
+   "nodes": [
+    {
+     "id": "nasa-pps",
+     "label": "NASA PPS",
+     "name": "NASA Precipitation Processing System (PPS), Goddard",
+     "kind": "organization",
+     "organization": "NASA",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Receives the telemetry, ingests JAXA's L1B and runs the Level 2 code as delivered, for NASA's copy.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "jaxa",
+     "label": "JAXA",
+     "name": "Japan Aerospace Exploration Agency (JAXA)",
+     "kind": "organization",
+     "organization": "Government of Japan",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Runs the Level 1 algorithm and calibration, leads the DPR algorithm team, and runs its own Level 2 processing at Tsukuba for G-Portal.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "nasa-earth-science",
+     "label": "NASA Earth Science",
+     "name": "NASA Earth Science Division (GPM mission, PMM science team, Earth Science Data Systems)",
+     "kind": "organization",
+     "organization": "NASA",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "GPM's extended mission (extended through FY2026 above its Senior Review target) and the PMM science team; no DPR-only figure.",
+     "source": "pt3",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "restec",
+     "label": "RESTEC",
+     "name": "Remote Sensing Technology Center of Japan (RESTEC)",
+     "kind": "organization",
+     "organization": "Remote Sensing Technology Center of Japan",
+     "relation": "Contractor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "JAXA's DPR computing is done by JAXA staff and RESTEC contractors: Takeshi Masaki (now listed with RESTEC), and Naofumi Yoshida and Tomohiko Higashiuwatoko (RESTEC in 2016).",
+     "source": "pt3",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "groups": [
+    {
+     "id": "none",
+     "label": "Organization not given",
+     "nodes": [
+      {
+       "id": "toshio-iguchi",
+       "label": "Toshio Iguchi",
+       "name": "Toshio Iguchi",
+       "kind": "person",
+       "organization": null,
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Leader of the US–Japan joint DPR algorithm team (2011, 2017); lead author of the V08 Level 2 ATBD",
+       "status": "Left NICT (Executive Director) in March 2015; supports GPM at NASA Goddard, through the University of Maryland by Google Scholar and his 2021–22 papers (no employer page says so)",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "DPR Level-2 ATBD (V07)",
+         "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "nobuhiro-takahashi",
+       "label": "Nobuhiro Takahashi",
+       "name": "Nobuhiro Takahashi",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "V07 ATBD co-author; presented the DPR algorithm status and module map at the 2020 PMM science team meeting",
+       "status": "No other role in the research; his organization isn't given",
+       "note": "",
+       "source": [
+        {
+         "label": "DPR Level-2 ATBD (V07)",
+         "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "nasa-gsfc",
+     "label": "NASA GSFC",
+     "nodes": [
+      {
+       "id": "robert-meneghini",
+       "label": "Robert Meneghini",
+       "name": "Robert Meneghini",
+       "kind": "person",
+       "organization": "NASA GSFC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Owner of the surface reference technique (SRT) and Level 3 modules (2020 module map); \"leading the development of two operational radar algorithms\"",
+       "status": "Left NASA employment between November 2023 and May 2024; listed as emeritus at Goddard, and with the Catholic University of America on his live page; on the 2023 SRT paper and the V08 dataset DOIs",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "DPR Level-2 ATBD (V07)",
+         "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "jaxa",
+     "label": "JAXA",
+     "nodes": [
+      {
+       "id": "takuji-kubota",
+       "label": "Takuji Kubota",
+       "name": "Takuji Kubota",
+       "kind": "person",
+       "organization": "JAXA",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Owner of the vertical profile (VER) module and co-owner of the preparation (PRE) and Level 1 modules; JAXA's DPR algorithm computing project contact",
+       "status": "At JAXA EORC since October 2007; R&D Manager from February 2026",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "DPR Level-2 ATBD (V07)",
+         "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "nagasaki-univ",
+     "label": "Nagasaki Univ.",
+     "nodes": [
+      {
+       "id": "shinta-seto",
+       "label": "Shinta Seto",
+       "name": "Shinta Seto",
+       "kind": "person",
+       "organization": "Nagasaki Univ.",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Owner of the solver (SLV) module; V07 ATBD co-author",
+       "status": "Professor at Nagasaki University from October 2025; KAKEN grant for DPR-related research for FY2026–29",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "DPR Level-2 ATBD (V07)",
+         "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "tokai-univ",
+     "label": "Tokai Univ.",
+     "nodes": [
+      {
+       "id": "jun-awaka",
+       "label": "Jun Awaka",
+       "name": "Jun Awaka",
+       "kind": "person",
+       "organization": "Tokai Univ.",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Co-owner of the classification (CSF) module; V07 and V08 ATBD author",
+       "status": "Specially appointed, fixed-term professor (特任教授) at Tokai University; his JAXA-funded classification work ran April 2013 – March 2016",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "DPR Level-2 ATBD (V07)",
+         "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "colorado-state-univ",
+     "label": "Colorado State Univ.",
+     "nodes": [
+      {
+       "id": "v-chandrasekar",
+       "label": "V. Chandrasekar",
+       "name": "V. Chandrasekar",
+       "kind": "person",
+       "organization": "Colorado State Univ.",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Co-owner of the classification (CSF) module; the 2021 NASA PMM science team's only selected proposal for a DPR Level 2 module",
+       "status": "University Distinguished Professor at Colorado State University",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "DPR Level-2 ATBD (V07)",
+         "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "minda-le",
+       "label": "Minda Le",
+       "name": "Minda Le",
+       "kind": "person",
+       "organization": "Colorado State Univ.",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Co-owner of the classification (CSF) module; the V08 hydrometeor-class product (2023)",
+       "status": "Postdoctoral researcher in Chandrasekar's lab at Colorado State, working under his PMM award",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "DPR Level-2 ATBD (V07)",
+         "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "nict",
+     "label": "NICT",
+     "nodes": [
+      {
+       "id": "kaya-kanemaru",
+       "label": "Kaya Kanemaru",
+       "name": "Kaya Kanemaru",
+       "kind": "person",
+       "organization": "NICT",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Co-owner of the preparation (PRE) module",
+       "status": "NICT researcher since 2019 (NICT's 2025 GPM feature)",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "restec",
+     "label": "RESTEC",
+     "nodes": [
+      {
+       "id": "takeshi-masaki",
+       "label": "Takeshi Masaki",
+       "name": "Takeshi Masaki",
+       "kind": "person",
+       "organization": "RESTEC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Co-owner of the Level 1 and preparation (PRE) modules, calibration side (2020 module map); on JAXA's FY2020 DPR computing project",
+       "status": "At JAXA in 2016, now listed with RESTEC; no DPR work found after 2020",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "naofumi-yoshida",
+       "label": "Naofumi Yoshida",
+       "name": "Naofumi Yoshida",
+       "kind": "person",
+       "organization": "RESTEC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "V07 and V08 ATBD author",
+       "status": "RESTEC in 2016; not traced since, and his current role isn't confirmed",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "DPR Level-2 ATBD (V07)",
+         "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "tomohiko-higashiuwatoko",
+       "label": "Tomohiko Higashiuwatoko",
+       "name": "Tomohiko Higashiuwatoko",
+       "kind": "person",
+       "organization": "RESTEC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Member of JAXA's DPR algorithm computing project (FY2020)",
+       "status": "RESTEC in 2016; nothing later in the research",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "univ-washington",
+     "label": "U. Washington",
+     "nodes": [
+      {
+       "id": "stacy-brodzik",
+       "label": "Stacy Brodzik",
+       "name": "Stacy Brodzik",
+       "kind": "person",
+       "organization": "U. Washington",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "V07 and V08 ATBD author (the classification change; the University of Washington contributed the V06 classification)",
+       "status": "Software engineer at the University of Washington since 1993; no DPR work found after 2021",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt1",
+        {
+         "label": "DPR Level-2 ATBD (V07)",
+         "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "nasa-jpl",
+     "label": "NASA JPL",
+     "nodes": [
+      {
+       "id": "simone-tanelli",
+       "label": "Simone Tanelli",
+       "name": "Simone Tanelli",
+       "kind": "person",
+       "organization": "NASA JPL",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "V08 ATBD author",
+       "status": "JPL/Caltech; his current role on it wasn't checked",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "umbc-gsfc",
+     "label": "UMBC at NASA GSFC",
+     "nodes": [
+      {
+       "id": "liang-liao",
+       "label": "Liang Liao",
+       "name": "Liang Liao",
+       "kind": "person",
+       "organization": "UMBC at NASA GSFC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Meneghini's co-author on the surface reference technique (not an ATBD author)",
+       "status": "At Goddard through a cooperative-agreement employer: Morgan State University (January 2025), now UMBC; DPR papers in 2022–23",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "label": "Archives",
+   "nodes": [
+    {
+     "id": "nasa-ges-disc",
+     "label": "NASA GES DISC",
+     "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+     "kind": "organization",
+     "organization": "NASA",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Archives and publishes NASA's copy (DOI 10.5067/GPM/DPR/GPM/2A/08) in Earthdata Cloud, the full V08 record from 8 March 2014.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "nasa-pps",
+     "label": "NASA PPS",
+     "name": "NASA Precipitation Processing System (PPS), Goddard",
+     "kind": "organization",
+     "organization": "NASA",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "PPS's own archive (arthurhou, STORM) and its near-real-time server (two weeks), with registration.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "jaxa-gportal",
+     "label": "JAXA G-Portal",
+     "name": "JAXA G-Portal",
+     "kind": "organization",
+     "organization": "JAXA",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Serves JAXA's own processing of the same algorithm, under JAXA's DOI, V07 and V08.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": "jaxa-gportal",
+     "link_tab": null
+    },
+    {
+     "id": "nasa-earthdata",
+     "label": "NASA Earthdata",
+     "name": "NASA Earthdata (Earthdata Search, Hyrax OPeNDAP and AppEEARS)",
+     "kind": "organization",
+     "organization": "NASA",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Earthdata Search and the CMR record (C4054954501-GES_DISC), which point to GES DISC's files; the HTTPS, OPeNDAP and in-region S3 routes need an Earthdata login. The AWS Registry of Open Data entry (nasa-gpm2adpr) only lists GES DISC's own bucket, and only its V07 prefix.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "derived",
+   "label": "Derived datasets",
+   "nodes": [
+    {
+     "id": "corra",
+     "label": "CORRA",
+     "name": "GPM Combined Radar–Radiometer Algorithm product (CORRA; CORRA-T in the TRMM era)",
+     "kind": "dataset",
+     "organization": "NASA GPM team",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The DPR–GMI combined algorithm (2B-CORRA) takes the DPR's reflectivity profiles with the preparation, vertical profile, SRT and classification results.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      {
+       "label": "NASA GPM 2A Radar page",
+       "url": "https://gpm.nasa.gov/taxonomy/term/1358"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "gpm-dpr-level3",
+     "label": "GPM Level 3 radar products",
+     "name": "GPM Level 3 radar-only and combined gridded products",
+     "kind": "dataset",
+     "organization": "NASA and JAXA",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The Level 3 radar-only and combined gridded products are made from the 2A radar estimates.",
+     "source": [
+      {
+       "label": "NASA GPM 2A Radar page",
+       "url": "https://gpm.nasa.gov/taxonomy/term/1358"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "predecessors",
+   "label": "Predecessors and versions",
+   "nodes": [
+    {
+     "id": "trmm",
+     "label": "TRMM (TMI and PR)",
+     "name": "TRMM satellite (TMI radiometer and PR radar), 1997–2015",
+     "kind": "observing-system",
+     "organization": "NASA and JAXA",
+     "relation": "Predecessor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The TRMM Precipitation Radar (1997–2015) was the first spaceborne precipitation radar; the DPR's Ku band is \"very similar\", and the Ka band was added for the drop-size distribution, the melting layer and snow. Its algorithms (2A21, 2A23, 2A25) are the starting point of several DPR modules.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "gpm-2adpr-v07",
+     "label": "GPM 2A-DPR V07",
+     "name": "GPM 2A-DPR V07",
+     "kind": "dataset",
+     "organization": "NASA and JAXA",
+     "relation": "Earlier version",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Ended with data of 28 February 2026, when V08 began. PPS keeps it under /gpmallversions/V07/ and G-Portal serves V07A for the record before 28 February 2026, but GES DISC says older versions will no longer be available. PPS purged V05 and V06 from January 2026.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "inputs",
+   "label": "Input datasets",
+   "nodes": [
+    {
+     "id": "dpr-kupr-l1b",
+     "label": "KuPR Level 1B",
+     "name": "KuPR Level 1B standard product (calibrated Ku-band received power)",
+     "kind": "dataset",
+     "organization": "JAXA",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "JAXA's calibrated, geolocated Ku-band received power, from its Level 1 algorithm run only at its mission operations system (MOSS); PPS ingests it. V08's back record waited on JAXA's reprocessed Level 1 (from about April 2026).",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "dpr-kapr-l1b",
+     "label": "KaPR Level 1B",
+     "name": "KaPR Level 1B standard product (calibrated Ka-band received power)",
+     "kind": "dataset",
+     "organization": "JAXA",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The same for the Ka band.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "srtm-dem",
+     "label": "SRTM elevation",
+     "name": "SRTM-30 digital elevation model and SRTM-based land/ocean flag",
+     "kind": "dataset",
+     "organization": "NASA",
+     "relation": "Indirect input",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The SRTM-30 elevation model and the SRTM-based land/ocean flag, carried in the Level 1B products, which the preparation module uses to find the surface and the clutter-free bottom.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "gpm-2aku",
+     "label": "GPM 2A-Ku",
+     "name": "GPM 2A-Ku (KuPR-only Level 2 precipitation)",
+     "kind": "dataset",
+     "organization": "NASA and JAXA",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The Ku-only run of the same Level 2 algorithm, on KuPR L1B, comes first; the dual-frequency algorithm reads its standard product, temporary file and environment data. GES DISC's GPM_2AKu.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "gpm-2aka",
+     "label": "GPM 2A-Ka",
+     "name": "GPM 2A-Ka (KaPR-only Level 2 precipitation)",
+     "kind": "dataset",
+     "organization": "NASA and JAXA",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The Ka-only run, on KaPR L1B; read the same way. GES DISC's GPM_2AKa.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "platforms",
+   "label": "Observing platforms",
+   "nodes": [
+    {
+     "id": "gpm-core-observatory",
+     "label": "GPM Core Observatory",
+     "name": "GPM Core Observatory (GMI radiometer and DPR radar)",
+     "kind": "observing-system",
+     "organization": "NASA and JAXA",
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The NASA–JAXA satellite carrying the DPR (and GMI), in a 65° orbit since February 2014; boosted from 407 to 442 km on 8 November 2023, which widened the Ku swath.",
+     "source": [
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "instruments",
+   "label": "Instruments",
+   "nodes": [
+    {
+     "id": "gpm-dpr",
+     "label": "GPM DPR (KuPR and KaPR)",
+     "name": "Dual-frequency Precipitation Radar (DPR): the Ku-band KuPR (13.6 GHz) and Ka-band KaPR (35.5 GHz)",
+     "kind": "instrument",
+     "organization": "JAXA and NICT",
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Two co-aligned radars built by JAXA and NICT: the KuPR (13.6 GHz, 49 footprints of about 5 km, a 245 km swath, 278 km since the 2023 boost) and the KaPR (35.5 GHz), whose beams match the central Ku beams; since 21 May 2018 the Ka radar scans the full swath. JAXA calibrates both with its Active Radar Calibrator near Tsukuba.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  }
+ ]
+}

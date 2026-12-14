@@ -1,0 +1,277 @@
+{
+  "schema_version": "0.1",
+  "id": "terraclimate",
+  "identification": {
+    "full_name": "TerraClimate",
+    "abbreviations": [
+      "TerraClimate"
+    ],
+    "version": "v1.1",
+    "doi": "10.7923/G43J3B0R",
+    "doi_url": "https://doi.org/10.7923/G43J3B0R",
+    "doi_note": "10.7923/G43J3B0R is the DOI of v1.0's 1958-2015 archive (publisher Northwest Knowledge Network, 2017); it now leads to a metadata-only record in the University of Idaho's VERSO. v1.1's file metadata names 10.5281/zenodo.23961197, which returned HTTP 404 on 5 December 2026 (perhaps reserved for the v1.1 paper, \"accepted pending revision\" at Scientific Data). 10.1038/sdata.2017.191 is the 2018 paper's DOI.",
+    "data_provider": "Climatology Lab, University of California, Merced",
+    "dataset_type": "Gridded dataset made from other gridded datasets (reanalysis anomalies on a climatology)",
+    "description": "A high-resolution monthly climate and water-balance dataset for global land. It combines detailed climatologies with time-varying climate observations and reanalysis."
+  },
+  "archives": [
+    {
+      "name": "Northwest Knowledge Network (NKN), University of Idaho",
+      "role": "primary",
+      "description": "The University of Idaho's shared THREDDS server (NKN, now Research Computing and Data Services) holds the only public copy of v1.1: 1,064 files, rewritten on 14-15 November 2026, over OPeNDAP, HTTP, NCSS, WCS and WMS. www.reacchpna.org and tds-proxy.nkn.uidaho.edu are the same server under other names. It runs THREDDS 4.6.11, unsupported since 2022. Its download pages (climate.northwestknowledge.net) have been down since about November 2026"
+    },
+    {
+      "name": "TerraClimate FTP server",
+      "role": "project",
+      "description": "v1.0 (\"legacy\") files, moved here in February 2026; reached only by contacting John Abatzoglou or Katherine Hegewisch. Its host, operator and contents are not published"
+    },
+    {
+      "name": "TerraClimate DOI archive (VERSO, University of Idaho)",
+      "role": "secondary",
+      "description": "The DOI record of v1.0's 1958-2015 archive; VERSO now holds only its metadata, with links back to NKN"
+    },
+    {
+      "name": "Google Earth Engine",
+      "role": "mirror",
+      "description": "Cloud image collection IDAHO_EPSCOR/TERRACLIMATE: v1.0, January 1958 to December 2024, needs a Google account. No v1.1"
+    },
+    {
+      "name": "Microsoft Planetary Computer",
+      "role": "mirror",
+      "description": "v1.0 as Zarr on Azure Blob Storage (West Europe), January 1958 to December 2021. No v1.1"
+    },
+    {
+      "name": "Climate Toolbox",
+      "role": "access-service",
+      "description": "The lab's tool extracts v1.1 (marked \"Experimental\") as CSV for a point or area; its maps are served from the University of Idaho's THREDDS server. Not a separate copy as far as its pages say"
+    },
+    {
+      "name": "Climate Engine",
+      "role": "access-service",
+      "description": "Views of the Earth Engine v1.0 asset; not a separate copy"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "TerraClimate project page",
+      "url": "https://www.climatologylab.org/terraclimate.html",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "Project information, update log and download instructions"
+    },
+    {
+      "name": "TerraClimate v1.1 THREDDS catalog (University of Idaho)",
+      "url": "http://thredds.northwestknowledge.net:8080/thredds/terraclimate_catalog.html",
+      "role": "alternative",
+      "type": "catalog",
+      "purpose": "v1.1 netCDF files by variable and year, 1950-2025, and the scenario files"
+    },
+    {
+      "name": "TerraClimate THREDDS catalog (tds-proxy.nkn.uidaho.edu)",
+      "url": "https://tds-proxy.nkn.uidaho.edu/thredds/catalog/TERRACLIMATE_ALL/catalog.html",
+      "role": "alternative",
+      "type": "catalog",
+      "purpose": "The same Idaho server over HTTPS"
+    },
+    {
+      "name": "TerraClimate direct downloads",
+      "url": "https://climate.northwestknowledge.net/TERRACLIMATE/index_directDownloads.php",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Download pages on NKN; down (connection refused) since about November 2026"
+    },
+    {
+      "name": "TerraClimate v1.0 on Google Earth Engine",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "v1.0, January 1958 to December 2024"
+    },
+    {
+      "name": "TerraClimate v1.0 on Microsoft Planetary Computer",
+      "url": "https://planetarycomputer.microsoft.com/dataset/terraclimate",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "v1.0 as Zarr, January 1958 to December 2021"
+    },
+    {
+      "name": "Climate Toolbox data download",
+      "url": "https://climatetoolbox.org/tool/Data-Download",
+      "role": "alternative",
+      "type": "subsetting-service",
+      "purpose": "v1.1 (\"Experimental\") extracted as CSV for a point or area"
+    },
+    {
+      "name": "TerraClimate DOI archive (1958–2015)",
+      "url": "https://doi.org/10.7923/G43J3B0R",
+      "role": "alternative",
+      "type": "doi"
+    },
+    {
+      "name": "TerraClimate v1.1 code (GitHub)",
+      "url": "https://github.com/ClimatologyLab/TerraClimatev1.1",
+      "role": "documentation",
+      "type": "documentation",
+      "details": "MATLAB and Python processing code, CC BY 4.0; its README says the code \"has not been tested\""
+    }
+  ],
+  "access_note": "v1.1 on THREDDS needs no login and carries a CC BY 4.0 licence. v1.0 moved to an FTP server in February 2026 (the page dates the notice February 15, 2025, then November 15, 2026): contact John Abatzoglou or Katherine Hegewisch. The v1.0 cloud copies are labelled CC0; Earth Engine needs a Google account.",
+  "people": {
+    "curator": {
+      "name": "John T. Abatzoglou",
+      "organization": "Climatology Lab, University of California, Merced",
+      "role": "Project leader and lead author"
+    },
+    "leads": [
+      {
+        "name": "John T. Abatzoglou",
+        "organization": "Climatology Lab, University of California, Merced",
+        "role": "Professor; the method and processing code (v1.1 method scripts, November 2026)"
+      },
+      {
+        "name": "Katherine C. Hegewisch",
+        "organization": "Climatology Lab, University of California, Merced",
+        "role": "Assistant Project Scientist; code packaging, netCDF output and publishing; contact for the v1.0 files. Also listed as a web developer at the University of Idaho's RCDS"
+      }
+    ],
+    "contributors": [
+      "Solomon Z. Dobrowski (University of Montana; 2018 co-author, no sign of a role since)",
+      "Sean A. Parks (USDA Forest Service; 2018 co-author, no sign of a role since)",
+      "Cong Yin (UC Merced; co-author of the pending v1.1 paper)",
+      "Dmitri Kalashnikov (UC Merced; co-author of the pending v1.1 paper)"
+    ],
+    "note": "From the Part 3 run (2026-12-05). Only Abatzoglou and Hegewisch appear in the v1.1 code history. No succession plan or dedicated grant was found; the 2018 paper credits Google Earth Engine faculty research awards."
+  },
+  "instruments": {
+    "summary": "No instruments of its own. v1.1 precipitation comes from ERA5 reanalysis, laid onto CHELSA v2.1 normals that are bias-corrected to GPCC rain-gauge data. v1.0 used CRU TS station data, with JRA-55 reanalysis where there were no stations.",
+    "categories": [
+      {
+        "name": "ERA5 (v1.1) and JRA-55 (v1.0)",
+        "type": "reanalysis",
+        "role": "Monthly precipitation anomalies: ERA5 everywhere in v1.1; JRA-55 only where CRU had no station in v1.0"
+      },
+      {
+        "name": "Rain gauges",
+        "type": "in-situ gauge",
+        "role": "Behind CRU TS (v1.0's anomalies) and GPCC (CHELSA's bias correction for v1.1's normals)"
+      }
+    ],
+    "input_products": [
+      "v1.1: ERA5 monthly anomalies (ECMWF for Copernicus, downloaded through the Climate Data Store), CHELSA v2.1 1981-2010 normals (WSL), and CRU TS 4.09 for vapor pressure only",
+      "v1.0: WorldClim v2 (1970-2000) and v1.4 normals, CRU TS4.0 anomalies, JRA-55 (and JRA-55C and ERA-Interim for wind and radiation)"
+    ],
+    "note": "v1.1 was made because JMA stopped updating JRA-55 at the end of January 2024 and CRU TS data were delayed (the lab's page). ECMWF plans ERA6 to supersede ERA5 from late 2027."
+  },
+  "temporal": {
+    "start": "1950",
+    "start_note": "v1.1 starts in January 1950; the lab suggests skipping 1950 (water-balance spin-up). v1.0 starts in January 1958.",
+    "end": "present",
+    "end_note": "v1.1's files run to December 2025 (rewritten 14-15 November 2026); there is no 2026 file yet. v1.0 ends in December 2024 (Earth Engine) and December 2021 (Planetary Computer).",
+    "frequency": "Monthly",
+    "update_frequency": "Yearly (the lab \"plan[s] to update these data annually\")"
+  },
+  "spatial": {
+    "coverage": "Global land",
+    "land_ocean": "Land only",
+    "resolution": "1/30° (about 3.7 km) in v1.1; 1/24° (about 4.6 km) in v1.0",
+    "grid": {
+      "type": "Regular latitude-longitude",
+      "approx_km": 4
+    },
+    "note": "v1.1 is on a 1/30° grid (10,800 columns); v1.0 was on WorldClim's 2.5-arc-minute (1/24°) grid. In v1.0, JRA-55 filled Antarctica and islands with no CRU stations; v1.1 uses ERA5 everywhere."
+  },
+  "data_format": {
+    "format": "netCDF-4 (.nc), one file per variable and year",
+    "units": "mm (monthly precipitation; stored with scale factor 0.1)",
+    "variable": "Monthly accumulated precipitation",
+    "formats": [
+      {
+        "format": "netCDF-4",
+        "extension": ".nc",
+        "description": "One file per variable and year, CF-1.6 and ACDD-1.3, over THREDDS (OPeNDAP, HTTP, NCSS, WCS, WMS)"
+      },
+      {
+        "format": "Earth Engine image collection",
+        "extension": null,
+        "description": "v1.0 on Google's platform (IDAHO_EPSCOR/TERRACLIMATE)"
+      },
+      {
+        "format": "Zarr",
+        "extension": null,
+        "description": "v1.0 on Microsoft Planetary Computer"
+      }
+    ],
+    "conventions": "CF-1.6, ACDD-1.3 (standard name precipitation_amount)",
+    "license": "CC BY 4.0 (v1.1 files); the v1.0 cloud copies are labelled CC0"
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing (v1.1, yearly); v1.0 frozen",
+    "evidence": [
+      "v1.1 was announced on November 15, 2026, and its files (1950-2025) were rewritten on 14-15 November 2026",
+      "The lab plans to update the data annually",
+      "v1.0 moved to an FTP server, by request, in February 2026; its cloud copies end in 2024 and 2021"
+    ]
+  },
+  "versions": [
+    {
+      "version": "v1.1",
+      "status": "current",
+      "doi": null,
+      "start": "1950-01",
+      "end": "2025-12",
+      "note": "ERA5 anomalies on CHELSA v2.1 normals, 1/30°. Its files name 10.5281/zenodo.23961197, which doesn't resolve yet"
+    },
+    {
+      "version": "v1.0",
+      "status": "legacy",
+      "doi": "10.7923/G43J3B0R",
+      "start": "1958-01",
+      "end": "2024-12",
+      "note": "Original release, 1958-2015 (the DOI); later extended yearly to 2024. CRU TS4.0 and JRA-55 anomalies on WorldClim normals, 1/24°. Now on an FTP server by request; frozen copies on Earth Engine and Planetary Computer"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "TerraClimate climate-scenario and counterfactual datasets",
+      "difference": "Derived from the v1.1 record with CMIP6 changes (+2C and +3C in the files; parts of the lab's page still say +4C), not extra observed years"
+    },
+    {
+      "name": "gridMET",
+      "difference": "The Climatology Lab's separate daily product for the contiguous US"
+    }
+  ],
+  "references": [
+    {
+      "title": "Abatzoglou et al. (2018), TerraClimate, a high-resolution global dataset of monthly climate and climatic water balance from 1958–2015, Scientific Data",
+      "url": "https://doi.org/10.1038/sdata.2017.191",
+      "doi": "10.1038/sdata.2017.191",
+      "type": "paper"
+    },
+    {
+      "title": "Climatology Lab – TerraClimate",
+      "url": "https://www.climatologylab.org/terraclimate.html",
+      "type": "documentation"
+    },
+    {
+      "title": "TerraClimate v1.1 code and README (GitHub)",
+      "url": "https://github.com/ClimatologyLab/TerraClimatev1.1",
+      "type": "documentation"
+    },
+    {
+      "title": "Google Earth Engine – TerraClimate",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE",
+      "type": "catalog"
+    },
+    {
+      "title": "Microsoft Planetary Computer – TerraClimate",
+      "url": "https://planetarycomputer.microsoft.com/dataset/terraclimate",
+      "type": "catalog"
+    },
+    {
+      "title": "NCAR Climate Data Guide – TerraClimate (v1.0)",
+      "url": "https://climatedataguide.ucar.edu/climate-data/terraclimate-global-high-resolution-gridded-temperature-precipitation-and-other-water",
+      "type": "overview"
+    }
+  ]
+}

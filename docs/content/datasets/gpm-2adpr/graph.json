@@ -1,0 +1,929 @@
+{
+ "dataset_id": "gpm-2adpr",
+ "has_graph": true,
+ "focus": "gpm-2adpr",
+ "samples": [
+  "gpm-2adpr"
+ ],
+ "owners": {
+  "gpm-2adpr": "gpm-2adpr"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Preparation (PRE)",
+   "entities": [
+    "dpr-pre"
+   ]
+  },
+  {
+   "label": "Vertical profile (VER)",
+   "entities": [
+    "dpr-ver"
+   ]
+  },
+  {
+   "label": "Classification (CSF)",
+   "entities": [
+    "dpr-csf"
+   ]
+  },
+  {
+   "label": "Drop-size distribution (DSD)",
+   "entities": [
+    "dpr-dsd"
+   ]
+  },
+  {
+   "label": "Surface reference technique (SRT)",
+   "entities": [
+    "dpr-srt"
+   ]
+  },
+  {
+   "label": "Dual-frequency retrieval / solver (SLV)",
+   "entities": [
+    "dpr-slv"
+   ]
+  }
+ ],
+ "nodes": {
+  "corra": {
+   "label": "CORRA",
+   "name": "GPM Combined Radar–Radiometer Algorithm product (CORRA; CORRA-T in the TRMM era)",
+   "kind": "dataset",
+   "organization": "NASA GPM team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Built from it",
+     "note": "The DPR–GMI combined algorithm (2B-CORRA) takes the DPR's reflectivity profiles with the preparation, vertical profile, SRT and classification results.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      {
+       "label": "NASA GPM 2A Radar page",
+       "url": "https://gpm.nasa.gov/taxonomy/term/1358"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "dpr-csf": {
+   "label": "Classification (CSF)",
+   "name": "DPR classification module (CSF): rain type, bright band, hydrometeor class",
+   "kind": "algorithm",
+   "organization": "NASA–JAXA DPR algorithm team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Processing method",
+     "note": "Classification (CSF): rain type (stratiform, convective, other, as in the TRMM PR's 2A23), the bright band, and in V08 a hydrometeor class.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      {
+       "label": "DPR L2/L3 release notes V08A",
+       "url": "https://pps.gsfc.nasa.gov/Documents/ReleaseNote_DPRL2L3_productV08A.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "dpr-dsd": {
+   "label": "Drop-size distribution (DSD)",
+   "name": "DPR drop-size distribution module (DSD), with its DSD database",
+   "kind": "algorithm",
+   "organization": "NASA–JAXA DPR algorithm team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Processing method",
+     "note": "Drop-size distribution (DSD): sets the terms of the retrieval equations from the precipitation type and bright band, with a DSD database by month, region, surface and rain type.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      {
+       "label": "DPR L2/L3 release notes V08A",
+       "url": "https://pps.gsfc.nasa.gov/Documents/ReleaseNote_DPRL2L3_productV08A.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "dpr-kapr-l1b": {
+   "label": "KaPR Level 1B",
+   "name": "KaPR Level 1B standard product (calibrated Ka-band received power)",
+   "kind": "dataset",
+   "organization": "JAXA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Direct input",
+     "note": "The same for the Ka band.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "dpr-kupr-l1b": {
+   "label": "KuPR Level 1B",
+   "name": "KuPR Level 1B standard product (calibrated Ku-band received power)",
+   "kind": "dataset",
+   "organization": "JAXA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Direct input",
+     "note": "JAXA's calibrated, geolocated Ku-band received power, from its Level 1 algorithm run only at its mission operations system (MOSS); PPS ingests it. V08's back record waited on JAXA's reprocessed Level 1 (from about April 2026).",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "dpr-pre": {
+   "label": "Preparation (PRE)",
+   "name": "DPR preparation module (PRE): reflectivity, precipitation detection, surface and clutter",
+   "kind": "algorithm",
+   "organization": "NASA–JAXA DPR algorithm team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Processing method",
+     "note": "Preparation (PRE): converts received echo power to measured reflectivity, detects precipitation, finds the surface and the clutter-free bottom, and applies the calibration adjustment factors (for the KuPR too since V08). Scans with bad data quality are set to missing.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      {
+       "label": "DPR L2/L3 release notes V08A",
+       "url": "https://pps.gsfc.nasa.gov/Documents/ReleaseNote_DPRL2L3_productV08A.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "dpr-slv": {
+   "label": "Solver (SLV)",
+   "name": "DPR solver module (SLV): dual-frequency retrieval of drop size and precipitation rate",
+   "kind": "algorithm",
+   "organization": "NASA–JAXA DPR algorithm team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Processing method",
+     "note": "Solver (SLV): retrieves the drop-size parameters and the precipitation rate profile, from both frequencies where both radars see the pixel and from one elsewhere, using the dual-frequency results nearby. Each module writes quality flags, summed up as qualityFlag.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "dpr-srt": {
+   "label": "Surface reference technique (SRT)",
+   "name": "DPR surface reference technique module (SRT): path-integrated attenuation",
+   "kind": "algorithm",
+   "organization": "NASA–JAXA DPR algorithm team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Processing method",
+     "note": "Surface reference technique (SRT): estimates the path-integrated attenuation from the surface return against rain-free surroundings, with the SRT database it updates at rain-free pixels (as in the TRMM PR's 2A21).",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "dpr-ver": {
+   "label": "Vertical profile (VER)",
+   "name": "DPR vertical profile module (VER): attenuation by gases and cloud from the JMA profiles",
+   "kind": "algorithm",
+   "organization": "NASA–JAXA DPR algorithm team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Processing method",
+     "note": "Vertical profile (VER): corrects the attenuation by water vapour, oxygen and cloud liquid water from the JMA profiles and finds the 0 °C height. For the TRMM PR it reads JRA-55 instead.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "gpm-2adpr": {
+   "label": "GPM 2A-DPR",
+   "name": "GPM 2A-DPR V08 (GPM DPR Level 2A precipitation profiles)",
+   "kind": "dataset",
+   "organization": "NASA and JAXA",
+   "dataset_id": "gpm-2adpr",
+   "archive_id": null,
+   "claims": []
+  },
+  "gpm-2adprenv": {
+   "label": "GPM 2A-DPR ENV",
+   "name": "GPM 2A-DPR environment file (2ADPRENV: the atmospheric profiles assumed)",
+   "kind": "dataset",
+   "organization": "NASA and JAXA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Companion dataset",
+     "note": "Not an input: the dual-frequency algorithm writes the atmospheric profiles it assumed into this separate environment file, because of its size.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpm-2aka": {
+   "label": "GPM 2A-Ka",
+   "name": "GPM 2A-Ka (KaPR-only Level 2 precipitation)",
+   "kind": "dataset",
+   "organization": "NASA and JAXA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Direct input",
+     "note": "The Ka-only run, on KaPR L1B; read the same way. GES DISC's GPM_2AKa.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpm-2aku": {
+   "label": "GPM 2A-Ku",
+   "name": "GPM 2A-Ku (KuPR-only Level 2 precipitation)",
+   "kind": "dataset",
+   "organization": "NASA and JAXA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Direct input",
+     "note": "The Ku-only run of the same Level 2 algorithm, on KuPR L1B, comes first; the dual-frequency algorithm reads its standard product, temporary file and environment data. GES DISC's GPM_2AKu.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpm-2apr": {
+   "label": "TRMM 2APR",
+   "name": "TRMM PR Level 2A (2APR), processed with the DPR Level 2 algorithm",
+   "kind": "dataset",
+   "organization": "NASA and JAXA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Companion dataset",
+     "note": "The TRMM PR's record reprocessed with the same Level 2 algorithm (JRA-55 in place of JMA's analysis), December 1997 to 2015: the same 2A Radar product family.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      {
+       "label": "NASA GPM 2A Radar page",
+       "url": "https://gpm.nasa.gov/taxonomy/term/1358"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "gpm-core-observatory": {
+   "label": "GPM Core Observatory",
+   "name": "GPM Core Observatory (GMI radiometer and DPR radar)",
+   "kind": "observing-system",
+   "organization": "NASA and JAXA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Observing system",
+     "note": "The NASA–JAXA satellite carrying the DPR (and GMI), in a 65° orbit since February 2014; boosted from 407 to 442 km on 8 November 2023, which widened the Ku swath.",
+     "source": [
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "gpm-dpr": {
+   "label": "GPM DPR (KuPR and KaPR)",
+   "name": "Dual-frequency Precipitation Radar (DPR): the Ku-band KuPR (13.6 GHz) and Ka-band KaPR (35.5 GHz)",
+   "kind": "instrument",
+   "organization": "JAXA and NICT",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Instrument",
+     "note": "Two co-aligned radars built by JAXA and NICT: the KuPR (13.6 GHz, 49 footprints of about 5 km, a 245 km swath, 278 km since the 2023 boost) and the KaPR (35.5 GHz), whose beams match the central Ku beams; since 21 May 2018 the Ka radar scans the full swath. JAXA calibrates both with its Active Radar Calibrator near Tsukuba.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "gpm-dpr-level3": {
+   "label": "GPM Level 3 radar products",
+   "name": "GPM Level 3 radar-only and combined gridded products",
+   "kind": "dataset",
+   "organization": "NASA and JAXA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Built from it",
+     "note": "The Level 3 radar-only and combined gridded products are made from the 2A radar estimates.",
+     "source": [
+      {
+       "label": "NASA GPM 2A Radar page",
+       "url": "https://gpm.nasa.gov/taxonomy/term/1358"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpm-gv-network": {
+   "label": "GPM Validation Network",
+   "name": "NASA GPM Ground Validation Network (WSR-88D and partner ground radars)",
+   "kind": "network",
+   "organization": "NASA GPM Ground Validation; NOAA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Validated against",
+     "note": "NASA's Validation Network matches the DPR with WSR-88D and partner ground radars; a NOAA–NASA study of 136 WSR-88D sites (2014–2020) found the DPR 1.0 dB higher in V07. It checks the product; it doesn't feed its calibration.",
+     "source": "pt2"
+    }
+   ]
+  },
+  "jaxa-gportal": {
+   "label": "JAXA G-Portal",
+   "name": "JAXA G-Portal",
+   "kind": "organization",
+   "organization": "JAXA",
+   "dataset_id": null,
+   "archive_id": "jaxa-gportal",
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Maintained and distributed by",
+     "note": "Serves JAXA's own processing of the same algorithm, under JAXA's DOI, V07 and V08.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "jma-forecast": {
+   "label": "JMA forecast fields",
+   "name": "JMA global forecast fields (FCST)",
+   "kind": "dataset",
+   "organization": "Japan Meteorological Agency",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Supporting input",
+     "note": "JMA's forecast (FCST) takes GANAL's place in near-real-time processing, with a climatology if it is late.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "jma-ganal": {
+   "label": "JMA GANAL",
+   "name": "JMA Global Analysis (GANAL), 0.5°, 6-hourly",
+   "kind": "dataset",
+   "organization": "Japan Meteorological Agency",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Supporting input",
+     "note": "JMA's 0.5°, 6-hourly Global Analysis gives the vertical profile module pressure, temperature, water vapour and cloud liquid water for each range bin in standard processing, from which it corrects the attenuation by gases and cloud.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "nasa-ges-disc": {
+   "label": "NASA GES DISC",
+   "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+   "kind": "organization",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Maintained and distributed by",
+     "note": "Archives and publishes NASA's copy (DOI 10.5067/GPM/DPR/GPM/2A/08) in Earthdata Cloud, the full V08 record from 8 March 2014.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "nasa-pps": {
+   "label": "NASA PPS",
+   "name": "NASA Precipitation Processing System (PPS), Goddard",
+   "kind": "organization",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Maintained and distributed by",
+     "note": "PPS's own archive (arthurhou, STORM) and its near-real-time server (two weeks), with registration.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "noaa-autosnow": {
+   "label": "NOAA Autosnow",
+   "name": "NOAA Autosnow daily snow and ice cover",
+   "kind": "dataset",
+   "organization": "NOAA NESDIS",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Supporting input",
+     "note": "The snow and ice cover flag (snowIceCover) in the preparation module comes from NOAA/NESDIS autosnow; a new autosnow came in with V07B.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      {
+       "label": "DPR L2/L3 release notes V08A",
+       "url": "https://pps.gsfc.nasa.gov/Documents/ReleaseNote_DPRL2L3_productV08A.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "srtm-dem": {
+   "label": "SRTM elevation",
+   "name": "SRTM-30 digital elevation model and SRTM-based land/ocean flag",
+   "kind": "dataset",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Indirect input",
+     "note": "The SRTM-30 elevation model and the SRTM-based land/ocean flag, carried in the Level 1B products, which the preparation module uses to find the surface and the clutter-free bottom.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "trmm": {
+   "label": "TRMM (TMI and PR)",
+   "name": "TRMM satellite (TMI radiometer and PR radar), 1997–2015",
+   "kind": "observing-system",
+   "organization": "NASA and JAXA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpm-2adpr",
+     "relation": "Predecessor",
+     "note": "The TRMM Precipitation Radar (1997–2015) was the first spaceborne precipitation radar; the DPR's Ku band is \"very similar\", and the Ka band was added for the drop-size distribution, the melting layer and snow. Its algorithms (2A21, 2A23, 2A25) are the starting point of several DPR modules.",
+     "source": [
+      {
+       "label": "DPR Level-2 ATBD (V07)",
+       "url": "https://gpm.nasa.gov/sites/default/files/2022-06/ATBD_DPR_V07A.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "gpm-core-observatory",
+   "to": "gpm-dpr",
+   "owner": "gpm-2adpr",
+   "entity": "gpm-core-observatory",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpm-dpr",
+   "to": "dpr-kupr-l1b",
+   "owner": "gpm-2adpr",
+   "entity": "gpm-dpr",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpm-dpr",
+   "to": "dpr-kapr-l1b",
+   "owner": "gpm-2adpr",
+   "entity": "gpm-dpr",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "dpr-kupr-l1b",
+   "to": "gpm-2aku",
+   "owner": "gpm-2adpr",
+   "entity": "dpr-kupr-l1b",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "dpr-kapr-l1b",
+   "to": "gpm-2aka",
+   "owner": "gpm-2adpr",
+   "entity": "dpr-kapr-l1b",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "srtm-dem",
+   "to": "dpr-kupr-l1b",
+   "owner": "gpm-2adpr",
+   "entity": "srtm-dem",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "srtm-dem",
+   "to": "dpr-kapr-l1b",
+   "owner": "gpm-2adpr",
+   "entity": "srtm-dem",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpm-2aku",
+   "to": "dpr-pre",
+   "owner": "gpm-2adpr",
+   "entity": "gpm-2aku",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpm-2aka",
+   "to": "dpr-pre",
+   "owner": "gpm-2adpr",
+   "entity": "gpm-2aka",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "jma-ganal",
+   "to": "dpr-ver",
+   "owner": "gpm-2adpr",
+   "entity": "jma-ganal",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "jma-forecast",
+   "to": "dpr-ver",
+   "owner": "gpm-2adpr",
+   "entity": "jma-forecast",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "noaa-autosnow",
+   "to": "dpr-pre",
+   "owner": "gpm-2adpr",
+   "entity": "noaa-autosnow",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "dpr-pre",
+   "to": "dpr-ver",
+   "owner": "gpm-2adpr",
+   "entity": "dpr-pre",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "dpr-ver",
+   "to": "dpr-csf",
+   "owner": "gpm-2adpr",
+   "entity": "dpr-ver",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "dpr-csf",
+   "to": "dpr-dsd",
+   "owner": "gpm-2adpr",
+   "entity": "dpr-csf",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "dpr-dsd",
+   "to": "dpr-srt",
+   "owner": "gpm-2adpr",
+   "entity": "dpr-dsd",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "dpr-srt",
+   "to": "dpr-slv",
+   "owner": "gpm-2adpr",
+   "entity": "dpr-srt",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "dpr-slv",
+   "to": "gpm-2adpr",
+   "owner": "gpm-2adpr",
+   "entity": "dpr-slv",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "trmm",
+   "to": "gpm-2adpr",
+   "owner": "gpm-2adpr",
+   "entity": "trmm",
+   "type": "predecessor",
+   "relation": "Predecessor",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "gpm-2apr",
+   "to": "gpm-2adpr",
+   "owner": "gpm-2adpr",
+   "entity": "gpm-2apr",
+   "type": "companion-dataset",
+   "relation": "Companion dataset",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "gpm-2adprenv",
+   "to": "gpm-2adpr",
+   "owner": "gpm-2adpr",
+   "entity": "gpm-2adprenv",
+   "type": "companion-dataset",
+   "relation": "Companion dataset",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "gpm-2adpr",
+   "to": "corra",
+   "owner": "gpm-2adpr",
+   "entity": "corra",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpm-2adpr",
+   "to": "gpm-dpr-level3",
+   "owner": "gpm-2adpr",
+   "entity": "gpm-dpr-level3",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpm-gv-network",
+   "to": "gpm-2adpr",
+   "owner": "gpm-2adpr",
+   "entity": "gpm-gv-network",
+   "type": "validated-against",
+   "relation": "Validated against",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "gpm-2adpr",
+   "to": "nasa-ges-disc",
+   "owner": "gpm-2adpr",
+   "entity": "nasa-ges-disc",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpm-2adpr",
+   "to": "nasa-pps",
+   "owner": "gpm-2adpr",
+   "entity": "nasa-pps",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpm-2adpr",
+   "to": "jaxa-gportal",
+   "owner": "gpm-2adpr",
+   "entity": "jaxa-gportal",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

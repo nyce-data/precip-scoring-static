@@ -1,0 +1,10 @@
+{
+  "question": "Which of CHIRPS v3 Daily's inputs and calibration sources, or their operators, faced cuts, termination, end of life, disruption or related news in Jan 2024-Dec 2026, and what could replace them or the dataset (DIRS-1, DIRS-2, DIRS-3, DIRS-5)?",
+  "searched_on": [
+    "What has happened to the infrared sources (GridSat-B1, CPC merged IR) and their satellites?",
+    "What has happened to the gauge sources by region and to GTS/WIS2, and what are CHC's station counts by country and month since Jan 2024?",
+    "What has happened to ERA5 (RNL) and CHPclim v2?",
+    "What has happened to IMERG Late (SAT), what about the V08 switch and CHC's plan, and what do the READMEs and late or missing files show?",
+    "What substitutes exist: IMERG, CMORPH-CDR, PERSIANN-CDR, MSWEP, ERA5-Land, TAMSAT and CHIRPS v2?"
+  ]
+}

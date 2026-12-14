@@ -1,0 +1,432 @@
+{
+ "dataset_id": "prec",
+ "has_graph": true,
+ "focus": "prec",
+ "samples": [
+  "prec",
+  "precl"
+ ],
+ "owners": {
+  "prec": "prec"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Ocean: EOF analysis of OPI (1979–1998)",
+   "entities": [
+    "prec-eof-modes"
+   ]
+  },
+  {
+   "label": "Ocean: EOF reconstruction from gauges (PREC/O)",
+   "entities": [
+    "prec-eof-reconstruction"
+   ]
+  }
+ ],
+ "nodes": {
+  "avhrr-olr": {
+   "label": "AVHRR OLR",
+   "name": "Outgoing longwave radiation (OLR) from AVHRR on NOAA polar-orbiting satellites",
+   "kind": "observing-system",
+   "organization": "NOAA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prec",
+     "relation": "Observing system",
+     "note": "OPI estimates precipitation from outgoing longwave radiation measured by AVHRR on NOAA's polar-orbiting satellites (calibrated against the Xie–Arkin merged analysis). The AVHRR OLR record has since ended (NOAA-15, -18 and -19 were decommissioned in 2025), but PREC's patterns, fixed on 1979–1998, don't need it.",
+     "source": [
+      "pt2",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "cams": {
+   "label": "CAMS",
+   "name": "CAMS (Climate Anomaly Monitoring System) monthly station reports",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prec",
+     "relation": "Direct input",
+     "note": "CPC's own monthly station reports: PREC/L's other station set and its only one since 2009, and the source of the island and land gauges the ocean part needs each month.",
+     "source": [
+      {
+       "label": "CPC PREC README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "climat-reports": {
+   "label": "CLIMAT reports",
+   "name": "CLIMAT monthly climate reports (WMO)",
+   "kind": "observing-system",
+   "organization": "WMO",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prec",
+     "relation": "Observing system",
+     "note": "CAMS relies heavily on the WMO's CLIMAT monthly reports.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "ghcn-v2": {
+   "label": "GHCN v2 (monthly)",
+   "name": "GHCN version 2 monthly precipitation (NOAA NCDC, now NCEI)",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prec",
+     "relation": "Direct input",
+     "note": "NOAA NCDC's monthly station data, one of PREC/L's two station sets until 2009.",
+     "source": [
+      {
+       "label": "CPC PREC README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "ncar-historical-records": {
+   "label": "NCAR historical records",
+   "name": "NCAR's historical station records (before 1981)",
+   "kind": "dataset",
+   "organization": "NCAR",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prec",
+     "relation": "Historical source",
+     "note": "CAMS's monthly data before 1981: historical station records collected and edited by NCAR.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "noaa-cpc": {
+   "label": "NOAA CPC",
+   "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+   "kind": "organization",
+   "organization": "NOAA NWS",
+   "dataset_id": null,
+   "archive_id": "noaa-cpc",
+   "claims": [
+    {
+     "owner": "prec",
+     "relation": "Maintained and distributed by",
+     "note": "CPC's server holds the full record as yearly binary files of monthly anomalies at 2.5°.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "opi": {
+   "label": "OPI",
+   "name": "OPI (OLR Precipitation Index) satellite estimates",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prec",
+     "relation": "Direct input",
+     "note": "The OLR Precipitation Index, satellite estimates with complete coverage, for 1979–1998: the period the ocean part's spatial patterns are taken from.",
+     "source": [
+      {
+       "label": "CPC PREC README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "prec": {
+   "label": "PREC",
+   "name": "PREC (NOAA Precipitation Reconstruction, land and ocean)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": "prec",
+   "archive_id": null,
+   "claims": []
+  },
+  "prec-eof-modes": {
+   "label": "EOF modes from OPI",
+   "name": "EOF analysis of OPI (1979–1998): 8 global modes per season and 4 Atlantic residual modes",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prec",
+     "relation": "Processing method",
+     "note": "EOF analysis of the 1979–1998 OPI gives the ocean part's spatial patterns: the first 8 global modes for each of the four seasons (61, 57, 47 and 51% of the variance) and the first 4 modes of the residual over the Atlantic.",
+     "source": [
+      {
+       "label": "CPC PREC README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "prec-eof-reconstruction": {
+   "label": "EOF reconstruction (PREC/O)",
+   "name": "EOF reconstruction of ocean precipitation from island and land gauges (PREC/O)",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prec",
+     "relation": "Processing method",
+     "note": "PREC/O: historical gauge observations over islands and land (stations with 10 or more years in 1979–1998 that correlate with the local OPI above 50%) are projected onto the modes to reconstruct ocean precipitation, the EOF technique of Smith et al. (1996), on 2.5° from 60°S to 75°N.",
+     "source": [
+      {
+       "label": "CPC PREC README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "precl": {
+   "label": "PREC/L",
+   "name": "PREC/L (CPC Precipitation Reconstruction over Land)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": "precl",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prec",
+     "relation": "Direct input",
+     "note": "The land part: CPC's monthly gauge analysis over global land (its own steps are on PREC/L's page).",
+     "source": [
+      {
+       "label": "CPC PREC README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "synop-gts": {
+   "label": "SYNOP reports (WMO GTS)",
+   "name": "SYNOP reports over the WMO Global Telecommunication System",
+   "kind": "observing-system",
+   "organization": "WMO",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prec",
+     "relation": "Observing system",
+     "note": "Since 1981 CAMS's reports have come in real time over the GTS.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "precl",
+   "to": "prec",
+   "owner": "prec",
+   "entity": "precl",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ghcn-v2",
+   "to": "precl",
+   "owner": "prec",
+   "entity": "ghcn-v2",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cams",
+   "to": "precl",
+   "owner": "prec",
+   "entity": "cams",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cams",
+   "to": "prec-eof-reconstruction",
+   "owner": "prec",
+   "entity": "cams",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "climat-reports",
+   "to": "cams",
+   "owner": "prec",
+   "entity": "climat-reports",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "synop-gts",
+   "to": "cams",
+   "owner": "prec",
+   "entity": "synop-gts",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ncar-historical-records",
+   "to": "cams",
+   "owner": "prec",
+   "entity": "ncar-historical-records",
+   "type": "historical-source",
+   "relation": "Historical source",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "opi",
+   "to": "prec-eof-modes",
+   "owner": "prec",
+   "entity": "opi",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "avhrr-olr",
+   "to": "opi",
+   "owner": "prec",
+   "entity": "avhrr-olr",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prec-eof-modes",
+   "to": "prec-eof-reconstruction",
+   "owner": "prec",
+   "entity": "prec-eof-modes",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prec-eof-reconstruction",
+   "to": "prec",
+   "owner": "prec",
+   "entity": "prec-eof-reconstruction",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prec",
+   "to": "noaa-cpc",
+   "owner": "prec",
+   "entity": "noaa-cpc",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

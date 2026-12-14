@@ -1,0 +1,308 @@
+{
+  "schema_version": "0.1",
+  "id": "chirps-v3-daily",
+  "identification": {
+    "full_name": "Climate Hazards Center Infrared Precipitation with Stations, Version 3 (CHIRPS v3) Daily",
+    "abbreviations": [
+      "CHIRPS",
+      "CHIRPS v3",
+      "CHIRPS v3 Daily"
+    ],
+    "version": "3.0",
+    "doi": "10.15780/G2JQ0P",
+    "doi_url": "https://doi.org/10.15780/G2JQ0P",
+    "doi_note": "10.1038/s41597-026-07096-4 is the 2026 paper's DOI, not the dataset's. The dataset DOI resolves to CHC's v3 page, which covers both daily products; its DataCite record says only \"3.0\" and doesn't name them.",
+    "data_provider": "Climate Hazards Center (CHC), University of California, Santa Barbara",
+    "dataset_type": "Gridded blended satellite and gauge precipitation",
+    "description": "A quasi-global land rainfall dataset with two daily products: RNL (from 1981), which uses ERA5 to split 5-day totals into days, and SAT (from 1998), which uses IMERG Late."
+  },
+  "archives": [
+    {
+      "name": "UCSB Climate Hazards Center Data Repository",
+      "role": "primary",
+      "description": "Official archive and source of the files (data.chc.ucsb.edu, on UCSB's campus network)"
+    },
+    {
+      "name": "WFP on Source Cooperative",
+      "role": "mirror",
+      "description": "World Food Programme copies of Daily RNL and Daily SAT as Cloud-Optimized GeoTIFFs, in AWS eu-central-1"
+    },
+    {
+      "name": "dynamical.org on AWS Open Data",
+      "role": "mirror",
+      "description": "Reformatted copy (Zarr, rounded values) of final RNL and preliminary SAT, in AWS us-west-2"
+    },
+    {
+      "name": "Google Earth Engine",
+      "role": "mirror",
+      "description": "Cloud collections for both daily products: UCSB-CHC/CHIRPS/V3/DAILY_RNL and UCSB-CHC/CHIRPS/V3/DAILY_SAT"
+    },
+    {
+      "name": "USGS Early Warning Explorer (EWX)",
+      "role": "access-service",
+      "description": "Viewing, spatial extraction and downloads; 5-day and monthly only, no daily files"
+    },
+    {
+      "name": "CHC Early Warning Explorer (EWX)",
+      "role": "access-service",
+      "description": "Viewing and analysis; 5-day and longer periods, no daily step"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "CHIRPS v3 data repository",
+      "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+      "role": "primary",
+      "type": "download",
+      "purpose": "Official source of the files"
+    },
+    {
+      "name": "CHIRPS v3 page (UCSB)",
+      "url": "https://www.chc.ucsb.edu/data/chirps3",
+      "role": "alternative",
+      "type": "landing-page"
+    },
+    {
+      "name": "CHIRPS v3 Daily RNL on Google Earth Engine",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_RNL",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "CHIRPS v3 Daily SAT on Google Earth Engine",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_SAT",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "CHIRPS v3 Daily preliminary (SAT only)",
+      "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/prelim/",
+      "role": "alternative",
+      "type": "download"
+    },
+    {
+      "name": "CHIRPS v3 Daily RNL on Source Cooperative (WFP)",
+      "url": "https://source.coop/wfp/chirps-rnl-daily",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "CHIRPS v3 Daily SAT on Source Cooperative (WFP)",
+      "url": "https://source.coop/wfp/chirps-sat-daily",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "CHIRPS on AWS Open Data (dynamical.org)",
+      "url": "https://registry.opendata.aws/dynamical-ucsb-chc-chirps/",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "USGS Early Warning Explorer",
+      "url": "https://earlywarning.usgs.gov/fews/ewx/index.html",
+      "role": "alternative",
+      "type": "visualization"
+    },
+    {
+      "name": "CHC Early Warning Explorer",
+      "url": "https://ewx3.chc.ucsb.edu/ewx/index.html",
+      "role": "alternative",
+      "type": "visualization"
+    },
+    {
+      "name": "CHIRPS v3 DOI",
+      "url": "https://doi.org/10.15780/G2JQ0P",
+      "role": "alternative",
+      "type": "doi"
+    },
+    {
+      "name": "CHIRPS v3 Daily README",
+      "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/readme.txt",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "CHIRPS v3 processing code (IDL)",
+      "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/diagnostics/chirps-v3.code.tar",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "CHC's published code; \"not intended to be an installable package\" (2026 paper)"
+    }
+  ],
+  "access_note": "No login: CHC serves the files over HTTPS, passive FTP and rsync from data.chc.ucsb.edu. Preliminary daily data is SAT only (RNL waits for ERA5, which arrives about 5 days late). Licence: CC BY 4.0, though CHC's page also calls the data public domain. Earth Engine needs a registered account.",
+  "people": {
+    "curator": {
+      "name": "Climate Hazards Center (CHC)",
+      "organization": "University of California, Santa Barbara",
+      "role": "Producer and custodian"
+    },
+    "leads": [
+      {
+        "name": "Chris Funk",
+        "organization": "Climate Hazards Center, UC Santa Barbara",
+        "role": "CHC Director; led development and evaluation of the CHIRP3 algorithm and CHPclim v2"
+      },
+      {
+        "name": "Pete Peterson",
+        "organization": "Climate Hazards Center, UC Santa Barbara",
+        "role": "CHIRPS Curator and lead CHIRPS programmer; leads the monthly QC \"reality checks\" and the station archive"
+      },
+      {
+        "name": "Greg Husak",
+        "organization": "Climate Hazards Center, UC Santa Barbara",
+        "role": "Lead FEWS NET PI at UCSB; directed the CHIRPS science team"
+      }
+    ],
+    "contributors": [
+      "Laura Harrison (evaluated CHIRP3 versions)",
+      "Shraddhanand Shukla (led the evaluation of the daily products)",
+      "Frank Davenport (CHPclim v2)",
+      "Robert Saldivar (maintains the station archive)",
+      "Seth Peterson and William Turner (QC reality checks)",
+      "Diego Pedreros, USGS EROS (station data agreements in Latin America)",
+      "Michael Budde, USGS EROS (USGS FEWS NET Program Manager; leads the USGS CHIRPS user team)"
+    ],
+    "note": "Roles come from the 2026 paper's contributions section and CHC's people page (Part 3 run, 2026-12-01). Martin Landsfeld, a long-serving CHIRPS programmer, moved to CHC's alumni list in 2026. Funding comes through a USGS cooperative agreement carrying FEWS NET money (G24AC00087, to March 2029). The dataset contact is chc-help@geog.ucsb.edu."
+  },
+  "instruments": {
+    "summary": "Geostationary satellite infrared (through GridSat-B1 and NOAA CPC's merged infrared) and rain gauges from global and national station collections.",
+    "categories": [
+      {
+        "name": "Geostationary thermal infrared (TIR) sensors",
+        "type": "satellite infrared",
+        "role": "Cold cloud duration, used to estimate rainfall: GridSat-B1 (NOAA NCEI) for 1981-2000 and NOAA CPC's merged infrared (archived at NASA GES DISC) from 2000"
+      },
+      {
+        "name": "Rain gauges and weather station networks",
+        "type": "in-situ gauge",
+        "role": "Blended at the 5-day and monthly steps (not daily). Sources include GHCN v4, GHCN-Daily, GTS reports, GSOD (ended August 2025; its successor SSOD is listed for preliminary), MCDW and national services (for example Brazil's CEMADEN, Germany's DWD, Canada and Mexico)"
+      }
+    ],
+    "input_products": [
+      "ECMWF ERA5 (Daily RNL: splits 5-day totals into days; also filled infrared gaps for 1981-2022)",
+      "NASA IMERG Late (Daily SAT and all preliminary daily data: splits 5-day totals into days)",
+      "CHPclim v2 climatology (1991-2020, from more than 84,000 gauge normals and IMERG V06 Final)",
+      "GridSat-B1 (NOAA NCEI) and NOAA CPC merged infrared"
+    ],
+    "gauge_adjustment": "Gauge undercatch is corrected with the Legates-Willmott factor.",
+    "note": "ERA5 and IMERG are used only to split the totals into days. CHC's documents say IMERG Late V07; since March 2026 NASA runs Late with the V07 algorithm on GPROF V08 input, and CHC has said nothing about it. Which ERA5 stream RNL uses is not stated. No satellite sensor or gauge models are named."
+  },
+  "temporal": {
+    "start": "1981-01-01",
+    "start_note": "Daily RNL starts on 1981-01-01 and Daily SAT on 1998-01-01 (CHC's daily readme and first files; the 2026 paper says 2001 and Earth Engine 1981). Preliminary daily data (SAT only) starts in January 2025.",
+    "end": "present",
+    "frequency": "Daily",
+    "update_frequency": "After each 5-day period (preliminary, SAT only); monthly (final, RNL and SAT)",
+    "latency": "Preliminary: about two days after each 5-day period. Final: usually the third week of the next month.",
+    "other_frequencies": [
+      {
+        "frequency": "5-day, 10-day and monthly",
+        "availability": "Also available"
+      },
+      {
+        "frequency": "2-, 3-, 4-, 5- and 6-monthly, and annual",
+        "availability": "Also available"
+      }
+    ]
+  },
+  "spatial": {
+    "coverage": "Quasi-global land, 60°S–60°N",
+    "extent": {
+      "lat_min": -60,
+      "lat_max": 60,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land only",
+    "resolution": "0.05° × 0.05°",
+    "grid": {
+      "spacing_deg": 0.05,
+      "dimensions": "7200 × 2400",
+      "type": "Geographic, WGS 84 (EPSG:4326)",
+      "approx_km_at_equator": 5.5
+    },
+    "note": "Regional datasets for Africa and Latin America are also available. The Markdown calls it \"primarily\" a land dataset."
+  },
+  "data_format": {
+    "format": "GeoTIFF, Cloud-Optimized GeoTIFF and netCDF-4 for the daily files",
+    "units": "mm/day",
+    "formats": [
+      {
+        "format": "GeoTIFF",
+        "extension": ".tif",
+        "description": "One file per day (about 12 MB)"
+      },
+      {
+        "format": "Cloud-Optimized GeoTIFF",
+        "extension": ".tif",
+        "description": "One file per day (about 17 MB), made from the GeoTIFFs with GDAL"
+      },
+      {
+        "format": "netCDF-4",
+        "extension": ".nc",
+        "description": "RNL one file per year, SAT one file per month; variable precip in mm/day"
+      }
+    ],
+    "note": "CHC's v3 page lists BIL too, but the daily folders have none. The netCDF headers still carry some version 2 metadata (its citation and funders)."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / operational",
+    "evidence": [
+      "Version 3 became operational in January 2025",
+      "Preliminary data come out after each 5-day period, and final data monthly",
+      "Final RNL and SAT files run to 2026-10-31 and preliminary SAT to 2026-11-25 (checked 2026-12-01)"
+    ]
+  },
+  "versions": [
+    {
+      "version": "3.0",
+      "status": "current",
+      "doi": "10.15780/G2JQ0P",
+      "resolution": "0.05° × 0.05°",
+      "start": "1981-01"
+    },
+    {
+      "version": "2",
+      "status": "superseded",
+      "doi": null,
+      "note": "Covers 50°S-50°N and splits days with CFSv2. Its last month of operation is December 2026 (CHC)."
+    }
+  ],
+  "related_products": [
+    {
+      "name": "CHIRPS v3 5-day and monthly products",
+      "difference": "The main CHIRPS products; the daily values are split from the 5-day totals"
+    }
+  ],
+  "references": [
+    {
+      "title": "UCSB Climate Hazards Center – CHIRPS v3",
+      "url": "https://www.chc.ucsb.edu/data/chirps3",
+      "type": "documentation"
+    },
+    {
+      "title": "The Climate Hazards Center Infrared Precipitation with Stations, Version 3, Scientific Data (2026)",
+      "url": "https://doi.org/10.1038/s41597-026-07096-4",
+      "doi": "10.1038/s41597-026-07096-4",
+      "type": "paper"
+    },
+    {
+      "title": "CHIRPS v3 data repository DOI",
+      "url": "https://doi.org/10.15780/G2JQ0P",
+      "doi": "10.15780/G2JQ0P",
+      "type": "doi"
+    },
+    {
+      "title": "CHIRPS v3 Daily README",
+      "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/readme.txt",
+      "type": "documentation"
+    },
+    {
+      "title": "NCAR Climate Data Guide – CHIRPS v3",
+      "url": "https://climatedataguide.ucar.edu/climate-data/chirps-climate-hazards-infrared-precipitation-station-data-version-3",
+      "type": "overview"
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "schema_version": "0.1",
+  "id": "ghcn-m",
+  "identification": {
+    "full_name": "Global Historical Climatology Network (GHCN) Monthly Precipitation, Version 4",
+    "abbreviations": [
+      "GHCNm",
+      "GHCN-M",
+      "GHCN-Monthly",
+      "GMP4"
+    ],
+    "version": "Version 4 (beta; files named v4.00.00)",
+    "doi": "10.25921/67zp-5m03",
+    "doi_url": "https://doi.org/10.25921/67zp-5m03",
+    "doi_note": "DataCite: \"Global Historical Climatology Network (GHCN) Monthly Precipitation, Version 4\", NOAA NCEI, 2024 (Applequist, Durre and Vose). It is the precipitation dataset, not the GHCNm temperature dataset, and resolves to NCEI's metadata record gov.noaa.ncdc:C01657.",
+    "other_dois": [
+      {
+        "doi": "10.6084/m9.figshare.c.6970797.v1",
+        "issuer": "Figshare",
+        "note": "The dataset as published with the 2024 paper, ending with November 2023 values, with the source code"
+      }
+    ],
+    "data_provider": "NOAA National Centers for Environmental Information (NCEI)",
+    "dataset_type": "Station observations (point data, not gridded)",
+    "description": "A worldwide collection of monthly precipitation totals from land stations, with measurement, quality-control and source flags. Version 4 has about five times as many stations as Version 2, mainly by adding monthly totals summed from GHCN-Daily, which are now its main source. It merges records from the same place with fixed rules and adds 18 new quality checks. NCEI reprocesses the whole record each month.",
+    "citation": "Applequist, Scott; Durre, Imke; Vose, Russell (2024). Global Historical Climatology Network (GHCN) Monthly Precipitation, Version 4. NOAA National Centers for Environmental Information. https://doi.org/10.25921/67zp-5m03",
+    "citation_source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C01657/html"
+  },
+  "archives": [
+    {
+      "name": "NOAA NCEI",
+      "role": "primary",
+      "description": "The archive and distributor: one CSV file per station (more than 100,000) in access/, the whole dataset as one tar.gz in archive/, and the inventory and readme in doc/; replaced each month"
+    },
+    {
+      "name": "Figshare",
+      "role": "secondary",
+      "description": "A fixed copy of the dataset as published with the 2024 Scientific Data paper, ending with November 2023 values, with the source code"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "GHCNm product page (NOAA NCEI)",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-monthly",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "Overview of GHCNm temperature and precipitation, with links to the data, inventory, readme and contacts"
+    },
+    {
+      "name": "GHCNm Version 4 precipitation data directory (NOAA NCEI)",
+      "url": "https://www.ncei.noaa.gov/data/ghcnm/v4/precipitation/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "access/ (one CSV per station), archive/ (the whole dataset as one tar.gz) and doc/ (inventory and readme). The same files are at /data/global-historical-climatology-network-monthly/v4/precipitation/"
+    },
+    {
+      "name": "GHCNm Version 4 precipitation bulk archive (NOAA NCEI)",
+      "url": "https://www.ncei.noaa.gov/data/ghcnm/v4/precipitation/archive/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "One tar.gz of every station file, replaced each month (for example ghcn-m_v4.00.00_prcp_s16970101_e20261130_c20261204.tar.gz)"
+    },
+    {
+      "name": "Figshare: GHCNm Precipitation Version 4 as published",
+      "url": "https://doi.org/10.6084/m9.figshare.c.6970797.v1",
+      "role": "alternative",
+      "type": "doi",
+      "purpose": "The dataset to November 2023 and the source code, as published with the 2024 paper"
+    },
+    {
+      "name": "NCEI metadata record (DOI landing page)",
+      "url": "https://doi.org/10.25921/67zp-5m03",
+      "role": "documentation",
+      "type": "metadata",
+      "purpose": "Citation, contacts, lineage and access links (gov.noaa.ncdc:C01657)"
+    },
+    {
+      "name": "GHCNm Version 4 precipitation readme",
+      "url": "https://www.ncei.noaa.gov/data/ghcnm/v4/precipitation/doc/ghcn-m_v4_prcp_readme.txt",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "File layout, units and the measurement, quality-control and source flags"
+    },
+    {
+      "name": "GHCNm Version 4 precipitation station inventory",
+      "url": "https://www.ncei.noaa.gov/data/ghcnm/v4/precipitation/doc/ghcn-m_v4_prcp_inventory.txt",
+      "role": "documentation",
+      "type": "metadata",
+      "purpose": "Every station's ID, location, elevation, name, WMO ID and first and last years"
+    }
+  ],
+  "access_note": "Free, with no registration. NCEI replaces the files each month, so a download is a snapshot; the Figshare copy is fixed at November 2023. Questions on data access go to ncei.orders@noaa.gov, and on methods to ncei.ghcnm.precipitation@noaa.gov.",
+  "people": {
+    "curator": {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "organization": "NOAA NESDIS",
+      "role": "Maintains the dataset"
+    },
+    "leads": [
+      {
+        "name": "Scott Applequist",
+        "organization": "NOAA NCEI",
+        "role": "Physical Scientist; primary contact; dataset author"
+      }
+    ],
+    "contributors": [
+      "Imke Durre (NOAA NCEI; dataset author)",
+      "Russell Vose (NOAA NCEI; dataset author)"
+    ],
+    "note": "From ChatGPT's answer, not checked. Dataset contact: ncei.ghcnm.precipitation@noaa.gov. The 2024 Scientific Data paper is by Applequist, Durre and Vose."
+  },
+  "instruments": {
+    "summary": "Rain gauges at land stations of many national and international networks",
+    "categories": [
+      {
+        "name": "Rain gauges",
+        "type": "in-situ gauge",
+        "role": "Ground-based gauges measuring accumulated precipitation"
+      },
+      {
+        "name": "Meteorological station precipitation instruments",
+        "type": "in-situ gauge",
+        "role": "Various national observing-network gauge systems, with differences in instruments and observing practice"
+      },
+      {
+        "name": "Snow-water-equivalent measurements",
+        "type": "in-situ gauge",
+        "role": "Some source records include frozen precipitation, depending on the network and how it reports"
+      }
+    ],
+    "input_products": [
+      "GHCN-Daily: daily precipitation summed to monthly totals (the main source)",
+      "Other monthly precipitation datasets, where daily values are unavailable"
+    ],
+    "note": "From ChatGPT's answer, not checked. No single instrument applies to every observation; it depends on the station and its network."
+  },
+  "temporal": {
+    "start": "1697-01",
+    "end": "present",
+    "frequency": "Monthly",
+    "update_frequency": "Monthly, in the first week of the month; the whole record is reprocessed each time",
+    "latency": "About 4 to 6 days after the month ends: processing starts on the 4th and results are public by the 6th, with more values added in later runs that month (Applequist et al. 2024)",
+    "record_length": "Varies by station",
+    "note": "The earliest values are from the Royal Botanic Gardens, Kew (England), from 1697. The archive file made on 4 December 2026 runs to 30 November 2026."
+  },
+  "spatial": {
+    "coverage": "Global land",
+    "extent": {
+      "lat_min": -90,
+      "lat_max": 90,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land only",
+    "resolution": "Station points; variable and irregular",
+    "grid": null,
+    "station_count": "More than 120,000 stations, more than 33,000 of them active (Applequist et al. 2024: 122,738 stations to November 2023, about half in the United States and its territories)",
+    "note": "The extent is the bounding box in NCEI's metadata record. Stations are denser where more people live, with gaps in sparsely populated areas."
+  },
+  "data_format": {
+    "format": "CSV station files (one per station), also as one tar.gz; inventory and readme as text",
+    "variable": "Monthly precipitation total, with measurement, quality-control and source flags",
+    "units": "Tenths of a millimetre (a trace is -1)",
+    "file_size": "The whole dataset as one tar.gz is about 238 MB (December 2026). Each station-month is one line of about 110 bytes, so a station file is about 1.3 KB per year of record: about 250 KB for New York Central Park (1836-2026), much less for short records. The station inventory is about 12 MB.",
+    "formats": [
+      {
+        "format": "CSV",
+        "extension": ".csv",
+        "description": "One file per station: ID, name, location, elevation, year and month, precipitation and flags"
+      },
+      {
+        "format": "Gzip-compressed TAR",
+        "extension": ".tar.gz",
+        "description": "Every station file in one archive, replaced each month"
+      },
+      {
+        "format": "Text",
+        "extension": ".txt",
+        "description": "Station inventory and readme (fixed-width columns)"
+      }
+    ],
+    "note": "The CSV files have padded, fixed-width columns between the commas, so they read as text or as CSV."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / updated monthly",
+    "evidence": [
+      "The archive file made 4 December 2026 has data through November 2026; the directory was updated 7 December 2026",
+      "NCEI's product page: updated \"typically in the first week of each month\"",
+      "NCEI's product page still calls Version 4 precipitation a beta release",
+      "NCEI's metadata record lists the status as \"Complete\" while also giving a monthly update frequency"
+    ]
+  },
+  "versions": [
+    {
+      "version": "Version 4",
+      "status": "current",
+      "doi": "10.25921/67zp-5m03",
+      "start": "2024",
+      "note": "A beta release (NCEI product page); files named v4.00.00. NCEI's metadata record was published 9 July 2024. The number skipped 3 to match GHCNm temperature."
+    },
+    {
+      "version": "Version 2",
+      "status": "superseded",
+      "doi": null,
+      "note": "20,590 stations; files at https://www.ncei.noaa.gov/pub/data/ghcn/v2/ (v2.prcp.gz, last changed November 2019)"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "GHCN-Daily (GHCNd)",
+      "difference": "The main input: its daily precipitation values are summed into monthly totals"
+    },
+    {
+      "name": "GHCNm Version 4 temperature",
+      "difference": "The separate, better-known monthly temperature product of GHCNm"
+    }
+  ],
+  "references": [
+    {
+      "title": "NOAA NCEI – Global Historical Climatology Network monthly (GHCNm) product page",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-monthly",
+      "type": "overview"
+    },
+    {
+      "title": "NOAA NCEI – Global Historical Climatology Network (GHCN) Monthly Precipitation, Version 4: metadata record (gov.noaa.ncdc:C01657)",
+      "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C01657/html",
+      "type": "metadata",
+      "doi": "10.25921/67zp-5m03"
+    },
+    {
+      "title": "NOAA NCEI – GHCNm Version 4 precipitation readme",
+      "url": "https://www.ncei.noaa.gov/data/ghcnm/v4/precipitation/doc/ghcn-m_v4_prcp_readme.txt",
+      "type": "documentation"
+    },
+    {
+      "title": "Applequist, Durre and Vose (2024), The Global Historical Climatology Network Monthly Precipitation Dataset, Version 4, Scientific Data 11, 633",
+      "url": "https://doi.org/10.1038/s41597-024-03457-z",
+      "type": "paper",
+      "doi": "10.1038/s41597-024-03457-z"
+    },
+    {
+      "title": "Figshare – The Global Historical Climatology Network Monthly Precipitation Dataset, Version 4 (collection)",
+      "url": "https://doi.org/10.6084/m9.figshare.c.6970797.v1",
+      "type": "metadata",
+      "doi": "10.6084/m9.figshare.c.6970797.v1"
+    }
+  ]
+}

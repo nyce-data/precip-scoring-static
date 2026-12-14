@@ -1,0 +1,10 @@
+{
+  "question": "Leaving out recent developments, how is NCEP Stage IV processed, quality-controlled and documented, what calibration and outside facilities does it depend on, and how open are its formats and code, looking at processing and QC (RFC MPE, Mountain Mapper and P1; RFCs without manual hourly QC; EMC's mosaic, missing RFCs, borders and 24-hour totals; flags; operator checks), calibration (WSR-88D and ROC, gauges, PRISM; DIRS-1), software and facilities (MPE in AWIPS, EMC's mosaicking code, computers; DIRS-4), documentation (P-3), and a FAIR rating of GDEX, EOL, NOMADS, NWPS and the USGS Zarr copy, with how readable HRAP is (D-4)?",
+  "searched_on": [
+    "How are the RFC analyses processed and checked, which hourlies lack manual QC, and how does EMC's mosaic handle missing RFCs, borders and the 24-hour totals? Which flags are used, and what checks do radar operators make before the data arrive?",
+    "What calibration does Stage IV depend on: the WSR-88D radars (ROC), the gauge networks and the PRISM climatology? Does it use any outside calibration service?",
+    "What software and computers does it run on (MPE in AWIPS, EMC's pcpanl code), is the code published, and under what licence?",
+    "Would the published pages and papers let a newcomer run it, and are the RFCs' procedures written down?",
+    "How FAIR are GDEX, EOL, NOMADS, NWPS and the USGS Zarr copy, and how readable is the HRAP grid?"
+  ]
+}

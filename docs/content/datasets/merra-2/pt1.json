@@ -1,0 +1,11 @@
+{
+  "question": "What is MERRA-2 (NASA GMAO's Modern-Era Retrospective analysis for Research and Applications, Version 2), where is it stored and served, what goes into its precipitation (PRECTOT and the observation-corrected PRECTOTCORR in M2T1NXFLX, M2T1NXLFO and M2TMNXLFO), and which organizations make it, with each finding tagged against RRS-1, D-2, DIRS-3 and DIRS-4?",
+  "searched_on": [
+    "Which hosts hold or serve MERRA-2, which are copies, and which is the archive of record?",
+    "Which precipitation products are used to correct its precipitation?",
+    "How is it made, how often is it updated, and what is its latest month?",
+    "Which observations does it assimilate, and where do its aerosol, sea-surface temperature and sea-ice inputs come from?",
+    "Which organizations take part, and what does each do?",
+    "How does MERRA-2 differ from the original MERRA, MERRA-21C, GEOS-IT and GEOS FP?"
+  ]
+}

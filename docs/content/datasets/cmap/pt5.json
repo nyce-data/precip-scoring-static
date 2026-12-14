@@ -1,0 +1,11 @@
+{
+  "question": "Which inputs to CMAP (NOAA CPC Merged Analysis of Precipitation) faced funding cuts, termination, end of life, operational disruptions or news about these between January 2024 and December 2026, and what could replace them or the dataset, labelled by product, rated imminent, emerging or none, and mapped to DIRS-1, DIRS-2, DIRS-3 and DIRS-5?",
+  "searched_on": [
+    "What is the status of DMSP SSMIS and any microwave sounder estimate, are they still delivered after 30 September 2026, and what could replace them?",
+    "What happened to the OLR behind OPI and the geostationary IR behind GPI?",
+    "What happened to the gauge analysis and the station feeds behind it?",
+    "What happened to the reanalysis behind the enhanced version?",
+    "What does CMAP's own record show: its input list, its last month and pentad, and any gaps?",
+    "Which datasets could substitute for CMAP (GPCP v2.3 and v3.x, PREC, GPCC, ERA5, MERRA-2)?"
+  ]
+}

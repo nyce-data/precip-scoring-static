@@ -1,0 +1,10 @@
+{
+  "question": "How resilient are the TerraClimate data routes that UC Merced's Climatology Lab runs itself, outside the University of Idaho's THREDDS server, as homes for TerraClimate's monthly precipitation files in 2026, judged by their copies, fixity checks, recovery plans and track record?",
+  "searched_on": [
+    "Who runs the v1.0 FTP server and where, does it hold every v1.0 file, and does it publish checksums or keep a backup?",
+    "Is there any copy of v1.1 outside Idaho (RRS-1, D-2)?",
+    "Are any fixity checks, certification or recovery plans published for the lab's routes (RRS-2, RRS-3)?",
+    "Were files lost or links broken in the 2020 move, the February 2026 move to FTP and the November 2026 change, and when (RRS-5)?",
+    "Who runs the routes, and does Hegewisch's listing at both the lab and the University of Idaho's RCDS mean one person runs both the lab's routes and Idaho's (D-3)?"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "question": "Which of NCEP Stage IV QPE's inputs (WSR-88D radars and their maintenance; HADS and the gauge networks behind it; the River Forecast Centers' delivery of their QPEs to NCEP; MRMS; Mountain Mapper's PRISM climatology; AWIPS) faced funding cuts, termination, end of life or operational disruption between January 2024 and December 2026, and does Stage IV's own record show the effect? What could replace the lost inputs or Stage IV itself (MRMS QPE, AORC, NLDAS-2, PRISM daily, nClimGrid-Daily, CPC Unified, Daymet, IMERG), and how independent of Stage IV is each? Is each threat imminent, emerging or no current threat found, and how does it bear on DIRS-1, DIRS-2, DIRS-3 and DIRS-5?",
+  "searched_on": [
+    "Did the WSR-88D network and its maintenance, MRMS or AWIPS face disruptions, cuts or end of life in 2024–2026?",
+    "What happened to HADS and the gauge networks behind it (USGS, state and local, COOP), and what was the December 2024 Northwest gauge exclusion?",
+    "Was the RFCs' delivery of QPEs to NCEP disrupted, how are the RFCs staffed, what did NCEP's notices say, which PRISM climatology does Mountain Mapper use, and are there gaps in GDEX and NOMADS?",
+    "Which substitutes exist for the lost inputs and for Stage IV, and what are their coverage, status and independence?"
+  ]
+}

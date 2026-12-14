@@ -1,0 +1,10 @@
+{
+  "question": "How resilient is NOAA CPC's data server (ftp.cpc.ncep.noaa.gov, run by NCO) as a home for data, judged by its copies (RRS-1, D-2), integrity (RRS-2), recovery (RRS-3), systems and team (D-3), and track record (RRS-5)?",
+  "searched_on": [
+    "Does NCO's Boulder site or any other site hold a live or backup copy of CPC's server, checked against the original? Is the server a kept archive or a working server whose old files can be removed or rewritten, and do CPC's R-CDAS files that continue NARR stay on it (RRS-1, D-2)?",
+    "Are fixity or checksum checks run, how often, and does the server hold any certification (RRS-2)?",
+    "Do NCO or NCEP have a disaster recovery or continuity plan for these servers, and when was it last tested, with what results (RRS-3)?",
+    "How are the server's storage, backup and access designed, who pays for and runs them, and do CPC's precipitation files depend on one or two people (D-3)?",
+    "What is the server's track record through the 2012 move to College Park, the 2018–2019 and 2025 shutdowns, the 2025 TLS 1.2 change and the end of FTP on other NCEP servers, the late file batches of 2025, and the Wayback outages, with dates and any data lost (RRS-5)?"
+  ]
+}

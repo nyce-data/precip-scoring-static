@@ -1,0 +1,214 @@
+{
+  "schema_version": "0.1",
+  "id": "cocorahs",
+  "identification": {
+    "full_name": "Community Collaborative Rain, Hail and Snow Network",
+    "abbreviations": [
+      "CoCoRaHS"
+    ],
+    "version": null,
+    "doi": null,
+    "doi_note": "No DOI for the CoCoRaHS dataset itself. GHCN-Daily's DOI belongs to that separate product and should not be used for CoCoRaHS.",
+    "data_provider": "CoCoRaHS, Colorado Climate Center, Colorado State University",
+    "dataset_type": "Station observations (point data, not gridded)",
+    "description": "A volunteer-based, citizen-science precipitation network started in Colorado in 1998. Observers measure rainfall, snowfall, snow depth and hail at their homes with standard manual equipment. The network is housed at the Colorado Climate Center at Colorado State University, and its observations are used by NOAA, the National Weather Service, researchers and hydrologists."
+  },
+  "archives": [
+    {
+      "name": "CoCoRaHS central database",
+      "role": "primary",
+      "description": "Archive of record, run by CoCoRaHS headquarters at Colorado State University; served through the CoCoRaHS website, data reports and export system"
+    },
+    {
+      "name": "NOAA NCEI (GHCN-Daily)",
+      "role": "secondary",
+      "description": "Observations are streamed daily to NCEI and included in GHCN-Daily, subject to its station-inclusion and quality-control rules"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "CoCoRaHS official website",
+      "url": "https://www.cocorahs.org/",
+      "role": "primary",
+      "type": "landing-page"
+    },
+    {
+      "name": "CoCoRaHS Data Export Portal",
+      "url": "https://data.cocorahs.org/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Front page of the export site"
+    },
+    {
+      "name": "CoCoRaHS Export Manager",
+      "url": "https://data.cocorahs.org/cocorahs/Export/ExportManager.aspx",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Daily, Multi-Day, Hail and Significant Weather reports as CSV, XML, XML Compact, SHEF or SHEF Snow, by U.S. state or territory and date; a \"Create Export Link\" button makes a reusable address"
+    },
+    {
+      "name": "CoCoRaHS Data Reports",
+      "url": "https://www.cocorahs.org/ViewData/",
+      "role": "alternative",
+      "type": "search-portal"
+    },
+    {
+      "name": "CoCoRaHS Data Explorer (station histories)",
+      "url": "https://dex.cocorahs.org/",
+      "role": "alternative",
+      "type": "search-portal"
+    },
+    {
+      "name": "CoCoRaHS Water Year Summaries",
+      "url": "https://wys.cocorahs.org/",
+      "role": "alternative",
+      "type": "derived-product",
+      "purpose": "Per-station October-September summaries by water year, country and state"
+    },
+    {
+      "name": "NOAA NCEI GHCN-Daily",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "Copy of CoCoRaHS observations within GHCN-Daily (stations with at least 100 values; new stations added once a month)"
+    },
+    {
+      "name": "CoCoRaHS Data Usage Policy",
+      "url": "https://www.cocorahs.org/content.aspx?page=datausagepolicy",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "CoCoRaHS Data Quality Assurance and Quality Control (April 2019)",
+      "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf",
+      "role": "documentation",
+      "type": "documentation"
+    }
+  ],
+  "access_note": "Free to use under Creative Commons Attribution 4.0, provided \"as is\" (CoCoRaHS Data Usage Policy). The export routes have no published column documentation, API or rate limits, and the Export Manager lists U.S. states and territories only (no Canada or Bahamas option). Reports are public as soon as they are entered.",
+  "people": {
+    "curator": {
+      "name": "CoCoRaHS headquarters",
+      "organization": "Colorado Climate Center, Colorado State University",
+      "role": "Runs the network and its central database"
+    },
+    "leads": [
+      {
+        "name": "Russ Schumacher",
+        "organization": "Colorado Climate Center, Colorado State University",
+        "role": "Colorado State Climatologist and director of the Colorado Climate Center"
+      },
+      {
+        "name": "Henry Reges",
+        "organization": "Colorado Climate Center, Colorado State University",
+        "role": "National coordinator"
+      }
+    ],
+    "contributors": null,
+    "note": "CoCoRaHS headquarters at the Colorado Climate Center curates the dataset. Nolan Doesken, former Colorado State Climatologist, founded the network in 1998; he died on 15 November 2026."
+  },
+  "instruments": {
+    "summary": "Manual instruments read by volunteers; CoCoRaHS is not an automated weather-station network.",
+    "categories": [
+      {
+        "name": "Standard 4-inch diameter rain gauge",
+        "type": "in-situ gauge (manual)",
+        "role": "Primary instrument: clear plastic gauge for liquid precipitation, read once each morning, in inches to hundredths"
+      },
+      {
+        "name": "Snowboard and snow ruler",
+        "type": "manual snow measurement",
+        "role": "New snowfall and total snow depth; snow-water equivalent may also be reported"
+      },
+      {
+        "name": "Hail pad",
+        "type": "manual hail measurement",
+        "role": "Hailstone size, number and characteristics"
+      }
+    ],
+    "note": "The standard CoCoRaHS precipitation observation is the manually read 4-inch rain gauge."
+  },
+  "temporal": {
+    "start": "1998",
+    "end": "present",
+    "frequency": "Daily",
+    "accumulation_period": "About 24 hours, read at about 7:00 a.m. local time",
+    "update_frequency": "Continuous: reports appear as volunteers enter them, most in the morning",
+    "note": "The main dataset is the daily precipitation observation for the preceding 24 hours. Hail, intense rainfall and other significant-weather reports are submitted when events happen, so they are not daily measurements.",
+    "other_frequencies": [
+      {
+        "frequency": "Multiple-day accumulation",
+        "availability": "Reports covering more than one day"
+      },
+      {
+        "frequency": "Event reports",
+        "availability": "Intense rainfall, hail and significant weather, when they happen"
+      }
+    ],
+    "start_note": "Started in Colorado in 1998. Canada joined in 2011, Puerto Rico in 2014, the U.S. Virgin Islands in 2015 and the Bahamas in May 2016."
+  },
+  "spatial": {
+    "coverage": "United States (with Puerto Rico, the U.S. Virgin Islands and Guam), Canada and the Bahamas",
+    "land_ocean": "Land only",
+    "resolution": "Station points; variable and irregular",
+    "grid": null,
+    "note": "Point observations at volunteer stations, each with its own latitude and longitude. There is no fixed resolution: station spacing depends on where volunteers live, so it varies between rural and urban areas, and some places have several stations close together.",
+    "station_count": "27,623 active stations (a report in the 12 months to May 1, 2026): 26,758 U.S., 833 Canada, 32 Bahamas; 25,106 reported between August 27 and November 25, 2026",
+    "countries": "3: United States, Canada and the Bahamas"
+  },
+  "data_format": {
+    "format": "CSV, XML, XML Compact, SHEF and SHEF Snow exports, and web report pages",
+    "units": "Inches, to the hundredth (T for a trace)"
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / actively updated",
+    "evidence": [
+      "Volunteers have reported daily since 1998; more than 28,000 active observers in November 2026",
+      "Reports go to CoCoRaHS's central database and are public as soon as they are entered (6,379 daily reports by 9:10 a.m. EST on November 18, 2026)",
+      "Headquarters staff and volunteer coordinators review the reports each day",
+      "Reports are streamed to NOAA NCEI, which retrieves them daily for GHCN-Daily"
+    ]
+  },
+  "versions": null,
+  "related_products": [
+    {
+      "name": "GHCN-Daily",
+      "difference": "NOAA NCEI's global station dataset, which includes CoCoRaHS stations; a separate product with its own DOI and versions"
+    }
+  ],
+  "references": [
+    {
+      "title": "CoCoRaHS Network",
+      "url": "https://www.cocorahs.org/",
+      "type": "landing-page"
+    },
+    {
+      "title": "CoCoRaHS Data Reports",
+      "url": "https://www.cocorahs.org/ViewData/",
+      "type": "data-access"
+    },
+    {
+      "title": "CoCoRaHS Data Usage Policy",
+      "url": "https://www.cocorahs.org/content.aspx?page=datausagepolicy",
+      "type": "documentation"
+    },
+    {
+      "title": "METplus documentation: CoCoRaHS Precipitation Reports",
+      "url": "https://metplus.readthedocs.io/en/develop/Verification_Datasets/datasets/cocorahs.html",
+      "type": "documentation"
+    },
+    {
+      "title": "CoCoRaHS Data Quality Assurance and Quality Control (April 2019)",
+      "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf",
+      "type": "documentation",
+      "overview": false
+    },
+    {
+      "title": "NOAA: Integration of CoCoRaHS Observations into River Forecasting Operations",
+      "url": "https://repository.library.noaa.gov/view/noaa/62044/noaa_62044_DS1.pdf",
+      "type": "report",
+      "overview": false
+    }
+  ]
+}

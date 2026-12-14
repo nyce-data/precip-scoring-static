@@ -1,0 +1,257 @@
+{
+  "schema_version": "0.1",
+  "id": "daymet-daily",
+  "identification": {
+    "full_name": "Daymet: Daily Surface Weather Data on a 1-km Grid for North America, Version 4 R1",
+    "abbreviations": [
+      "Daymet",
+      "Daymet V4 R1"
+    ],
+    "version": "Version 4 R1",
+    "doi": "10.3334/ORNLDAAC/2129",
+    "doi_url": "https://doi.org/10.3334/ORNLDAAC/2129",
+    "publisher": "ORNL Distributed Active Archive Center",
+    "publication_date": "2022-11-01",
+    "data_provider": "Oak Ridge National Laboratory (ORNL)",
+    "dataset_type": "Gridded analysis interpolated from station observations",
+    "description": "Daily estimates of surface weather, including precipitation, on a 1-km grid for North America, Hawaii and Puerto Rico.",
+    "citation": "Thornton, M. M., Shrestha, R., Wei, Y., Thornton, P. E., & Kao, S.-C. (2022). Daymet: Daily Surface Weather Data on a 1-km Grid for North America, Version 4 R1. ORNL Distributed Active Archive Center. https://doi.org/10.3334/ORNLDAAC/2129"
+  },
+  "archives": [
+    {
+      "name": "ORNL DAAC (NASA EOSDIS)",
+      "role": "primary",
+      "description": "Archive of record and distribution: the ORNL_CLOUD collection in NASA's Earthdata Cloud (AWS us-west-2). In 2022 the DAAC also described two on-site copies at Oak Ridge and an AWS Glacier backup for its whole archive; not confirmed since"
+    },
+    {
+      "name": "NASA Earthdata",
+      "role": "access-service",
+      "description": "Search, catalog, OPeNDAP (Hyrax) and AppEEARS access; Earthdata Login needed"
+    },
+    {
+      "name": "Daymet Single Pixel tool and API (daymet.ornl.gov)",
+      "role": "access-service",
+      "description": "Point extractions as CSV, no login; the project site's own data store"
+    },
+    {
+      "name": "Google Earth Engine",
+      "role": "mirror",
+      "description": "NASA/ORNL/DAYMET_V4, 1980-2025; 2020 on ingested from V4 R1 files; Earth Engine registration needed"
+    },
+    {
+      "name": "Microsoft Planetary Computer",
+      "role": "mirror",
+      "description": "Zarr copy of the earlier V4 (DOI 10.3334/ORNLDAAC/1840), 1980 to 2020-12-30 only, in Azure West Europe; not updated"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "Daymet: Get Data",
+      "url": "https://daymet.ornl.gov/getdata",
+      "role": "primary",
+      "type": "download",
+      "purpose": "Links to the current access routes and tools"
+    },
+    {
+      "name": "Daymet V4 R1 in NASA's Earthdata catalog",
+      "url": "https://www.earthdata.nasa.gov/data/catalog/ornl-cloud-daymet-daily-v4r1-2129-4.1",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "Official dataset page (the old daac.ornl.gov landing page, ds_id=2129, redirects here)"
+    },
+    {
+      "name": "Daymet in NASA Earthdata Search",
+      "url": "https://search.earthdata.nasa.gov/search?q=Daymet_Daily_V4R1_2129&ac=true",
+      "role": "alternative",
+      "type": "search-portal",
+      "purpose": "File downloads (Earthdata Login)"
+    },
+    {
+      "name": "Daymet V4 R1 DOI",
+      "url": "https://doi.org/10.3334/ORNLDAAC/2129",
+      "role": "alternative",
+      "type": "doi"
+    },
+    {
+      "name": "NASA Earthdata OPeNDAP",
+      "url": "https://opendap.earthdata.nasa.gov/",
+      "role": "alternative",
+      "type": "subsetting-service",
+      "purpose": "Replaced ORNL DAAC's THREDDS server (Earthdata Login)"
+    },
+    {
+      "name": "AppEEARS",
+      "url": "https://appeears.earthdatacloud.nasa.gov/",
+      "role": "alternative",
+      "type": "subsetting-service",
+      "purpose": "Area and point subsets (Earthdata Login)"
+    },
+    {
+      "name": "Daymet Single Pixel Extraction Tool (guide)",
+      "url": "https://daac.ornl.gov/DAYMET/guides/Daymet_SPET.html",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Daily values for one point as CSV, no login"
+    },
+    {
+      "name": "Daymet web services",
+      "url": "https://daymet.ornl.gov/web_services",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Single Pixel API; its THREDDS and \"version 3\" text is out of date"
+    }
+  ],
+  "access_note": null,
+  "people": {
+    "curator": {
+      "name": "Oak Ridge National Laboratory Distributed Active Archive Center (ORNL DAAC)",
+      "organization": "ORNL / NASA EOSDIS",
+      "role": "Archive and distribution"
+    },
+    "leads": [
+      {
+        "name": "Michele M. Thornton",
+        "organization": "ORNL (ORNL DAAC, Environmental Sciences Division)",
+        "role": "Daymet Workflow and Production Lead since 2008/2009; NASA lists her as PI for data production. Also ORNL DAAC Manager (interim by December 2025, permanent by April 2026)"
+      },
+      {
+        "name": "Peter E. Thornton",
+        "organization": "ORNL (Director, Environmental Sciences Division)",
+        "role": "Originator of the Daymet method (1997); NASA names him PI for algorithm development; V4's overall scientific direction"
+      }
+    ],
+    "contributors": [
+      "Rupesh Shrestha (V4 processing code; now ORNL DAAC Deputy of Operations)",
+      "Yaxing Wei (V3 and V4 algorithm and processing; now ORNL DAAC Lead Scientist)",
+      "Shih-Chieh Kao (V4 precipitation corrections)",
+      "Bruce E. Wilson (V4 temperature and precipitation corrections; ORNL DAAC Manager to 2025, no longer listed)"
+    ],
+    "note": "Roles from NASA's ORNL DAAC people page, ORNL profiles and the 2021 Scientific Data paper (Part 3 run, 2026-12-02). All are UT-Battelle (ORNL) employees, not federal staff. The same Environmental Sciences Division staff make and archive Daymet. Making it is paid by DOE's Office of Biological and Environmental Research (through E3SM; NGEE-Tropics for Puerto Rico), with no dedicated award; archiving by NASA ESDIS under five-year NASA-DOE interagency agreements (the last one found ran to July 2024)."
+  },
+  "instruments": {
+    "summary": "Rain gauges at ground weather stations, mainly through GHCN-Daily.",
+    "categories": [
+      {
+        "name": "Rain gauges (weather stations)",
+        "type": "in-situ gauge",
+        "role": "Daily total precipitation: US stations (including COOP and CoCoRaHS), Canadian and Mexican stations, Hawaii and Puerto Rico"
+      }
+    ],
+    "input_products": [
+      "GHCN-Daily (NOAA NCEI): the main station source; each year's guide gives the version and download date",
+      "Environment and Climate Change Canada station files, through the Canadian Centre for Climate Services (2024 and 2025 only, after GHCN-Daily lost Environment Canada's feed)",
+      "1 km elevation from NASA's SRTM 30 arc-second DEM V2.1",
+      "MODIS MOD44W land/water mask"
+    ],
+    "note": "Daymet doesn't name gauge models, and stations use different gauges. It applies no gauge undercatch correction. Stations read before noon are shifted back one day. It uses no satellite instrument to measure precipitation."
+  },
+  "temporal": {
+    "start": "1980-01-01",
+    "start_note": "North America and Hawaii. Puerto Rico starts on January 1, 1950.",
+    "end": "2025",
+    "end_note": "2025 was published on 22 May 2026 (NASA CMR). The monthly and annual summaries end at 2024.",
+    "frequency": "Daily",
+    "update_frequency": "Yearly, after each calendar year ends"
+  },
+  "spatial": {
+    "coverage": "North America (Canada, the United States and Mexico), Hawaii and Puerto Rico",
+    "land_ocean": "Land only",
+    "resolution": "1 km × 1 km",
+    "grid": {
+      "type": "North America Lambert Conformal Conic",
+      "approx_km": 1
+    },
+    "note": "No latitude or longitude limits are given. \"Land only\" follows the MODIS land/water mask Daymet uses."
+  },
+  "data_format": {
+    "format": "netCDF-4 (CF-compliant)",
+    "units": "mm/day",
+    "formats": [
+      {
+        "format": "netCDF-4",
+        "extension": ".nc",
+        "description": "One file per variable, year and region (North America, Hawaii, Puerto Rico); 1,176 files"
+      },
+      {
+        "format": "CSV",
+        "extension": ".csv",
+        "description": "Single Pixel tool and API: one point's daily values"
+      }
+    ],
+    "note": "Each year has 365 days: December 31 is dropped in leap years. The precipitation variable is prcp."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / updated yearly",
+    "evidence": [
+      "A new year is added after each calendar year ends",
+      "2025 was published on 22 May 2026, about two months after its target",
+      "2024 came out in late September 2025, about four months late, \"due to technical issues with input data streams\""
+    ]
+  },
+  "versions": [
+    {
+      "version": "Version 4 R1",
+      "status": "current",
+      "doi": "10.3334/ORNLDAAC/2129",
+      "resolution": "1 km × 1 km",
+      "start": "1980-01-01",
+      "note": "Re-made only V4's 2020 and 2021 files, after Environment Canada's feed left Canadian January readings missing; the algorithm is unchanged."
+    },
+    {
+      "version": "Version 4",
+      "status": "superseded",
+      "doi": "10.3334/ORNLDAAC/1840",
+      "note": "Deprecated by NASA, like V3 and V2."
+    }
+  ],
+  "related_products": [
+    {
+      "name": "Daymet V4 R1 Monthly Climate Summaries (DOI 10.3334/ORNLDAAC/2131)",
+      "difference": "Monthly totals of precipitation from the daily data; 1980-2024"
+    },
+    {
+      "name": "Daymet V4 R1 Annual Climate Summaries (DOI 10.3334/ORNLDAAC/2130)",
+      "difference": "Annual summaries; 1980-2024"
+    },
+    {
+      "name": "Daymet V4 R1 Station-Level Inputs and Cross-Validation (DOI 10.3334/ORNLDAAC/2132)",
+      "difference": "The station inputs and cross-validation results; to 2023"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA Earthdata – Daymet Version 4 R1",
+      "url": "https://doi.org/10.3334/ornldaac/2129",
+      "doi": "10.3334/ORNLDAAC/2129",
+      "type": "doi"
+    },
+    {
+      "title": "ORNL DAAC – Daymet Daily V4 R1 user guide",
+      "url": "https://data.ornldaac.earthdata.nasa.gov/public/daymet/Daymet_Daily_V4R1/comp/Daymet_Daily_V4R1.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "Thornton et al. (2021), Daymet Version 4, Scientific Data 8:190",
+      "url": "https://www.nature.com/articles/s41597-021-00973-0",
+      "doi": "10.1038/s41597-021-00973-0",
+      "type": "paper"
+    },
+    {
+      "title": "Daymet – project overview",
+      "url": "https://daymet.ornl.gov/overview",
+      "type": "documentation"
+    },
+    {
+      "title": "Daymet V4 core algorithm code (GitHub)",
+      "url": "https://github.com/thorntonpe/daymet-v4-core-algorithm",
+      "type": "code",
+      "overview": false
+    },
+    {
+      "title": "Daymet – citations",
+      "url": "https://daymet.ornl.gov/citations",
+      "type": "documentation"
+    }
+  ]
+}

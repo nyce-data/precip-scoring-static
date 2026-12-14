@@ -1,0 +1,10 @@
+{
+  "question": "How is MRMS QPE processed, quality-controlled and documented, what calibration and outside facilities does it depend on, and how open are its formats and code?",
+  "searched_on": [
+    "How is MRMS QPE processed and quality-controlled (radar QC, rate relations, dual-pol, gauge QC and bias, Mountain Mapper, gap fill, Pass 2)?",
+    "What calibration does MRMS depend on (WSR-88D and Canadian Z and ZDR, gauges), and is any outside calibration service involved (DIRS-1)?",
+    "What code base and computers does MRMS run on, and is the code published (DIRS-4)?",
+    "Is the documentation enough for a newcomer to run MRMS (P-3)?",
+    "How FAIR is each route and format, does GRIB2 need MRMS's local tables, and which catalogs list MRMS without a DOI?"
+  ]
+}

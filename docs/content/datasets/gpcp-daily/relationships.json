@@ -1,0 +1,812 @@
+{
+  "dataset_id": "gpcp-daily",
+  "has_relationships": true,
+  "summary": "GPCP Daily V3.3 is the 0.5° global daily precipitation record (January 1998 to December 2025) of the Global Precipitation Climatology Project, a GEWEX project of the World Climate Research Programme, made under NASA's MEaSUREs program by a NASA Goddard, University of Maryland and University of Arizona team. It computes no precipitation estimates of its own: in its ATBD's words, \"No primary sensor data are used\". It combines three precomputed satellite records and scales them to a fourth, the GPCP V3.3 Monthly.\n\nBetween 55°N and 55°S each day is NASA's IMERG V07 Final, averaged from half-hourly 0.1° fields to 0.5° (IMERG V07 Late for October–December 2025, after Final ended). Poleward of 55° it is the TOVS (1998 to August 2002) or AIRS infrared-only (September 2002 on) sounder estimates, histogram-matched to IMERG. Each grid box's days are then scaled to sum to the GPCP V3.3 Monthly, which brings in the gauges: the Monthly merges GPCC's gauge analysis with PERSIANN-CDR's infrared, GPROF microwave estimates from the DMSP SSM/I and SSMIS, the same sounders and the MCTG radar climatology. ChatGPT's answers describe mostly the older 1° One-Degree Daily (1DD V1.3) and its TMPI method, which V3.3 replaces; that chain is in the 1DD's row.",
+  "groups": [
+    {
+      "id": "inputs",
+      "heading": "Input datasets and data streams",
+      "rows": [
+        {
+          "entity": "imerg-v07-final",
+          "name": "IMERG V07 Final Run (NASA GPM)",
+          "kind": "dataset",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "NASA's half-hourly 0.1° IMERG V07 Final Run, the main input between 55°N and 55°S for 1998–September 2025. Three roles: averaged to the daily 0.5° values, the reference the TOVS and AIRS histograms are matched to, and the source of the half-hourly probability of liquid phase. Final is IMERG's satellite–gauge run, so it carries gauge information too.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt1",
+            "pt6"
+          ]
+        },
+        {
+          "entity": "imerg-late-run",
+          "name": "IMERG Late Run V07 (NASA GPM)",
+          "kind": "dataset",
+          "organization": "NASA",
+          "dataset_id": "imerg-late-run",
+          "archive_id": null,
+          "relation": "Secondary input",
+          "note": "October–December 2025 was computed with IMERG V07 Late in place of Final, because Final's processing ended at September 2025.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "tovs-precip",
+          "name": "TOVS precipitation estimates (HIRS2 and MSU on NOAA polar orbiters)",
+          "kind": "dataset",
+          "organization": "NASA GSFC Sounder Research Team",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Daily 1° precipitation estimates that NASA Goddard's Sounder Research Team (Joel Susskind) derives from HIRS2 and MSU sounding retrievals on NOAA polar orbiters; used poleward of 55° from January 1998 to August 2002 (two satellites until February 1999, then one after NOAA-11 failed). They were calibrated to the AIRS record off-line, so the two make one series. Also an input of the Monthly.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            {
+              "label": "V3.3 Monthly ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+            },
+            "pt6"
+          ]
+        },
+        {
+          "entity": "airs-precip",
+          "name": "AIRS V6 infrared-only precipitation estimates (Aqua)",
+          "kind": "dataset",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Precipitation from the Atmospheric Infrared Sounder on NASA's Aqua, by the same method as TOVS, used poleward of 55° from September 2002. V3.3 uses AIRS V6 values reprocessed from infrared only for the whole record, because Aqua's AMSU failed in 2016. Also an input of the Monthly.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            {
+              "label": "V3.3 Monthly ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+            },
+            "pt6"
+          ]
+        },
+        {
+          "entity": "gpcp-monthly-v33",
+          "name": "GPCP V3.3 Monthly satellite–gauge analysis",
+          "kind": "dataset",
+          "organization": "NASA GSFC and the GPCP team",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "The companion 0.5° monthly satellite–gauge analysis (1983 on). Each grid box's daily values are scaled to sum to it, and the TOVS and AIRS estimates are bias-adjusted to it first. Through it the gauges and the Monthly's other inputs reach the daily record.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            {
+              "label": "V3.3 Monthly ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "gpcc",
+          "name": "GPCC (Global Precipitation Climatology Centre) gauge analysis",
+          "kind": "dataset",
+          "organization": "Deutscher Wetterdienst",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Indirect input",
+          "note": "GPCC's V2022 Full Data analysis (1983–2020) and V2022 Monitoring Product (2021 on), corrected for wind loss (Legates and Willmott, with Fuchs et al. over northern Eurasia), are the gauge part of the Monthly. Gauges reach the daily only through the Monthly scaling, never station by station.",
+          "source": [
+            {
+              "label": "V3.3 Monthly ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "persiann-cdr-daily",
+          "name": "PERSIANN-CDR (Precipitation Estimation from Remotely Sensed Information using Artificial Neural Networks, Climate Data Record)",
+          "kind": "dataset",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": "persiann-cdr-daily",
+          "archive_id": null,
+          "relation": "Indirect input",
+          "note": "UC Irvine's PERSIANN-CDR 3-hourly files are the Monthly's geostationary infrared estimate (60°N–S), calibrated to the GPROF microwave estimates; the GPCP team says V3.3 uses them before PERSIANN-CDR's own adjustment to GPCP V2.3 (\"PERSIANN-RAW\"). The ATBD warns that PERSIANN-CDR's artifacts in the Indian and Atlantic Oceans may leak from the Monthly into the daily.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            {
+              "label": "V3.3 Monthly ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+            },
+            "pt6",
+            "persiann-cdr-daily:pt8"
+          ]
+        },
+        {
+          "entity": "mctg",
+          "name": "MCTG precipitation climatology (CloudSat, TRMM and GPM radar composite)",
+          "kind": "dataset",
+          "organization": "University of Arizona",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Indirect input",
+          "note": "The University of Arizona's monthly climatology from CloudSat and the TRMM and GPM combined radar–radiometer products; its climatological ratios adjust the Monthly's satellite estimates, so it affects the daily indirectly.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            {
+              "label": "V3.3 Monthly ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "gridsat-b1",
+          "name": "GridSat-B1 geostationary infrared archive (3-hourly, 1981–)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Indirect input",
+          "note": "NOAA NCEI's intercalibrated geostationary infrared archive: the infrared behind PERSIANN-CDR, and IMERG's infrared from 1998 to 6 February 2000. When HIRS, its calibration source, ended in 2024, V3.3 production paused until NCEI recalibrated GridSat with VIIRS.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt5",
+            "pt6"
+          ]
+        },
+        {
+          "entity": "cpc-merged-ir",
+          "name": "NOAA CPC merged geostationary infrared (half-hourly, 4 km, 2000–)",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Indirect input",
+          "note": "NOAA CPC's merged 4-km geostationary infrared, IMERG's infrared after 6 February 2000.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predecessors",
+      "heading": "Predecessors and history",
+      "rows": [
+        {
+          "entity": "gpcp-1dd-v13",
+          "name": "GPCP One-Degree Daily (1DD) V1.3",
+          "kind": "dataset",
+          "organization": "UMD ESSIC; NOAA NCEI archives it",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Predecessor",
+          "note": "The 1° One-Degree Daily (October 1996 on), a NOAA Climate Data Record computed by UMD ESSIC and archived at NCEI, which V3.3 replaces and whose concepts it builds on. Its own chain differs: between 40°N and 40°S the Threshold-Matched Precipitation Index (TMPI) sets a threshold on CPC's 3-hourly geostationary infrared, with AVHRR infrared filling gaps, so that the cold-cloud frequency matches GPROF's SSM/I (F13) or SSMIS (F17) rain frequency; TOVS, then AIRS (from 2003), poleward; everything scaled to GPCP Monthly V2.3. NCEI still adds V1.3 files (to August 2026).",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            {
+              "label": "1DD V1.3 C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation_GPCP-Daily/AlgorithmDescription_01B-35.pdf"
+            },
+            "pt1",
+            "pt6"
+          ]
+        },
+        {
+          "entity": "gpcp-daily-v32",
+          "name": "GPCP V3.2 Daily (0.5°)",
+          "kind": "dataset",
+          "organization": "NASA GSFC and the GPCP team",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Earlier version",
+          "note": "The previous 0.5° daily (June 2000–September 2021), built on IMERG V06 Final and the V3.2 Monthly by a very similar procedure; V3.3 is checked against it.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt1",
+            "pt6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instruments",
+      "heading": "Instruments and observing systems",
+      "rows": [
+        {
+          "entity": "geostationary-ir-satellites",
+          "name": "Geostationary weather satellites' thermal infrared imagers (GOES, Meteosat, Himawari and others)",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "The infrared imagers of GOES, Meteosat, GMS, MTSAT and Himawari (and, in GridSat-B1's headers, FY-2), whose brightness temperatures make both infrared records.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt6"
+          ]
+        },
+        {
+          "entity": "passive-microwave-constellation",
+          "name": "GPM constellation of passive-microwave imagers and sounders",
+          "kind": "observing-system",
+          "organization": "NASA, JAXA, NOAA, EUMETSAT and others",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "The time-varying constellation of passive-microwave imagers and sounders (TRMM TMI, GPM GMI, the DMSP SSM/I and SSMIS, AMSR-E, AMSR2, AMSU-B, MHS, ATMS), intercalibrated to GPM's GMI and turned into precipitation by GPROF 2021 inside IMERG.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt6"
+          ]
+        },
+        {
+          "entity": "ssmi-ssmis",
+          "name": "SSM/I and SSMIS microwave imagers on DMSP satellites",
+          "kind": "observing-system",
+          "organization": "U.S. Department of Defense (DMSP)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "The Monthly's own microwave estimates: GPROF 2021 applied to SSM/I on DMSP F11 (1992–May 1995) and F13 (to December 2008), then SSMIS on F17 alone. They calibrate PERSIANN-CDR's infrared.",
+          "source": [
+            {
+              "label": "V3.3 Monthly ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+            },
+            "pt6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "heading": "Algorithms and methods",
+      "rows": [
+        {
+          "entity": "gpcp-daily-imerg-avg",
+          "name": "Daily IMERG: half-hourly 0.1° IMERG averaged to 0.5° daily",
+          "kind": "algorithm",
+          "organization": "NASA GSFC (GPCP)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The half-hourly 0.1° IMERG fields are read as days and averaged to 0.5°.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "gpcp-daily-sounder-calibration",
+          "name": "TOVS and AIRS histogram-matched to IMERG and bias-adjusted to the monthly",
+          "kind": "algorithm",
+          "organization": "NASA GSFC (GPCP)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "TOVS and AIRS are matched to IMERG with regionally (3×3 boxes of 1°) and seasonally varying histograms of daily rates, smooth-filled where IMERG has no data near the poles, then bias-adjusted to the Monthly so they join the IMERG region at a reasonable bias.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "gpcp-daily-fuse",
+          "name": "Combining IMERG (55°N–S) and TOVS/AIRS (poleward), with thresholding and feathering",
+          "kind": "algorithm",
+          "organization": "NASA GSFC (GPCP)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "IMERG is thresholded at 0.24 mm/day (its fine sampling shows too much light rain against TOVS/AIRS), used in 55°N–S, and TOVS/AIRS used poleward; a light, empirical \"feathering\" carries the smoothed difference at 55° into the sounder region, forced to zero within 5° of latitude. Where TOVS or AIRS data are missing, the area outside 55°N–S is set to missing.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "gpcp-daily-monthly-scaling",
+          "name": "Daily values ratio-scaled to the GPCP V3.3 Monthly",
+          "kind": "algorithm",
+          "organization": "NASA GSFC (GPCP)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "For each grid box, all the month's days are ratio-adjusted to approximately sum to the GPCP V3.3 Monthly. The ratios are capped at 0.2–4, so gauge–satellite mismatches can't make extreme rates on the few rainy days of dry regions.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "gpcp-daily-plp",
+          "name": "Daily probability of liquid phase",
+          "kind": "algorithm",
+          "organization": "NASA GSFC (GPCP)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The second field of each file: IMERG's half-hourly probability of liquid phase (a diagnostic from reanalysis surface temperature, humidity and pressure), averaged to 0.5° and weighted by each half-hour's precipitation; a simple average where the day is dry or TOVS/AIRS is used.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "gpcp-daily-diagnostics",
+          "name": "Diagnostic review against climatologies and the previous version",
+          "kind": "algorithm",
+          "organization": "NASA GSFC (GPCP)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Quality control",
+          "note": "Diagnostic plots of selected months, compared with climatologies and V3.2, with attention to large-area time series where input records change; input or processing errors are corrected or documented. There is no per-pixel QC flag. Validation against independent data (MRMS, Pacific atoll gauges) is planned, not done.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distribution",
+      "heading": "Archives and distribution",
+      "rows": [
+        {
+          "entity": "nasa-ges-disc",
+          "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Maintained and distributed by",
+          "note": "The home of V3.3 (GPCPDAY 3.3, DOI 10.5067/MEASURES/GPCP/DATA307) and V3.2; Earthdata Login required.",
+          "source": [
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "noaa-ncei",
+          "name": "NOAA National Centers for Environmental Information (NCEI)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": "noaa-ncei",
+          "relation": "Maintained and distributed by",
+          "note": "Since 2025 NCEI also publishes V3.3 as a NOAA Climate Data Record (DOI 10.25921/9b5m-ka77), computed by the University of Maryland and submitted to NCEI; NCEI's own access directory holds only the 1DD V1.3.",
+          "source": [
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "copernicus-cds",
+          "name": "Copernicus Climate Data Store (C3S, ECMWF)",
+          "kind": "organization",
+          "organization": "ECMWF",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "The Climate Data Store's satellite-precipitation entry serves v3.3 (January 1998 on) on behalf of GES DISC, with a login.",
+          "source": [
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "esgf-obs4mips",
+          "name": "obs4MIPs on the Earth System Grid Federation (ESGF)",
+          "kind": "organization",
+          "organization": "ESGF (US DOE nodes at ORNL and NERSC)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "obs4MIPs holds V3.3 Daily (version v20260220) at the US DOE's ORNL and NERSC nodes; its last file date wasn't read. Its older V1.3 copy, at NASA NCCS, ends in 2016.",
+          "source": "pt8"
+        }
+      ]
+    },
+    {
+      "id": "organizations",
+      "heading": "Organizations and funders",
+      "rows": [
+        {
+          "entity": "nasa-gsfc",
+          "name": "NASA Goddard Space Flight Center (GSFC)",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Produces it",
+          "note": "George Huffman (Code 612) leads the V3.3 ATBDs; the release notes' authors are at NASA Goddard, SSAI, the University of Maryland and the University of Arizona. Which group runs routine production for GES DISC isn't stated.",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "umd-essic",
+          "name": "Earth System Science Interdisciplinary Center (ESSIC), University of Maryland",
+          "kind": "organization",
+          "organization": "University of Maryland",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Produces it",
+          "note": "Computes NCEI's V3.3 CDR copy (PI Robert Adler), as it does the 1DD V1.3.",
+          "source": [
+            "pt1",
+            "pt3"
+          ]
+        },
+        {
+          "entity": "nasa-measures-gpcp",
+          "name": "NASA MEaSUREs grant for the next-generation GPCP (led by the University of Arizona)",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "NASA's MEaSUREs program funds V3.x and the coming V4 (PI Ali Behrangi, University of Arizona).",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt1",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "cisess",
+          "name": "CISESS (Cooperative Institute for Satellite Earth System Studies)",
+          "kind": "organization",
+          "organization": "NC State NCICS and the University of Maryland",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Cooperative institute",
+          "note": "NOAA's CISESS cooperative agreement with UMD/ESSIC pays for routine CDR production for NCEI.",
+          "source": "pt4"
+        },
+        {
+          "entity": "univ-arizona",
+          "name": "University of Arizona (Department of Hydrology and Atmospheric Sciences)",
+          "kind": "organization",
+          "organization": "University of Arizona",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Produces it",
+          "note": "Ali Behrangi's group: he has been PI of the MEaSUREs project since 2017, Yang Song and K. Kingsley Kumah are on the 2025–2026 author lists, and the group leads GPCP V4 (0.1°, \"targeting mid 2027\").",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "stc-gsfc",
+          "name": "Science and Technology Corporation (STC), at NASA Goddard Space Flight Center",
+          "kind": "organization",
+          "organization": "Science and Technology Corporation",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contractor",
+          "note": "Employs David Bolvin and Eric Nelkin, the two Goddard staff besides Huffman who run the V3 code, on their GSFC staff pages (they were with SSAI until Goddard's atmosphere support contract moved to STC, from 30 November 2025). That they are paid under that contract is Part 7's inference; no document names them on it.",
+          "source": [
+            "pt7",
+            "pt4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "heading": "People",
+      "rows": [
+        {
+          "entity": "george-j-huffman",
+          "name": "George J. Huffman",
+          "kind": "person",
+          "organization": "NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "His Goddard bio says the V3 products \"are computed at Goddard\".",
+          "title": "Lead developer of the 1DD and V3; prepared the V3.3 Daily ATBD and wrote its June 2026 revision",
+          "status": "Active: Supervisory Research Physical Scientist at NASA GSFC (Code 612), GPM Project Scientist since 2022; a Co-I on V4. His job line: \"Produce, revise, analyze GPCP Satellite-Gauge and One-Degree Daily data sets\"",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "ali-behrangi",
+          "name": "Ali Behrangi",
+          "kind": "person",
+          "organization": "U. Arizona",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "Also on the GEWEX Data and Analysis Panel.",
+          "title": "Principal investigator of the NASA MEaSUREs GPCP project (since 2017); leads V4",
+          "status": "Active: Distinguished Scholar and Professor, University of Arizona; PI of the 2023 MEaSUREs award",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "robert-f-adler",
+          "name": "Robert F. Adler",
+          "kind": "person",
+          "organization": "UMD ESSIC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "35 years at NASA Goddard before 2008.",
+          "title": "Principal investigator of NCEI's GPCP Daily CDRs (1DD V1.3 and V3.3); co-author of the V3.3 Daily ATBD; led GPCP",
+          "status": "Active: UMD ESSIC research scientist, co-writing ESSIC's monthly GPCP summaries in 2026; a Co-I on V4",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "guojun-gu",
+          "name": "Guojun Gu",
+          "kind": "person",
+          "organization": "UMD ESSIC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Co-author of the V3.3 Daily ATBD and of NCEI's V3.3 CDR citation",
+          "status": "Active: on ESSIC's GPCP summaries to November 2026 (UMD ESSIC and CISESS); his title isn't confirmed on an official page",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "david-t-bolvin",
+          "name": "David T. Bolvin",
+          "kind": "person",
+          "organization": "STC at NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Co-author of the V3.3 Daily ATBD and of NCEI's V3.3 CDR citation; algorithm development and production at Goddard",
+          "status": "Active: \"SR RESEARCH METEOR.\" with Science and Technology Corp. at GSFC, by his staff page (NCEI's V3.3 record still lists him with SSAI)",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "eric-j-nelkin",
+          "name": "Eric J. Nelkin",
+          "kind": "person",
+          "organization": "STC at NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "On GPCP since 1998.",
+          "title": "Wrote the May 2025 revision of the V3.3 Daily ATBD; co-author of the ATBD and of NCEI's V3.3 CDR citation",
+          "status": "Active: \"Scientist/Engineer\" with Science and Technology Corp. at GSFC, current projects GPM and GPCP, by his staff page (the EGU26 abstract still gives SSAI)",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "yang-song",
+          "name": "Yang Song",
+          "kind": "person",
+          "organization": "U. Arizona",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Co-author of the V3.3 Daily ATBD (June 2026) and of the 2026 EGU talk on V3.3 and V4",
+          "status": "University of Arizona; his role isn't stated (Part 7 reads him as likely in Behrangi's V4 group)",
+          "source": [
+            {
+              "label": "V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "k-kingsley-kumah",
+          "name": "K. Kingsley Kumah",
+          "kind": "person",
+          "organization": "U. Arizona",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2026 EGU abstract on GPCP V3.3 and V4",
+          "status": "University of Arizona; his role isn't stated, and he is not on the V3.3 ATBD",
+          "source": [
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "zhong-liu",
+          "name": "Zhong Liu",
+          "kind": "person",
+          "organization": "NASA GES DISC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Data-access contact at GES DISC, in the V3.3 Daily README",
+          "source": "pt3"
+        }
+      ]
+    }
+  ],
+  "used_by": [],
+  "sections": [
+    {
+      "heading": "Four precomputed records, no satellite data of its own",
+      "group": "inputs",
+      "markdown": "GPCP Daily V3.3 takes in only finished precipitation fields: IMERG V07 Final (Late for the last three months of 2025) for 55°N–S, the TOVS and AIRS sounder estimates poleward, and the GPCP V3.3 Monthly it is scaled to. Everything else reaches it inside those: the microwave constellation and geostationary infrared inside IMERG, and GPCC's gauges, PERSIANN-CDR, the DMSP microwave estimates and the MCTG climatology inside the Monthly.\n\nChatGPT's answers list the 1DD V1.3's inputs (SSM/I and SSMIS brightness temperatures, CPC's infrared, AVHRR, GPCP Monthly V2.3) as GPCP Daily's. Those belong to the older 1° product; V3.3 uses none of them directly."
+    },
+    {
+      "heading": "From IMERG and the sounders to daily totals",
+      "group": "algorithms",
+      "markdown": "In the order of the V3.3 Daily ATBD's processing chart:\n\n1. **Daily IMERG:** half-hourly 0.1° IMERG averaged to 0.5° days.\n2. **TOVS/AIRS calibrated to IMERG** by regional, seasonal histogram matching, then bias-adjusted to the Monthly.\n3. **Combining:** IMERG thresholded at 0.24 mm/day and used in 55°N–S, TOVS/AIRS poleward, feathered across the boundary.\n4. **Scaling to the Monthly:** each box's days ratio-adjusted to the V3.3 Monthly, ratios capped at 0.2–4.\n5. **Probability of liquid phase** from IMERG's half-hourly diagnostic.\n6. **Diagnostics** against climatologies and V3.2.\n\nThe 1DD's methods that ChatGPT names (GPROF 2004, GPI, AGPI, TMPI) are not used in V3.3; GPROF 2021 runs inside IMERG and the Monthly."
+    },
+    {
+      "heading": "Versions",
+      "group": "predecessors",
+      "markdown": "The 1° 1DD (V1.2, then V1.3 from October 1996) came first; V3.1 and V3.2 (0.5°, from June 2000) were its NASA successors, and V3.3 (from January 1998) is the current one. NCEI still extends the 1DD V1.3 while labelling it superseded. GPCP V4 (0.1°, from 1983, two-week latency, with AVHRR in place of TOVS/AIRS and a GPCC and CHC gauge analysis) is planned under the current MEaSUREs project."
+    }
+  ],
+  "differences": [],
+  "sources": [
+    {
+      "id": "atbd-daily",
+      "title": "Huffman, G. J., et al. (2026), Algorithm Theoretical Basis Document (ATBD) for Global Precipitation Climatology Project Version 3.3 Daily Precipitation Data, NASA GES DISC (last revised 12 June 2026)",
+      "short": "V3.3 Daily ATBD",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf",
+      "note": "The inputs (Table 1), the processing chart (Figure 1), the merging steps, the phase field, the diagnostics, the limitations and the V4 plans. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "atbd-monthly",
+      "title": "Huffman, G. J., et al. (2026), Algorithm Theoretical Basis Document (ATBD) for Global Precipitation Climatology Project Version 3.3 Monthly Precipitation Data, NASA GES DISC (last revised 12 June 2026)",
+      "short": "V3.3 Monthly ATBD",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf",
+      "note": "The Monthly's inputs (Table 1: GPCC V2022, GPROF SSM/I and SSMIS, TOVS, AIRS V6, PERSIANN-CDR, MCTG). Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "onedd-catbd",
+      "title": "NOAA NCEI (2017), Precipitation - GPCP Daily Climate Algorithm Theoretical Basis Document, CDRP-ATBD-0913 (01B-35)",
+      "short": "1DD V1.3 C-ATBD",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation_GPCP-Daily/AlgorithmDescription_01B-35.pdf",
+      "note": "The 1DD V1.3's inputs and TMPI method (read by this site's research, Parts 1, 5 and 6)."
+    },
+    {
+      "title": "Huffman, G. J., et al. (2025), GPCP Version 3.3 Release Notes, NASA GES DISC",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/Release_Notes.GPCPV3.3.pdf",
+      "note": null
+    },
+    {
+      "title": "NASA GES DISC, README for GPCP V3.3 Daily",
+      "url": "https://measures.gesdisc.eosdis.nasa.gov/data/GPCP/GPCPDAY.3.3/doc/README.GPCPV3.3_Daily.pdf",
+      "note": null
+    },
+    {
+      "title": "NOAA NCEI, NOAA CDR of GPCP Daily Version 3.3 (C01726)",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C01726",
+      "note": null
+    },
+    {
+      "title": "Huffman, G. J., et al. (2001), Global Precipitation at One-Degree Daily Resolution from Multi-Satellite Observations, Journal of Hydrometeorology, 2, 36–50",
+      "url": "https://ntrs.nasa.gov/api/citations/20000068519/downloads/20000068519.pdf",
+      "note": "The 1DD method."
+    }
+  ],
+  "checked_on": "2026-12-07"
+}

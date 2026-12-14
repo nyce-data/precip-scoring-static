@@ -1,0 +1,357 @@
+{
+  "schema_version": "0.1",
+  "id": "gsmap-v8",
+  "identification": {
+    "full_name": "Global Satellite Mapping of Precipitation (GSMaP), gauge-adjusted standard product, algorithm version 8",
+    "abbreviations": [
+      "GSMaP V8",
+      "GSMaP_Gauge",
+      "GSMaP_MVK+gauge",
+      "GSMaP_Hourly"
+    ],
+    "version": "Algorithm version 8 (v8) = product version 05 (V05)",
+    "processing_level": "Level 3",
+    "project": "Global Satellite Mapping of Precipitation (GSMaP), JAXA, part of the Global Precipitation Measurement (GPM) mission",
+    "doi": "10.57746/EO.01gs73bkt358gfpy92y2qns5e9",
+    "doi_url": "https://doi.org/10.57746/EO.01gs73bkt358gfpy92y2qns5e9",
+    "doi_note": "JAXA's DOI for \"GSMaP(Hourly)\" (DataCite: publisher JAXA, year 1998, registered 14 February 2023). It names the hourly GSMaP collection, not V8 alone: the landing page lists Version 5 (2021-12-06) and Version 6 (2026-10-19) as available. Google Earth Engine cites the same DOI for its V8 and V9 collections. No V8-only or GSMaP_Gauge-only DOI was found.",
+    "data_provider": "Japan Aerospace Exploration Agency (JAXA), Earth Observation Research Center (EORC)",
+    "dataset_type": "Gridded satellite precipitation estimates (passive microwave and infrared), adjusted to gauges",
+    "description": "Hourly precipitation on a 0.1° grid from 60°S to 60°N. Passive microwave radiometers on the GPM Core Observatory and partner satellites give the rain estimates; geostationary infrared images, through cloud motion vectors and a Kalman filter, fill the time between microwave passes (GSMaP_MVK). GSMaP_Gauge adjusts these so that daily totals match NOAA CPC's daily gauge analysis. Algorithm version 8 (product version 05) was released on 1 December 2021 and reprocessed back to January 1998.",
+    "citation": "Japan Aerospace Exploration Agency (1998). GSMaP(Hourly). https://doi.org/10.57746/EO.01gs73bkt358gfpy92y2qns5e9 (JAXA's citation for the data). Method: Kubota, T., and others (2020). Global Satellite Mapping of Precipitation (GSMaP) Products in the GPM Era. In Satellite Precipitation Measurement, Advances in Global Change Research, Springer, 355–373. https://doi.org/10.1007/978-3-030-24568-9_20"
+  },
+  "archives": [
+    {
+      "name": "JAXA G-Portal (Earth Observation Satellite Data Providing System)",
+      "role": "primary",
+      "description": "JAXA's distribution system for GPM and GSMaP products (the \"Get Data\" link on the DOI landing page); free, with registration needed to download. Still available while JAXA's EORC sites are suspended (JAXA service status, 9 December 2026)"
+    },
+    {
+      "name": "JAXA EORC GSMaP site and FTP (sharaku.eorc.jaxa.jp, hokusai.eorc.jaxa.jp)",
+      "role": "project",
+      "description": "The GSMaP team's own site (JAXA Global Rainfall Watch) and FTP server, with the hourly binary files and documents. Suspended since November 2026, when JAXA found unauthorized access to its Earth observation data distribution system; no date for restoration"
+    },
+    {
+      "name": "Google Earth Engine",
+      "role": "secondary",
+      "description": "A copy of the hourly V8 data (collection JAXA/GPM_L3/GSMaP/v8/operational) from 1 January 1998, with the gauge-adjusted rate as band hourlyPrecipRateGC; provisional NRT images are replaced when the standard data arrive"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "JAXA G-Portal",
+      "url": "https://www.gportal.jaxa.jp/?lang=en",
+      "role": "primary",
+      "type": "download",
+      "purpose": "Search and download GPM GSMaP Level 3 products; free registration needed to download"
+    },
+    {
+      "name": "JAXA DOI landing page: GSMaP(Hourly)",
+      "url": "https://eolp.jaxa.jp/GSMaP_Hourly.html",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "DOI, versions, formats, use terms and documents"
+    },
+    {
+      "name": "DOI 10.57746/EO.01gs73bkt358gfpy92y2qns5e9",
+      "url": "https://doi.org/10.57746/EO.01gs73bkt358gfpy92y2qns5e9",
+      "role": "alternative",
+      "type": "doi",
+      "purpose": "Resolves to the JAXA landing page"
+    },
+    {
+      "name": "Google Earth Engine: GSMaP V8 operational",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_GPM_L3_GSMaP_v8_operational",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "Hourly V8 images from 1998, including the gauge-adjusted band hourlyPrecipRateGC; needs an Earth Engine account"
+    },
+    {
+      "name": "JAXA GSMaP site (Global Rainfall Watch)",
+      "url": "https://sharaku.eorc.jaxa.jp/GSMaP/index.htm",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "The GSMaP team's site, with maps, documents and FTP registration. Suspended since November 2026 (it shows a \"currently unavailable\" notice)"
+    },
+    {
+      "name": "JAXA service status",
+      "url": "https://earth.jaxa.jp/service-status/en.html",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Which JAXA Earth observation sites and FTP servers are suspended and which still work"
+    }
+  ],
+  "access_note": "Free; the data may be used for peaceful purposes, including commercial use with prior notice, and JAXA must be credited (G-Portal terms). G-Portal downloads need a free registration. Since November 2026 JAXA's EORC websites, documents and the GSMaP FTP server (hokusai.eorc.jaxa.jp) have been suspended after unauthorized access, so the format documents and release notes can't be opened; G-Portal still works.",
+  "people": {
+    "curator": {
+      "name": "JAXA Earth Observation Research Center (EORC)",
+      "organization": "Japan Aerospace Exploration Agency (JAXA)",
+      "role": "Produces and distributes GSMaP"
+    },
+    "leads": [
+      {
+        "name": "JAXA GSMaP research and development team",
+        "organization": "JAXA EORC",
+        "role": "Project leadership (ChatGPT's wording; no person named)"
+      }
+    ],
+    "contributors": [
+      "Takuji Kubota",
+      "Kazumasa Aonashi",
+      "Tomoo Ushio",
+      "Shoichi Shige"
+    ],
+    "note": "From ChatGPT's answer; not checked. ChatGPT recommends recording JAXA EORC as producer and curator rather than one researcher. The four names are its \"principal scientific contributors\" (it wrote \"Toshio Kubota\"; the methods chapter's first author is Takuji Kubota)."
+  },
+  "instruments": {
+    "summary": "Passive microwave radiometers and sounders on the GPM constellation, with geostationary infrared and NOAA CPC gauges for the adjustment",
+    "categories": [
+      {
+        "name": "Passive microwave radiometers (imagers)",
+        "type": "satellite passive microwave",
+        "role": "Main precipitation estimates"
+      },
+      {
+        "name": "Microwave sounders",
+        "type": "satellite passive microwave",
+        "role": "Additional precipitation estimates"
+      },
+      {
+        "name": "Geostationary infrared (NOAA CPC globally merged IR)",
+        "type": "satellite infrared",
+        "role": "Moves the microwave estimates between passes"
+      },
+      {
+        "name": "Rain gauges (NOAA CPC daily gauge analysis)",
+        "type": "in-situ gauge",
+        "role": "Gauge adjustment of GSMaP_Gauge, not a primary measurement"
+      }
+    ],
+    "platforms": [
+      {
+        "instrument": "GMI – GPM Microwave Imager (GPM Core Observatory)",
+        "type": "Passive microwave radiometer"
+      },
+      {
+        "instrument": "TMI – TRMM Microwave Imager (TRMM)",
+        "type": "Passive microwave radiometer"
+      },
+      {
+        "instrument": "AMSR2 (GCOM-W1)",
+        "type": "Passive microwave radiometer"
+      },
+      {
+        "instrument": "AMSR-E (Aqua)",
+        "type": "Passive microwave radiometer"
+      },
+      {
+        "instrument": "SSM/I and SSMIS (DMSP)",
+        "type": "Passive microwave radiometer"
+      },
+      {
+        "instrument": "AMSU-A / AMSU-B (NOAA satellites)",
+        "type": "Microwave sounder"
+      },
+      {
+        "instrument": "MHS (NOAA and MetOp)",
+        "type": "Microwave sounder"
+      },
+      {
+        "instrument": "ATMS (Suomi-NPP and JPSS)",
+        "type": "Microwave sounder"
+      },
+      {
+        "instrument": "MADRAS (Megha-Tropiques)",
+        "type": "Passive microwave radiometer"
+      },
+      {
+        "instrument": "SAPHIR (Megha-Tropiques)",
+        "type": "Microwave humidity sounder"
+      }
+    ],
+    "input_products": [
+      "NOAA/CPC globally merged infrared",
+      "NOAA/CPC daily gauge analysis (for GSMaP_Gauge)",
+      "JRA-55 reanalysis ancillary data (historical reprocessing)"
+    ],
+    "gauge_adjustment": "Daily, with NOAA CPC's gauge analysis (GSMaP_Gauge)",
+    "note": "From ChatGPT's answer; not checked. The instruments in use change over time as satellites are launched and retired."
+  },
+  "temporal": {
+    "start": "1998-01-01",
+    "start_note": "The V8 record was reprocessed back to January 1998 (the reprocessed data released July 2023). JAXA warns that the January 1998 to early 2000 part, made with GridSat-B1 infrared, has not been fully evaluated. Earlier GSMaP versions started in March 2000.",
+    "end": "present",
+    "frequency": "Hourly",
+    "other_frequencies": [
+      {
+        "frequency": "Daily and monthly",
+        "availability": "Separate GSMaP products made from the hourly data"
+      }
+    ],
+    "update_frequency": "Hourly (near-real-time GSMaP_Gauge_NRT); the standard GSMaP_Gauge files follow a few days later",
+    "latency": "About 3 days for the standard GSMaP_MVK and GSMaP_Gauge; about 4 hours for GSMaP_NRT and GSMaP_Gauge_NRT (JAXA's FAQ and format documents; not confirmed for V8)",
+    "note": "V8 operational processing began 1 December 2021; the earlier part (1998 to November 2021) is reprocessed. Product version 06 (algorithm version 9) has been available since 19 October 2026, and V8 files were still being added in December 2026."
+  },
+  "spatial": {
+    "coverage": "Quasi-global: 60°S–60°N",
+    "extent": {
+      "lat_min": -60,
+      "lat_max": 60,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "0.1° × 0.1° (about 11 km at the equator)",
+    "grid": {
+      "spacing_deg": 0.1,
+      "dimensions": "3600 longitude × 1200 latitude",
+      "type": "Regular latitude-longitude (equirectangular)"
+    },
+    "note": "V8 covers 60°S–60°N; V8's NetCDF files use a global 3600 × 1800 grid with fill values poleward of 60°. Product version 06 (algorithm version 9) extends coverage to 90°S–90°N. Retrieval quality depends on how many microwave passes there are and on the surface (snow and ice are hard)."
+  },
+  "data_format": {
+    "format": "HDF5 and GeoTIFF (G-Portal, product version 05); NetCDF4 and text; gzip-compressed binary on JAXA's GSMaP FTP",
+    "units": "mm/hr",
+    "variable": "Hourly precipitation rate; gauge-adjusted rate in GSMaP_Gauge (Earth Engine band hourlyPrecipRateGC)",
+    "file_size": "Not confirmed. ChatGPT gives, from JAXA's GPM Data Utilization Handbook, about 4.7 MB for an hourly HDF5 file, 4.5 MB NetCDF, 1.5 MB GeoTIFF and 12.5 MB text, and 41.6 MB for a monthly HDF5 or NetCDF file; the handbook couldn't be opened on 2026-12-11 (JAXA's EORC sites were suspended). For scale, one hourly grid of 3600 × 1200 four-byte values is 17.3 MB before compression.",
+    "formats": [
+      {
+        "format": "HDF5",
+        "extension": ".h5",
+        "description": "G-Portal's GPM GSMaP Level 3 files (product version 05)"
+      },
+      {
+        "format": "GeoTIFF",
+        "extension": ".tif",
+        "description": "G-Portal (product version 05)"
+      },
+      {
+        "format": "NetCDF4",
+        "extension": ".nc",
+        "description": "Listed on the DOI landing page; added for the real-time and near-real-time products with V8; the only main format from product version 06"
+      },
+      {
+        "format": "Text",
+        "extension": null,
+        "description": "Listed on the DOI landing page"
+      },
+      {
+        "format": "Binary, gzip-compressed",
+        "extension": ".dat.gz",
+        "description": "The hourly files on JAXA's GSMaP FTP (suspended since November 2026)"
+      }
+    ],
+    "note": "The format depends on where the data come from. Earth Engine serves its copy as images in its own system."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / no longer the newest version",
+    "evidence": [
+      "Google Earth Engine's V8 collection ran to 10 December 2026 (checked 2026-12-11)",
+      "JAXA's DOI landing page lists Version 5 (2021-12-06) and Version 6 (2026-10-19) as both available",
+      "Product version 06 (algorithm version 9) released 19 October 2026; no notice ending V8 was found",
+      "JAXA's EORC websites and GSMaP FTP suspended since November 2026 after unauthorized access; G-Portal still available (JAXA service status, 9 December 2026)"
+    ]
+  },
+  "versions": [
+    {
+      "version": "Product version 06 (algorithm version 9)",
+      "status": "current",
+      "doi": "10.57746/EO.01gs73bkt358gfpy92y2qns5e9",
+      "resolution": "0.1°",
+      "start": "2026-10-19",
+      "note": "Released 19 October 2026 (JAXA landing page). NetCDF4; coverage extended to 90°S–90°N. Earth Engine's V9 collection starts 16 October 2026"
+    },
+    {
+      "version": "Product version 05 (algorithm version 8)",
+      "status": "superseded",
+      "doi": "10.57746/EO.01gs73bkt358gfpy92y2qns5e9",
+      "resolution": "0.1°",
+      "start": "1998-01-01",
+      "note": "This card. Released 1 December 2021 (G-Portal: 6 December 2021); reprocessed back to January 1998, released July 2023. Still produced and available in December 2026"
+    },
+    {
+      "version": "Product version 04 (algorithm version 7)",
+      "status": "superseded",
+      "doi": null,
+      "resolution": "0.1°",
+      "start": "2017-01-17",
+      "note": "Standard products ended 31 May 2026 and near-real-time products 29 June 2026; the DOI landing page lists Version 4 as not available"
+    },
+    {
+      "version": "Product version 03 (algorithm version 6)",
+      "status": "superseded",
+      "doi": null,
+      "start": "2014-09",
+      "note": "Date from ChatGPT; not checked"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "GSMaP_MVK (V8)",
+      "difference": "The standard microwave-infrared product without the gauge adjustment"
+    },
+    {
+      "name": "GSMaP_NRT and GSMaP_Gauge_NRT (V8)",
+      "difference": "Near-real-time versions, about 4 hours after observation; provisional, replaced by the standard files"
+    },
+    {
+      "name": "GSMaP product version 06 (algorithm version 9)",
+      "difference": "The newer generation, from October 2026: NetCDF4 and global coverage"
+    }
+  ],
+  "references": [
+    {
+      "title": "JAXA – GSMaP(Hourly) DOI landing page",
+      "url": "https://eolp.jaxa.jp/GSMaP_Hourly.html",
+      "type": "metadata",
+      "doi": "10.57746/EO.01gs73bkt358gfpy92y2qns5e9"
+    },
+    {
+      "title": "DataCite – record for 10.57746/EO.01gs73bkt358gfpy92y2qns5e9",
+      "url": "https://api.datacite.org/dois/10.57746/EO.01gs73bkt358gfpy92y2qns5e9",
+      "type": "metadata"
+    },
+    {
+      "title": "Google Earth Engine – GSMaP Operational: Global Satellite Mapping of Precipitation, V8",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_GPM_L3_GSMaP_v8_operational",
+      "type": "metadata"
+    },
+    {
+      "title": "Google Earth Engine – GSMaP Operational, V9 (product version 06)",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_GPM_L3_GSMaP_v9_operational",
+      "type": "metadata"
+    },
+    {
+      "title": "JAXA – Earth observation service status (suspended sites, December 2026)",
+      "url": "https://earth.jaxa.jp/service-status/en.html",
+      "type": "documentation"
+    },
+    {
+      "title": "JAXA – GSMaP product version 05 / algorithm version 8 release note (suspended in December 2026)",
+      "url": "https://www.eorc.jaxa.jp/GPM/doc/product_info/release_note_gsmapv05-v8_en.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "JAXA – GSMaP V8 data format description, MVK and RNL (suspended in December 2026)",
+      "url": "https://sharaku.eorc.jaxa.jp/GSMaP/document/new/DataFormatDescription_MVK_RNL_v8.0000.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "JAXA – GSMaP guidelines (suspended in December 2026)",
+      "url": "https://www.eorc.jaxa.jp/GPM/doc/data_utilization/GSMaP_Guidelines_E.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "JAXA – GPM Data Utilization Handbook (suspended in December 2026)",
+      "url": "https://www.eorc.jaxa.jp/GPM/doc/data_utilization/GPM_data_util_handbook_E.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "Kubota and others (2020), Global Satellite Mapping of Precipitation (GSMaP) Products in the GPM Era, in Satellite Precipitation Measurement (Springer)",
+      "url": "https://doi.org/10.1007/978-3-030-24568-9_20",
+      "type": "paper",
+      "doi": "10.1007/978-3-030-24568-9_20"
+    }
+  ]
+}

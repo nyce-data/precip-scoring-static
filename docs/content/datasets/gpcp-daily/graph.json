@@ -1,0 +1,943 @@
+{
+ "dataset_id": "gpcp-daily",
+ "has_graph": true,
+ "focus": "gpcp-daily",
+ "samples": [
+  "gpcp-daily",
+  "imerg-late-run",
+  "persiann-cdr-daily"
+ ],
+ "owners": {
+  "gpcp-daily": "gpcp-daily"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Daily IMERG",
+   "entities": [
+    "gpcp-daily-imerg-avg"
+   ]
+  },
+  {
+   "label": "IMERG-calibrated TOVS and AIRS",
+   "entities": [
+    "gpcp-daily-sounder-calibration"
+   ]
+  },
+  {
+   "label": "Combined satellite precipitation",
+   "entities": [
+    "gpcp-daily-fuse",
+    "gpcp-daily-monthly-scaling"
+   ]
+  },
+  {
+   "label": "Precipitation phase",
+   "entities": [
+    "gpcp-daily-plp"
+   ]
+  },
+  {
+   "label": "Quality assessment and diagnostics",
+   "entities": [
+    "gpcp-daily-diagnostics"
+   ]
+  }
+ ],
+ "nodes": {
+  "airs-precip": {
+   "label": "AIRS V6 precipitation",
+   "name": "AIRS V6 infrared-only precipitation estimates (Aqua)",
+   "kind": "dataset",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Direct input",
+     "note": "Precipitation from the Atmospheric Infrared Sounder on NASA's Aqua, by the same method as TOVS, used poleward of 55° from September 2002. V3.3 uses AIRS V6 values reprocessed from infrared only for the whole record, because Aqua's AMSU failed in 2016. Also an input of the Monthly.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      {
+       "label": "V3.3 Monthly ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+      },
+      "pt6"
+     ]
+    }
+   ]
+  },
+  "cpc-merged-ir": {
+   "label": "CPC merged IR",
+   "name": "NOAA CPC merged geostationary infrared (half-hourly, 4 km, 2000–)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Indirect input",
+     "note": "NOAA CPC's merged 4-km geostationary infrared, IMERG's infrared after 6 February 2000.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt6"
+     ]
+    }
+   ]
+  },
+  "geostationary-ir-satellites": {
+   "label": "Geostationary IR satellites",
+   "name": "Geostationary weather satellites' thermal infrared imagers (GOES, Meteosat, Himawari and others)",
+   "kind": "observing-system",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Observing system",
+     "note": "The infrared imagers of GOES, Meteosat, GMS, MTSAT and Himawari (and, in GridSat-B1's headers, FY-2), whose brightness temperatures make both infrared records.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt6"
+     ]
+    }
+   ]
+  },
+  "gpcc": {
+   "label": "GPCC",
+   "name": "GPCC (Global Precipitation Climatology Centre) gauge analysis",
+   "kind": "dataset",
+   "organization": "Deutscher Wetterdienst",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Indirect input",
+     "note": "GPCC's V2022 Full Data analysis (1983–2020) and V2022 Monitoring Product (2021 on), corrected for wind loss (Legates and Willmott, with Fuchs et al. over northern Eurasia), are the gauge part of the Monthly. Gauges reach the daily only through the Monthly scaling, never station by station.",
+     "source": [
+      {
+       "label": "V3.3 Monthly ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpcp-1dd-v13": {
+   "label": "GPCP 1DD V1.3",
+   "name": "GPCP One-Degree Daily (1DD) V1.3",
+   "kind": "dataset",
+   "organization": "UMD ESSIC; NOAA NCEI archives it",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Predecessor",
+     "note": "The 1° One-Degree Daily (October 1996 on), a NOAA Climate Data Record computed by UMD ESSIC and archived at NCEI, which V3.3 replaces and whose concepts it builds on. Its own chain differs: between 40°N and 40°S the Threshold-Matched Precipitation Index (TMPI) sets a threshold on CPC's 3-hourly geostationary infrared, with AVHRR infrared filling gaps, so that the cold-cloud frequency matches GPROF's SSM/I (F13) or SSMIS (F17) rain frequency; TOVS, then AIRS (from 2003), poleward; everything scaled to GPCP Monthly V2.3. NCEI still adds V1.3 files (to August 2026).",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      {
+       "label": "1DD V1.3 C-ATBD",
+       "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation_GPCP-Daily/AlgorithmDescription_01B-35.pdf"
+      },
+      "pt1",
+      "pt6"
+     ]
+    }
+   ]
+  },
+  "gpcp-daily": {
+   "label": "GPCP Daily V3.3",
+   "name": "GPCP Daily V3.3 (Global Precipitation Climatology Project, 0.5° daily)",
+   "kind": "dataset",
+   "organization": "NASA GSFC and the GPCP team",
+   "dataset_id": "gpcp-daily",
+   "archive_id": null,
+   "claims": []
+  },
+  "gpcp-daily-diagnostics": {
+   "label": "Diagnostic review",
+   "name": "Diagnostic review against climatologies and the previous version",
+   "kind": "algorithm",
+   "organization": "NASA GSFC (GPCP)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Quality control",
+     "note": "Diagnostic plots of selected months, compared with climatologies and V3.2, with attention to large-area time series where input records change; input or processing errors are corrected or documented. There is no per-pixel QC flag. Validation against independent data (MRMS, Pacific atoll gauges) is planned, not done.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "gpcp-daily-fuse": {
+   "label": "Combining (FUSE)",
+   "name": "Combining IMERG (55°N–S) and TOVS/AIRS (poleward), with thresholding and feathering",
+   "kind": "algorithm",
+   "organization": "NASA GSFC (GPCP)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Processing method",
+     "note": "IMERG is thresholded at 0.24 mm/day (its fine sampling shows too much light rain against TOVS/AIRS), used in 55°N–S, and TOVS/AIRS used poleward; a light, empirical \"feathering\" carries the smoothed difference at 55° into the sounder region, forced to zero within 5° of latitude. Where TOVS or AIRS data are missing, the area outside 55°N–S is set to missing.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "gpcp-daily-imerg-avg": {
+   "label": "Daily IMERG at 0.5°",
+   "name": "Daily IMERG: half-hourly 0.1° IMERG averaged to 0.5° daily",
+   "kind": "algorithm",
+   "organization": "NASA GSFC (GPCP)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Processing method",
+     "note": "The half-hourly 0.1° IMERG fields are read as days and averaged to 0.5°.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpcp-daily-monthly-scaling": {
+   "label": "Scaling to the monthly",
+   "name": "Daily values ratio-scaled to the GPCP V3.3 Monthly",
+   "kind": "algorithm",
+   "organization": "NASA GSFC (GPCP)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Processing method",
+     "note": "For each grid box, all the month's days are ratio-adjusted to approximately sum to the GPCP V3.3 Monthly. The ratios are capped at 0.2–4, so gauge–satellite mismatches can't make extreme rates on the few rainy days of dry regions.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "gpcp-daily-plp": {
+   "label": "Liquid-phase probability",
+   "name": "Daily probability of liquid phase",
+   "kind": "algorithm",
+   "organization": "NASA GSFC (GPCP)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Processing method",
+     "note": "The second field of each file: IMERG's half-hourly probability of liquid phase (a diagnostic from reanalysis surface temperature, humidity and pressure), averaged to 0.5° and weighted by each half-hour's precipitation; a simple average where the day is dry or TOVS/AIRS is used.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "gpcp-daily-sounder-calibration": {
+   "label": "TOVS/AIRS calibrated to IMERG",
+   "name": "TOVS and AIRS histogram-matched to IMERG and bias-adjusted to the monthly",
+   "kind": "algorithm",
+   "organization": "NASA GSFC (GPCP)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Processing method",
+     "note": "TOVS and AIRS are matched to IMERG with regionally (3×3 boxes of 1°) and seasonally varying histograms of daily rates, smooth-filled where IMERG has no data near the poles, then bias-adjusted to the Monthly so they join the IMERG region at a reasonable bias.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpcp-monthly-v33": {
+   "label": "GPCP V3.3 Monthly",
+   "name": "GPCP V3.3 Monthly satellite–gauge analysis",
+   "kind": "dataset",
+   "organization": "NASA GSFC and the GPCP team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Direct input",
+     "note": "The companion 0.5° monthly satellite–gauge analysis (1983 on). Each grid box's daily values are scaled to sum to it, and the TOVS and AIRS estimates are bias-adjusted to it first. Through it the gauges and the Monthly's other inputs reach the daily record.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      {
+       "label": "V3.3 Monthly ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gridsat-b1": {
+   "label": "GridSat-B1",
+   "name": "GridSat-B1 geostationary infrared archive (3-hourly, 1981–)",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Indirect input",
+     "note": "NOAA NCEI's intercalibrated geostationary infrared archive: the infrared behind PERSIANN-CDR, and IMERG's infrared from 1998 to 6 February 2000. When HIRS, its calibration source, ended in 2024, V3.3 production paused until NCEI recalibrated GridSat with VIIRS.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt5",
+      "pt6"
+     ]
+    }
+   ]
+  },
+  "imerg-late-run": {
+   "label": "IMERG Late V07",
+   "name": "IMERG Late Run V07 (NASA GPM)",
+   "kind": "dataset",
+   "organization": "NASA",
+   "dataset_id": "imerg-late-run",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Secondary input",
+     "note": "October–December 2025 was computed with IMERG V07 Late in place of Final, because Final's processing ended at September 2025.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "imerg-v07-final": {
+   "label": "IMERG V07 Final",
+   "name": "IMERG V07 Final Run (NASA GPM)",
+   "kind": "dataset",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Direct input",
+     "note": "NASA's half-hourly 0.1° IMERG V07 Final Run, the main input between 55°N and 55°S for 1998–September 2025. Three roles: averaged to the daily 0.5° values, the reference the TOVS and AIRS histograms are matched to, and the source of the half-hourly probability of liquid phase. Final is IMERG's satellite–gauge run, so it carries gauge information too.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt1",
+      "pt6"
+     ]
+    }
+   ]
+  },
+  "mctg": {
+   "label": "MCTG climatology",
+   "name": "MCTG precipitation climatology (CloudSat, TRMM and GPM radar composite)",
+   "kind": "dataset",
+   "organization": "University of Arizona",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Indirect input",
+     "note": "The University of Arizona's monthly climatology from CloudSat and the TRMM and GPM combined radar–radiometer products; its climatological ratios adjust the Monthly's satellite estimates, so it affects the daily indirectly.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      {
+       "label": "V3.3 Monthly ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "nasa-ges-disc": {
+   "label": "NASA GES DISC",
+   "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+   "kind": "organization",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Maintained and distributed by",
+     "note": "The home of V3.3 (GPCPDAY 3.3, DOI 10.5067/MEASURES/GPCP/DATA307) and V3.2; Earthdata Login required.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "noaa-ncei": {
+   "label": "NOAA NCEI",
+   "name": "NOAA National Centers for Environmental Information (NCEI)",
+   "kind": "organization",
+   "organization": "NOAA",
+   "dataset_id": null,
+   "archive_id": "noaa-ncei",
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Maintained and distributed by",
+     "note": "Since 2025 NCEI also publishes V3.3 as a NOAA Climate Data Record (DOI 10.25921/9b5m-ka77), computed by the University of Maryland and submitted to NCEI; NCEI's own access directory holds only the 1DD V1.3.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "passive-microwave-constellation": {
+   "label": "GPM microwave constellation",
+   "name": "GPM constellation of passive-microwave imagers and sounders",
+   "kind": "observing-system",
+   "organization": "NASA, JAXA, NOAA, EUMETSAT and others",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Observing system",
+     "note": "The time-varying constellation of passive-microwave imagers and sounders (TRMM TMI, GPM GMI, the DMSP SSM/I and SSMIS, AMSR-E, AMSR2, AMSU-B, MHS, ATMS), intercalibrated to GPM's GMI and turned into precipitation by GPROF 2021 inside IMERG.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "pt6"
+     ]
+    }
+   ]
+  },
+  "persiann-cdr-daily": {
+   "label": "PERSIANN-CDR",
+   "name": "PERSIANN-CDR (Precipitation Estimation from Remotely Sensed Information using Artificial Neural Networks, Climate Data Record)",
+   "kind": "dataset",
+   "organization": "UC Irvine CHRS",
+   "dataset_id": "persiann-cdr-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Indirect input",
+     "note": "UC Irvine's PERSIANN-CDR 3-hourly files are the Monthly's geostationary infrared estimate (60°N–S), calibrated to the GPROF microwave estimates; the GPCP team says V3.3 uses them before PERSIANN-CDR's own adjustment to GPCP V2.3 (\"PERSIANN-RAW\"). The ATBD warns that PERSIANN-CDR's artifacts in the Indian and Atlantic Oceans may leak from the Monthly into the daily.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      {
+       "label": "V3.3 Monthly ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+      },
+      "pt6",
+      "persiann-cdr-daily:pt8"
+     ]
+    }
+   ]
+  },
+  "ssmi-ssmis": {
+   "label": "DMSP SSM/I and SSMIS",
+   "name": "SSM/I and SSMIS microwave imagers on DMSP satellites",
+   "kind": "observing-system",
+   "organization": "U.S. Department of Defense (DMSP)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Observing system",
+     "note": "The Monthly's own microwave estimates: GPROF 2021 applied to SSM/I on DMSP F11 (1992–May 1995) and F13 (to December 2008), then SSMIS on F17 alone. They calibrate PERSIANN-CDR's infrared.",
+     "source": [
+      {
+       "label": "V3.3 Monthly ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+      },
+      "pt6"
+     ]
+    }
+   ]
+  },
+  "tovs-precip": {
+   "label": "TOVS precipitation",
+   "name": "TOVS precipitation estimates (HIRS2 and MSU on NOAA polar orbiters)",
+   "kind": "dataset",
+   "organization": "NASA GSFC Sounder Research Team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "gpcp-daily",
+     "relation": "Direct input",
+     "note": "Daily 1° precipitation estimates that NASA Goddard's Sounder Research Team (Joel Susskind) derives from HIRS2 and MSU sounding retrievals on NOAA polar orbiters; used poleward of 55° from January 1998 to August 2002 (two satellites until February 1999, then one after NOAA-11 failed). They were calibrated to the AIRS record off-line, so the two make one series. Also an input of the Monthly.",
+     "source": [
+      {
+       "label": "V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      {
+       "label": "V3.3 Monthly ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+      },
+      "pt6"
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "imerg-v07-final",
+   "to": "gpcp-daily-imerg-avg",
+   "owner": "gpcp-daily",
+   "entity": "imerg-v07-final",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-v07-final",
+   "to": "gpcp-daily-sounder-calibration",
+   "owner": "gpcp-daily",
+   "entity": "imerg-v07-final",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-v07-final",
+   "to": "gpcp-daily-plp",
+   "owner": "gpcp-daily",
+   "entity": "imerg-v07-final",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-late-run",
+   "to": "gpcp-daily-imerg-avg",
+   "owner": "gpcp-daily",
+   "entity": "imerg-late-run",
+   "type": "secondary-input",
+   "relation": "Secondary input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-late-run",
+   "to": "gpcp-daily-sounder-calibration",
+   "owner": "gpcp-daily",
+   "entity": "imerg-late-run",
+   "type": "secondary-input",
+   "relation": "Secondary input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-late-run",
+   "to": "gpcp-daily-plp",
+   "owner": "gpcp-daily",
+   "entity": "imerg-late-run",
+   "type": "secondary-input",
+   "relation": "Secondary input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "tovs-precip",
+   "to": "gpcp-daily-sounder-calibration",
+   "owner": "gpcp-daily",
+   "entity": "tovs-precip",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "tovs-precip",
+   "to": "gpcp-monthly-v33",
+   "owner": "gpcp-daily",
+   "entity": "tovs-precip",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "airs-precip",
+   "to": "gpcp-daily-sounder-calibration",
+   "owner": "gpcp-daily",
+   "entity": "airs-precip",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "airs-precip",
+   "to": "gpcp-monthly-v33",
+   "owner": "gpcp-daily",
+   "entity": "airs-precip",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-monthly-v33",
+   "to": "gpcp-daily-sounder-calibration",
+   "owner": "gpcp-daily",
+   "entity": "gpcp-monthly-v33",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-monthly-v33",
+   "to": "gpcp-daily-monthly-scaling",
+   "owner": "gpcp-daily",
+   "entity": "gpcp-monthly-v33",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcc",
+   "to": "gpcp-monthly-v33",
+   "owner": "gpcp-daily",
+   "entity": "gpcc",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "persiann-cdr-daily",
+   "to": "gpcp-monthly-v33",
+   "owner": "gpcp-daily",
+   "entity": "persiann-cdr-daily",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "mctg",
+   "to": "gpcp-monthly-v33",
+   "owner": "gpcp-daily",
+   "entity": "mctg",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gridsat-b1",
+   "to": "persiann-cdr-daily",
+   "owner": "gpcp-daily",
+   "entity": "gridsat-b1",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gridsat-b1",
+   "to": "imerg-v07-final",
+   "owner": "gpcp-daily",
+   "entity": "gridsat-b1",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-merged-ir",
+   "to": "imerg-v07-final",
+   "owner": "gpcp-daily",
+   "entity": "cpc-merged-ir",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-merged-ir",
+   "to": "imerg-late-run",
+   "owner": "gpcp-daily",
+   "entity": "cpc-merged-ir",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "geostationary-ir-satellites",
+   "to": "gridsat-b1",
+   "owner": "gpcp-daily",
+   "entity": "geostationary-ir-satellites",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "geostationary-ir-satellites",
+   "to": "cpc-merged-ir",
+   "owner": "gpcp-daily",
+   "entity": "geostationary-ir-satellites",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "passive-microwave-constellation",
+   "to": "imerg-v07-final",
+   "owner": "gpcp-daily",
+   "entity": "passive-microwave-constellation",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "passive-microwave-constellation",
+   "to": "imerg-late-run",
+   "owner": "gpcp-daily",
+   "entity": "passive-microwave-constellation",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ssmi-ssmis",
+   "to": "gpcp-monthly-v33",
+   "owner": "gpcp-daily",
+   "entity": "ssmi-ssmis",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-daily-imerg-avg",
+   "to": "gpcp-daily-fuse",
+   "owner": "gpcp-daily",
+   "entity": "gpcp-daily-imerg-avg",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-daily-sounder-calibration",
+   "to": "gpcp-daily-fuse",
+   "owner": "gpcp-daily",
+   "entity": "gpcp-daily-sounder-calibration",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-daily-fuse",
+   "to": "gpcp-daily-monthly-scaling",
+   "owner": "gpcp-daily",
+   "entity": "gpcp-daily-fuse",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-daily-monthly-scaling",
+   "to": "gpcp-daily-diagnostics",
+   "owner": "gpcp-daily",
+   "entity": "gpcp-daily-monthly-scaling",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-daily-plp",
+   "to": "gpcp-daily-diagnostics",
+   "owner": "gpcp-daily",
+   "entity": "gpcp-daily-plp",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-daily-diagnostics",
+   "to": "gpcp-daily",
+   "owner": "gpcp-daily",
+   "entity": "gpcp-daily-diagnostics",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-1dd-v13",
+   "to": "gpcp-daily",
+   "owner": "gpcp-daily",
+   "entity": "gpcp-1dd-v13",
+   "type": "predecessor",
+   "relation": "Predecessor",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "gpcp-daily",
+   "to": "nasa-ges-disc",
+   "owner": "gpcp-daily",
+   "entity": "nasa-ges-disc",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-daily",
+   "to": "noaa-ncei",
+   "owner": "gpcp-daily",
+   "entity": "noaa-ncei",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

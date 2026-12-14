@@ -1,0 +1,532 @@
+{
+ "dataset_id": "uscrn-daily",
+ "has_graph": true,
+ "focus": "uscrn",
+ "samples": [
+  "ghcn-daily",
+  "prism",
+  "uscrn"
+ ],
+ "owners": {
+  "uscrn-daily": "uscrn"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Raw data quality checks",
+   "entities": [
+    "uscrn-ingest-qc"
+   ]
+  },
+  {
+   "label": "Official precipitation algorithm",
+   "entities": [
+    "uscrn-oap"
+   ]
+  },
+  {
+   "label": "Daily aggregation (24-hour local day)",
+   "entities": [
+    "uscrn-daily-aggregation"
+   ]
+  }
+ ],
+ "nodes": {
+  "campbell-cr3000": {
+   "label": "CR3000 datalogger",
+   "name": "Campbell Scientific CR3000 datalogger",
+   "kind": "instrument",
+   "organization": "Campbell Scientific",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Instrument",
+     "note": "Records the sensors and converts each wire's frequency to a depth every five minutes. The files collected at the yearly site visits are the definitive record and fill gaps in the transmitted data.",
+     "source": [
+      {
+       "label": "NCEI USCRN measurements",
+       "url": "https://www.ncei.noaa.gov/access/crn/measurements.html"
+      },
+      {
+       "label": "NCEI USCRN instruments",
+       "url": "https://www.ncei.noaa.gov/access/crn/instruments.html"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "coop": {
+   "label": "COOP",
+   "name": "U.S. Cooperative Observer Program (COOP)",
+   "kind": "network",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Related, not an input",
+     "note": "Compared with USCRN at paired sites by Leeper, Rennie and Palecki (2015): COOP's unshielded gauges caught about 1.5% more overall but 10.7% less than USCRN in winter. A comparison, not an input.",
+     "source": [
+      {
+       "label": "Leeper, Rennie and Palecki (2015)",
+       "url": "https://doi.org/10.1175/JTECH-D-14-00172.1"
+      }
+     ]
+    }
+   ]
+  },
+  "ghcn-daily": {
+   "label": "GHCN-Daily",
+   "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": "ghcn-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Built from it",
+     "note": "GHCN-Daily takes in USCRN's daily precipitation and temperature from the NCEI Reference Network Database (source flag `R`), second in its priority order; not daily01's other fields.",
+     "source": [
+      "pt1",
+      {
+       "label": "GHCN-Daily readme",
+       "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+      }
+     ]
+    }
+   ]
+  },
+  "goes-dcs": {
+   "label": "GOES Data Collection System",
+   "name": "GOES Data Collection System (satellite relay to NOAA)",
+   "kind": "observing-system",
+   "organization": "NOAA NESDIS",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Observing system",
+     "note": "Every hour each station sends its data through a GOES transmitter (the TX320, replaced by new transmitters by April 2026) and NESDIS's GOES Data Collection System to NOAA's Wallops facility, and on to NCEI. A communications path, not a source of satellite precipitation estimates.",
+     "source": [
+      {
+       "label": "NCEI USCRN instruments",
+       "url": "https://www.ncei.noaa.gov/access/crn/instruments.html"
+      },
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "noaa-ncei": {
+   "label": "NOAA NCEI",
+   "name": "NOAA National Centers for Environmental Information (NCEI)",
+   "kind": "organization",
+   "organization": "NOAA",
+   "dataset_id": null,
+   "archive_id": "noaa-ncei",
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Maintained and distributed by",
+     "note": "The archive of record: the daily01 files on NCEI's server, with weekly snapshots of the whole set, under DOI 10.7289/V5H13007 (all USCRN products).",
+     "source": [
+      "pt1",
+      {
+       "label": "NCEI metadata record C00546",
+       "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00546/html"
+      }
+     ]
+    }
+   ]
+  },
+  "prism": {
+   "label": "PRISM",
+   "name": "PRISM (Parameter-elevation Regressions on Independent Slopes Model)",
+   "kind": "dataset",
+   "organization": "PRISM Group, Oregon State University",
+   "dataset_id": "prism",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Related, not an input",
+     "note": "PRISM's 4-km daily precipitation was compared with USCRN's stations for 2006–2018 (Buban et al. 2020), USCRN serving as the reference. Not an input.",
+     "source": [
+      {
+       "label": "Buban et al. (2020)",
+       "url": "https://repository.library.noaa.gov/view/noaa/29193"
+      }
+     ]
+    }
+   ]
+  },
+  "uscrn": {
+   "label": "USCRN",
+   "name": "USCRN (U.S. Climate Reference Network)",
+   "kind": "network",
+   "organization": "NOAA",
+   "dataset_id": "uscrn-daily",
+   "archive_id": null,
+   "claims": []
+  },
+  "uscrn-daily-aggregation": {
+   "label": "Daily totals (24-hour LST day)",
+   "name": "USCRN daily totals over the 24-hour local-standard-time day",
+   "kind": "algorithm",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Processing method",
+     "note": "`P_DAILY_CALC` is the total over the station's 24-hour local-standard-time day; it has no flag, and a value built from flagged data is reported as missing (−9999). No public document gives the exact rule for missing hours.",
+     "source": [
+      {
+       "label": "daily01 README",
+       "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/README.txt"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "uscrn-hourly02": {
+   "label": "USCRN hourly02",
+   "name": "USCRN hourly product, hourly02",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Companion dataset",
+     "note": "The hourly values (`P_CALC`), from the same database, built the same way; like the daily value, an hour built from flagged data is missing.",
+     "source": "pt2"
+    }
+   ]
+  },
+  "uscrn-ingest-qc": {
+   "label": "Ingest quality checks",
+   "name": "USCRN ingest quality checks (range, delta, door, frozen and sensor flags)",
+   "kind": "algorithm",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Quality control",
+     "note": "NCEI's ingest software decodes the records and flags RANGE, DELTA, DOOR, FROZEN and SENSOR errors; flagged values are left out of the calculations. No precipitation is computed while the logger door is open, when fewer than two wires are healthy or when the gauge is over capacity. A Configuration Control Board-approved exception procedure removes or restores gauge data by hand.",
+     "source": [
+      "pt2",
+      {
+       "label": "OAP 2.0 description",
+       "url": "https://www.ncei.noaa.gov/pub/data/uscrn/documentation/maintenance/2015-09/USCRN_OAP2.0.Description_PrecipChanges.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "uscrn-isis": {
+   "label": "ISIS station metadata",
+   "name": "ISIS, NCEI's USCRN station-metadata system (QC limits, calibration coefficients)",
+   "kind": "reference",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Supporting input",
+     "note": "NCEI's station-metadata system holds each site's history, the QC limits and each wire's calibration coefficients; ATDD sends it the site metadata. Not published.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "uscrn-oap": {
+   "label": "Official Algorithm for Precipitation (OAP)",
+   "name": "USCRN Official Algorithm for Precipitation (OAP 2.1.1, weighted average)",
+   "kind": "algorithm",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Processing method",
+     "note": "Computes the official 5-minute and hourly precipitation from the three wires' depths: OAP 2.0 (2015) replaced the original pairwise method of 2005 with a weighted average based on each wire's noise, the wetness sensor deciding whether small changes count; OAP 2.1 (2016) and 2.1.1 (2017) refined it. The whole record was recalculated with 2.1.1 by 30 June 2017 (data version 2.1.1).",
+     "source": [
+      {
+       "label": "daily01 README",
+       "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/README.txt"
+      },
+      {
+       "label": "OAP 2.0 description",
+       "url": "https://www.ncei.noaa.gov/pub/data/uscrn/documentation/maintenance/2015-09/USCRN_OAP2.0.Description_PrecipChanges.pdf"
+      },
+      {
+       "label": "Leeper et al. (2015)",
+       "url": "https://doi.org/10.1175/JTECH-D-14-00185.1"
+      },
+      {
+       "label": "Baker et al. (2005)",
+       "url": "https://www.ncei.noaa.gov/pub/data/uscrn/documentation/program/technotes/TN05001GeonorAlgorithm.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "uscrn-subhourly01": {
+   "label": "USCRN subhourly01",
+   "name": "USCRN sub-hourly (5-minute) product, subhourly01",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Companion dataset",
+     "note": "The 5-minute values from 2006, updated hourly, from the same USCRN database. ChatGPT called it an input to the daily files; the daily values are computed from the database's 5-minute and hourly data, not from this published product.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "vaisala-drd11a": {
+   "label": "Vaisala DRD11A wetness sensor",
+   "name": "Vaisala DRD11A rain detector (wetness sensor)",
+   "kind": "instrument",
+   "organization": "Vaisala",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Instrument",
+     "note": "Reports at least twice every five minutes whether precipitation is falling; the algorithm uses it to decide whether small changes in the gauge's depth are real precipitation.",
+     "source": [
+      {
+       "label": "NCEI USCRN measurements",
+       "url": "https://www.ncei.noaa.gov/access/crn/measurements.html"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "weighing-gauge": {
+   "label": "Weighing precipitation gauges",
+   "name": "Weighing precipitation gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "uscrn-daily",
+     "relation": "Instrument",
+     "note": "A Geonor T-200B weighing gauge, its bucket hung from three vibrating wires that give three independent depths every five minutes; inlet-heated against ice, inside an Alter shield and a small double fence (SDFIR) at the contiguous-U.S. sites. Calibrated in the field by ATDD with weights.",
+     "source": [
+      {
+       "label": "NCEI USCRN measurements",
+       "url": "https://www.ncei.noaa.gov/access/crn/measurements.html"
+      },
+      {
+       "label": "NCEI USCRN instruments",
+       "url": "https://www.ncei.noaa.gov/access/crn/instruments.html"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "weighing-gauge",
+   "to": "campbell-cr3000",
+   "owner": "uscrn-daily",
+   "entity": "weighing-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "vaisala-drd11a",
+   "to": "campbell-cr3000",
+   "owner": "uscrn-daily",
+   "entity": "vaisala-drd11a",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "campbell-cr3000",
+   "to": "goes-dcs",
+   "owner": "uscrn-daily",
+   "entity": "campbell-cr3000",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "goes-dcs",
+   "to": "uscrn-ingest-qc",
+   "owner": "uscrn-daily",
+   "entity": "goes-dcs",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "uscrn-isis",
+   "to": "uscrn-ingest-qc",
+   "owner": "uscrn-daily",
+   "entity": "uscrn-isis",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "uscrn-ingest-qc",
+   "to": "uscrn-oap",
+   "owner": "uscrn-daily",
+   "entity": "uscrn-ingest-qc",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "uscrn-oap",
+   "to": "uscrn-daily-aggregation",
+   "owner": "uscrn-daily",
+   "entity": "uscrn-oap",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "uscrn-daily-aggregation",
+   "to": "uscrn",
+   "owner": "uscrn-daily",
+   "entity": "uscrn-daily-aggregation",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "uscrn",
+   "to": "ghcn-daily",
+   "owner": "uscrn-daily",
+   "entity": "ghcn-daily",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "uscrn-subhourly01",
+   "to": "uscrn",
+   "owner": "uscrn-daily",
+   "entity": "uscrn-subhourly01",
+   "type": "companion-dataset",
+   "relation": "Companion dataset",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "uscrn-hourly02",
+   "to": "uscrn",
+   "owner": "uscrn-daily",
+   "entity": "uscrn-hourly02",
+   "type": "companion-dataset",
+   "relation": "Companion dataset",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "coop",
+   "to": "uscrn",
+   "owner": "uscrn-daily",
+   "entity": "coop",
+   "type": "related",
+   "relation": "Related, not an input",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "prism",
+   "to": "uscrn",
+   "owner": "uscrn-daily",
+   "entity": "prism",
+   "type": "related",
+   "relation": "Related, not an input",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "uscrn",
+   "to": "noaa-ncei",
+   "owner": "uscrn-daily",
+   "entity": "noaa-ncei",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

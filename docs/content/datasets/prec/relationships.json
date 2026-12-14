@@ -1,0 +1,442 @@
+{
+  "dataset_id": "prec",
+  "has_relationships": true,
+  "summary": "PREC, NOAA's Climate Prediction Center's monthly Precipitation Reconstruction from 1948 at 2.5°, published as anomalies, joins two parts. Over land it is PREC/L, CPC's gauge analysis of GHCN version 2 and CAMS station reports (CAMS alone since 2009). Over the ocean it is PREC/O, an EOF reconstruction: the spatial patterns come from the satellite-based OLR Precipitation Index (OPI) for 1979–1998, and historical gauge observations over islands and land are projected onto them, the technique of Smith et al. (1996).\n\nNo satellite data enter after the patterns were fixed: the OPI and the AVHRR outgoing longwave radiation behind it are the patterns' source only. No source read says how the land and ocean parts are joined at the coasts, or whether PREC/O is recomputed each month.",
+  "groups": [
+    {
+      "id": "inputs",
+      "heading": "Input datasets and data streams",
+      "rows": [
+        {
+          "entity": "precl",
+          "name": "PREC/L (CPC Precipitation Reconstruction over Land)",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": "precl",
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "The land part: CPC's monthly gauge analysis over global land (its own steps are on PREC/L's page).",
+          "source": [
+            {
+              "label": "CPC PREC README",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+            },
+            {
+              "label": "Chen et al. (2002)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "ghcn-v2",
+          "name": "GHCN version 2 monthly precipitation (NOAA NCDC, now NCEI)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "NOAA NCDC's monthly station data, one of PREC/L's two station sets until 2009.",
+          "source": [
+            {
+              "label": "CPC PREC README",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+            },
+            {
+              "label": "Chen et al. (2002)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "cams",
+          "name": "CAMS (Climate Anomaly Monitoring System) monthly station reports",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "CPC's own monthly station reports: PREC/L's other station set and its only one since 2009, and the source of the island and land gauges the ocean part needs each month.",
+          "source": [
+            {
+              "label": "CPC PREC README",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+            },
+            {
+              "label": "Chen et al. (2002)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+            },
+            "pt5"
+          ]
+        },
+        {
+          "entity": "opi",
+          "name": "OPI (OLR Precipitation Index) satellite estimates",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "The OLR Precipitation Index, satellite estimates with complete coverage, for 1979–1998: the period the ocean part's spatial patterns are taken from.",
+          "source": [
+            {
+              "label": "CPC PREC README",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+            },
+            "pt1",
+            "pt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predecessors",
+      "heading": "Predecessors and history",
+      "rows": [
+        {
+          "entity": "ncar-historical-records",
+          "name": "NCAR's historical station records (before 1981)",
+          "kind": "dataset",
+          "organization": "NCAR",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Historical source",
+          "note": "CAMS's monthly data before 1981: historical station records collected and edited by NCAR.",
+          "source": [
+            {
+              "label": "Chen et al. (2002)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instruments",
+      "heading": "Instruments and observing systems",
+      "rows": [
+        {
+          "entity": "climat-reports",
+          "name": "CLIMAT monthly climate reports (WMO)",
+          "kind": "observing-system",
+          "organization": "WMO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "CAMS relies heavily on the WMO's CLIMAT monthly reports.",
+          "source": [
+            {
+              "label": "Chen et al. (2002)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "synop-gts",
+          "name": "SYNOP reports over the WMO Global Telecommunication System",
+          "kind": "observing-system",
+          "organization": "WMO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "Since 1981 CAMS's reports have come in real time over the GTS.",
+          "source": [
+            {
+              "label": "Chen et al. (2002)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+            },
+            "pt5"
+          ]
+        },
+        {
+          "entity": "avhrr-olr",
+          "name": "Outgoing longwave radiation (OLR) from AVHRR on NOAA polar-orbiting satellites",
+          "kind": "observing-system",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "OPI estimates precipitation from outgoing longwave radiation measured by AVHRR on NOAA's polar-orbiting satellites (calibrated against the Xie–Arkin merged analysis). The AVHRR OLR record has since ended (NOAA-15, -18 and -19 were decommissioned in 2025), but PREC's patterns, fixed on 1979–1998, don't need it.",
+          "source": [
+            "pt2",
+            "pt5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "heading": "Algorithms and methods",
+      "rows": [
+        {
+          "entity": "prec-eof-modes",
+          "name": "EOF analysis of OPI (1979–1998): 8 global modes per season and 4 Atlantic residual modes",
+          "kind": "algorithm",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "EOF analysis of the 1979–1998 OPI gives the ocean part's spatial patterns: the first 8 global modes for each of the four seasons (61, 57, 47 and 51% of the variance) and the first 4 modes of the residual over the Atlantic.",
+          "source": [
+            {
+              "label": "CPC PREC README",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "prec-eof-reconstruction",
+          "name": "EOF reconstruction of ocean precipitation from island and land gauges (PREC/O)",
+          "kind": "algorithm",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "PREC/O: historical gauge observations over islands and land (stations with 10 or more years in 1979–1998 that correlate with the local OPI above 50%) are projected onto the modes to reconstruct ocean precipitation, the EOF technique of Smith et al. (1996), on 2.5° from 60°S to 75°N.",
+          "source": [
+            {
+              "label": "CPC PREC README",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+            },
+            {
+              "label": "Chen et al. (2002)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+            },
+            "pt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distribution",
+      "heading": "Archives and distribution",
+      "rows": [
+        {
+          "entity": "noaa-cpc",
+          "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+          "kind": "organization",
+          "organization": "NOAA NWS",
+          "dataset_id": null,
+          "archive_id": "noaa-cpc",
+          "relation": "Maintained and distributed by",
+          "note": "CPC's server holds the full record as yearly binary files of monthly anomalies at 2.5°.",
+          "source": "pt1"
+        },
+        {
+          "entity": "noaa-psl",
+          "name": "NOAA Physical Sciences Laboratory (PSL)",
+          "kind": "organization",
+          "organization": "NOAA OAR",
+          "dataset_id": null,
+          "archive_id": "noaa-psl",
+          "relation": "Mirror (a copy)",
+          "note": "PSL converts CPC's files to netCDF and serves the only other complete copy, with a 1991–2020 mean.",
+          "source": "pt1"
+        },
+        {
+          "entity": "psl-erddap-upwell",
+          "name": "NOAA ERDDAP server at upwell.pfeg.noaa.gov (passes on PSL's OPeNDAP files)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "Passes on PSL's OPeNDAP files: the PREC anomaly, to 2026-10-01.",
+          "source": "pt1"
+        }
+      ]
+    },
+    {
+      "id": "organizations",
+      "heading": "Organizations and funders",
+      "rows": [
+        {
+          "entity": "noaa-cpc",
+          "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+          "kind": "organization",
+          "organization": "NOAA NWS",
+          "dataset_id": null,
+          "archive_id": "noaa-cpc",
+          "relation": "Produces it",
+          "note": "Makes both parts; its README calls the dataset \"The CPC Monthly PRECipitation REConstruction data set (PREC)\".",
+          "source": [
+            {
+              "label": "CPC PREC README",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "noaa-nws",
+          "name": "NOAA National Weather Service (NWS)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "NWS's \"Analyze, Forecast and Support\" line ($589.5 million enacted in FY2023 and FY2024) supports seven NCEP centers, CPC among them; no budget names the dataset. CPC has been relabelled the Weather Prediction Center's Extended Prediction Division (2026).",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "noaa-oar",
+          "name": "NOAA Office of Oceanic and Atmospheric Research (OAR)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Smaller funding route",
+          "note": "OAR's \"Climate Laboratories & Cooperative Institutes\" line pays for PSL, which serves the netCDF copy; the FY2025 request cut it by $10.2 million (grants to cooperative institutes), and later requests proposed closing PSL.",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "heading": "People",
+      "rows": [
+        {
+          "entity": "mingyue-chen",
+          "name": "Mingyue Chen",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Lead author of the land part (Chen et al. 2002) and of the PREC/O and PREC papers (2003–2004); the only named contact, in CPC's product file and on PSL's pages",
+          "status": "Still the contact (CPC's product file, February 2025); Chen's papers since 2020 are on forecasting",
+          "source": [
+            "pt3",
+            {
+              "label": "CPC PREC README",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+            },
+            {
+              "label": "Chen et al. (2002)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "pingping-xie",
+          "name": "Pingping Xie",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-developer and co-author (Chen et al. 2002); coordinates CPC's precipitation working group",
+          "status": "At CPC (2026 papers on satellite precipitation), with no PREC work found after 2004",
+          "source": [
+            "pt3",
+            {
+              "label": "Chen et al. (2002)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "john-janowiak",
+          "name": "John E. Janowiak",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author (Chen et al. 2002); at CPC's predecessor from 1981",
+          "status": "No longer in CPC's directory; last known at UMD ESSIC, with no works after 2019",
+          "source": [
+            "pt3",
+            {
+              "label": "Chen et al. (2002)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "phillip-arkin",
+          "name": "Phillip A. Arkin",
+          "kind": "person",
+          "organization": "UMD ESSIC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Former team member",
+          "note": "",
+          "title": "Co-author (Chen et al. 2002), then at NOAA's Office of Global Programs",
+          "status": "Retired from NOAA in 2002; Research Scientist Emeritus at UMD ESSIC; no longer involved",
+          "source": [
+            "pt3",
+            {
+              "label": "Chen et al. (2002)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "thomas-m-smith",
+          "name": "Thomas M. Smith",
+          "kind": "person",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the PREC/O and PREC papers (2003–2004), from NOAA's NCDC, when the ocean part was added",
+          "status": "Not traced in the research",
+          "source": "pt3"
+        }
+      ]
+    }
+  ],
+  "used_by": [],
+  "sections": [
+    {
+      "heading": "Land and ocean",
+      "group": "inputs",
+      "markdown": "The land part is PREC/L, a separate dataset on this site, made from GHCN version 2 and CAMS station reports by optimal interpolation. The ocean part needs the OPI only for its fixed patterns; each month's values come from gauges over islands and land. How the two are joined at the coasts isn't documented."
+    },
+    {
+      "heading": "The ocean reconstruction",
+      "group": "algorithms",
+      "markdown": "1. **EOF analysis** of the 1979–1998 OPI: 8 global modes for each season and 4 residual modes over the Atlantic.\n2. **EOF reconstruction:** gauge observations over islands and land are projected onto the modes (Smith et al. 1996)."
+    },
+    {
+      "heading": "Left out",
+      "group": null,
+      "markdown": "ChatGPT's GPCP, CMAP and NCEP/NCAR Reanalysis rows were left out: its own answers say they aren't inputs, and no source read ties them to PREC. Gandin's optimal interpolation and Smith et al.'s method are methods, shown in the algorithm rows, not datasets."
+    }
+  ],
+  "differences": [],
+  "sources": [
+    {
+      "id": "about-product",
+      "title": "PREC and PREC/L product description, aboutProduct.txt (NOAA CPC)",
+      "short": "CPC PREC README",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt",
+      "note": "The land and ocean parts, the OPI EOF modes and the inputs (CAMS only after 2009). Read for the relationships check, 2026-12-06."
+    },
+    {
+      "id": "chen-2002",
+      "title": "Chen, M., P. Xie, J. E. Janowiak and P. A. Arkin (2002), Global land precipitation: A 50-yr monthly analysis based on gauge observations, J. Hydrometeor., 3, 249–266",
+      "short": "Chen et al. (2002)",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf",
+      "note": "PREC/L's station sets and CAMS's sources; PREC as land plus an EOF ocean reconstruction (Smith et al. 1996). Read for the relationships check, 2026-12-06."
+    },
+    {
+      "title": "NOAA PSL, Precipitation Reconstruction (PREC)",
+      "url": "https://psl.noaa.gov/data/gridded/data.prec.html",
+      "note": null
+    }
+  ],
+  "checked_on": "2026-12-06"
+}

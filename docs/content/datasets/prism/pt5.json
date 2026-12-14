@@ -1,0 +1,11 @@
+{
+  "question": "Which of PRISM's inputs (station networks, radar-based precipitation, the normals, elevation data and calibration sources), or the organizations that run them, faced funding cuts, termination, end of life, operational disruption or news about these between January 2024 and December 2026, and what could replace them or the dataset? Is each finding about the daily grids, the monthly grids or both, how is each input rated (imminent, emerging or no current threat found), and how does each finding map to DIRS-1, DIRS-2, DIRS-3 and DIRS-5?",
+  "searched_on": [
+    "Which inputs feed PRISM's current daily and monthly grids (the radar products used now and the station networks), and what is their published share? What does PRISM's own record show about network changes and late or missing grids in 2024-2026?",
+    "Did the radar inputs (NEXRAD WSR-88D, Stage IV, MRMS, Stage II) face funding cuts, end of life, disruption or news in 2024-2026?",
+    "Did AgriMet, CDEC, state and regional mesonets (including the National Mesonet Program), RAWS or Environment Canada face cuts, closures or disruption in 2024-2026?",
+    "How are the threats to COOP, ASOS, USCRN, SNOTEL and CoCoRaHS rated, and have there been any newer events?",
+    "How much does PRISM depend on the normals, elevation data and calibration sources, and did any of them face a cut or end of life in 2024-2026?",
+    "What could substitute for PRISM (nClimGrid-Daily, Daymet, gridMET, AORC, Stage IV, MRMS)? What are their coverage, status, resolution and period, do they use radar, how do they handle mountains, and are they independent of PRISM?"
+  ]
+}

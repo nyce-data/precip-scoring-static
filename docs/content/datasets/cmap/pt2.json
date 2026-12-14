@@ -1,0 +1,10 @@
+{
+  "question": "How is CMAP processed, quality-controlled and calibrated, what software produces it, and how open are its formats and access routes (D-4, P-3, DIRS-1, DIRS-4)?",
+  "searched_on": [
+    "How is CMAP processed and quality-controlled: how are inputs checked, how are the satellite estimates combined and blended with gauges (Xie and Arkin 1997), how does the enhanced version use reanalysis, how are the real-time pentad and monthly files made and replaced, how have the inputs changed over the record, which checks are automated and which manual, what error fields are there, and who does each step?",
+    "How is it calibrated: how are the satellite estimates adjusted to gauges (over land and atolls), how are the sensors calibrated (SSM/I, MSU, IR, OLR), are the outside SSM/I and MSU algorithms (NESDIS, NASA) still run, and which gauge analysis are the satellites adjusted to?",
+    "What software and facilities make it (the satellite algorithms, the merging code and the computers), who owns and runs each, does it use outside software or processing centres, and is the code published, only described, or unpublished?",
+    "Is the documentation (CPC's CMAP page and doc files, such as whether cmap_mon_v2611.doc is plain text or Word; PSL's page; Xie and Arkin 1997; the UCAR Climate Data Guide; GDEX) enough to run the processing, or does it only describe it?",
+    "How FAIR is each route (PSL's netCDF over HTTPS, THREDDS, OPeNDAP and FTP; CPC's own ASCII and binary files; GDEX d728001): is each FAIR, partly FAIR or non-FAIR, which tests does it fail, and does any need proprietary software?"
+  ]
+}

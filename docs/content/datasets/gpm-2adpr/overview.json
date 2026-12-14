@@ -1,0 +1,321 @@
+{
+  "schema_version": "0.1",
+  "id": "gpm-2adpr",
+  "identification": {
+    "full_name": "GPM DPR Precipitation Profile L2A 1.5 hours 5 km V08",
+    "abbreviations": [
+      "GPM_2ADPR",
+      "2A-DPR",
+      "GPM DPR L2A"
+    ],
+    "version": "V08",
+    "processing_level": "Level 2A",
+    "doi": "10.5067/GPM/DPR/GPM/2A/08",
+    "doi_url": "https://doi.org/10.5067/GPM/DPR/GPM/2A/08",
+    "doi_note": "The DOI of the Version 08 combined DPR Level 2A product; the Ku-only and Ka-only products have their own.",
+    "project": "Global Precipitation Measurement (GPM), NASA and JAXA",
+    "data_provider": "NASA Goddard Space Flight Center: the Precipitation Processing System (PPS) makes it, and the Goddard Earth Sciences Data and Information Services Center (GES DISC) publishes and archives it",
+    "dataset_type": "Satellite radar precipitation profiles (Level 2 orbital swaths)",
+    "description": "Precipitation profiles retrieved from the Ku-band and Ka-band radars of the Dual-frequency Precipitation Radar on the NASA-JAXA GPM Core Observatory. The joint NASA-JAXA Level 2 algorithm runs on JAXA's calibrated Level 1B data after the Ku-only and Ka-only retrievals (2A-Ku, 2A-Ka); it uses no gauges and no other satellites. It is orbital swath data from 8 March 2014, not a regularly gridded product."
+  },
+  "archives": [
+    {
+      "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+      "role": "primary",
+      "description": "DOI publisher and likely archive of record (no document names one): the full V08 record from 8 March 2014 in one Earthdata Cloud bucket in AWS us-west-2, over HTTPS, OPeNDAP and S3. Its on-premises archive is a rolling pass-through since 30 September 2026, and it says older versions will no longer be available"
+    },
+    {
+      "name": "NASA Precipitation Processing System (PPS): arthurhou and STORM",
+      "role": "project",
+      "description": "The producer's own production archive at Goddard (registration needed): V08 from March 2026 data, the back record reprocessed from 9 March 2026 (full coverage not confirmed); V07 kept under /gpmallversions/V07/. Its near-real-time server keeps 2A DPR files for two weeks only"
+    },
+    {
+      "name": "JAXA G-Portal",
+      "role": "project",
+      "description": "JAXA's own distribution portal, serving JAXA's own processing of the same algorithm (\"DPR L2 Precipitation\", JAXA DOI 10.57746/EO.01gs73b2rnsxcf24gd12begzvm; HDF5 and NetCDF4). V08A only from 28 February 2026 (orbit 068113), V07A before; free after registration. Not shown to match NASA's files"
+    },
+    {
+      "name": "NASA Earthdata and the Common Metadata Repository (CMR)",
+      "role": "access-service",
+      "description": "Dataset discovery, metadata and granule search; points to GES DISC's files"
+    },
+    {
+      "name": "AWS Registry of Open Data (nasa-gpm2adpr)",
+      "role": "access-service",
+      "description": "A listing of GES DISC's own bucket (V07 prefix only), not a separate copy"
+    },
+    {
+      "name": "NASA GPM data portal",
+      "role": "project",
+      "description": "Mission-level dataset directory and documentation; its 2A DPR pages still show V07B and HDF5"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "GPM_2ADPR V08 at NASA GES DISC",
+      "url": "https://disc.gsfc.nasa.gov/datasets/GPM_2ADPR_08/summary",
+      "role": "primary",
+      "type": "landing-page"
+    },
+    {
+      "name": "GPM_2ADPR V08 granules (NASA Earthdata Search)",
+      "url": "https://search.earthdata.nasa.gov/search/granules?p=C4054954501-GES_DISC&q=GPM_2ADPR_08",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Search and download single orbit files"
+    },
+    {
+      "name": "NASA CMR virtual directory for the V08 collection",
+      "url": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C4054954501-GES_DISC",
+      "role": "alternative",
+      "type": "metadata"
+    },
+    {
+      "name": "NASA PPS production archive (arthurhou)",
+      "url": "https://arthurhou.pps.eosdis.nasa.gov/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "The producer's own copy; free registration by e-mail"
+    },
+    {
+      "name": "NASA PPS STORM",
+      "url": "https://storm.pps.eosdis.nasa.gov/storm/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Ordering front end over arthurhou"
+    },
+    {
+      "name": "JAXA G-Portal",
+      "url": "https://www.gportal.jaxa.jp/?lang=en",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "JAXA's own processing (\"DPR L2 Precipitation\"); free registration"
+    },
+    {
+      "name": "JAXA DOI landing page (GPM/DPR L2 Precipitation)",
+      "url": "https://eolp.jaxa.jp/GPM_DPR_L2_DD2.html",
+      "role": "documentation",
+      "type": "landing-page"
+    },
+    {
+      "name": "NASA GPM data directory: 2A DPR",
+      "url": "https://gpm.nasa.gov/data/directory/2a-dpr-ges-disc",
+      "role": "documentation",
+      "type": "landing-page"
+    },
+    {
+      "name": "DOI landing page",
+      "url": "https://doi.org/10.5067/GPM/DPR/GPM/2A/08",
+      "role": "alternative",
+      "type": "doi",
+      "purpose": "DOI link"
+    }
+  ],
+  "access_note": "Downloading from GES DISC needs a free NASA Earthdata login; direct S3 access works only from inside AWS us-west-2. PPS's archive needs a free registration by e-mail, and JAXA's G-Portal a free registration.",
+  "people": {
+    "curator": {
+      "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+      "organization": "NASA Goddard Space Flight Center",
+      "role": "Publisher and archive; NASA's metadata names the Earthdata Forum as the maintainer"
+    },
+    "leads": [
+      {
+        "name": "Toshio Iguchi",
+        "organization": "Supports GPM at NASA Goddard through a University of Maryland affiliation (no employer page states it); at NICT to March 2015",
+        "role": "Leader of the US–Japan joint DPR algorithm team (2011, 2017) and lead author of the V08 Level 2 ATBD"
+      },
+      {
+        "name": "Robert Meneghini",
+        "organization": "NASA Goddard (emeritus since 2024); Catholic University of America on his live page",
+        "role": "Owner of the surface reference (SRT) and Level 3 modules in the 2020 module map"
+      },
+      {
+        "name": "Takuji Kubota",
+        "organization": "JAXA Earth Observation Research Center (EORC)",
+        "role": "Owner of the vertical profile (VER) module and co-owner of the preparation (PRE) and Level 1 modules; JAXA's DPR computing project contact"
+      },
+      {
+        "name": "Shinta Seto",
+        "organization": "Nagasaki University",
+        "role": "Owner of the solver (SLV) module"
+      }
+    ],
+    "contributors": [
+      "Jun Awaka (Tokai University; classification module co-owner)",
+      "V. Chandrasekar (Colorado State University; classification module co-owner, NASA PMM science team PI)",
+      "Minda Le (Colorado State University; classification module co-owner, V08 hydrometeor classes)",
+      "Kaya Kanemaru (NICT; preparation module co-owner)",
+      "Takeshi Masaki (JAXA, now RESTEC; Level 1 and preparation modules, calibration side)",
+      "Naofumi Yoshida (RESTEC in 2016; V08 ATBD author)",
+      "Stacy Brodzik (University of Washington; V08 ATBD author, classification change)",
+      "Simone Tanelli (JPL; V08 ATBD author)",
+      "Liang Liao (at NASA Goddard through a cooperative agreement; Meneghini's SRT co-author)"
+    ],
+    "note": "From the Part 3 run (2026-12-05) and the module map in Takahashi's 2020 PMM presentation, which names one owner per module and no deputies. The Level 2 code is written by the joint NASA-JAXA algorithm team and run as delivered by NASA's PPS and by JAXA's own processing system at Tsukuba; JAXA runs the Level 1 code and the calibration. No source names a PPS production lead for 2A-DPR. NASA's metadata names no one person as the dataset's curator."
+  },
+  "instruments": {
+    "summary": "The Dual-frequency Precipitation Radar (DPR) on the GPM Core Observatory: a Ku-band and a Ka-band radar.",
+    "categories": [
+      {
+        "name": "Ku-band Precipitation Radar (KuPR), 13.6 GHz",
+        "type": "satellite radar",
+        "role": "Reflectivity and precipitation retrievals across a 245 km swath (278 km since the orbit was raised on 8 November 2023)"
+      },
+      {
+        "name": "Ka-band Precipitation Radar (KaPR), 35.5 GHz",
+        "type": "satellite radar",
+        "role": "Higher-frequency reflectivity across a narrower swath (125 km per JAXA, 120 km in the V08 ATBD), in matched-beam and high-sensitivity modes; since 21 May 2018 the Ka scan covers the full Ku swath"
+      }
+    ],
+    "platforms": [
+      {
+        "platform": "GPM Core Observatory (NASA and JAXA)",
+        "instrument": "DPR (KuPR and KaPR)",
+        "type": "Active microwave radar"
+      }
+    ],
+    "note": "JAXA calibrates the DPR: an Active Radar Calibrator near Tsukuba for absolute calibration and an on-board loopback, applied in JAXA's Level 1 code; V08 adds a temporal adjustment from the ocean surface. Raising the orbit from 407 to 442 km in November 2023 lowered the radars' sensitivity by about 0.7–0.9 dB, so November 2023 is a break point in the record. Dual-frequency measurements help tell particle sizes and precipitation structure."
+  },
+  "temporal": {
+    "start": "2014-03-08",
+    "end": "present",
+    "frequency": "Orbital granules of about 1.5 hours (one orbit each; about 15.5 files a day)",
+    "update_frequency": "Continuous: each orbit file is added as it is processed",
+    "latency": "About 24 hours for the standard product; 20–120 minutes for PPS's near-real-time version, which is kept for two weeks only",
+    "note": "The 1.5 hours is the length of one orbit file, not a global map every 90 minutes: each file holds observations along the swath, so places are observed at different times. NASA's catalog had V08A orbit 072449 (6 December 2026) on 7 December 2026. Orbits 60371–60375 (15–16 October 2024), 68234 (8 March 2026) and 68445–68446 (22 March 2026) are missing after spacecraft GPS anomalies, and standard products were suspended from 7 November 2023 to 5 March 2024 around the orbit boost."
+  },
+  "spatial": {
+    "coverage": "Global between 70°S and 70°N, along orbit swaths",
+    "extent": {
+      "lat_min": -70,
+      "lat_max": 70,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "About 5 km horizontal",
+    "grid": {
+      "type": "None: orbital swath data along the satellite's track"
+    },
+    "vertical": "FS swath: 176 range bins at 125 m sampling; HS swath (Ka high-sensitivity): 88 bins at 250 m. Range resolution 250 m (500 m for Ka high-sensitivity)",
+    "swath_width": "Ku 245 km, 278 km since November 2023; Ka about 125 km (120 km in the V08 ATBD); the dual-frequency part is where the two overlap",
+    "note": "The ±70° box is the catalog's extent, not continuous coverage: the satellite's orbit is inclined about 65°, and each place is seen only when a swath passes over it."
+  },
+  "data_format": {
+    "format": "NetCDF-4 (NASA, since V08); HDF5 and NetCDF4 (JAXA G-Portal)",
+    "units": null,
+    "formats": [
+      {
+        "format": "NetCDF-4",
+        "extension": ".nc",
+        "description": "NASA's V08 files at GES DISC and PPS (netCDF-4 on HDF5, with units and scale attributes); CF standard names not checked"
+      },
+      {
+        "format": "HDF5",
+        "extension": ".h5",
+        "description": "NASA's format to V07; JAXA's G-Portal lists HDF5 and NetCDF4"
+      }
+    ],
+    "note": "Open formats read by free tools; no route needs proprietary software. PPS's TKIO read/write toolkit (C and Fortran) is public, with no licence stated. Units are given per variable in the files; the research doesn't name the precipitation-rate unit, and V08A's precipWater carries a wrong unit label (kg/m³ for g/m³)."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / V08 current",
+    "evidence": [
+      "Observations began 8 March 2014",
+      "NASA's catalog had V08A orbit 072449 (6 December 2026) on 7 December 2026, and G-Portal's newest file was 4–5 December 2026",
+      "V08 replaced V07 from 1 March 2026 data; GES DISC lists V08 back to 8 March 2014",
+      "The 2026 NASA Senior Review panel found \"Continue\" for GPM, FY2027–29; NASA's funding decision isn't published"
+    ]
+  },
+  "versions": [
+    {
+      "version": "V08",
+      "status": "current",
+      "doi": "10.5067/GPM/DPR/GPM/2A/08",
+      "resolution": "About 5 km",
+      "start": "2014-03-08",
+      "note": "Forward processing from 1 March 2026 data; the back record reprocessed by PPS from 9 March 2026 once JAXA's V08 Level 1B arrived. G-Portal's V08A starts 28 February 2026"
+    },
+    {
+      "version": "V07",
+      "status": "superseded",
+      "doi": null,
+      "resolution": "About 5 km",
+      "start": "2014-03-08",
+      "note": "Ended with 28 February 2026 data. GES DISC says older versions will no longer be available; PPS keeps V07 under /gpmallversions/V07/, and G-Portal serves V07A for the record before 28 February 2026"
+    },
+    {
+      "version": "V05 and V06",
+      "status": "withdrawn",
+      "doi": null,
+      "resolution": "About 5 km",
+      "start": "2014-03-08",
+      "note": "PPS purged them from arthurhou from January 2026; G-Portal lists V06 as not available (older versions on request)"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "GPM 2A-Ku and 2A-Ka",
+      "difference": "The single-frequency DPR Level 2A products (Ku-only and Ka-only), with their own DOIs; they run first and are inputs to 2A-DPR"
+    },
+    {
+      "name": "GPM 2ADPRENV",
+      "difference": "The environment (ancillary) data used by the DPR algorithm, in a separate file"
+    },
+    {
+      "name": "GPM 2B-CORRA (DPR-GMI combined)",
+      "difference": "Adds the GMI radiometer to the radar; 2A-DPR is one of its inputs, and IMERG calibrates to it"
+    },
+    {
+      "name": "TRMM PR",
+      "difference": "The earlier single-frequency (Ku-band) space radar, 1997–2015"
+    },
+    {
+      "name": "JAXA PMM (planned)",
+      "difference": "JAXA's planned successor radar (Ku-band Doppler only, no Ka), launch FY2028 or later"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA GES DISC – GPM_2ADPR V08 dataset page",
+      "url": "https://disc.gsfc.nasa.gov/datasets/GPM_2ADPR_08/summary",
+      "type": "documentation"
+    },
+    {
+      "title": "JAXA/NASA – GPM/DPR Level-2 Algorithm Theoretical Basis Document, V08A (2026)",
+      "url": "https://arthurhou.pps.eosdis.nasa.gov/Documents/ATBD_DPR_L2_V08A.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "JAXA/NASA PPS – Release notes for the DPR Level-2 and Level-3 products V08A (4 March 2026)",
+      "url": "https://pps.gsfc.nasa.gov/Documents/ReleaseNote_DPRL2L3_productV08A.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA PPS – File Specification for GPM Products V8.03",
+      "url": "https://gpmweb2https.pps.eosdis.nasa.gov/pub/GPMfilespec/filespec.GPM.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA PPS – V08 processing notice",
+      "url": "https://arthurhou.pps.eosdis.nasa.gov/Documents/Important_GPM_V08_Processing_details.txt",
+      "type": "documentation"
+    },
+    {
+      "title": "JAXA – GPM/DPR L2 Precipitation DOI landing page",
+      "url": "https://eolp.jaxa.jp/GPM_DPR_L2_DD2.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA GPM – 2A DPR data directory",
+      "url": "https://gpm.nasa.gov/data/directory/2a-dpr-ges-disc",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA CMR – GPM_2ADPR V08 collection",
+      "url": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C4054954501-GES_DISC",
+      "type": "metadata"
+    }
+  ]
+}

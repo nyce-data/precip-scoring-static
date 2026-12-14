@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<link rel="stylesheet" href="static/static-mode.css?v=8711112890">
+<script src="static/static-mode.js?v=8711112890"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Metadata — Precipitation Workshop Datasets</title>
+  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=8711112890">
+  <!-- The tab is known before anything is drawn, so the page can keep the Web research search bar's room from the
+       first paint (dashboard.css, "page-loading"). -->
+  <script>document.documentElement.dataset.metadataTab = new URLSearchParams(location.search).get("tab") || "overview";</script>
+  <link rel="stylesheet" href="assets/topnav.css?v=8711112890">
+  <link rel="stylesheet" href="assets/dataset-chooser.css?v=8711112890">
+</head>
+
+<!-- "page-loading" hides what the script fills in until it is all ready (metadata.js, showPage). -->
+<body class="page-loading">
+
+<main class="dashboard">
+
+  <!-- The top bar (the user, 2026-12-09): assets/topnav.js points its links at this dataset. -->
+  <nav class="top-nav" id="topNav" aria-label="Site sections" data-dataset-param="id">
+    <ul>
+      <li><a data-to="dashboard" href="index.html">Datasets</a></li>
+      <li><a data-to="metadata" href="metadata.html?id=asos&amp;tab=dataset-graph" aria-current="page">Metadata</a></li>
+      <li><a data-to="rstar" href="scores.html?dataset=asos">R<sup>*</sup> Vulnerability Scoring</a></li>
+      <li><a data-to="uredi" href="uredi/index.html?dataset=asos">UReDI Scoring</a></li>
+    </ul>
+  </nav>
+  <script src="assets/topnav.js?v=8711112890"></script>
+
+  <!-- HEADER (filled in by metadata.js) -->
+  <header class="dashboard-header archive-header metadata-header" id="top">
+    <!-- The label on the left and the dataset box with its "Change dataset" panel on the right, above the title (the
+         user, 2026-12-11: always on the right, the label moved left to make room, and a long title keeps the whole
+         width; the box beside the label on the right from 2026-12-08, as a list). metadata.js fills the box
+         (assets/dataset-chooser.js) and opens the same tab for the dataset picked. The row keeps its height while it
+         loads, so the header stays one height. -->
+    <div class="header-top">
+      <span class="header-label">Precipitation workshop / Metadata</span>
+      <div class="metadata-picker" id="datasetPicker"></div>
+    </div>
+
+    <div class="metadata-title-row">
+      <h1 class="dashboard-title" id="pageTitle">Metadata</h1>
+    </div>
+
+    <p class="dashboard-description" id="pageSubtitle"></p>
+
+    <div class="header-meta">
+      <span id="pageMeta"></span>
+    </div>
+
+    <div class="header-divider"></div>
+
+    <!-- The tabs: links, the current one marked (metadata.js). Until then this placeholder row, hidden and without
+         links, holds the row's room, so the header doesn't grow when the links arrive (2026-12-08). The placeholders
+         in "rstarLink" above do the same. -->
+    <!-- On a phone the tabs fold into this "Menu" button (the user, 2026-12-08; dashboard.css, "Phone menu"). -->
+    <button type="button" class="menu-toggle" id="pageMenuButton" aria-expanded="false" aria-controls="pageTabs">
+      <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="menu-label">Menu</span><span class="menu-current" id="pageMenuCurrent"></span>
+    </button>
+    <nav class="page-tabs menu-nav" id="pageTabs" aria-label="Metadata pages">
+      <ul aria-hidden="true">
+        <li><a>Overview</a></li><li><a>Dataset details</a></li><li><a>Data flow</a></li>
+        <li><a>Dataset graph</a></li><li><a>Web research</a></li><li><a>Archive research</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- SEARCH: this dataset's research only (Web research tab; dataset-search.js) -->
+  <div id="researchSearchBox" hidden>
+    <div class="search-container" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="16.5" y1="16.5" x2="21" y2="21" />
+      </svg>
+      <label for="researchSearch" class="visually-hidden">Search this dataset's web research</label>
+      <input
+        type="search"
+        id="researchSearch"
+        class="search-input"
+        placeholder="Search this dataset's web research…"
+        autocomplete="off"
+      >
+    </div>
+    <p class="visually-hidden" id="searchStatus" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="content-panel archive-panel" aria-busy="true">
+    <div id="searchResults" hidden></div>
+    <div id="pageContent">
+      <p class="status-message page-loading-note">Loading…</p>
+    </div>
+  </div>
+
+  <footer class="dashboard-footer">
+    PRECIPITATION WORKSHOP — 2026
+  </footer>
+
+</main>
+
+<script src="assets/rstar-sup.js?v=8711112890"></script>
+<script src="assets/dashboard/shared.js?v=8711112890"></script>
+<script src="assets/dashboard/markdown.js?v=8711112890"></script>
+<script src="assets/dashboard/overview.js?v=8711112890"></script>
+<script src="assets/dashboard/dataset-search.js?v=8711112890"></script>
+<script src="assets/dashboard/dataset.js?v=8711112890"></script>
+<script src="assets/dashboard/archive-view.js?v=8711112890"></script>
+<script src="assets/dashboard/relationship-graph.js?v=8711112890"></script>
+<script src="assets/dashboard/dataset-graph.js?v=8711112890"></script>
+<script src="assets/dataset-chooser.js?v=8711112890"></script>
+<script src="assets/dashboard/metadata.js?v=8711112890"></script>
+
+</body>
+</html>

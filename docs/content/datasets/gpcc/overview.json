@@ -1,0 +1,342 @@
+{
+  "schema_version": "0.1",
+  "id": "gpcc",
+  "identification": {
+    "full_name": "GPCC Precipitation Analysis Monthly Version 2025 (at 0.25°, 0.5°, 1.0°, 2.5°)",
+    "abbreviations": [
+      "GPCC",
+      "GPCC Monthly V2025",
+      "GPCC Precipitation Analysis Monthly"
+    ],
+    "version": "Version 2025",
+    "doi": "10.5676/DWD_GPCC/MONTHLY_V2025_025",
+    "doi_url": "https://doi.org/10.5676/DWD_GPCC/MONTHLY_V2025_025",
+    "doi_note": "GPCC gives each resolution its own DOI; this is the 0.25° one (the user's choice, 2026-12-11). All four were registered at DataCite on 18–19 December 2025 with the same title and creators, and resolve to DWD's V2025 download page. The superseded Full Data Monthly V2022 has DOIs of the form 10.5676/DWD_GPCC/FD_M_V2022_025.",
+    "other_dois": [
+      {
+        "doi": "10.5676/DWD_GPCC/MONTHLY_V2025_050",
+        "issuer": "GPCC at Deutscher Wetterdienst (DataCite)",
+        "note": "The same product at 0.5°"
+      },
+      {
+        "doi": "10.5676/DWD_GPCC/MONTHLY_V2025_100",
+        "issuer": "GPCC at Deutscher Wetterdienst (DataCite)",
+        "note": "The same product at 1.0°"
+      },
+      {
+        "doi": "10.5676/DWD_GPCC/MONTHLY_V2025_250",
+        "issuer": "GPCC at Deutscher Wetterdienst (DataCite)",
+        "note": "The same product at 2.5°"
+      },
+      {
+        "doi": "10.5676/DWD_GPCC/FD_M_V2022_025",
+        "issuer": "GPCC at Deutscher Wetterdienst (DataCite)",
+        "note": "The previous version, Full Data Monthly V2022 at 0.25° (January 1891 to December 2020); _050, _100 and _250 for the other resolutions"
+      }
+    ],
+    "project": "Global Precipitation Climatology Centre (GPCC), a German contribution to the World Climate Research Programme (WCRP) and the Global Climate Observing System (GCOS)",
+    "data_provider": "Global Precipitation Climatology Centre (GPCC), operated by Deutscher Wetterdienst (DWD) under the auspices of the World Meteorological Organization (WMO)",
+    "dataset_type": "Gridded rain-gauge precipitation analysis",
+    "description": "Monthly precipitation totals over global land on regular grids of 0.25°, 0.5°, 1° and 2.5°, from January 1891 to the present. They are interpolated from quality-controlled rain-gauge data from national meteorological and hydrological services in more than 190 countries, global and regional collections, research projects and the near-real-time SYNOP and CLIMAT reports. Version 2025 merges the former Full Data Monthly product with the Monitoring product and is extended by the latest month about two months later.",
+    "citation": "Rustemeier, E., P. Finger, Z. Schirmeister and M. Ziese (2025). GPCC Precipitation Analysis Monthly Version 2025 at 0.25°: Monthly Land-Surface Precipitation Analysis for every Month from Rain-Gauges built on GTS-based and Historical Data. Global Precipitation Climatology Centre (GPCC) at Deutscher Wetterdienst. https://doi.org/10.5676/DWD_GPCC/MONTHLY_V2025_025"
+  },
+  "archives": [
+    {
+      "name": "DWD Open Data (GPCC at Deutscher Wetterdienst)",
+      "role": "primary",
+      "description": "The producer's own archive and the DOIs' landing site: gzip-compressed netCDF for all four resolutions, in five-year files for 1891–2020, one file for 2021–2024 and monthly files from January 2025, each with an MD5 checksum file"
+    },
+    {
+      "name": "NOAA Physical Sciences Laboratory (PSL)",
+      "role": "mirror",
+      "description": "A netCDF copy of V2025 at 0.5°, 1° and 2.5° (one file per resolution, last changed November 2026) and long-term means; no 0.25°. PSL also keeps older Full Data versions (V7, V2018, V2020), Monitoring and First Guess"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "GPCC Precipitation Analysis Monthly V2025: DOI and download page (DWD)",
+      "url": "https://opendata.dwd.de/climate_environment/GPCC/html/gpcc_precipitation_analysis_monthly_v2025_doi_download.html",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "Description, DOIs and citations for each resolution, variables, and links to the files"
+    },
+    {
+      "name": "V2025 0.25° files (DWD Open Data)",
+      "url": "https://opendata.dwd.de/climate_environment/GPCC/GPCC_Precipitation_Analysis_Monthly/Version_2025/025_degree/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "The 0.25° files; the folders 050_degree/, 100_degree/ and 250_degree/ hold the other resolutions"
+    },
+    {
+      "name": "GPCC Download Gate (DWD)",
+      "url": "https://opendata.dwd.de/climate_environment/GPCC/html/download_gate.html",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "All GPCC products and versions, each with its DOI page"
+    },
+    {
+      "name": "GPCC V2025 netCDF copy (NOAA PSL)",
+      "url": "https://downloads.psl.noaa.gov/Datasets/gpcc/full_v2025/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "precip.mon.total files at 0.5°, 1° and 2.5°, and long-term means"
+    },
+    {
+      "name": "GPCC dataset page (NOAA PSL)",
+      "url": "https://www.psl.noaa.gov/data/gridded/data.gpcc.html",
+      "role": "documentation",
+      "type": "landing-page",
+      "purpose": "PSL's page for its GPCC copies"
+    },
+    {
+      "name": "GPCC at DWD",
+      "url": "https://www.dwd.de/EN/ourservices/gpcc/gpcc.html",
+      "role": "documentation",
+      "type": "landing-page",
+      "purpose": "GPCC's home page (gpcc.dwd.de redirects here)"
+    },
+    {
+      "name": "GPCC product introduction (V2022)",
+      "url": "https://opendata.dwd.de/climate_environment/GPCC/PDF/GPCC_intro_products_v2022.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Overview of GPCC's products, linked from the V2025 page as \"Product Info\""
+    },
+    {
+      "name": "Drought.gov: GPCC precipitation data",
+      "url": "https://www.drought.gov/data-maps-tools/global-precipitation-climatology-centre-gpcc-precipitation-data",
+      "role": "documentation",
+      "type": "landing-page",
+      "purpose": "A guide page, mostly about the First Guess product, with links to DWD"
+    }
+  ],
+  "access_note": "Free, with no registration; DWD's terms of use apply and GPCC asks users to cite the product's DOI. DWD's files are gzip-compressed netCDF; NOAA PSL's copy has no 0.25° grid.",
+  "people": {
+    "curator": {
+      "name": "Global Precipitation Climatology Centre (GPCC)",
+      "organization": "Deutscher Wetterdienst (DWD)",
+      "role": "Responsible data centre, operated under the auspices of the World Meteorological Organization (WMO); contact gpcc@dwd.de"
+    },
+    "leads": null,
+    "contributors": [
+      "Zora Schirmeister (Version 2025 creator)",
+      "Peter Finger (Version 2025 creator)",
+      "Elke Rustemeier (Version 2025 creator)",
+      "Markus Ziese (Version 2025 creator)"
+    ],
+    "note": "From ChatGPT's answer, not checked: \"The GPCC is the responsible data centre rather than an individual researcher.\""
+  },
+  "instruments": {
+    "summary": "Ground-based rain gauges of national meteorological and hydrological networks; no single standard gauge type.",
+    "categories": [
+      {
+        "name": "Manual rain gauges",
+        "type": "in-situ gauge",
+        "role": "Accumulated precipitation"
+      },
+      {
+        "name": "Tipping-bucket rain gauges",
+        "type": "in-situ gauge",
+        "role": "Precipitation accumulation and event timing"
+      },
+      {
+        "name": "Weighing rain gauges",
+        "type": "in-situ gauge",
+        "role": "Precipitation accumulation by weight"
+      },
+      {
+        "name": "Other national meteorological station gauges",
+        "type": "in-situ gauge",
+        "role": "Monthly precipitation totals"
+      }
+    ],
+    "input_products": [
+      "National Meteorological and Hydrological Services (NMHSs)",
+      "Global and regional station-data collections",
+      "Global Historical Climatology Network (GHCN)",
+      "CLIMAT bulletins",
+      "SYNOP weather reports",
+      "Research and international climate-monitoring projects"
+    ],
+    "processing_chain": [
+      "Station data collected in the GPCC database",
+      "Quality control",
+      "Spatial interpolation",
+      "GPCC Precipitation Analysis Monthly V2025"
+    ],
+    "note": "From ChatGPT's answer, not checked. GPCC receives the measurements and does the quality control and interpolation; it does not operate the contributing gauges."
+  },
+  "temporal": {
+    "start": "1891-01",
+    "end": "present",
+    "frequency": "Monthly",
+    "update_frequency": "Monthly: each new month is added about two months later; a full revision with newly received non-real-time data is planned every three to four years",
+    "latency": "About two months (the September 2026 files were posted on 30 November 2026)",
+    "note": "Before Version 2025, Full Data Monthly versions ended at a fixed year (V2022: 1891–2020) and the Monitoring product carried the record forward. Version 2025 joins the two. Few gauges report in the early decades."
+  },
+  "spatial": {
+    "coverage": "Global land, 90°S-90°N",
+    "extent": {
+      "lat_min": -90,
+      "lat_max": 90,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land only",
+    "resolution": "0.25°, 0.5°, 1.0° and 2.5°",
+    "grid": {
+      "dimensions": "1440 × 720 (0.25°), 720 × 360 (0.5°), 360 × 180 (1.0°), 144 × 72 (2.5°)",
+      "type": "Regular latitude-longitude"
+    },
+    "note": "The effective resolution is coarser where gauges are sparse. Grid cells with no gauge within about 5° can be read from precip_infill, which fills them with climatology."
+  },
+  "data_format": {
+    "format": "netCDF, gzip-compressed (DWD); netCDF (NOAA PSL)",
+    "units": "mm per month",
+    "variable": "precip (also precip_infill, gauge, gauge_int, dist_int, err, sys_err, liquid, solid)",
+    "file_size": "From DWD's listings (December 2025 to November 2026): at 0.25°, about 190 MB for each five-year file from 1891 to 1980 and about 235 MB from 1981 to 2020, 188 MB for 2021–2024 and about 4 MB for each month from 2025; at 0.5°, 49–63 MB per five-year file and about 1 MB a month; at 1.0°, 14–19 MB and about 0.3 MB; at 2.5°, 3–4 MB and about 70 KB. NOAA PSL's single files are 393 MB (0.5°), 102 MB (1°) and 64 MB (2.5°)",
+    "formats": [
+      {
+        "format": "netCDF, gzip-compressed",
+        "extension": ".nc.gz",
+        "description": "DWD's data files, five years per file to 2020, then 2021–2024, then one per month"
+      },
+      {
+        "format": "Text",
+        "extension": ".txt",
+        "description": "An MD5 checksum file with each data file (DWD)"
+      },
+      {
+        "format": "netCDF",
+        "extension": ".nc",
+        "description": "NOAA PSL's copy, one file per resolution"
+      }
+    ],
+    "note": "Each DWD file holds precipitation, precipitation with climatological infilling, gauge counts, mean gauge distance, the interpolation error, the systematic gauge error factor and, from 1982, the liquid and solid fractions."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / extended monthly",
+    "evidence": [
+      "DWD's V2025 page: the data set \"is continuously extended by the latest month with a latency of two months\"",
+      "DWD's 0.25° folder had monthly files to September 2026, posted 30 November 2026; a new month was added near the end of every month of 2026",
+      "NOAA PSL's V2025 folder was last changed in November 2026",
+      "GPCC plans a full revision every three to four years"
+    ]
+  },
+  "versions": [
+    {
+      "version": "Precipitation Analysis Monthly V2025",
+      "status": "current",
+      "doi": "10.5676/DWD_GPCC/MONTHLY_V2025_025",
+      "resolution": "0.25°, 0.5°, 1.0°, 2.5°",
+      "start": "1891-01",
+      "note": "Published December 2025; joins Full Data Monthly and Monitoring and is extended monthly (to September 2026 so far)"
+    },
+    {
+      "version": "Full Data Monthly V2022",
+      "status": "superseded",
+      "doi": "10.5676/DWD_GPCC/FD_M_V2022_025",
+      "resolution": "0.25°, 0.5°, 1.0°, 2.5°",
+      "start": "1891-01",
+      "note": "January 1891 to December 2020; still on DWD's site"
+    },
+    {
+      "version": "Full Data Monthly V2020",
+      "status": "superseded",
+      "doi": "10.5676/DWD_GPCC/FD_M_V2020_025",
+      "start": "1891-01",
+      "note": "DOI registered at DataCite (2020); NOAA PSL still has a copy"
+    },
+    {
+      "version": "Full Data Monthly V2018",
+      "status": "superseded",
+      "doi": "10.5676/DWD_GPCC/FD_M_V2018_025",
+      "start": "1891-01",
+      "note": "DOI registered at DataCite (2018); NOAA PSL still has a copy"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "GPCC Precipitation Analysis Daily V2025",
+      "difference": "Daily, 1982–2025"
+    },
+    {
+      "name": "GPCC First Guess Monthly",
+      "difference": "Monthly, 2004 to present; near real time"
+    },
+    {
+      "name": "GPCC First Guess Daily",
+      "difference": "Daily, 2009 to present; near real time"
+    },
+    {
+      "name": "GPCC Monitoring Product V2022",
+      "difference": "Monthly, 1982 to present"
+    },
+    {
+      "name": "GPCC Precipitation Analysis Climatology V2025",
+      "difference": "Climatological averages, 1951–2000"
+    },
+    {
+      "name": "GPCP and IMERG Final Run",
+      "difference": "Use GPCC gauge analyses as input (ChatGPT's provenance note)"
+    }
+  ],
+  "references": [
+    {
+      "title": "DWD – GPCC Precipitation Analysis Monthly Version 2025: DOI and download page",
+      "url": "https://opendata.dwd.de/climate_environment/GPCC/html/gpcc_precipitation_analysis_monthly_v2025_doi_download.html",
+      "type": "documentation",
+      "doi": "10.5676/DWD_GPCC/MONTHLY_V2025_025"
+    },
+    {
+      "title": "DataCite – GPCC Precipitation Analysis Monthly Version 2025 at 0.25° (record)",
+      "url": "https://api.datacite.org/dois/10.5676/DWD_GPCC/MONTHLY_V2025_025",
+      "type": "metadata"
+    },
+    {
+      "title": "DWD – GPCC Download Gate",
+      "url": "https://opendata.dwd.de/climate_environment/GPCC/html/download_gate.html",
+      "type": "documentation"
+    },
+    {
+      "title": "DWD – Global Precipitation Climatology Centre",
+      "url": "https://www.dwd.de/EN/ourservices/gpcc/gpcc.html",
+      "type": "overview"
+    },
+    {
+      "title": "DWD – GPCC Full Data Monthly Version 2022 (DOI and download page)",
+      "url": "https://opendata.dwd.de/climate_environment/GPCC/html/fulldata-monthly_v2022_doi_download.html",
+      "type": "documentation",
+      "doi": "10.5676/DWD_GPCC/FD_M_V2022_025"
+    },
+    {
+      "title": "NOAA PSL – GPCC V2025 files",
+      "url": "https://downloads.psl.noaa.gov/Datasets/gpcc/full_v2025/",
+      "type": "documentation"
+    },
+    {
+      "title": "Drought.gov – Global Precipitation Climatology Centre (GPCC) precipitation data",
+      "url": "https://www.drought.gov/data-maps-tools/global-precipitation-climatology-centre-gpcc-precipitation-data",
+      "type": "documentation"
+    },
+    {
+      "title": "Becker and others (2013), A description of the global land-surface precipitation data products of the Global Precipitation Climatology Centre with sample applications including centennial (trend) analysis from 1901–present, Earth System Science Data",
+      "url": "https://doi.org/10.5194/essd-5-71-2013",
+      "type": "paper",
+      "doi": "10.5194/essd-5-71-2013"
+    },
+    {
+      "title": "Schneider and others (2014), GPCC's new land surface precipitation climatology based on quality-controlled in situ data and its role in quantifying the global water cycle, Theoretical and Applied Climatology",
+      "url": "https://doi.org/10.1007/s00704-013-0860-x",
+      "type": "paper",
+      "doi": "10.1007/s00704-013-0860-x"
+    },
+    {
+      "title": "Schneider and others (2017), Evaluating the hydrological cycle over land using the newly-corrected precipitation climatology from the Global Precipitation Climatology Centre (GPCC), Atmosphere",
+      "url": "https://doi.org/10.3390/atmos8030052",
+      "type": "paper",
+      "doi": "10.3390/atmos8030052"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "question": "What are PREC (NOAA's Precipitation Reconstruction) and PREC/L (Precipitation Reconstruction over Land), where are they stored and served, what goes into them, and which organizations make them (current versions only; findings labelled PREC/L, PREC/O, PREC or all)? Which hosts hold them (PSL pages, THREDDS/OPeNDAP, ERDDAP upwell, CPC server, data.gov, IRI Data Library, NCEI or cloud), at what resolutions, and with what DOI? What kind of dataset are they, what are their inputs, method and updates, and which organizations make them? How does each finding weigh against RRS-1, D-2, DIRS-3 and DIRS-4?",
+  "searched_on": [
+    "Which hosts hold them, how complete is each, which is the archive of record, at what resolutions, and is there a DOI?",
+    "What kind of dataset are they, and what are their inputs?",
+    "What method makes them, and how are they updated?",
+    "Which organizations make them?"
+  ]
+}

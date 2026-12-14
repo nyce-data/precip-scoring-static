@@ -1,0 +1,666 @@
+{
+ "dataset_id": "nclimgrid-daily",
+ "has_graph": true,
+ "hub": {
+  "id": "nclimgrid-daily",
+  "label": "nClimGrid-Daily",
+  "name": "nClimGrid-Daily",
+  "organization": "NOAA NCEI"
+ },
+ "branches": [
+  {
+   "id": "organizations",
+   "label": "Organizations and funders",
+   "nodes": [
+    {
+     "id": "noaa-ncei",
+     "label": "NOAA NCEI",
+     "name": "NOAA National Centers for Environmental Information (NCEI)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Makes nClimGrid-Daily in Asheville, North Carolina; questions go to the group mailbox ncei.grids@noaa.gov. No source names its lead since Imke Durre left in 2025.",
+     "source": [
+      "pt1",
+      "pt3"
+     ],
+     "dataset_id": null,
+     "archive_id": "noaa-ncei",
+     "link_tab": null
+    },
+    {
+     "id": "noaa-nesdis",
+     "label": "NOAA NESDIS",
+     "name": "NOAA NESDIS (National Environmental Satellite, Data, and Information Service)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Pays for it from the NCEI line of NESDIS's budget ($69.0 million enacted for FY2026). The dataset has no budget line of its own, and NOAA publishes no figure for its share.",
+     "source": [
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-nidis",
+     "label": "NOAA NIDIS",
+     "name": "NOAA National Integrated Drought Information System (NIDIS)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Smaller funding route",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "\"Partially supported\" the work, as the methods paper's acknowledgments say; no award or amount was found.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      },
+      "pt3"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cisess",
+     "label": "CISESS",
+     "name": "CISESS (Cooperative Institute for Satellite Earth System Studies)",
+     "kind": "organization",
+     "organization": "NC State NCICS and the University of Maryland",
+     "relation": "Cooperative institute",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Carl Schreck's work on it is paid through the CISESS cooperative agreement (NA19NES4320002, renewed as NA24NESX432C0001 to 2029). CISESS tasks supported its move into operations (2019–21) and built a prototype for weekly ranking maps (2025). CISESS is also the NOAA Open Data Dissemination broker that sends NOAA data to the cloud copies.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      },
+      "pt1",
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "groups": [
+    {
+     "id": "noaa-ncei",
+     "label": "NOAA NCEI",
+     "nodes": [
+      {
+       "id": "imke-durre",
+       "label": "Imke Durre",
+       "name": "Imke Durre",
+       "kind": "person",
+       "organization": "NOAA NCEI",
+       "relation": "Former team member",
+       "strength": "dashed",
+       "title": "Lead author of the methods paper and the dataset citation; Products Section Chief (2017–2025)",
+       "status": "Left NCEI on 30 April 2025 (her ORCID record); no successor named",
+       "note": "Led nClimGrid-Daily. Its software was last built on 16 April 2025, two weeks before she left; the daily updates have continued.",
+       "source": [
+        {
+         "label": "Durre et al. (2022)",
+         "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+        },
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "russell-vose",
+       "label": "Russell S. Vose",
+       "name": "Russell S. Vose",
+       "kind": "person",
+       "organization": "NOAA NCEI",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Co-author of the methods paper and the dataset citation",
+       "status": "At NCEI (NCEI affiliation on 2026 papers); no nClimGrid-Daily role documented after 2022",
+       "note": "",
+       "source": [
+        {
+         "label": "Durre et al. (2022)",
+         "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+        },
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "anthony-arguez",
+       "label": "Anthony Arguez",
+       "name": "Anthony Arguez",
+       "kind": "person",
+       "organization": "NOAA NCEI",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Co-author of the methods paper and the dataset citation",
+       "status": "At NCEI (NCEI affiliation on an August 2026 paper); no nClimGrid-Daily role documented after 2022",
+       "note": "",
+       "source": [
+        {
+         "label": "Durre et al. (2022)",
+         "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+        },
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "wendy-gross",
+       "label": "Wendy S. Gross",
+       "name": "Wendy S. Gross",
+       "kind": "person",
+       "organization": "NOAA NCEI",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Dataset citation author; thanked in the methods paper for her technical contribution",
+       "status": "NCEI Computer Specialist since 1991 (her ORCID record); no nClimGrid-Daily role documented after 2022",
+       "note": "",
+       "source": [
+        {
+         "label": "Durre et al. (2022)",
+         "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "jared-rennie",
+       "label": "Jared R. Rennie",
+       "name": "Jared R. Rennie",
+       "kind": "person",
+       "organization": "NOAA NCEI",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Dataset citation author",
+       "status": "At NCEI, a physical scientist in Asheville (NCEI's 2026 summit biographies); no nClimGrid-Daily role documented after 2022",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "jeff-privette",
+       "label": "Jeffrey L. Privette",
+       "name": "Jeffrey L. Privette",
+       "kind": "person",
+       "organization": "NOAA NCEI",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "NOAA co-sponsor, with Imke Durre, of the CISESS task that supported nClimGrid-Daily's move into operations (2019–21)",
+       "status": "Chief of NCEI's Climate Science and Services Division since 2024 (NCEI's About page)",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "cisess",
+     "label": "CISESS",
+     "nodes": [
+      {
+       "id": "carl-schreck",
+       "label": "Carl J. Schreck III",
+       "name": "Carl J. Schreck III",
+       "kind": "person",
+       "organization": "CISESS",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Co-author of the methods paper and the dataset citation; led CISESS tasks on nClimGrid-Daily",
+       "status": "At NCICS, NC State University (CISESS), not federal; in October 2025 he finished a prototype pipeline for weekly maps of nClimGrid-Daily rankings",
+       "note": "",
+       "source": [
+        {
+         "label": "Durre et al. (2022)",
+         "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+        },
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "ge-peng",
+       "label": "Ge Peng",
+       "name": "Ge Peng",
+       "kind": "person",
+       "organization": "CISESS",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "On the CISESS Gridded Normals task, with Carl Schreck, which supported nClimGrid-Daily's move into operations (2019–21)",
+       "status": "Current status not given in the research",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "none",
+     "label": "Organization not given",
+     "nodes": [
+      {
+       "id": "michael-squires",
+       "label": "Michael F. Squires",
+       "name": "Michael F. Squires",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Co-author of the methods paper and the dataset citation",
+       "status": "No works after 2022; probably no longer at NCEI (the research's inference)",
+       "note": "",
+       "source": [
+        {
+         "label": "Durre et al. (2022)",
+         "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "tom-burnet",
+       "label": "Tom Burnet",
+       "name": "Tom Burnet",
+       "kind": "person",
+       "organization": null,
+       "relation": "Former team member",
+       "strength": "dashed",
+       "title": "Built much of the nClimGrid-Daily processing system, the cross-validation and other validation steps",
+       "status": "\"A former member of the team\" (the methods paper, 2022)",
+       "note": "",
+       "source": [
+        {
+         "label": "Durre et al. (2022)",
+         "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "label": "Archives",
+   "nodes": [
+    {
+     "id": "noaa-ncei",
+     "label": "NOAA NCEI",
+     "name": "NOAA National Centers for Environmental Information (NCEI)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Produces and archives nClimGrid-Daily and distributes it as NetCDF and CSV files.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": "noaa-ncei",
+     "link_tab": null
+    },
+    {
+     "id": "aws-noaa-open-data",
+     "label": "AWS",
+     "name": "Amazon Web Services (AWS), NOAA Open Data Dissemination",
+     "kind": "organization",
+     "organization": "Amazon",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Bucket `noaa-nclimgrid-daily-pds` (us-east-1) through NOAA Open Data Dissemination, with the grids, the area averages and the documentation; current to November 2026.",
+     "source": [
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "gcp-noaa-open-data",
+     "label": "Google Cloud",
+     "name": "Google Cloud Platform (GCP), NOAA Open Data Dissemination",
+     "kind": "organization",
+     "organization": "Google",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Bucket `noaa-ncei-nclimgrid-daily` through NOAA Open Data Dissemination, with cloud-optimized GeoTIFFs too (`cog/`); current to November 2026.",
+     "source": [
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "azure-noaa-open-data",
+     "label": "Microsoft Azure",
+     "name": "Microsoft Azure, NOAA Open Data Dissemination",
+     "kind": "organization",
+     "organization": "Microsoft",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Two copies through NOAA Open Data Dissemination: East US (`nclimgrideastus`), current to November 2026, and West Europe (`nclimgridwesteurope`), whose 2026 files stop at May.",
+     "source": [
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "ncei-thredds",
+     "label": "NCEI THREDDS",
+     "name": "NCEI THREDDS Data Server",
+     "kind": "organization",
+     "organization": "NOAA NCEI",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "NCEI's own THREDDS catalog serves the files. It returned HTTP 503 on 3 December 2026, during NCEI's move to the cloud; the HTTPS folders and the cloud copies were current.",
+     "source": [
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "derived",
+   "label": "Derived datasets",
+   "nodes": [
+    {
+     "id": "nclimgrid-area-averages",
+     "label": "nClimGrid-Daily area averages",
+     "name": "nClimGrid-Daily area averages (counties, states, climate divisions, watersheds, census tracts, CONUS)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Daily averages over nine kinds of region: census tracts, counties, states, climate divisions, NCA regions, NCEI regions, HUC-1 watersheds, NWS forecast office areas and the contiguous U.S. (36 CSV files a month).",
+     "source": [
+      {
+       "label": "nClimGrid-Daily readme",
+       "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/doc/nclimgrid-daily_v1-0-0_readme-web.txt"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "inputs",
+   "label": "Input datasets",
+   "nodes": [
+    {
+     "id": "ghcn-daily",
+     "label": "GHCN-Daily",
+     "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The only source of its station values: daily `PRCP`, `TMAX` and `TMIN` reports for the contiguous U.S., used only if they passed all of GHCN-Daily's logical, serial and spatial quality checks.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      },
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": "ghcn-daily",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    }
+   ]
+  },
+  {
+   "id": "platforms",
+   "label": "Observing platforms",
+   "nodes": [
+    {
+     "id": "coop",
+     "label": "COOP",
+     "name": "U.S. Cooperative Observer Program (COOP)",
+     "kind": "network",
+     "organization": null,
+     "relation": "Contributing network",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The NWS Cooperative Observer Program, all states, 1951 to the present: precipitation and temperature read in the morning (5–9 a.m.) or at midnight. Most of the reports used.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      },
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "asos",
+     "label": "ASOS",
+     "name": "ASOS (Automated Surface Observing System)",
+     "kind": "network",
+     "organization": "NOAA NWS, FAA and DoD",
+     "relation": "Contributing network",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The NWS's automated airport stations, 1992 to the present, midnight observations: precipitation and temperature.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ],
+     "dataset_id": "asos",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    },
+    {
+     "id": "snotel",
+     "label": "SNOTEL",
+     "name": "SNOTEL",
+     "kind": "network",
+     "organization": "USDA Natural Resources Conservation Service",
+     "relation": "Contributing network",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The NRCS's high-elevation western sites, 1978 to the present, midnight observations: precipitation and temperature.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "raws",
+     "label": "RAWS",
+     "name": "RAWS (Remote Automatic Weather Stations)",
+     "kind": "network",
+     "organization": "Bureau of Land Management and other land-management agencies",
+     "relation": "Contributing network",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The Remote Automatic Weather Stations of the land-management agencies, 1983 to the present: temperature only. Their precipitation isn't used, because their unheated gauges are unreliable below freezing.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "instruments",
+   "label": "Instruments",
+   "nodes": [
+    {
+     "id": "manual-rain-gauge",
+     "label": "Manual rain gauges",
+     "name": "Manual rain gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The NWS's 8-inch standard and 4-inch plastic gauges, read once a day by cooperative observers.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "tipping-bucket-gauge",
+     "label": "Tipping-bucket rain gauges",
+     "name": "Tipping-bucket rain gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "ASOS's original precipitation gauge; the AWPAG, a weighing gauge, has replaced it at NWS-sponsored sites.",
+     "source": "asos:pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "weighing-gauge",
+     "label": "Weighing precipitation gauges",
+     "name": "Weighing precipitation gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "ASOS's All-Weather Precipitation Accumulation Gauge (AWPAG), and the Fischer-Porter gauges at some cooperative stations.",
+     "source": [
+      "asos:pt1",
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "snow-swe-instruments",
+     "label": "Snow gauges and snow-water-equivalent instruments",
+     "name": "Snow gauges and snow-water-equivalent instruments",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "SNOTEL's storage precipitation gauge (rain and snow), snow pillow (snow water equivalent) and snow-depth sensor.",
+     "source": [
+      {
+       "label": "NRCS NEH 622, Chapter 8",
+       "url": "https://directives.nrcs.usda.gov/sites/default/files2/1712930525/22448.pdf"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  }
+ ]
+}

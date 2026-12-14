@@ -1,0 +1,9 @@
+{
+  "question": "What is NARR Daily (the daily files of NCEP's North American Regional Reanalysis), where is it stored and served, what goes into its precipitation, and which organizations make it? What are its hosts and dates, its precipitation inputs and their changes (including R-CDAS), its method and coverage, and its organizations, and how does each finding rate against RRS-1, D-2, DIRS-3 and DIRS-4?",
+  "searched_on": [
+    "Which hosts hold NARR (daily vs 3-hourly), what does each hold and for which dates, which is the archive of record, and is there a DOI?",
+    "Which precipitation analyses does NARR assimilate, with what dates and regions, and what are R-CDAS's inputs and changes?",
+    "How does observed precipitation enter the method? Who makes the daily files and how, and what is measured vs modeled? What are the schedule and latest date, and what is the true coverage?",
+    "What are the roles of EMC, CPC, NCO, PSL, NCEI, NSF NCAR, ARL and contractors?"
+  ]
+}

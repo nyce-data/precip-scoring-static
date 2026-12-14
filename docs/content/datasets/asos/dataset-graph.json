@@ -1,0 +1,627 @@
+{
+ "dataset_id": "asos",
+ "has_graph": true,
+ "hub": {
+  "id": "asos",
+  "label": "ASOS",
+  "name": "ASOS (Automated Surface Observing System)",
+  "organization": "NOAA NWS, FAA and DoD"
+ },
+ "branches": [
+  {
+   "id": "organizations",
+   "label": "Organizations and funders",
+   "nodes": [
+    {
+     "id": "noaa-nws",
+     "label": "NOAA NWS",
+     "name": "NOAA National Weather Service (NWS)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "One of the three program agencies; its technicians maintain both NWS- and FAA-owned units, and it runs the ASOS Operations and Monitoring Center.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "faa",
+     "label": "FAA",
+     "name": "Federal Aviation Administration (FAA)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "One of the three program agencies; it owns most of the sites and says the NWS maintains ASOS through an interagency agreement.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "dod",
+     "label": "DoD",
+     "name": "U.S. Department of Defense (Navy and Air Force)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The third program agency; the Navy and Air Force maintain their own units.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-nesdis",
+     "label": "NOAA NESDIS",
+     "name": "NOAA NESDIS (National Environmental Satellite, Data, and Information Service)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Smaller funding route",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Pays for the archive through NCEI's line of NESDIS's budget ($70.0 million enacted for FY2024); ASOS's share isn't published. The network itself is paid for by the three program agencies under a reimbursable tri-agency agreement whose text and amounts weren't found.",
+     "source": "pt3",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "campbell-scientific",
+     "label": "Campbell Scientific",
+     "name": "Campbell Scientific (ASOS Service Life Extension Program processor hardware)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Contractor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Selected in 2019 for the tri-agency Service Life Extension Program (\"ASOS 2.0\"): it made the new processor hardware, the Acquisition Control Units and data collection packages that apply the algorithms, and delivered all 1,529 units by 2025. No contract number or value is published.",
+     "source": [
+      "pt1",
+      "pt3"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cyberdata-technologies",
+     "label": "CyberData Technologies",
+     "name": "CyberData Technologies (contractor to the NWS Office of Observations)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Contractor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Its staff wrote most of the 2017 AMS paper on modernizing ASOS's hardware and software, with NWS Office of Observations staff. No current owner of the station software or the precipitation algorithm was found.",
+     "source": "pt3",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "groups": [
+    {
+     "id": "noaa-nws",
+     "label": "NOAA NWS",
+     "nodes": [
+      {
+       "id": "thomas-day",
+       "label": "Thomas Day",
+       "name": "Thomas Day",
+       "kind": "person",
+       "organization": "NOAA NWS",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "ASOS System Owner (office W/OBS32): the office of primary responsibility on the ASOS maintenance directive, NWSI 30-2111 (1 January 2025)",
+       "status": "In post in January 2025; nothing later found",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "kenneth-boutin",
+       "label": "Kenneth Boutin",
+       "name": "Kenneth Boutin",
+       "kind": "person",
+       "organization": "NOAA NWS",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "ASOS National Program Manager, Program Management Branch, Surface and Upper Air Division (2023 and 2024 documents)",
+       "status": "No document after January 2025 confirms him in post; an aggregator last saw him on a solicitation in September 2025, and an undated search snippet names someone else as ASOS Program Manager",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "jonathan-adams",
+       "label": "Jonathan Adams",
+       "name": "Jonathan Adams",
+       "kind": "person",
+       "organization": "NOAA NWS",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Chief of the ASOS Operations and Monitoring Center (AOMC) (the 2024 governance draft)",
+       "status": "Named in 2024 only; the AOMC Section Chief post, which oversees ASOS trouble tickets, was advertised on 6–19 November 2026",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "joseph-devost",
+       "label": "Joseph Devost",
+       "name": "Joseph Devost",
+       "kind": "person",
+       "organization": "NOAA NWS",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "ASOS Maintenance Manager (2024)",
+       "status": "Named in 2024 documents only",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "carl-diaz",
+       "label": "Carl Diaz",
+       "name": "Carl Diaz",
+       "kind": "person",
+       "organization": "NOAA NWS",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "ASOS Chief Engineer (2024)",
+       "status": "Named in 2024 documents only",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "eugene-nolen",
+       "label": "Eugene Nolen",
+       "name": "Eugene Nolen",
+       "kind": "person",
+       "organization": "NOAA NWS",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "AOMC system administrator (2024)",
+       "status": "Named in 2024 documents only",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "steven-thompson",
+       "label": "Steven Thompson",
+       "name": "Steven Thompson",
+       "kind": "person",
+       "organization": "NOAA NWS",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "AOMC system administrator (2024)",
+       "status": "Named in 2024 documents only",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "raymond-nelson",
+       "label": "Raymond Nelson",
+       "name": "Raymond Nelson",
+       "kind": "person",
+       "organization": "NOAA NWS",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Entered all three 2024 revisions of the ASOS issue-report governance for the ASOS SLEP 2.0 engineering team (office OBS34)",
+       "status": "Named in 2024 documents only",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "label": "Archives",
+   "nodes": [
+    {
+     "id": "noaa-ncei",
+     "label": "NOAA NCEI",
+     "name": "NOAA National Centers for Environmental Information (NCEI)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The official climatological archive of all weather observations; it collects, processes and archives the ASOS products.",
+     "source": [
+      {
+       "label": "NWS ASOS FAQ",
+       "url": "https://www.weather.gov/asos/FAQ.html"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": "noaa-ncei",
+     "link_tab": null
+    },
+    {
+     "id": "iowa-environmental-mesonet",
+     "label": "Iowa Environmental Mesonet",
+     "name": "Iowa Environmental Mesonet (Iowa State University)",
+     "kind": "organization",
+     "organization": "Iowa State University",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Keeps its own global METAR archive and reprocessed 1-minute data, synced every ten minutes: the only outside group found with a full archive of its own.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "aws-noaa-open-data",
+     "label": "AWS",
+     "name": "Amazon Web Services (AWS), NOAA Open Data Dissemination",
+     "kind": "organization",
+     "organization": "Amazon",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Through NOAA Open Data Dissemination: bucket `noaa-ghcnh-pds` holds GHCNh, with the hourly ASOS reports, and was current (2026 files modified 26 November 2026); the ISD buckets `noaa-global-hourly-pds` and `noaa-isd-pds` stop at 24 August 2025. No 1-minute or 5-minute files.",
+     "source": [
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "azure-noaa-open-data",
+     "label": "Microsoft Azure",
+     "name": "Microsoft Azure, NOAA Open Data Dissemination",
+     "kind": "organization",
+     "organization": "Microsoft",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The `noaaisd` copy of ISD (West Europe), through NOAA Open Data Dissemination; ISD hasn't been updated since 24 August 2025, and this copy wasn't checked.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "nws-api",
+     "label": "NWS API",
+     "name": "NWS API (api.weather.gov)",
+     "kind": "organization",
+     "organization": "NOAA NWS",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The NWS's real-time observations API; it keeps 7 days, not an archive.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "awc-data-api",
+     "label": "aviationweather.gov",
+     "name": "Aviation Weather Center data and API (aviationweather.gov)",
+     "kind": "organization",
+     "organization": "NOAA NWS",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The Aviation Weather Center's METARs and data API; it keeps 30 days, not an archive.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "derived",
+   "label": "Derived datasets",
+   "nodes": [
+    {
+     "id": "asos-1min",
+     "label": "ASOS 1-minute data",
+     "name": "ASOS 1-minute data (DSI 6405, 6406)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "NCEI's 1-minute files, from 1998: page 2 (DSI 6406) holds the precipitation type and amount and the freezing rain sensor's frequency, passed on as received.",
+     "source": [
+      {
+       "label": "NCEI ASOS/AWOS page",
+       "url": "https://www.ncei.noaa.gov/products/land-based-station/automated-surface-weather-observing-systems"
+      },
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "asos-5min",
+     "label": "ASOS 5-minute data",
+     "name": "ASOS 5-minute data (DSI 6401)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "NCEI's 5-minute files (DSI 6401), from 1996: present weather only, no amounts.",
+     "source": [
+      {
+       "label": "NCEI ASOS/AWOS page",
+       "url": "https://www.ncei.noaa.gov/products/land-based-station/automated-surface-weather-observing-systems"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "isd",
+     "label": "Integrated Surface Database (ISD)",
+     "name": "Integrated Surface Database (ISD)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The Integrated Surface Database (Global Hourly) held the METAR and SPECI precipitation amounts; it has not been updated since 24 August 2025.",
+     "source": [
+      {
+       "label": "NCEI ASOS/AWOS page",
+       "url": "https://www.ncei.noaa.gov/products/land-based-station/automated-surface-weather-observing-systems"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "ghcnh",
+     "label": "GHCNh",
+     "name": "Global Historical Climatology Network hourly (GHCNh)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Replaced ISD for the hourly reports: hourly precipitation and the 3- to 24-hour totals, updated daily.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "lcd",
+     "label": "LCD",
+     "name": "Local Climatological Data (LCD)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Local Climatological Data (version 2 since 2025): daily and hourly precipitation from ASOS and AWOS stations.",
+     "source": [
+      {
+       "label": "NCEI ASOS/AWOS page",
+       "url": "https://www.ncei.noaa.gov/products/land-based-station/automated-surface-weather-observing-systems"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "ghcn-daily",
+     "label": "GHCN-Daily",
+     "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "GHCN-Daily's U.S. first-order stations take ASOS's daily values (its flags `A`, `B`, `M` and `W`) and run its own automated quality checks on them.",
+     "source": [
+      {
+       "label": "GHCN-Daily readme",
+       "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+      },
+      "pt2",
+      "pt5"
+     ],
+     "dataset_id": "ghcn-daily",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    }
+   ]
+  },
+  {
+   "id": "predecessors",
+   "label": "Predecessors and versions",
+   "nodes": [
+    {
+     "id": "manual-surface-observations",
+     "label": "Human surface observations",
+     "name": "Human surface weather observations at airports and weather offices",
+     "kind": "observing-system",
+     "organization": "NOAA NWS and FAA",
+     "relation": "Predecessor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "ASOS was built to take over the surface observations that people made at airports; in 1995 the GAO found the NWS had delayed releasing its human observers while ASOS units were commissioned. Observers still augment and back up the reports at some airports (FAA service levels A to C), and snowfall and snow depth are still measured by hand.",
+     "source": [
+      {
+       "label": "GAO (1995)",
+       "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-AIMD-95-81/html/GAOREPORTS-AIMD-95-81.htm"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "instruments",
+   "label": "Instruments",
+   "nodes": [
+    {
+     "id": "tipping-bucket-gauge",
+     "label": "Tipping-bucket rain gauges",
+     "name": "Tipping-bucket rain gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "ASOS's original precipitation gauge: a heated Frise 7405HA tipping bucket that tips at 0.01 inch and melts frozen precipitation. Still at most FAA sites (575 of the rows in NWS's 2025 equipment list).",
+     "source": [
+      {
+       "label": "NWS heated tipping bucket page",
+       "url": "https://www.weather.gov/asos/TippingBucket.html"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "weighing-gauge",
+     "label": "Weighing precipitation gauges",
+     "name": "Weighing precipitation gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The All Weather Precipitation Accumulation Gauge (AWPAG), an Ott weighing gauge that weighs the accumulated precipitation continuously; it replaced the tipping bucket at NWS-sponsored sites (323 rows in 2025) and is the NWS's climate-standard gauge.",
+     "source": [
+      {
+       "label": "NWS AWPAG page",
+       "url": "https://www.weather.gov/asos/PrecipitationAccumulation.html"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "asos-ledwi",
+     "label": "Present weather sensor (LEDWI)",
+     "name": "ASOS present weather sensor (LEDWI, Light Emitting Diode Weather Identifier)",
+     "kind": "instrument",
+     "organization": "NOAA NWS",
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "An infrared beam and a photodiode receiver; particles crossing the beam make a scintillation pattern from which the precipitation type and intensity are found. At 857 rows of the 2025 list.",
+     "source": [
+      {
+       "label": "NWS present weather sensor page",
+       "url": "https://www.weather.gov/asos/PresentWeatherSensor.html"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "asos-freezing-rain-sensor",
+     "label": "Freezing rain sensor",
+     "name": "ASOS freezing rain sensor (vibrating probe)",
+     "kind": "instrument",
+     "organization": "NOAA NWS",
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "A small probe vibrating at about 40 kHz; ice on it adds mass and lowers the frequency. It de-ices itself once 0.08 inch has built up. At 683 rows of the 2025 list.",
+     "source": [
+      {
+       "label": "NWS freezing rain sensor page",
+       "url": "https://www.weather.gov/asos/FreezingRainSensor.html"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  }
+ ]
+}

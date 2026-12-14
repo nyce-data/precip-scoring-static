@@ -1,0 +1,269 @@
+{
+  "schema_version": "0.1",
+  "id": "hpd",
+  "identification": {
+    "full_name": "Cooperative Observer Program (COOP) Hourly Precipitation Data (HPD), Version 2",
+    "abbreviations": [
+      "COOP HPD v2",
+      "COOP-HPD v2",
+      "C-HPD",
+      "HPD",
+      "CPD - Hourly",
+      "NCEI DSI 3240_04"
+    ],
+    "version": "Version 2, revision 02 (v02r02)",
+    "doi": "10.25921/p7j8-2170",
+    "doi_url": "https://doi.org/10.25921/p7j8-2170",
+    "doi_note": "The DOI is for Version 2 only (DataCite: published by NOAA NCEI, 2018; record created 2 November 2018, last updated 17 May 2024). NCEI's catalog titles it \"NOAA Cooperative Observer Program (COOP) Precipitation Data - Hourly, Version 2\". Version 1 (DSI-3240) has no DOI.",
+    "project": "NOAA National Weather Service Cooperative Observer Program (COOP): its Fischer & Porter recording-gauge network",
+    "data_provider": "NOAA National Centers for Environmental Information (NCEI), from gauges run by NOAA National Weather Service Weather Forecast Offices",
+    "dataset_type": "In situ station observations (hourly precipitation from recording gauges)",
+    "description": "Quality-controlled hourly precipitation (rain and melted snow) from nearly 2,000 NWS Fischer & Porter recording gauges, a subset of the COOP network, in the United States, Puerto Rico, the U.S. Virgin Islands and the U.S. Pacific territories, from 1940 to the present depending on when each station was installed. It joins the legacy DSI-3240 punched-tape record to the digital data-logger record that replaced the tapes from 2004. Fifteen-minute gauge depths are converted to precipitation and summed into hourly totals, with automated quality control. Data come in once a month from the Weather Forecast Offices.",
+    "citation": "Wuertz, D., Lawrimore, J., and Korzeniewski, B. (2018). Cooperative Observer Program (COOP) Hourly Precipitation Data (HPD), Version 2.0. NOAA National Centers for Environmental Information. https://doi.org/10.25921/p7j8-2170"
+  },
+  "archives": [
+    {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "role": "primary",
+      "description": "Archive of record and the only distributor found: one CSV per station in access/, the whole record as one .tar.gz in archive/, a station inventory, and documentation in doc/"
+    },
+    {
+      "name": "Global Historical Climatology Network hourly (GHCNh), NOAA NCEI",
+      "role": "secondary",
+      "description": "NCEI's November 2024 notice says Version 1 (static) and Version 2 will both be included in GHCNh. Not confirmed: GHCNh's product page doesn't name its sources"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "COOP HPD v2 direct download directory (NCEI)",
+      "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/",
+      "role": "primary",
+      "type": "download",
+      "purpose": "Folders access/ (one CSV per station), archive/ (.tar.gz of all stations), station-inventory/ and doc/"
+    },
+    {
+      "name": "COOP HPD v2 station files",
+      "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/access/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "One CSV per station (for example USC00023009.csv), whole period of record"
+    },
+    {
+      "name": "COOP HPD v2 whole record as one .tar.gz",
+      "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/archive/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "HPD_v02r02_POR_s<start>_e<end>_c<created>.tar.gz; the 1 December 2026 build covers 1 January 1940 to 12 November 2026 (335 MB)"
+    },
+    {
+      "name": "NCEI dataset landing page (C00988)",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00988",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "Where the DOI resolves; metadata and access links"
+    },
+    {
+      "name": "NCEI hourly observations map viewer",
+      "url": "https://www.ncei.noaa.gov/maps/hourly/?layers=0001",
+      "role": "alternative",
+      "type": "viewer",
+      "purpose": "GIS map of hourly station networks, listed as the GIS access in NCEI's metadata"
+    },
+    {
+      "name": "COOP HPD v2 station inventory",
+      "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/station-inventory/",
+      "role": "documentation",
+      "type": "metadata",
+      "purpose": "Station IDs, coordinates, elevation, state, period of record and percent of good data"
+    },
+    {
+      "name": "COOP HPD v2 readme (CSV format)",
+      "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/doc/readme.csv.txt",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "File layout, columns, units and flags"
+    },
+    {
+      "name": "Description of COOP HPD Version 2.0 (PDF)",
+      "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/doc/COOP-HPD-description.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Gauge, CSV and PDF formats, and how to cite"
+    },
+    {
+      "name": "COOP HPD v2 Algorithm Theoretical Basis Document (PDF)",
+      "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/doc/CHPD-v2-ATBD-20181023.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Network history, data flow and quality control (Version 2.0.0, 23 October 2018)"
+    }
+  ],
+  "access_note": "Free, with no registration. Bulk access is through NCEI's direct download directory. NCEI retired the old Hourly Precipitation access through Climate Data Online (planned for 31 December 2024); Version 1 (DSI-3240) is now available by contacting NCEI. The PDF monthly station reports the documentation describes were not found in the directory.",
+  "people": {
+    "curator": {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "organization": "NOAA NESDIS",
+      "role": "Archives and maintains the dataset; point of contact is NCEI's Customer Engagement Branch"
+    },
+    "leads": null,
+    "contributors": [
+      "David Wuertz (NOAA NCEI; dataset author)",
+      "Jay Lawrimore (NOAA NCEI; dataset author)",
+      "Bryant Korzeniewski (NOAA NCEI; dataset author)"
+    ],
+    "note": "From ChatGPT's answer, not checked (only the spelling of Korzeniewski was corrected, from DataCite). ChatGPT names NCEI as the curator rather than one person."
+  },
+  "instruments": {
+    "summary": "Fischer & Porter recording rain gauges: Belfort Universal Weighing Rain Gauges retrofitted with a load cell and data logger.",
+    "categories": [
+      {
+        "name": "Fischer & Porter (Belfort) weighing recording rain gauge",
+        "type": "in-situ gauge",
+        "role": "Measures accumulated precipitation (rain and snow); gauge depth recorded every 15 minutes"
+      }
+    ],
+    "note": "From ChatGPT's answer, not checked. Older records came from paper punch-tape recorders; stations moved to electronic data loggers between 2004 and 2013 (ChatGPT). The 15-minute readings are turned into hourly totals with automated quality control."
+  },
+  "temporal": {
+    "start": "1940-01-01",
+    "end": "present",
+    "frequency": "Hourly (summed from 15-minute gauge readings), with daily totals",
+    "update_frequency": "Monthly (NCEI's metadata); NCEI takes in the data as the Weather Forecast Offices send them, usually once a month",
+    "latency": "About one to two months: the 1 December 2026 build runs to 12 November 2026, and many stations end in early October 2026",
+    "note": "The start varies by station. The earliest station starts 1 January 1940 (San Angelo WFO, Texas) and many start in mid-1948; the 2019 readme and the 2024 archive files began in 1948, the December 2026 build in 1940. Some stations have closed."
+  },
+  "spatial": {
+    "coverage": "United States: contiguous U.S., Alaska and Hawaii, plus Puerto Rico, the U.S. Virgin Islands, Guam, the Northern Mariana Islands and American Samoa",
+    "extent": {
+      "lat_min": -15,
+      "lat_max": 72,
+      "lon_min": 134,
+      "lon_max": -64
+    },
+    "land_ocean": "Land only",
+    "resolution": "Station points; spacing varies geographically",
+    "grid": null,
+    "station_count": "Nearly 2,000 (readme; about 1,900 in the 2018 ATBD). About 2,100 station files in December 2026, counting closed stations (estimated from the listing)",
+    "note": "The extent is NCEI's metadata bounding box, which crosses the 180° meridian (west edge 134°E, east edge 64°W). The December 2026 station inventory has stations in 49 states (none seen for Rhode Island), Puerto Rico, the U.S. Virgin Islands, Guam, the Northern Mariana Islands and American Samoa."
+  },
+  "data_format": {
+    "format": "CSV, one file per station, each row a station-day with 24 hourly values and flags; the whole record also as one .tar.gz",
+    "units": "Hundredths of an inch (missing = -9999)",
+    "variable": "HPCP (hourly precipitation), with a daily sum (DlySum)",
+    "file_size": "Station CSVs from about 2.5 KB to 17.7 MB, most 5–15 MB; the whole record as one .tar.gz about 335 MB (December 2026); the station inventory 284 KB (98 KB gzipped). From NCEI's directory listings, 11 December 2026",
+    "formats": [
+      {
+        "format": "CSV",
+        "extension": ".csv",
+        "description": "One file per station in access/, with measurement, quality and source flags for each hour"
+      },
+      {
+        "format": "Gzip-compressed TAR",
+        "extension": ".tar.gz",
+        "description": "All station CSVs in one file, in archive/"
+      },
+      {
+        "format": "CSV, gzip-compressed",
+        "extension": ".csv.gz",
+        "description": "Station inventory, in archive/ (also uncompressed in station-inventory/)"
+      },
+      {
+        "format": "PDF",
+        "extension": ".pdf",
+        "description": "Monthly station reports, one month per page, as the documentation describes (no flags); not found in the directory"
+      }
+    ],
+    "note": "NCEI's metadata lists ASCII as the format (the CSV files are plain text). The gauges record to a hundredth of an inch but are accurate to a tenth, so NCEI has less confidence in amounts under a tenth of an inch."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / actively updated",
+    "evidence": [
+      "The station CSVs and the whole-record .tar.gz were rebuilt on 4 December 2026, with data to 12 November 2026",
+      "NCEI's metadata gives the maintenance frequency as monthly",
+      "Version 1 (DSI-3240) is superseded, with updates \"Not planned\" (NCEI's v1 record)"
+    ]
+  },
+  "versions": [
+    {
+      "version": "Version 2, revision 02 (v02r02)",
+      "status": "current",
+      "doi": "10.25921/p7j8-2170",
+      "start": "2019-10-07",
+      "note": "Hourly totals are no longer computed when any of the hour's four 15-minute values is missing (status.txt)"
+    },
+    {
+      "version": "Version 2.0.0 (revision 01)",
+      "status": "superseded",
+      "doi": "10.25921/p7j8-2170",
+      "start": "2018-10-23",
+      "note": "Operational release (ATBD); a beta was released on 1 March 2017"
+    },
+    {
+      "version": "Version 1 (DSI-3240)",
+      "status": "superseded",
+      "doi": null,
+      "start": "1940-01-01",
+      "note": "The legacy dataset, 1940 to 2013, about 5,500 NWS, FAA and cooperative stations, some from 1900 (NCEI record C00313). Available by contacting NCEI"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "Hourly Precipitation Data Version 1 (DSI-3240)",
+      "difference": "The original historical dataset and monthly publication; legacy and superseded (from ChatGPT's answer, not checked)"
+    },
+    {
+      "name": "Global Historical Climatology Network hourly (GHCNh)",
+      "difference": "A broader hourly climate dataset that includes Version 1 and Version 2 observations (from ChatGPT's answer, not checked)"
+    }
+  ],
+  "references": [
+    {
+      "title": "DataCite – Cooperative Observer Program (COOP) Hourly Precipitation Data (HPD), Version 2",
+      "url": "https://api.datacite.org/dois/10.25921/p7j8-2170",
+      "type": "metadata",
+      "doi": "10.25921/p7j8-2170"
+    },
+    {
+      "title": "NOAA NCEI – COOP Precipitation Data - Hourly, Version 2: ISO metadata record (C00988)",
+      "url": "https://data.noaa.gov/waf/NOAA/NESDIS/ncei/aim/iso/xml/C00988.xml",
+      "type": "metadata"
+    },
+    {
+      "title": "NOAA NCEI – COOP HPD v2 readme (CSV format)",
+      "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/doc/readme.csv.txt",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NCEI – COOP HPD v2 status and revision notes",
+      "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/doc/status.txt",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NCEI – Description of Cooperative Observer Program Hourly Precipitation Data Version 2.0",
+      "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/doc/COOP-HPD-description.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NCEI – COOP-Hourly Precipitation Data (HPD) Version 2 Algorithm Theoretical Basis Document (2018)",
+      "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/doc/CHPD-v2-ATBD-20181023.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NCEI – COOP Precipitation Data - Hourly, Version 1 (Version Superseded) (C00313)",
+      "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC00313/html",
+      "type": "metadata"
+    },
+    {
+      "title": "NOAA NESDIS – Notice of changes: US Hourly Precipitation (November 2024)",
+      "url": "https://www.nesdis.noaa.gov/news/us-hourly-precipitation",
+      "type": "notice"
+    },
+    {
+      "title": "NOAA NCEI – Global Historical Climatology Network hourly (GHCNh)",
+      "url": "https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly",
+      "type": "overview",
+      "overview": false
+    }
+  ]
+}

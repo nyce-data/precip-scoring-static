@@ -1,0 +1,9 @@
+{
+  "question": "How resilient is NASA's ORNL DAAC as a home for data in 2026: what are its copies, fixity checks, certification, disaster recovery and track record (RRS-1, RRS-2, RRS-3, RRS-5, D-2, D-3)?",
+  "searched_on": [
+    "What on-site and Glacier copies exist in 2026, in which region is the Glacier copy, what do ORCA and LZARDS cover, where are the Single Pixel data kept, and are the GEE and Planetary Computer copies checked?",
+    "What is ORNL DAAC's CoreTrustSeal status, WDS membership and ISO 16363 status, and what is its fixity schedule?",
+    "Is there any published disaster recovery (DR) or continuity test?",
+    "What is the track record on outages, server moves, cloud migration, the THREDDS shutdown and data loss?"
+  ]
+}

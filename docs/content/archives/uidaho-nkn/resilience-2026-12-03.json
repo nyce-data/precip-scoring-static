@@ -1,0 +1,10 @@
+{
+  "question": "How resilient is the University of Idaho's Northwest Knowledge Network (NKN) as a home for data: its data repository, THREDDS server, the climate.northwestknowledge.net download pages and the FTP server for older files? Is NKN a shared archive or mainly the Climatology Lab's, what is its commitment to keeping data, and which TerraClimate versions does it hold? How does it fare on copies elsewhere (RRS-1, D-2), integrity (RRS-2), recovery (RRS-3), systems and team (D-3) and track record (RRS-5)?",
+  "searched_on": [
+    "Is NKN a shared archive or the Climatology Lab's own, what does it commit to about keeping data, and which TerraClimate versions does it hold?",
+    "Where else are copies of TerraClimate kept, and for each: which version, is it complete and current, and is it verified (RRS-1, D-2)?",
+    "Does NKN run fixity checks or hold certification, and does it have a disaster recovery plan that has been tested (RRS-2, RRS-3)?",
+    "How are NKN's systems built, who pays for them, and how big is the team (D-3)?",
+    "What is NKN's track record through the move to FTP, address changes and outages, and was any data lost (RRS-5)?"
+  ]
+}

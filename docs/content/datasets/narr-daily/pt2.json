@@ -1,0 +1,10 @@
+{
+  "question": "How is NARR Daily precipitation processed, quality-controlled and calibrated, what software produces it, and how open are its formats and access routes?",
+  "searched_on": [
+    "How is it processed and quality-controlled?",
+    "How are the precipitation inputs calibrated?",
+    "What software and facilities produce it?",
+    "How well is it documented?",
+    "How FAIR are its formats and access routes?"
+  ]
+}

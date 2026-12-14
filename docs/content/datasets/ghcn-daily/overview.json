@@ -1,0 +1,246 @@
+{
+  "schema_version": "0.1",
+  "id": "ghcn-daily",
+  "identification": {
+    "full_name": "Global Historical Climatology Network – Daily",
+    "abbreviations": [
+      "GHCN-D",
+      "GHCNd",
+      "GHCN-Daily"
+    ],
+    "version": "Version 3",
+    "doi": "10.7289/V5D21VHZ",
+    "doi_url": "https://doi.org/10.7289/V5D21VHZ",
+    "data_provider": "NOAA",
+    "dataset_type": "Station observations (point data, not gridded)",
+    "description": "A NOAA-maintained global collection of historical and near-real-time daily weather observations from land-based stations. It merges records from more than 25 source networks and national weather services, and NCEI's automated quality checks flag suspect values.",
+    "citation": "Menne, M. J., Durre, I., Korzeniewski, B., McNeill, S., Thomas, K., Yin, X., Anthony, S., Ray, R., Vose, R. S., Gleason, B. E., and Houston, T. G. (2012). Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. [indicate subset used]. NOAA National Climatic Data Center. doi:10.7289/V5D21VHZ [access date].",
+    "citation_source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00861/html"
+  },
+  "archives": [
+    {
+      "name": "NOAA NCEI",
+      "role": "primary",
+      "description": "Primary authoritative archive and data curator"
+    },
+    {
+      "name": "Amazon Web Services (AWS)",
+      "role": "mirror",
+      "description": "NOAA Open Data Dissemination (NODD) copy in S3 bucket noaa-ghcn-pds: CSV and Parquet, updated daily"
+    },
+    {
+      "name": "Google Cloud Platform (GCP)",
+      "role": "mirror",
+      "description": "Google BigQuery public dataset bigquery-public-data.ghcn_d (needs a Google Cloud account)"
+    },
+    {
+      "name": "NOAA Climate Data Online (CDO)",
+      "role": "access-service",
+      "description": "NCEI's search and order service for station observations (GHCND dataset)"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "NOAA GHCN-Daily official project page",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "role": "primary",
+      "type": "landing-page"
+    },
+    {
+      "name": "NOAA NCEI dataset DOI / landing page",
+      "url": "https://doi.org/10.7289/V5D21VHZ",
+      "role": "alternative",
+      "type": "doi"
+    },
+    {
+      "name": "NOAA direct data download directory",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/",
+      "role": "alternative",
+      "type": "download"
+    },
+    {
+      "name": "NCEI direct download (data folder)",
+      "url": "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/",
+      "role": "alternative",
+      "type": "download"
+    },
+    {
+      "name": "NOAA Daily Summaries data access",
+      "url": "https://www.ncei.noaa.gov/access/search/data-search/daily-summaries/",
+      "role": "alternative",
+      "type": "search-portal"
+    },
+    {
+      "name": "Climate Data Online (CDO)",
+      "url": "https://www.ncei.noaa.gov/cdo-web/",
+      "role": "alternative",
+      "type": "search-portal"
+    },
+    {
+      "name": "AWS Open Data Registry",
+      "url": "https://registry.opendata.aws/noaa-ghcn/",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "AWS S3 bucket",
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/",
+      "role": "alternative",
+      "type": "cloud",
+      "details": {
+        "bucket": "noaa-ghcn-pds",
+        "region": "us-east-1",
+        "update_frequency": "Daily",
+        "access": "Public; no AWS account needed for anonymous access",
+        "formats": "CSV, CSV.gz and Parquet"
+      }
+    },
+    {
+      "name": "Google BigQuery public dataset",
+      "url": "https://console.cloud.google.com/marketplace/details/noaa-public/ghcn-d",
+      "role": "alternative",
+      "type": "cloud",
+      "details": {
+        "dataset": "bigquery-public-data.ghcn_d",
+        "access": "Needs a Google Cloud account and project"
+      }
+    },
+    {
+      "name": "GHCN-Daily README and data-format documentation",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "GHCN-Daily station metadata",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt",
+      "role": "documentation",
+      "type": "station-list"
+    },
+    {
+      "name": "GHCN-Daily station inventory",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-inventory.txt",
+      "role": "documentation",
+      "type": "station-list"
+    }
+  ],
+  "access_note": "NCEI is moving its archive to the cloud through spring 2027, and its product page warns of delayed archiving and slower updates; in November 2026 many NCEI access portals and data folders were unavailable for a time. The readme still names the retired ftp.ncdc.noaa.gov address: use the HTTPS folders instead.",
+  "people": {
+    "curator": {
+      "name": "GHCNd Operations Team",
+      "organization": "NOAA/NESDIS/NCEI",
+      "role": "Dataset curator / operational manager"
+    },
+    "leads": [
+      {
+        "name": "Matthew J. Menne",
+        "organization": "NOAA NCEI",
+        "role": "Principal scientific developer; lead author of the 2012 GHCN-Daily overview paper"
+      }
+    ],
+    "contributors": null,
+    "note": "NOAA metadata does not name one current individual as project leader, so the Operations Team is listed as curator."
+  },
+  "instruments": {
+    "summary": "Ground-based rain gauges and other station-based precipitation measurement systems",
+    "categories": [
+      {
+        "name": "Rain gauges",
+        "type": "in-situ gauge",
+        "role": "Primary instrument category named in NOAA metadata"
+      }
+    ],
+    "examples": [
+      "Conventional/manual rain gauges",
+      "Standard meteorological precipitation gauges",
+      "Automated precipitation-measuring systems",
+      "Other nationally operated precipitation-observation instruments"
+    ],
+    "note": "A compilation of many national and international networks, so no single instrument applies to all stations. The data are not homogenized for historical changes in instruments and observing practice; check station source networks and station metadata for instrument-level detail."
+  },
+  "temporal": {
+    "start": "1880-01-01",
+    "start_note": "NCEI's metadata record gives 1880-01-01. Its product page names the earliest observation: a daily precipitation total on 1832-01-01 at Parramatta, Australia.",
+    "earliest_observation": "1832-01-01",
+    "end": "present",
+    "frequency": "Daily",
+    "update_frequency": "Daily, with a full-dataset rebuild about each weekend",
+    "record_length": "Less than 1 year to more than 175 years, depending on station",
+    "note": "Daily values are not always measured over the same 24-hour period at every station; observation times and conventions differ between networks."
+  },
+  "spatial": {
+    "coverage": "Global land",
+    "extent": {
+      "lat_min": -90,
+      "lat_max": 83,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land only",
+    "resolution": "Station points; variable and irregular",
+    "grid": null,
+    "station_count": "More than 100,000 (product page; \"well over 90,000\" in the metadata record)",
+    "countries": "180 countries and territories",
+    "note": "About 70% of all values came from North American stations (Menne et al. 2012), and about half the stations report precipitation only."
+  },
+  "data_format": {
+    "format": "Fixed-width ASCII station files (.dly, also in tar.gz) and CSV (by year and by station); CSV and Parquet on AWS",
+    "variable": "PRCP (daily precipitation), with snowfall, snow depth and temperature",
+    "units": "Tenths of a millimetre (PRCP)"
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / actively updated",
+    "evidence": [
+      "Receives daily updates from many national and international data streams",
+      "The full dataset is rebuilt each weekend",
+      "Each update gets its own version number and is archived at NCEI; version 3.35 was released October 1, 2026",
+      "Real-time U.S. data are replaced by archive-quality sources 45 to 60 days after the end of each month",
+      "NCEI's automated quality-control checks run on every rebuild"
+    ],
+    "purpose": "Developed for climate analysis and monitoring studies that need data at a sub-monthly time resolution, such as how often heavy rain falls or how long heat waves last (NCEI's metadata record)."
+  },
+  "versions": [
+    {
+      "version": "Version 3",
+      "status": "current",
+      "doi": "10.7289/V5D21VHZ",
+      "note": "Updated under sub-versions; 3.35 since October 1, 2026"
+    },
+    {
+      "version": "Version 2",
+      "status": "superseded",
+      "doi": null,
+      "note": "NCEI: not to be used except in rare cases, such as reproducing earlier studies"
+    }
+  ],
+  "related_products": null,
+  "references": [
+    {
+      "title": "NOAA NCEI – Global Historical Climatology Network Daily (GHCNd) project page",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "type": "landing-page"
+    },
+    {
+      "title": "GHCN-Daily Version 3 metadata and DOI",
+      "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC00861/html",
+      "type": "metadata"
+    },
+    {
+      "title": "NOAA Daily Summaries data access",
+      "url": "https://www.ncei.noaa.gov/access/search/data-search/daily-summaries/",
+      "type": "data-access"
+    },
+    {
+      "title": "AWS GHCN-Daily repository",
+      "url": "https://registry.opendata.aws/noaa-ghcn/",
+      "type": "data-access"
+    },
+    {
+      "title": "Menne et al. (2012), An Overview of the Global Historical Climatology Network-Daily Database, Journal of Atmospheric and Oceanic Technology, 29, 897–910",
+      "url": "https://doi.org/10.1175/JTECH-D-11-00103.1",
+      "doi": "10.1175/JTECH-D-11-00103.1",
+      "type": "paper"
+    }
+  ]
+}

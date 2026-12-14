@@ -1,0 +1,1686 @@
+{
+  "dataset_id": "merra-2",
+  "has_relationships": true,
+  "summary": "MERRA-2 is NASA GMAO's global atmospheric reanalysis from 1980 to the present: a frozen system (the GEOS-5.12.4 model and a 3D-Var analysis based on GSI, about 0.5° × 0.625° with 72 levels) that assimilates conventional and satellite observations every six hours. GES DISC archives and distributes it, about three weeks after each month ends.\n\nIts precipitation comes in two fields. PRECTOT is the model's own, from its moist physics, constrained only indirectly by the assimilated observations (SSM/I and TMI rain rates among them, until 2009 and 2015). PRECTOTCORR, the field that forces the land surface (the Catchment model) and removes aerosols, is corrected to observations: NOAA CPC's daily gauge analysis (CPCU) over land outside Africa, and CMAP pentads, rescaled to the GPCP V2.1 climatology, over Africa (GPCP V2.1 pentads themselves until September 2009). The correction tapers back to the model's precipitation between 42.5° and 62.5° latitude and is not applied poleward of 62.5°.",
+  "groups": [
+    {
+      "id": "inputs",
+      "heading": "Input datasets and data streams",
+      "rows": [
+        {
+          "entity": "cpc-unified",
+          "name": "CPC Unified Gauge-Based Analysis of Global Daily Precipitation",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": "cpc-unified",
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "CPC's daily 0.5° gauge analysis (CPCU: V1.0 for 1979–2005, real time from 2006) is the correction over land outside Africa, from CPC's server. GMAO has found spurious jumps after the 2006 switch and isolated bad values.",
+          "source": [
+            {
+              "label": "Reichle and Liu (2014), NASA TM vol. 35",
+              "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+            },
+            {
+              "label": "Reichle et al. (2017) slides",
+              "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf"
+            },
+            {
+              "label": "MERRA-2 File Specification",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf"
+            },
+            "pt1",
+            "pt5"
+          ]
+        },
+        {
+          "entity": "cmap",
+          "name": "CMAP (CPC Merged Analysis of Precipitation)",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": "cmap",
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "CPC's 2.5° pentad gauge–satellite analysis (the real-time v0011 product) is the correction over Africa since September 2009, where gauges are too few.",
+          "source": [
+            {
+              "label": "Reichle and Liu (2014), NASA TM vol. 35",
+              "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+            },
+            {
+              "label": "Reichle et al. (2017) slides",
+              "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf"
+            },
+            {
+              "label": "MERRA-2 File Specification",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf"
+            },
+            "pt5"
+          ]
+        },
+        {
+          "entity": "gpcp-v21-pentad",
+          "name": "GPCP V2.1 pentad analysis (disaggregated from the V2.1 monthly by CPC), 1979–August 2009",
+          "kind": "dataset",
+          "organization": "NOAA CPC (from GPCP)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Two roles: the GPCP V2.1 pentads (from CPC, January 1979 to August 2009) are the correction over Africa and the oceans until September 2009, and their 1979–2008 climatology is what CMAP is rescaled to after that.",
+          "source": [
+            {
+              "label": "Reichle and Liu (2014), NASA TM vol. 35",
+              "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+            },
+            "pt1",
+            "pt5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predecessors",
+      "heading": "Predecessors and history",
+      "rows": [
+        {
+          "entity": "merra",
+          "name": "MERRA (Modern-Era Retrospective analysis for Research and Applications), 1979–February 2016",
+          "kind": "dataset",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Predecessor",
+          "note": "NASA's first MERRA (GEOS-5.2.0, 1979 to February 2016) is the system MERRA-2 replaced. It also served MERRA-2: its hourly precipitation timed the corrected precipitation's sub-daily variations until February 2016, and its surface meteorology spun up MERRA-2's land model.",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            {
+              "label": "Reichle et al. (2017) slides",
+              "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf"
+            },
+            {
+              "label": "Reichle and Liu (2014), NASA TM vol. 35",
+              "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "merra-land",
+          "name": "MERRA-Land (land-only reanalysis forced with gauge-corrected precipitation)",
+          "kind": "dataset",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Predecessor",
+          "note": "GMAO's land-only reanalysis forced with gauge-corrected precipitation (CPCU everywhere). MERRA-2's correction \"is an extension of that from MERRA-Land\", with CMAP over Africa, no corrections at high latitudes, and the correction inside the coupled system.",
+          "source": [
+            {
+              "label": "Reichle et al. (2017) slides",
+              "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf"
+            },
+            {
+              "label": "Reichle and Liu (2014), NASA TM vol. 35",
+              "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+            },
+            {
+              "label": "MERRA-2 File Specification",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "ssmi-tmi-rain-rates",
+          "name": "SSM/I and TMI rain-rate retrievals (GPROF), 1987–2015",
+          "kind": "dataset",
+          "organization": "NASA GES DISC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Historical source",
+          "note": "GPROF rain-rate retrievals from SSM/I (July 1987 to September 2009) and TMI (1998 to April 2015), assimilated into the atmosphere. Neither runs to the present, and they are separate from the corrected precipitation's inputs.",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            "pt1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instruments",
+      "heading": "Instruments and observing systems",
+      "rows": [
+        {
+          "entity": "radiosondes",
+          "name": "Radiosondes (upper-air soundings)",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "Radiosondes, pilot balloons and dropsondes, 1980 to the present (the main unbiased anchor for the radiance bias correction).",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "aircraft-observations",
+          "name": "Aircraft weather reports",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "AIREP, PIREP, ASDAR and MDCRS reports from NCEP and ECMWF, with an in-line temperature bias correction by tail number.",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "surface-observations",
+          "name": "Surface weather observations (land stations)",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "Surface land observations from NCEP, and Australian surface pressure bogus data (PAOB) until August 2010.",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "icoads",
+          "name": "ICOADS ship and buoy reports",
+          "kind": "dataset",
+          "organization": "NOAA and partners",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "Ship and buoy reports, 1980 to the present.",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "wind-profilers",
+          "name": "Wind profilers",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "Ground-based wind profilers from May 1992 (UCAR, NCEP).",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "nexrad",
+          "name": "NEXRAD (WSR-88D) weather radars",
+          "kind": "observing-system",
+          "organization": "NOAA NWS, FAA and DoD",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "NEXRAD vertical azimuth display (VAD) winds from June 1997; MERRA-2 assimilates their winds, not their precipitation.",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "tovs-radiances",
+          "name": "TOVS-1B satellite radiances (TIROS Operational Vertical Sounder)",
+          "kind": "observing-system",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "TOVS (MSU, SSU, HIRS-2) radiances, 1980 to October 2006 (NCAR, NESDIS); MSU recalibrated by Zou et al. from November 1986.",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "satellite-radiances-merra2",
+          "name": "Satellite sounder and imager radiances after TOVS (ATOVS, AIRS, IASI, ATMS, CrIS, SEVIRI, GOES sounders, SSM/I)",
+          "kind": "observing-system",
+          "organization": "NOAA NESDIS, EUMETSAT, NASA and others",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "The later sounders and imagers: ATOVS (HIRS-3 and -4, AMSU-A, AMSU-B, MHS) from 1998, Aqua's AMSU-A and AIRS from 2002, IASI from 2008, ATMS from 2011, CrIS and SEVIRI from 2012, the GOES sounders from 2001, and RSS's recalibrated SSM/I radiances (1987–2009). Window channels sensitive to precipitation and humidity are left out.",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "atmospheric-motion-vectors",
+          "name": "Satellite atmospheric motion vectors (geostationary, AVHRR and MODIS cloud-tracked winds)",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "Cloud-tracked winds from the JMA, EUMETSAT and NOAA GOES geostationary satellites (1980–), from AVHRR (1982–) and MODIS (2002–), through NCEP and CIMSS.",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "ocean-surface-winds",
+          "name": "Satellite ocean surface winds (SSM/I and SSMIS, ERS, QuikSCAT, WindSat, ASCAT)",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "SSM/I and SSMIS wind speeds (RSS, 1987–2013), ERS-1 and -2 (1991–2011), QuikSCAT (1999–2009), WindSat (2007–2012) and ASCAT (2008–).",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "gps-radio-occultation",
+          "name": "GPS radio occultation bending angles",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "GPS bending angles from July 2004 (NCAR, NCEP), assimilated without bias correction.",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "satellite-ozone-retrievals",
+          "name": "Satellite ozone retrievals (SBUV, Aura MLS and OMI) and MLS temperature",
+          "kind": "observing-system",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "SBUV and SBUV/2 ozone (1980–2004), then Aura's MLS ozone and temperature profiles and OMI total ozone (2004–), from GES DISC.",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supporting",
+      "heading": "Supporting (non-precipitation) inputs",
+      "rows": [
+        {
+          "entity": "geos-fp-it",
+          "name": "GEOS FP-IT (GMAO's instrument-team forward processing)",
+          "kind": "dataset",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Supporting input",
+          "note": "GMAO's GEOS FP-IT system gives the hourly background that splits the daily and pentad totals into hours since March 2016 (MERRA before). Which background is used since GEOS-IT replaced FP-IT in 2024 isn't published.",
+          "source": [
+            {
+              "label": "Reichle et al. (2017) slides",
+              "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf"
+            },
+            {
+              "label": "Reichle and Liu (2014), NASA TM vol. 35",
+              "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "sst-sea-ice-merra2",
+          "name": "Prescribed sea surface temperature and sea ice (CMIP to 1981, NOAA OISST to March 2006, OSTIA since)",
+          "kind": "dataset",
+          "organization": "NOAA and the UK Met Office",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Supporting input",
+          "note": "Prescribed sea surface temperature and sea ice: CMIP monthly fields for 1980–81, NOAA's daily 1/4° OISST from 1982 to March 2006, and the Met Office's daily 1/20° OSTIA since April 2006.",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            {
+              "label": "GMAO MERRA-2 system page",
+              "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/system-characteristics_merra-2/"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "aerosol-aod-obs",
+          "name": "Aerosol optical depth observations (AVHRR, MODIS, MISR, AERONET)",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Supporting input",
+          "note": "Aerosol optical depth assimilated from AVHRR (ocean, 1979–2002), MODIS on Terra and Aqua, MISR over bright deserts and AERONET; the aerosols feed back on the model's radiation.",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "nrlssi-v21",
+          "name": "NOAA CDR of solar spectral irradiance (NRLSSI version 2.1)",
+          "kind": "dataset",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Supporting input",
+          "note": "NOAA's solar spectral irradiance climate data record (NRLSSI version 2.1) for the model's solar forcing.",
+          "source": [
+            {
+              "label": "GMAO MERRA-2 system page",
+              "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/system-characteristics_merra-2/"
+            }
+          ]
+        },
+        {
+          "entity": "rcp45-ghg",
+          "name": "Greenhouse gas concentrations following RCP 4.5",
+          "kind": "dataset",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Supporting input",
+          "note": "Greenhouse gas concentrations follow the RCP 4.5 scenario.",
+          "source": [
+            {
+              "label": "GMAO MERRA-2 system page",
+              "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/system-characteristics_merra-2/"
+            }
+          ]
+        },
+        {
+          "entity": "land-cover-lai-merra2",
+          "name": "Satellite land cover and leaf-area-index climatology",
+          "kind": "dataset",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Supporting input",
+          "note": "A time-invariant satellite land cover and a seasonally varying satellite leaf-area-index climatology for the land surface.",
+          "source": [
+            {
+              "label": "GMAO MERRA-2 system page",
+              "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/system-characteristics_merra-2/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "heading": "Algorithms and methods",
+      "rows": [
+        {
+          "entity": "merra2-obs-qc",
+          "name": "Observation screening and bias correction inside GSI (thinning, gross-error checks, variational radiance bias correction)",
+          "kind": "algorithm",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Quality control",
+          "note": "Automated inside the GSI analysis: thinning and gross-error checks, a variational bias correction of the radiances updated every cycle (anchored by radiosondes, GPS radio occultation and a few uncorrected channels), and an aircraft temperature correction. No manual pre-release check is described.",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "crtm",
+          "name": "Community Radiative Transfer Model (CRTM 2.1.3)",
+          "kind": "algorithm",
+          "organization": "JCSDA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The Community Radiative Transfer Model (version 2.1.3) simulates every satellite radiance from the model state, so the analysis can compare them.",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "merra2-gsi-3dvar",
+          "name": "3D-Var analysis based on the Gridpoint Statistical Interpolation (GSI), 6-hour cycle with FGAT",
+          "kind": "algorithm",
+          "organization": "NASA GMAO and NOAA NCEP",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "A three-dimensional variational analysis based on the Gridpoint Statistical Interpolation (GSI), on a 6-hour cycle with first guess at appropriate time (FGAT).",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            {
+              "label": "GMAO MERRA-2 system page",
+              "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/system-characteristics_merra-2/"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "merra2-iau",
+          "name": "Incremental analysis update (IAU)",
+          "kind": "algorithm",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The incremental analysis update applies each analysis increment as a constant tendency over the 6-hour window, so the model isn't shocked.",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "geos-5-12-4",
+          "name": "GEOS-5.12.4 atmospheric model (finite-volume cubed-sphere core, moist physics)",
+          "kind": "algorithm",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The GEOS-5.12.4 atmospheric model: the finite-volume dynamical core on a cubed-sphere grid (about 50 km, 72 levels), moist physics with Relaxed Arakawa–Schubert convection and a prognostic cloud scheme, which make PRECTOT, and a constraint conserving the atmosphere's dry mass.",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            {
+              "label": "GMAO MERRA-2 system page",
+              "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/system-characteristics_merra-2/"
+            },
+            {
+              "label": "Molod et al. (2015)",
+              "url": "https://gmd.copernicus.org/articles/8/1339/2015/"
+            }
+          ]
+        },
+        {
+          "entity": "merra2-cmap-rescaling",
+          "name": "CMAP rescaled to the 1979–2008 GPCP V2.1 climatology (CMAP/GPCPv2.1-clim)",
+          "kind": "algorithm",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "A pre-processing step: for each 2.5° cell and pentad, CMAP is multiplied by the ratio of the smoothed 1979–2008 GPCP V2.1 and CMAP climatologies (\"CMAP/GPCPv2.1-clim\"), so the corrections stay consistent across the switch.",
+          "source": [
+            {
+              "label": "Reichle and Liu (2014), NASA TM vol. 35",
+              "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "merra2-precip-correction",
+          "name": "Observation-corrected precipitation: totals split into hours and merged with the model's over land, tapered from 42.5° to 62.5° (PRECTOTCORR)",
+          "kind": "algorithm",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The observed daily (CPCU, 0.5°) or pentad (CMAP, 2.5°) totals are split into hours with the background's timing; inside the coupled system they replace the model's precipitation reaching the land, full strength equatorward of 42.5°, tapering to none at 62.5°. The corrected field (PRECTOTCORR) also modulates aerosol wet removal; the atmosphere's moisture is changed only through land feedback.",
+          "source": [
+            {
+              "label": "Reichle and Liu (2014), NASA TM vol. 35",
+              "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+            },
+            {
+              "label": "Reichle et al. (2017) slides",
+              "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf"
+            },
+            {
+              "label": "MERRA-2 File Specification",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "catchment-lsm",
+          "name": "Catchment land surface model (Koster et al. 2000)",
+          "kind": "algorithm",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The Catchment land surface model (Koster et al. 2000) is forced with the corrected precipitation for soil moisture, runoff and the land's exchanges with the atmosphere.",
+          "source": [
+            {
+              "label": "GMAO MERRA-2 system page",
+              "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/system-characteristics_merra-2/"
+            },
+            {
+              "label": "Molod et al. (2015)",
+              "url": "https://gmd.copernicus.org/articles/8/1339/2015/"
+            },
+            {
+              "label": "Reichle et al. (2017) slides",
+              "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "heading": "Quality-control and validation references",
+      "rows": [
+        {
+          "entity": "gpcp-v22",
+          "name": "GPCP Version 2.2 satellite–gauge analysis",
+          "kind": "dataset",
+          "organization": "GPCP",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Validated against",
+          "note": "GMAO evaluates the corrected and model precipitation by time-series correlation against GPCP V2.2.",
+          "source": [
+            {
+              "label": "Reichle et al. (2017) slides",
+              "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "downstream",
+      "heading": "Datasets built from it",
+      "rows": [
+        {
+          "entity": "imerg-v07-final",
+          "name": "IMERG V07 Final Run (NASA GPM)",
+          "kind": "dataset",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "IMERG's Final Run takes its motion vectors from MERRA-2's hourly precipitation, liquid water and water vapour (the Early and Late Runs use GEOS FP).",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "gpcp-daily",
+          "name": "GPCP Daily V3.3 (Global Precipitation Climatology Project, 0.5° daily)",
+          "kind": "dataset",
+          "organization": "NASA GSFC and the GPCP team",
+          "dataset_id": "gpcp-daily",
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "GPCP V3.3's probability of liquid phase is a diagnostic \"based strictly on the MERRA-2 global analysis\" (surface temperature, humidity and pressure).",
+          "source": [
+            {
+              "label": "GPCP V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "gpcp-monthly-v33",
+          "name": "GPCP V3.3 Monthly satellite–gauge analysis",
+          "kind": "dataset",
+          "organization": "NASA GSFC and the GPCP team",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "The same phase diagnostic from MERRA-2's surface fields.",
+          "source": [
+            {
+              "label": "GPCP V3.3 Monthly ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distribution",
+      "heading": "Archives and distribution",
+      "rows": [
+        {
+          "entity": "nasa-ges-disc",
+          "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Maintained and distributed by",
+          "note": "The archive of record: all 104 collections, each with its own DOI, in Earthdata Cloud (AWS us-west-2).",
+          "source": "pt1"
+        },
+        {
+          "entity": "nasa-earthdata",
+          "name": "NASA Earthdata (Earthdata Search, Hyrax OPeNDAP and AppEEARS)",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "Dataset discovery, the CMR records and the Earthdata Login every download needs. The AWS Registry of Open Data entry (nasa-merra-2) points to GES DISC's own bucket, not a copy.",
+          "source": [
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "ges-disc-services",
+          "name": "GES DISC's data services: OPeNDAP, Harmony subsetters and Giovanni",
+          "kind": "organization",
+          "organization": "NASA GES DISC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "OPeNDAP in the Cloud (MERRA-2's collections moved in May 2025 and April 2026) and Giovanni, whose MERRA-2 variables came back on 20 April 2026; the on-premises HTTPS and OPeNDAP ended by 30 September 2026.",
+          "source": [
+            "pt1",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "ncar-gdex",
+          "name": "NSF NCAR Geoscience Data Exchange (GDEX)",
+          "kind": "organization",
+          "organization": "NSF NCAR",
+          "dataset_id": null,
+          "archive_id": "ncar-gdex",
+          "relation": "Mirror (a copy)",
+          "note": "d927358: a reorganized \"convenience copy\" of one collection, the monthly single-level diagnostics (M2TMNXSLV), to May 2026, updated irregularly; no precipitation collection.",
+          "source": [
+            "pt1",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "google-earth-engine",
+          "name": "Google Earth Engine data catalog",
+          "kind": "organization",
+          "organization": "Google",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "Ingested images of selected collections, including the hourly surface fluxes (M2T1NXFLX, with the precipitation) to 1 November 2026; needs an Earth Engine account.",
+          "source": "pt1"
+        }
+      ]
+    },
+    {
+      "id": "organizations",
+      "heading": "Organizations and funders",
+      "rows": [
+        {
+          "entity": "nasa-gmao",
+          "name": "NASA Global Modeling and Assimilation Office (GMAO), Goddard",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Produces it",
+          "note": "Runs the system on NCCS's Discover supercomputer at Goddard and publishes each month about three weeks after it ends; it calls itself \"not an operational center\".",
+          "source": [
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "nasa-map-program",
+          "name": "NASA Modeling, Analysis and Prediction (MAP) program",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "\"Development of the GEOS data assimilation system and the MERRA-2 project were funded by NASA's Modeling Analysis and Prediction program\"; no amount is published.",
+          "source": "pt3"
+        },
+        {
+          "entity": "ssai-gsfc",
+          "name": "Science Systems and Applications, Inc. (SSAI), at NASA Goddard Space Flight Center",
+          "kind": "organization",
+          "organization": "Science Systems and Applications, Inc.",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contractor",
+          "note": "Its SAMDA contract (NNG17HP01C) carried GMAO's support from March 2017 and ended on 31 May 2025; eleven of the 2017 paper's authors gave SSAI. GEOS support staff moved to ADNET from March 2026.",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "adnet",
+          "name": "ADNET Systems, Inc.",
+          "kind": "organization",
+          "organization": "ADNET Systems, Inc.",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contractor",
+          "note": "GLOMAS (80GSFC26D0007, from 15 March 2026, ceiling $85 million) supports and maintains GMAO's GEOS model and assimilation system. SSAI protested and NASA said it would pull the award back, but it was still ADNET's on 30 November 2026.",
+          "source": "pt4"
+        },
+        {
+          "entity": "gestar-ii",
+          "name": "GESTAR II (Goddard Earth Sciences Technology and Research II), a UMBC-led cooperative agreement",
+          "kind": "organization",
+          "organization": "UMBC and Morgan State University",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Cooperative institute",
+          "note": "The UMBC-led cooperative agreement for university researchers at Goddard ($72 million over 3 years from 2021, extended through 2026): 29–30 of GMAO's directory entries, Allison Collow among them. No GESTAR III solicitation was found.",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "nasa-earth-science",
+          "name": "NASA Earth Science Division (GPM mission, PMM science team, Earth Science Data Systems)",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Smaller funding route",
+          "note": "Earth Science Data Systems pays for ESDIS and the DAACs, GES DISC among them ($263.2 million FY2025 request); GES DISC's share isn't published.",
+          "source": "pt3"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "heading": "People",
+      "rows": [
+        {
+          "entity": "steven-pawson",
+          "name": "Steven Pawson",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Oversees the team",
+          "note": "",
+          "title": "GMAO Chief; the \"Responsible NASA Official\" on GMAO's MERRA-2 pages; approved the file specification; 2017 co-author",
+          "status": "GMAO Chief since February 2014 (his bio; 2015 by ORCID), on the January 2026 Code 610 org chart; a paper dated August 2026",
+          "source": [
+            "pt3",
+            {
+              "label": "MERRA-2 File Specification",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "michael-bosilovich",
+          "name": "Michael G. Bosilovich",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "MERRA-2's \"Operational contact point\" and the only Investigator in NASA's catalog; lead author of the file specification; precipitation evaluation",
+          "status": "NASA civil servant since June 2000; active in October 2026",
+          "source": [
+            "pt3",
+            {
+              "label": "MERRA-2 File Specification",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "ronald-gelaro",
+          "name": "Ronald Gelaro",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Former team member",
+          "note": "",
+          "title": "Lead author of the 2017 MERRA-2 paper; led the \"MERRA-2 Science Team\" (2019 Group Achievement Award)",
+          "status": "Retired: an October 2026 paper gives \"Retired\"; his bio page is gone and he isn't in GMAO's directory (no date found)",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "will-mccarty",
+          "name": "Will McCarty",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Former team member",
+          "note": "",
+          "title": "Lead author of the MERRA-2 input observations memorandum (NASA TM vol. 46); 2017 co-author",
+          "status": "Left GMAO to be a program scientist at NASA Headquarters in 2022",
+          "source": [
+            "pt3",
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "max-suarez",
+          "name": "Max J. Suárez",
+          "kind": "person",
+          "organization": "USRA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "File specification co-author; 2017 co-author (USRA)",
+          "status": "Retired, by search snippets only (his pages are gone)",
+          "source": [
+            "pt3",
+            {
+              "label": "MERRA-2 File Specification",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "ricardo-todling",
+          "name": "Ricardo Todling",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Data assimilation; 2017 co-author",
+          "status": "NASA civil servant since 2009; Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "andrea-molod",
+          "name": "Andrea Molod",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "GEOS model physics; 2017 co-author",
+          "status": "NASA civil servant since October 2016; Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "lawrence-takacs",
+          "name": "Lawrence Takacs",
+          "kind": "person",
+          "organization": "SSAI and NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "GEOS model; 2017 co-author",
+          "status": "Contractor (\"HBG\" in GMAO's directory, SSAI in the 2017 paper); Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "cynthia-randles",
+          "name": "Cynthia Randles",
+          "kind": "person",
+          "organization": "Morgan State Univ.",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Former team member",
+          "note": "",
+          "title": "2017 co-author (Morgan State University)",
+          "status": "The paper gives her later affiliation as ExxonMobil Corporate Strategic Research",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "anton-darmenov",
+          "name": "Anton Darmenov",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2017 MERRA-2 paper (Gelaro et al. 2017)",
+          "status": "Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "rolf-reichle",
+          "name": "Rolf H. Reichle",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Author of the observation-corrected land precipitation MERRA-2 uses (NASA TM vol. 35); 2017 co-author",
+          "status": "NASA civil servant since August 2008; active in October 2026; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "Reichle and Liu (2014), NASA TM vol. 35",
+              "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "krzysztof-wargan",
+          "name": "Krzysztof Wargan",
+          "kind": "person",
+          "organization": "SSAI and NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Ozone and assimilation; TM vol. 46 and 2017 co-author",
+          "status": "SSAI on the \"NASA/GMAO contract\" from 2011; Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "lawrence-coy",
+          "name": "Lawrence Coy",
+          "kind": "person",
+          "organization": "SSAI and NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "TM vol. 46 and 2017 co-author (SSAI)",
+          "status": "Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "richard-cullather",
+          "name": "Richard Cullather",
+          "kind": "person",
+          "organization": "UMD ESSIC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "2017 co-author (UMD ESSIC)",
+          "status": "Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "clara-draper",
+          "name": "Clara Draper",
+          "kind": "person",
+          "organization": "USRA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "2017 co-author (USRA); co-author of the 2017 land-precipitation slides",
+          "status": "No other MERRA-2 role in the research",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            {
+              "label": "Reichle et al. (2017) slides",
+              "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "santha-akella",
+          "name": "Santha Akella",
+          "kind": "person",
+          "organization": "SSAI and NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Former team member",
+          "note": "",
+          "title": "2017 co-author (SSAI)",
+          "status": "Left GMAO for NOAA EMC by 2025",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "virginie-buchard",
+          "name": "Virginie Buchard",
+          "kind": "person",
+          "organization": "GESTAR II",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "2017 co-author (then USRA)",
+          "status": "GESTAR II; Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "austin-conaty",
+          "name": "Austin Conaty",
+          "kind": "person",
+          "organization": "SSAI and NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "2017 co-author (SSAI)",
+          "status": "Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "arlindo-da-silva",
+          "name": "Arlindo da Silva",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2017 MERRA-2 paper (Gelaro et al. 2017)",
+          "status": "No other MERRA-2 role in the research",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "wei-gu",
+          "name": "Wei Gu",
+          "kind": "person",
+          "organization": "SSAI and NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "2017 co-author (SSAI)",
+          "status": "Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "gi-kong-kim",
+          "name": "Gi-Kong Kim",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Led GMAO's operations and production group; 2017 co-author",
+          "status": "Retired, by search snippets only (his pages are gone)",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "randal-koster",
+          "name": "Randal Koster",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "2017 co-author; editor of the TM series (vols. 35 and 46); co-author of the 2017 land-precipitation slides",
+          "status": "No other MERRA-2 role in the research",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            {
+              "label": "Reichle and Liu (2014), NASA TM vol. 35",
+              "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+            },
+            {
+              "label": "Reichle et al. (2017) slides",
+              "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "robert-lucchesi",
+          "name": "Robert Lucchesi",
+          "kind": "person",
+          "organization": "SSAI and NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "File specification co-author and maintainer; 2017 co-author",
+          "status": "Contractor (SSAI on his Goddard card, \"HBG\" in GMAO's directory); GEOS-IT contact; a reanalysis-diagnostics paper in July 2026",
+          "source": [
+            "pt3",
+            {
+              "label": "MERRA-2 File Specification",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "dagmar-merkova",
+          "name": "Dagmar Merkova",
+          "kind": "person",
+          "organization": "SSAI and NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "TM vol. 46 and 2017 co-author (SSAI)",
+          "status": "The 2017 paper gives her later affiliation as I.M. System Group; no other MERRA-2 role in the research",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "jon-eric-nielsen",
+          "name": "Jon Eric Nielsen",
+          "kind": "person",
+          "organization": "SSAI and NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "2017 co-author (SSAI)",
+          "status": "No other MERRA-2 role in the research",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "gary-partyka",
+          "name": "Gary Partyka",
+          "kind": "person",
+          "organization": "SSAI and NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "2017 co-author (SSAI); co-author of the 2017 land-precipitation slides",
+          "status": "Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            },
+            {
+              "label": "Reichle et al. (2017) slides",
+              "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "william-putman",
+          "name": "William Putman",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2017 MERRA-2 paper (Gelaro et al. 2017)",
+          "status": "GMAO's Associate Chief on the January 2026 Code 610 org chart; no MERRA-2 role of his own named",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "michele-rienecker",
+          "name": "Michele Rienecker",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2017 MERRA-2 paper (Gelaro et al. 2017)",
+          "status": "No other MERRA-2 role in the research",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "siegfried-schubert",
+          "name": "Siegfried D. Schubert",
+          "kind": "person",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2017 MERRA-2 paper (Gelaro et al. 2017)",
+          "status": "No other MERRA-2 role in the research",
+          "source": [
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "meta-sienkiewicz",
+          "name": "Meta Sienkiewicz",
+          "kind": "person",
+          "organization": "SSAI and NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "TM vol. 46 and 2017 co-author (SSAI)",
+          "status": "No other MERRA-2 role in the research",
+          "source": [
+            {
+              "label": "McCarty et al. (2016), NASA TM vol. 46",
+              "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "bin-zhao",
+          "name": "Bin Zhao",
+          "kind": "person",
+          "organization": "SAIC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "2017 co-author (SAIC)",
+          "status": "A contractor; Still in GMAO's directory; no current MERRA-2 role named",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "qing-liu",
+          "name": "Qing Liu",
+          "kind": "person",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Processed the precipitation input data (the 2017 paper's acknowledgments); TM vol. 35 co-author",
+          "status": "Contractor staff (\"HBG\" in GMAO's directory); which company employs Liu isn't given",
+          "source": [
+            "pt3",
+            {
+              "label": "Reichle and Liu (2014), NASA TM vol. 35",
+              "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+            },
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        },
+        {
+          "entity": "allison-collow",
+          "name": "Allison Collow",
+          "kind": "person",
+          "organization": "GESTAR II",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "MERRA-2 precipitation and aerosol evaluation (since 2015); figures for the 2017 paper",
+          "status": "GESTAR II (the university cooperative agreement); listed in GMAO's directory",
+          "source": [
+            "pt3",
+            {
+              "label": "Gelaro et al. (2017)",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "used_by": [
+    {
+      "dataset_id": "gpcp-daily",
+      "relation": "Built from it"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Observations for the atmosphere, precipitation products for the land",
+      "group": "inputs",
+      "markdown": "MERRA-2 has two kinds of input. The atmosphere assimilates conventional and satellite observations (McCarty et al. 2016 list them, with their suppliers and dates), which constrain the state the model makes PRECTOT from. The land is forced by a separate, corrected precipitation made from NOAA CPC's gauge analysis (CPCU), and over Africa from CMAP rescaled to GPCP V2.1 (GPCP V2.1 itself until September 2009).\n\nGPCP V2.1 isn't only a climatology, as ChatGPT has it: its pentads were the correction data over Africa (and the oceans, for aerosol removal) for 1980 to August 2009. The SSM/I and TMI rain rates the atmosphere assimilated ended in 2009 and 2015."
+    },
+    {
+      "heading": "From observations to PRECTOT and PRECTOTCORR",
+      "group": "algorithms",
+      "markdown": "In the order of the system:\n\n1. **Observation screening and bias correction**, inside GSI.\n2. **CRTM** simulates the satellite radiances.\n3. **GSI 3D-Var analysis**, every 6 hours, with FGAT.\n4. **Incremental analysis update.**\n5. **The GEOS-5.12.4 model**, whose moist physics make PRECTOT.\n6. **Precipitation correction:** CMAP rescaled to GPCP V2.1; the observed totals split into hours and merged with the model's precipitation over land, tapered by latitude (PRECTOTCORR).\n7. **The Catchment land surface model**, forced with the corrected precipitation."
+    },
+    {
+      "heading": "Where it comes from and what uses it",
+      "group": "predecessors",
+      "markdown": "MERRA (1979 to February 2016) is the reanalysis MERRA-2 replaced; MERRA-Land first forced the land with gauge-corrected precipitation. IMERG's Final Run moves its microwave estimates along MERRA-2's motion vectors, and GPCP V3.3 takes its probability of liquid phase from MERRA-2's surface fields."
+    }
+  ],
+  "differences": [],
+  "sources": [
+    {
+      "id": "gelaro-2017",
+      "title": "Gelaro, R., et al. (2017), The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2), Journal of Climate 30, 5419–5454 (PMC author manuscript)",
+      "short": "Gelaro et al. (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6999672/",
+      "note": "The system (section 2), Table 1's observations, the corrected precipitation (2g), the SST and sea ice (Table 3), the aerosol observations (4) and the production streams (2i). Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "tm35",
+      "title": "Reichle, R. H., and Q. Liu (2014), Observation-Corrected Precipitation Estimates in GEOS-5, NASA/TM–2014-104606, Vol. 35",
+      "short": "Reichle and Liu (2014), NASA TM vol. 35",
+      "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf",
+      "note": "The precipitation products (CPCU, CMAP, GPCP V2.1 pentads), the CMAP rescaling, Table 3 (MERRA-2's corrections by region and period) and the latitude taper. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "slides-2017",
+      "title": "Reichle, R., et al. (2017), Land surface precipitation and hydrology in MERRA-2 (GMAO presentation)",
+      "short": "Reichle et al. (2017) slides",
+      "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf",
+      "note": "The corrections by product, the sub-daily background (MERRA, then GEOS FP-IT), the comparison with GPCP V2.2 and MERRA-Land. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "mccarty-2016",
+      "title": "McCarty, W., et al. (2016), MERRA-2 Input Observations: Summary and Assessment, NASA/TM–2016-104606, Vol. 46",
+      "short": "McCarty et al. (2016), NASA TM vol. 46",
+      "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf",
+      "note": "Table 1: every observation type, its period and supplier. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "filespec",
+      "title": "Bosilovich, M. G., et al. (2016), MERRA-2: File Specification, GMAO Office Note No. 9 (Version 1.1)",
+      "short": "MERRA-2 File Specification",
+      "url": "https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf",
+      "note": "PRECTOT and PRECTOTCORR, the taper and CMAP over Africa, MERRA-Land. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "gmao-system",
+      "title": "NASA GMAO, MERRA-2 system characteristics",
+      "short": "GMAO MERRA-2 system page",
+      "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/system-characteristics_merra-2/",
+      "note": "The model, the Catchment land surface model, and the prescribed SST and sea ice, solar irradiance, greenhouse gases, land cover and leaf area index. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "molod-2015",
+      "title": "Molod, A., L. Takacs, M. Suarez and J. Bacmeister (2015), Development of the GEOS-5 atmospheric general circulation model: evolution from MERRA to MERRA2, Geoscientific Model Development 8, 1339–1356",
+      "short": "Molod et al. (2015)",
+      "url": "https://gmd.copernicus.org/articles/8/1339/2015/",
+      "note": "The cubed-sphere grid, RAS convection, the cloud scheme and the Catchment land model. Read in part for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "imerg-atbd",
+      "title": "Huffman, G. J., et al. (2026), IMERG V07 Algorithm Theoretical Basis Document (August 2026)",
+      "short": "IMERG V07 ATBD",
+      "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf",
+      "note": "MERRA-2 as the Final Run's motion-vector source (3.3.3, Table 3). Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "gpcp-atbd-daily",
+      "title": "Huffman, G. J., et al. (2026), ATBD for GPCP Version 3.3 Daily Precipitation Data, NASA GES DISC",
+      "short": "GPCP V3.3 Daily ATBD",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf",
+      "note": "The phase diagnostic from MERRA-2. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "gpcp-atbd-monthly",
+      "title": "Huffman, G. J., et al. (2026), ATBD for GPCP Version 3.3 Monthly Precipitation Data, NASA GES DISC",
+      "short": "GPCP V3.3 Monthly ATBD",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf",
+      "note": "The surface wet-bulb temperature from MERRA-2. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "title": "Reichle, R. H., et al. (2017), Land Surface Precipitation in MERRA-2, Journal of Climate 30, 1643–1664",
+      "url": "https://doi.org/10.1175/JCLI-D-16-0570.1",
+      "note": "Not read (AMS refuses fetches); GMAO's TM vol. 35 and the 2017 slides give its method."
+    },
+    {
+      "title": "NASA GES DISC, MERRA-2 project page",
+      "url": "https://www.earthdata.nasa.gov/data/projects/merra-2",
+      "note": null
+    }
+  ],
+  "checked_on": "2026-12-07"
+}

@@ -1,0 +1,10 @@
+{
+  "question": "Is NOAA's satellite-based precipitation observing capability at risk of interruption, degradation, reduction or discontinuation (January 2025 to November 2026)?",
+  "searched_on": [
+    "What are the status, design life and failures of the GOES-R series and GeoXO, how are the successors funded and scheduled, is there a projected gap, and what precipitation products do they give?",
+    "What are the status, design life and successors of JPSS, Suomi NPP, legacy POES, QuickSounder and NEON, and is there a projected gap?",
+    "Which partner data does NOAA depend on (DMSP SSMIS, GPM, Metop, GCOM-W/AMSR), and are they at risk?",
+    "What budgetary and political or administrative actions were taken on NESDIS satellite programs in 2025-2026?",
+    "What operational threats are there: staffing, contracts, and product and data reductions?"
+  ]
+}

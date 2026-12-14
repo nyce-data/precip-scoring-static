@@ -1,0 +1,413 @@
+{
+ "dataset_id": "precl",
+ "has_graph": true,
+ "hub": {
+  "id": "precl",
+  "label": "PREC/L",
+  "name": "PREC/L (CPC Precipitation Reconstruction over Land)",
+  "organization": "NOAA CPC"
+ },
+ "branches": [
+  {
+   "id": "organizations",
+   "label": "Organizations and funders",
+   "nodes": [
+    {
+     "id": "noaa-cpc",
+     "label": "NOAA CPC",
+     "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+     "kind": "organization",
+     "organization": "NOAA NWS",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Makes the analysis; its contact is Mingyue Chen.",
+     "source": [
+      {
+       "label": "CPC PREC/L README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": "noaa-cpc",
+     "link_tab": null
+    },
+    {
+     "id": "noaa-nws",
+     "label": "NOAA NWS",
+     "name": "NOAA National Weather Service (NWS)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "NWS's \"Analyze, Forecast and Support\" line ($589.5 million enacted in FY2023 and FY2024) supports seven NCEP centers, CPC among them; no budget names the dataset. CPC has been relabelled the Weather Prediction Center's Extended Prediction Division (2026).",
+     "source": [
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-oar",
+     "label": "NOAA OAR",
+     "name": "NOAA Office of Oceanic and Atmospheric Research (OAR)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Smaller funding route",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "OAR's \"Climate Laboratories & Cooperative Institutes\" line pays for PSL, which serves the netCDF copy; the FY2025 request cut it by $10.2 million (grants to cooperative institutes), and later requests proposed closing PSL.",
+     "source": [
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "groups": [
+    {
+     "id": "noaa-cpc",
+     "label": "NOAA CPC",
+     "nodes": [
+      {
+       "id": "mingyue-chen",
+       "label": "Mingyue Chen",
+       "name": "Mingyue Chen",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Lead author (Chen et al. 2002); the only named contact, in CPC's product file and on PSL's pages",
+       "status": "Still the contact (CPC's product file, February 2025); Chen's papers since 2020 are on forecasting",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "CPC PREC/L README",
+         "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+        },
+        {
+         "label": "Chen et al. (2002)",
+         "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "pingping-xie",
+       "label": "Pingping Xie",
+       "name": "Pingping Xie",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Co-developer and co-author (Chen et al. 2002); coordinates CPC's precipitation working group",
+       "status": "At CPC (2026 papers on satellite precipitation), with no PREC work found after 2004",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "Chen et al. (2002)",
+         "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "john-janowiak",
+       "label": "John E. Janowiak",
+       "name": "John E. Janowiak",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Co-author (Chen et al. 2002); at CPC's predecessor from 1981",
+       "status": "No longer in CPC's directory; last known at UMD ESSIC, with no works after 2019",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "Chen et al. (2002)",
+         "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "umd-essic",
+     "label": "UMD ESSIC",
+     "nodes": [
+      {
+       "id": "phillip-arkin",
+       "label": "Phillip A. Arkin",
+       "name": "Phillip A. Arkin",
+       "kind": "person",
+       "organization": "UMD ESSIC",
+       "relation": "Former team member",
+       "strength": "dashed",
+       "title": "Co-author (Chen et al. 2002), then at NOAA's Office of Global Programs",
+       "status": "Retired from NOAA in 2002; Research Scientist Emeritus at UMD ESSIC; no longer involved",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "Chen et al. (2002)",
+         "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "label": "Archives",
+   "nodes": [
+    {
+     "id": "noaa-cpc",
+     "label": "NOAA CPC",
+     "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+     "kind": "organization",
+     "organization": "NOAA NWS",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CPC's server holds the full record, 1948 to the present, as yearly binary files at 0.5°, 1.0° and 2.5°.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": "noaa-cpc",
+     "link_tab": null
+    },
+    {
+     "id": "noaa-psl",
+     "label": "NOAA PSL",
+     "name": "NOAA Physical Sciences Laboratory (PSL)",
+     "kind": "organization",
+     "organization": "NOAA OAR",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "PSL converts CPC's files to netCDF and serves the only other complete copy, which the catalogs point to.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": "noaa-psl",
+     "link_tab": null
+    },
+    {
+     "id": "psl-erddap-upwell",
+     "label": "ERDDAP (upwell)",
+     "name": "NOAA ERDDAP server at upwell.pfeg.noaa.gov (passes on PSL's OPeNDAP files)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Passes on PSL's OPeNDAP files: 12 PREC/L datasets, to 2026-10-01; two 0.5° titles wrongly say \"1948-2012\". The IRI Data Library's copy (last updated 2015) went behind a sign-in before IRI's expected shutdown in October 2026, so it isn't a row.",
+     "source": [
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "derived",
+   "label": "Derived datasets",
+   "nodes": [
+    {
+     "id": "prec",
+     "label": "PREC",
+     "name": "PREC (NOAA Precipitation Reconstruction, land and ocean)",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "PREC/L is the land part of CPC's global Precipitation Reconstruction, which adds an ocean reconstruction (PREC/O).",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      {
+       "label": "CPC PREC/L README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      "pt1"
+     ],
+     "dataset_id": "prec",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    }
+   ]
+  },
+  {
+   "id": "predecessors",
+   "label": "Predecessors and versions",
+   "nodes": [
+    {
+     "id": "ncar-historical-records",
+     "label": "NCAR historical records",
+     "name": "NCAR's historical station records (before 1981)",
+     "kind": "dataset",
+     "organization": "NCAR",
+     "relation": "Historical source",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Before 1981 CAMS's monthly data are historical station records collected and edited by NCAR (about 1,900 stations, against about 3,500 from the GTS later).",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "inputs",
+   "label": "Input datasets",
+   "nodes": [
+    {
+     "id": "ghcn-v2",
+     "label": "GHCN v2 (monthly)",
+     "name": "GHCN version 2 monthly precipitation (NOAA NCDC, now NCEI)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "NOAA NCDC's quality-controlled monthly precipitation at over 23,000 stations (about 11,000 reporting in 1948, 17,000 in 1970, 3,000 in 1996). Used until 2009: after that, \"the station reports are only from the CAMS\".",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      {
+       "label": "CPC PREC/L README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cams",
+     "label": "CAMS",
+     "name": "CAMS (Climate Anomaly Monitoring System) monthly station reports",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CPC's own monthly station reports, denser than GHCN over Europe and central and East Asia: 1,976 of its 5,652 stations were found independent of GHCN v2 and added. The only station source since 2009, now taken from CPC's station database (CADB) each month.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      {
+       "label": "CPC PREC/L README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "platforms",
+   "label": "Observing platforms",
+   "nodes": [
+    {
+     "id": "climat-reports",
+     "label": "CLIMAT reports",
+     "name": "CLIMAT monthly climate reports (WMO)",
+     "kind": "observing-system",
+     "organization": "WMO",
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CAMS gets \"only an automatic screen check and gross quality control\" but relies heavily on the WMO's CLIMAT monthly reports, which are of high quality.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "synop-gts",
+     "label": "SYNOP reports (WMO GTS)",
+     "name": "SYNOP reports over the WMO Global Telecommunication System",
+     "kind": "observing-system",
+     "organization": "WMO",
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Since 1981 CAMS's reports have been gathered in real time from the GTS; CPC's station database takes hourly GTS reports for about 12,000 stations.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  }
+ ]
+}

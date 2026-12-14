@@ -1,0 +1,8 @@
+{
+  "question": "Which of TerraClimate's inputs (reanalysis, climatology and station-based datasets, and any calibration source), or the organizations that run them, faced funding cuts, termination, end of life, operational disruption or news about these between January 2024 and December 2026, and what could replace them or the dataset? Focusing on precipitation and labelling findings v1.1, v1.0 or both: what happened to ERA5 and any announced replacement, CHELSA and CRU TS, and, for v1.0 only, JRA-55 and WorldClim? Could CRU TS, GPCC monthly, ERA5-Land, CHELSA monthly, WorldClim monthly or MSWEP substitute? Is each input an imminent threat, an emerging threat or no current threat found (DIRS-1, DIRS-2, DIRS-3, DIRS-5)?",
+  "searched_on": [
+    "What happened to ERA5, its replacement ERA6, the Climate Data Store (CDS) and C3S/ECMWF funding, were there disruptions, and could ERA5-Land substitute (v1.1)?",
+    "What happened to CHELSA v2.1 and WSL, GPCC at DWD (a calibration source) and CRU TS at UEA, and could their monthly products substitute?",
+    "What happened to JRA-55 (and its successor JRA-3Q) and WorldClim (v1.0), what does TerraClimate's own record show (its last months, version notes and input changes), and could MSWEP substitute?"
+  ]
+}

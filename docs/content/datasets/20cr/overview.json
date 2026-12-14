@@ -1,0 +1,318 @@
+{
+  "schema_version": "0.1",
+  "id": "20cr",
+  "identification": {
+    "full_name": "NOAA-CIRES-DOE Twentieth Century Reanalysis Version 3",
+    "abbreviations": [
+      "20CR",
+      "20CRv3",
+      "20CR V3"
+    ],
+    "version": "Version 3",
+    "doi": "10.5065/H93G-WS83",
+    "doi_url": "https://doi.org/10.5065/H93G-WS83",
+    "doi_note": "The DOI is NSF NCAR GDEX's record d131003 (DataCite: published 2019, 47 creators, 105.264 TB, NetCDF4). NOAA PSL and NERSC give no DOI of their own. 10.1002/qj.3598 is the methods paper (Slivinski et al. 2019), not the data.",
+    "other_dois": [
+      {
+        "doi": "10.5065/D6N877TW",
+        "issuer": "NSF NCAR",
+        "note": "NOAA/CIRES Twentieth Century Global Reanalysis Version 2c (GDEX d131002), the previous version"
+      },
+      {
+        "doi": "10.5065/D6QR4V37",
+        "issuer": "NSF NCAR",
+        "note": "NOAA CIRES Twentieth Century Global Reanalysis Version 2 (GDEX d131001)"
+      },
+      {
+        "doi": "10.5065/T4KG-4C39",
+        "issuer": "NSF NCAR",
+        "note": "NOAA CIRES Twentieth Century Global Reanalysis Version 1, 1908-1958 (GDEX d131000)"
+      }
+    ],
+    "project": "Twentieth Century Reanalysis Project (NOAA PSL and CIRES, supported by the U.S. Department of Energy)",
+    "data_provider": "NOAA Physical Sciences Laboratory (PSL) and the Cooperative Institute for Research in Environmental Sciences (CIRES), University of Colorado; run on the U.S. Department of Energy's NERSC supercomputers; NSF NCAR GDEX publishes the DOI",
+    "dataset_type": "Global atmospheric reanalysis (ensemble)",
+    "description": "A global reanalysis of the atmosphere from 1836 to 2015, with an experimental extension back to 1806. An 80-member ensemble Kalman filter assimilated only surface pressure observations into the NCEP Global Forecast System model, with sea surface temperature from SODAsi.3 (before 1981) and HadISST 2.2 (1981-2015) and sea ice from HadISST 2.3. It gives 3-hourly estimates of temperature, pressure, wind, humidity, precipitation and other fields, with an ensemble spread as a measure of uncertainty. Precipitation is model output, not an analysis of precipitation observations.",
+    "citation": "Slivinski, L. C., Compo, G. P., and others (2019). NOAA-CIRES-DOE Twentieth Century Reanalysis Version 3. NSF National Center for Atmospheric Research. https://doi.org/10.5065/H93G-WS83"
+  },
+  "archives": [
+    {
+      "name": "NOAA Physical Sciences Laboratory (PSL)",
+      "role": "primary",
+      "description": "The producer's site: ensemble mean and spread files regridded to 1° × 1°, sub-daily (3-hourly), daily and monthly, one file per variable and year, over HTTPS (downloads.psl.noaa.gov) and THREDDS/OPeNDAP. The files come in two streams, SI (1806-1980) and MO (1981-2015), plus combined monthly SI-MO files"
+    },
+    {
+      "name": "NSF NCAR Geoscience Data Exchange (GDEX, formerly the Research Data Archive)",
+      "role": "mirror",
+      "description": "d131003, which holds the DOI: 3-hourly analysis and first-guess forecast fields and 6-hourly analysis fields on the native T254 Gaussian grid, plus observation feedback, 105.26 TB of netCDF-4; listed as completed. HTTPS, Globus and THREDDS access"
+    },
+    {
+      "name": "NERSC (National Energy Research Scientific Computing Center, U.S. Department of Energy)",
+      "role": "secondary",
+      "description": "Where 20CRv3 was run. Its portal serves every one of the 80 ensemble members as yearly tar files (one per variable and year) of netCDF-4, sub-daily, daily and monthly; for Version 3 the listing is only through HPSS tape storage"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "NOAA PSL 20CRv3 data page",
+      "url": "https://psl.noaa.gov/data/gridded/data.20thC_ReanV3.html",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "Variables, download, plot and subset (the page is built by JavaScript)"
+    },
+    {
+      "name": "NOAA PSL 20CRv3 files (HTTPS)",
+      "url": "https://downloads.psl.noaa.gov/Datasets/20thC_ReanV3/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Sub-daily files by group (for example accumsSI/ and accumsMO/ for apcp, sfcSI/ and sfcMO/ for prate); Dailies/, Monthlies/ and spreads/"
+    },
+    {
+      "name": "NSF NCAR GDEX d131003",
+      "url": "https://gdex.ucar.edu/datasets/d131003/",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "The DOI's landing page: description, products and citation"
+    },
+    {
+      "name": "NSF NCAR GDEX d131003 data access",
+      "url": "https://gdex.ucar.edu/datasets/d131003/dataaccess/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "HTTPS, Globus, THREDDS and subsetting (subsetting needs a login)"
+    },
+    {
+      "name": "NERSC 20th Century Reanalysis portal",
+      "url": "https://portal.nersc.gov/project/20C_Reanalysis/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Every ensemble member, as yearly tar files of netCDF-4"
+    },
+    {
+      "name": "DOI 10.5065/H93G-WS83",
+      "url": "https://doi.org/10.5065/H93G-WS83",
+      "role": "documentation",
+      "type": "doi"
+    },
+    {
+      "name": "NOAA PSL Twentieth Century Reanalysis Project page",
+      "url": "https://psl.noaa.gov/data/20thC_Rean/",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "All versions, citations and links to the archives"
+    }
+  ],
+  "access_note": "Free. PSL's HTTPS files and NERSC's portal need no registration; GDEX's subsetting needs a login. PSL serves only the ensemble mean and spread on a 1° grid; the native grid is at GDEX and the individual members at NERSC. GDEX's THREDDS server did not answer when checked on 11 December 2026.",
+  "people": {
+    "curator": {
+      "name": "Gilbert P. Compo",
+      "organization": "CIRES, University of Colorado, and NOAA Physical Sciences Laboratory",
+      "role": "Project scientist and lead researcher; primary project contact"
+    },
+    "leads": [
+      {
+        "name": "Gilbert P. Compo",
+        "organization": "CIRES / NOAA PSL",
+        "role": "Project scientist and lead researcher"
+      }
+    ],
+    "contributors": [
+      "Laura C. Slivinski (research scientist and project contributor)",
+      "Jeffrey S. Whitaker (data assimilation and reanalysis researcher)",
+      "Prashant D. Sardeshmukh (research contributor)"
+    ],
+    "note": "As ChatGPT gave it; not checked. ChatGPT says the project is led by NOAA PSL with CIRES and the U.S. Department of Energy, and that it is a collaborative research product rather than one maintained by one person."
+  },
+  "instruments": {
+    "summary": "No precipitation instruments: precipitation comes from the model. The assimilated observations are surface pressure from the International Surface Pressure Databank (ISPD).",
+    "categories": [
+      {
+        "name": "Mercury barometers",
+        "type": "in-situ pressure",
+        "role": "Historical atmospheric pressure measurements"
+      },
+      {
+        "name": "Aneroid barometers",
+        "type": "in-situ pressure",
+        "role": "Surface atmospheric pressure measurements"
+      },
+      {
+        "name": "Ship-based barometers",
+        "type": "in-situ pressure",
+        "role": "Marine surface pressure observations"
+      },
+      {
+        "name": "Land-based meteorological pressure stations",
+        "type": "in-situ pressure",
+        "role": "Surface pressure observations"
+      }
+    ],
+    "input_products": [
+      "International Surface Pressure Databank (ISPD)"
+    ],
+    "processing_chain": [
+      "Ensemble Kalman filter data assimilation of surface pressure",
+      "Atmospheric numerical weather prediction model produces the precipitation"
+    ],
+    "note": "As ChatGPT gave it; not checked. ChatGPT: direct precipitation gauge input no; radar no; satellite precipitation no; surface pressure observations yes; model-generated precipitation yes."
+  },
+  "temporal": {
+    "start": "1836-01",
+    "end": "2015-12",
+    "frequency": "3-hourly (8 times a day)",
+    "update_frequency": "None (completed)",
+    "latency": null,
+    "other_frequencies": [
+      {
+        "frequency": "Daily",
+        "availability": "Daily means at NOAA PSL and NERSC"
+      },
+      {
+        "frequency": "Monthly",
+        "availability": "Monthly means at NOAA PSL and NERSC"
+      },
+      {
+        "frequency": "6-hourly",
+        "availability": "6-hourly analysis fields at NSF NCAR GDEX"
+      }
+    ],
+    "note": "1806-1835 is an experimental extension added in 2020; PSL's, GDEX's and NERSC's files include it (GDEX's dates run from 1805-12-31 18:00 to 2016-01-01 00:00). The record is in two streams with different sea surface temperatures: SI (SODAsi.3) to 1980 and MO (HadISST 2.2) from 1981."
+  },
+  "spatial": {
+    "coverage": "Global",
+    "extent": {
+      "lat_min": -90,
+      "lat_max": 90,
+      "lon_min": 0,
+      "lon_max": 359
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "1° × 1° (NOAA PSL); native T254 Gaussian grid, about 0.7° (about 75 km), at NSF NCAR GDEX",
+    "grid": {
+      "spacing_deg": 1.0,
+      "dimensions": "360 longitude × 181 latitude (NOAA PSL); 512 × 256 (native T254 Gaussian, GDEX)",
+      "type": "Regular latitude-longitude (PSL); Gaussian (native)",
+      "native_approx_km": 75
+    },
+    "note": "The extent is PSL's 1° grid (90°S-90°N, 0°-359°E); the native Gaussian grid runs from 89.463°S to 89.463°N and 0°E to 359.297°E (GDEX)."
+  },
+  "data_format": {
+    "format": "netCDF-4 (NOAA PSL and NSF NCAR GDEX); tar files of netCDF-4 (NERSC)",
+    "units": "kg/m² (the same as mm) per 3 hours for apcp; kg/m²/s for prate",
+    "variable": "apcp (3-hourly total precipitation) and acpcp (convective); prate (precipitation rate) and cprat (convective); crain, csnow, cfrzr and cicep (categorical precipitation type)",
+    "file_size": "NOAA PSL, one file per variable and year: about 150-158 MB for a 3-hourly apcp file and about 320-325 MB for a 3-hourly prate file; about 33 MB for a daily apcp file; 436 MB for the monthly apcp file covering 1806-2015 (PSL listings, checked 11 December 2026). The whole GDEX archive is 105.26 TB",
+    "formats": [
+      {
+        "format": "netCDF-4",
+        "extension": ".nc",
+        "description": "NOAA PSL's 1° ensemble mean and spread files (for example apcp.2015.nc), and GDEX's native-grid files"
+      },
+      {
+        "format": "TAR",
+        "extension": ".tar",
+        "description": "NERSC's yearly files of every ensemble member, one per variable and year (netCDF-4 inside)"
+      }
+    ],
+    "note": "Open formats read by free tools. The units are from a secondary source's variable list and the variable names from PSL's file names; neither was checked inside a file."
+  },
+  "status": {
+    "state": "Legacy",
+    "label": "Legacy / completed",
+    "evidence": [
+      "Completed in 2019 and extended back to 1806 in 2020 (NOAA PSL handout); the record ends in December 2015",
+      "NSF NCAR GDEX lists its progress as \"completed\"",
+      "PSL's precipitation files were last written in 2020-2023; no newer version (20CRv4) was found"
+    ]
+  },
+  "versions": [
+    {
+      "version": "Version 3 (20CRv3)",
+      "status": "current",
+      "doi": "10.5065/H93G-WS83",
+      "resolution": "T254 Gaussian (about 75 km); 1° at PSL",
+      "start": "1836",
+      "note": "1836-2015, with an experimental 1806-1835 extension; released September 2019"
+    },
+    {
+      "version": "Version 2c (20CRv2c)",
+      "status": "superseded",
+      "doi": "10.5065/D6N877TW",
+      "start": "1851",
+      "note": "1851-2012, with an experimental 2013-2014 extension (PSL)"
+    },
+    {
+      "version": "Version 2 (20CRv2)",
+      "status": "superseded",
+      "doi": "10.5065/D6QR4V37",
+      "start": "1871",
+      "note": "1871-2012 (PSL)"
+    },
+    {
+      "version": "Version 1",
+      "status": "legacy",
+      "doi": "10.5065/T4KG-4C39",
+      "start": "1908",
+      "note": "1908-1958; NSF NCAR only"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "20CR earlier versions (V1, V2, V2c)",
+      "difference": "Predecessors of Version 3 (ChatGPT's answer; not checked)"
+    },
+    {
+      "name": "International Surface Pressure Databank (ISPD)",
+      "difference": "The observational source: the surface pressure observations 20CRv3 assimilates (ChatGPT's answer; not checked)"
+    }
+  ],
+  "references": [
+    {
+      "title": "NOAA PSL – Twentieth Century Reanalysis Project",
+      "url": "https://psl.noaa.gov/data/20thC_Rean/",
+      "type": "overview"
+    },
+    {
+      "title": "NOAA PSL – 20CRv3 data page",
+      "url": "https://psl.noaa.gov/data/gridded/data.20thC_ReanV3.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA PSL – 20CRv3 file listing",
+      "url": "https://downloads.psl.noaa.gov/Datasets/20thC_ReanV3/",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA PSL – Version 3 of the 20CR dataset will provide a 180-year history of the weather (news, 2019)",
+      "url": "https://psl.noaa.gov/news/2019/081619.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA PSL – 20th Century Reanalysis Project handout (2023)",
+      "url": "https://www.psl.noaa.gov/outreach/resources/handouts/20CR.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NSF NCAR GDEX – NOAA-CIRES-DOE Twentieth Century Reanalysis Version 3 (d131003)",
+      "url": "https://gdex.ucar.edu/datasets/d131003/",
+      "type": "metadata",
+      "doi": "10.5065/H93G-WS83"
+    },
+    {
+      "title": "NERSC – 20th Century Reanalysis portal",
+      "url": "https://portal.nersc.gov/project/20C_Reanalysis/",
+      "type": "documentation"
+    },
+    {
+      "title": "Slivinski and others (2019), Towards a more reliable historical reanalysis: Improvements for version 3 of the Twentieth Century Reanalysis system, Quarterly Journal of the Royal Meteorological Society, 145, 2876-2908",
+      "url": "https://doi.org/10.1002/qj.3598",
+      "type": "paper",
+      "doi": "10.1002/qj.3598"
+    },
+    {
+      "title": "Slivinski and others (2021), An evaluation of the performance of the Twentieth Century Reanalysis Version 3, Journal of Climate, 34, 1417-1438",
+      "url": "https://doi.org/10.1175/JCLI-D-20-0505.1",
+      "type": "paper",
+      "doi": "10.1175/JCLI-D-20-0505.1"
+    }
+  ]
+}

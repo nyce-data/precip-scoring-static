@@ -1,0 +1,1002 @@
+{
+ "dataset_id": "narr-daily",
+ "has_graph": true,
+ "focus": "narr-daily",
+ "samples": [
+  "cmap",
+  "narr-daily",
+  "prism"
+ ],
+ "owners": {
+  "narr-daily": "narr-daily"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Precipitation analyses",
+   "entities": [
+    "narr-hourly-split",
+    "narr-ocean-taper"
+   ]
+  },
+  {
+   "label": "Observation quality control",
+   "entities": [
+    "narr-obs-qc"
+   ]
+  },
+  {
+   "label": "Data assimilation (EDAS)",
+   "entities": [
+    "narr-latent-heating",
+    "edas"
+   ]
+  },
+  {
+   "label": "Eta model",
+   "entities": [
+    "noah-lsm",
+    "eta-model"
+   ]
+  },
+  {
+   "label": "Daily precipitation",
+   "entities": [
+    "psl-daily-sum"
+   ]
+  }
+ ],
+ "nodes": {
+  "aircraft-observations": {
+   "label": "Aircraft reports",
+   "name": "Aircraft weather reports",
+   "kind": "observing-system",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Observing system",
+     "note": "Aircraft weather reports, through the NWS's MDCRS contract today.",
+     "source": "pt5"
+    }
+   ]
+  },
+  "cmap": {
+   "label": "CMAP",
+   "name": "CMAP (CPC Merged Analysis of Precipitation)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": "cmap",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Historical source",
+     "note": "CMAP's 2.5° pentads gave the precipitation over the oceans and land south of Mexico in the 1979–2002 run (not over tropical cyclones). CMAP isn't available in real time, so CMORPH replaced it in R-CDAS.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "cmorph": {
+   "label": "CMORPH",
+   "name": "CMORPH (CPC MORPHing technique) satellite precipitation estimates",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Direct input",
+     "note": "Since 2003, CPC's 8 km, 30-minute CMORPH (V0.x), averaged to hourly, gives the ocean precipitation in place of CMAP, kept over tropical cyclones too.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "coads": {
+   "label": "COADS",
+   "name": "COADS marine reports (ships and buoys)",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Direct input",
+     "note": "COADS marine reports from ships and buoys, among the observations assimilated.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "cpc-canada-gauge-analysis": {
+   "label": "Canada gauge analysis (1°)",
+   "name": "CPC's 1° daily gauge analysis over Canada (to 2002)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Historical source",
+     "note": "A 1° Cressman gauge analysis over Canada, used in the 1979–2002 run only: \"Over Canada, no precipitation is assimilated\" in R-CDAS, so Canada has been model-only since 2003.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "cpc-conus-gauge-narr": {
+   "label": "CPC CONUS gauge analysis (1/8°)",
+   "name": "CPC's 1/8° daily gauge analysis over the conterminous US (with PRISM), as prepared for NARR",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Direct input",
+     "note": "CPC's 24-hour gauge-only analysis on a 1/8° grid over the conterminous US (Schaake's inverse square-distance weighting with a PRISM climatology, in the reviewed paper; the EMC FAQ says least-squares), the main observed precipitation over land. It now draws on 8,000–9,000 daily reports.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "cpc-hourly-gauge-analysis": {
+   "label": "Hourly gauge analysis (2.5°)",
+   "name": "CPC's 2.5° hourly gauge analysis over the US",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Historical source",
+     "note": "A 2.5° hourly gauge analysis gave the hourly weights for the CONUS daily analysis in the 1979–2002 run.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "cpc-mexico-gauge-analysis": {
+   "label": "Mexico gauge analysis (1°)",
+   "name": "CPC's 1° daily gauge analysis over Mexico",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Direct input",
+     "note": "A 1° Cressman gauge analysis over Mexico. Its source was replaced in April 2009, when the earlier one ceased production; mishandled units in it were fixed by rerun 4 (April 2009 to January 2015).",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "edas": {
+   "label": "EDAS",
+   "name": "Eta Data Assimilation System (EDAS, 3D-Var; frozen April 2003)",
+   "kind": "algorithm",
+   "organization": "NOAA NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Processing method",
+     "note": "The Eta 3D-Var data assimilation system, as operational in April 2003 when NARR was frozen, run eight times a day; NCEP's operational forecasts replaced it with GSI in 2006, but NARR keeps it.",
+     "source": [
+      {
+       "label": "NCDC DSI-6175 (2004)",
+       "url": "https://www.ncei.noaa.gov/sites/default/files/2022-06/ncdc-narrdsi-6175-final.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "eta-model": {
+   "label": "Eta model",
+   "name": "NCEP Eta model (32 km, 45 layers; frozen April 2003)",
+   "kind": "algorithm",
+   "organization": "NOAA NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Processing method",
+     "note": "The NCEP Eta model at 32 km with 45 layers (NCEP grid 221), frozen as of April 2003. Every precipitation value in NARR is its 0–3-hour forecast, constrained by observations where they are assimilated and model-only elsewhere (Canada since 2003, the northern oceans).",
+     "source": [
+      {
+       "label": "NCDC DSI-6175 (2004)",
+       "url": "https://www.ncei.noaa.gov/sites/default/files/2022-06/ncdc-narrdsi-6175-final.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "narr-daily": {
+   "label": "NARR Daily",
+   "name": "NARR Daily (PSL's daily files from the North American Regional Reanalysis)",
+   "kind": "dataset",
+   "organization": "NOAA PSL",
+   "dataset_id": "narr-daily",
+   "archive_id": null,
+   "claims": []
+  },
+  "narr-hourly-split": {
+   "label": "Hourly split",
+   "name": "Daily and pentad precipitation analyses split into hours",
+   "kind": "algorithm",
+   "organization": "NOAA NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Processing method",
+     "note": "Every precipitation input is a 24-hour or pentad analysis, split into hours before assimilation: the CONUS one with the hourly gauge analysis (Stage IV since 2003), Mexico's and Canada's with R2 forecasts. The hourly values are interpolated to the 32 km grid.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "narr-latent-heating": {
+   "label": "Latent-heating assimilation",
+   "name": "Precipitation assimilation by latent heating (temperature and humidity adjusted to reproduce the analyses)",
+   "kind": "algorithm",
+   "organization": "NOAA NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Processing method",
+     "note": "Precipitation isn't inserted: the assimilation \"tries to reproduce these values by making minimal adjustments to the temperature and humidity\", deriving latent-heating profiles from the analyses, so the model's precipitation tracks them over land. The authors say the main benefit is the consistency of the other fields, not the precipitation itself.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "narr-obs-qc": {
+   "label": "Observation QC",
+   "name": "Automated quality checks of the assimilated observations",
+   "kind": "algorithm",
+   "organization": "NOAA NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Quality control",
+     "note": "The observations pass automated quality checks before assimilation; NARR's full archive keeps them with their QC marks.",
+     "source": [
+      {
+       "label": "NCDC DSI-6175 (2004)",
+       "url": "https://www.ncei.noaa.gov/sites/default/files/2022-06/ncdc-narrdsi-6175-final.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "narr-ocean-taper": {
+   "label": "Ocean taper",
+   "name": "Satellite–gauge precipitation over the oceans, tapered out between 27.5°N and 42.5°N",
+   "kind": "algorithm",
+   "organization": "NOAA NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Processing method",
+     "note": "The satellite–gauge precipitation (CMAP, then CMORPH) is assimilated fully south of 27.5°N, blended out over a 15° belt centred on 35°N, and not used north of 42.5°N.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "ncep-doe-r2": {
+   "label": "NCEP–DOE R2",
+   "name": "NCEP–DOE Reanalysis 2 (R2; CDAS2)",
+   "kind": "dataset",
+   "organization": "NOAA NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Direct input",
+     "note": "Two roles: R2's precipitation forecasts split the Mexican (and Canadian) daily analyses into hours, and R2 gives the Eta model its lateral boundaries. NCEP stopped distributing CDAS2 in March 2026, but R-CDAS still reads it internally.",
+     "source": [
+      {
+       "label": "NCDC DSI-6175 (2004)",
+       "url": "https://www.ncei.noaa.gov/sites/default/files/2022-06/ncdc-narrdsi-6175-final.pdf"
+      },
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "ncep-ncar-r1": {
+   "label": "NCEP/NCAR R1",
+   "name": "NCEP/NCAR Reanalysis (R1)",
+   "kind": "dataset",
+   "organization": "NOAA NCEP and NCAR",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Related, not an input",
+     "note": "NCEP's global reanalysis: NARR assimilates its kind of observations at higher resolution, with a better land surface and more surface data, as DSI-6175 puts it. R1 is not an input.",
+     "source": [
+      {
+       "label": "NCDC DSI-6175 (2004)",
+       "url": "https://www.ncei.noaa.gov/sites/default/files/2022-06/ncdc-narrdsi-6175-final.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "nexrad": {
+   "label": "NEXRAD radars",
+   "name": "NEXRAD (WSR-88D) weather radars",
+   "kind": "observing-system",
+   "organization": "NOAA NWS, FAA and DoD",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Observing system",
+     "note": "The WSR-88D radars behind Stage IV.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "noaa-psl": {
+   "label": "NOAA PSL",
+   "name": "NOAA Physical Sciences Laboratory (PSL)",
+   "kind": "organization",
+   "organization": "NOAA OAR",
+   "dataset_id": null,
+   "archive_id": "noaa-psl",
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Maintained and distributed by",
+     "note": "The only host of the daily files (1979 on, about two months behind), on its download server and THREDDS. NCEP's original 3-hourly files are at NCAR's GDEX (d608000, the only complete long-term copy), NCEI (to 2014) and, for the past year, CPC's FTP.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "noah-lsm": {
+   "label": "Noah LSM",
+   "name": "Noah land-surface model",
+   "kind": "algorithm",
+   "organization": "NOAA NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Processing method",
+     "note": "The Noah land-surface model, which DSI-6175 names as one of NARR's advantages over the global NCEP/NCAR Reanalysis.",
+     "source": [
+      {
+       "label": "NCDC DSI-6175 (2004)",
+       "url": "https://www.ncei.noaa.gov/sites/default/files/2022-06/ncdc-narrdsi-6175-final.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "prism": {
+   "label": "PRISM",
+   "name": "PRISM (Parameter-elevation Regressions on Independent Slopes Model)",
+   "kind": "dataset",
+   "organization": "PRISM Group, Oregon State University",
+   "dataset_id": "prism",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Indirect input",
+     "note": "A fixed PRISM precipitation climatology (the \"mountain mapper\") shapes CPC's CONUS gauge analysis for terrain.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "psl-daily-sum": {
+   "label": "Daily sums (PSL)",
+   "name": "PSL's daily sums of the eight 3-hourly accumulations (00Z–21Z)",
+   "kind": "algorithm",
+   "organization": "NOAA PSL",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Processing method",
+     "note": "PSL converts NCEP's 3-hourly GRIB files to netCDF and sums each day's eight accumulations, 00Z to 21Z (checked against the 3-hourly files for one day in 2025; the files' own labels disagree on sum or average).",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "radiosondes": {
+   "label": "Radiosondes",
+   "name": "Radiosondes (upper-air soundings)",
+   "kind": "observing-system",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Observing system",
+     "note": "Upper-air soundings, as in the global reanalyses R1 and R2. Six NWS sites were cut to one flight a day in 2025.",
+     "source": [
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "rain-gauges": {
+   "label": "Rain gauges",
+   "name": "Rain gauges (types not named)",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Instrument",
+     "note": "The gauges behind CPC's analyses (and, until 2002, its Canadian and hourly ones); their types and counts aren't given for NARR.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "sea-lake-ice": {
+   "label": "Sea and lake ice",
+   "name": "Sea-ice and lake-ice analyses (not named in the sources read)",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Supporting input",
+     "note": "Sea-ice and lake-ice analyses for the model's surface; not named in the sources read.",
+     "source": [
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "snow-analysis": {
+   "label": "Snow analysis",
+   "name": "Snow analysis (not named in the sources read)",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Supporting input",
+     "note": "Snow for the land surface; not named in the sources read.",
+     "source": [
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "sst-analysis": {
+   "label": "SST analysis",
+   "name": "Sea surface temperature analysis (not named in the sources read)",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Supporting input",
+     "note": "Sea surface temperatures for the model's lower boundary; the analysis isn't named in the sources read.",
+     "source": [
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "stage-iv": {
+   "label": "Stage IV",
+   "name": "NWS AHPS Stage IV radar–gauge precipitation analysis (ST4)",
+   "kind": "dataset",
+   "organization": "NOAA NWS River Forecast Centers and NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Direct input",
+     "note": "Since 2003 the hourly weights over the CONUS come from the 4 km WSR-88D Stage IV radar analyses.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "surface-observations": {
+   "label": "Surface observations",
+   "name": "Surface weather observations (land stations)",
+   "kind": "observing-system",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Observing system",
+     "note": "Surface station data: NARR assimilates more surface data than the global reanalysis (surface winds as well as observed precipitation).",
+     "source": [
+      {
+       "label": "NCDC DSI-6175 (2004)",
+       "url": "https://www.ncei.noaa.gov/sites/default/files/2022-06/ncdc-narrdsi-6175-final.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "tovs-radiances": {
+   "label": "TOVS-1B radiances",
+   "name": "TOVS-1B satellite radiances (TIROS Operational Vertical Sounder)",
+   "kind": "observing-system",
+   "organization": "NOAA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Observing system",
+     "note": "TOVS-1B satellite radiances, among the observations assimilated.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "wind-profilers": {
+   "label": "Wind profilers",
+   "name": "Wind profilers",
+   "kind": "observing-system",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "narr-daily",
+     "relation": "Observing system",
+     "note": "Wind profiler soundings, among the observations assimilated.",
+     "source": "pt1"
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "cpc-conus-gauge-narr",
+   "to": "narr-hourly-split",
+   "owner": "narr-daily",
+   "entity": "cpc-conus-gauge-narr",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism",
+   "to": "cpc-conus-gauge-narr",
+   "owner": "narr-daily",
+   "entity": "prism",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-mexico-gauge-analysis",
+   "to": "narr-hourly-split",
+   "owner": "narr-daily",
+   "entity": "cpc-mexico-gauge-analysis",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-canada-gauge-analysis",
+   "to": "narr-hourly-split",
+   "owner": "narr-daily",
+   "entity": "cpc-canada-gauge-analysis",
+   "type": "historical-source",
+   "relation": "Historical source",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "cmap",
+   "to": "narr-ocean-taper",
+   "owner": "narr-daily",
+   "entity": "cmap",
+   "type": "historical-source",
+   "relation": "Historical source",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "cmorph",
+   "to": "narr-ocean-taper",
+   "owner": "narr-daily",
+   "entity": "cmorph",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-hourly-gauge-analysis",
+   "to": "narr-hourly-split",
+   "owner": "narr-daily",
+   "entity": "cpc-hourly-gauge-analysis",
+   "type": "historical-source",
+   "relation": "Historical source",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "stage-iv",
+   "to": "narr-hourly-split",
+   "owner": "narr-daily",
+   "entity": "stage-iv",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ncep-doe-r2",
+   "to": "narr-hourly-split",
+   "owner": "narr-daily",
+   "entity": "ncep-doe-r2",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ncep-doe-r2",
+   "to": "eta-model",
+   "owner": "narr-daily",
+   "entity": "ncep-doe-r2",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "coads",
+   "to": "narr-obs-qc",
+   "owner": "narr-daily",
+   "entity": "coads",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "sst-analysis",
+   "to": "eta-model",
+   "owner": "narr-daily",
+   "entity": "sst-analysis",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "sea-lake-ice",
+   "to": "eta-model",
+   "owner": "narr-daily",
+   "entity": "sea-lake-ice",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "snow-analysis",
+   "to": "noah-lsm",
+   "owner": "narr-daily",
+   "entity": "snow-analysis",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "radiosondes",
+   "to": "narr-obs-qc",
+   "owner": "narr-daily",
+   "entity": "radiosondes",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "aircraft-observations",
+   "to": "narr-obs-qc",
+   "owner": "narr-daily",
+   "entity": "aircraft-observations",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "surface-observations",
+   "to": "narr-obs-qc",
+   "owner": "narr-daily",
+   "entity": "surface-observations",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "wind-profilers",
+   "to": "narr-obs-qc",
+   "owner": "narr-daily",
+   "entity": "wind-profilers",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "tovs-radiances",
+   "to": "narr-obs-qc",
+   "owner": "narr-daily",
+   "entity": "tovs-radiances",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "nexrad",
+   "to": "stage-iv",
+   "owner": "narr-daily",
+   "entity": "nexrad",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "rain-gauges",
+   "to": "cpc-conus-gauge-narr",
+   "owner": "narr-daily",
+   "entity": "rain-gauges",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "rain-gauges",
+   "to": "cpc-mexico-gauge-analysis",
+   "owner": "narr-daily",
+   "entity": "rain-gauges",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "narr-obs-qc",
+   "to": "edas",
+   "owner": "narr-daily",
+   "entity": "narr-obs-qc",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "narr-hourly-split",
+   "to": "narr-latent-heating",
+   "owner": "narr-daily",
+   "entity": "narr-hourly-split",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "narr-ocean-taper",
+   "to": "narr-latent-heating",
+   "owner": "narr-daily",
+   "entity": "narr-ocean-taper",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "narr-latent-heating",
+   "to": "edas",
+   "owner": "narr-daily",
+   "entity": "narr-latent-heating",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "edas",
+   "to": "eta-model",
+   "owner": "narr-daily",
+   "entity": "edas",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "noah-lsm",
+   "to": "eta-model",
+   "owner": "narr-daily",
+   "entity": "noah-lsm",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "eta-model",
+   "to": "psl-daily-sum",
+   "owner": "narr-daily",
+   "entity": "eta-model",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "psl-daily-sum",
+   "to": "narr-daily",
+   "owner": "narr-daily",
+   "entity": "psl-daily-sum",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ncep-ncar-r1",
+   "to": "narr-daily",
+   "owner": "narr-daily",
+   "entity": "ncep-ncar-r1",
+   "type": "related",
+   "relation": "Related, not an input",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "narr-daily",
+   "to": "noaa-psl",
+   "owner": "narr-daily",
+   "entity": "noaa-psl",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

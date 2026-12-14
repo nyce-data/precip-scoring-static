@@ -1,0 +1,10 @@
+{
+  "question": "How is CPC Unified (NOAA's global daily gauge analysis) processed, quality-controlled and calibrated, what software produces it, and how open are its formats and access routes? How does each finding bear on D-4 (formats obsolete or proprietary), P-3 (critical knowledge undocumented), DIRS-1 (depends on an external calibration service that could be disrupted) and DIRS-4 (needs outside processing infrastructure)?",
+  "searched_on": [
+    "How is it processed and quality-controlled: how are the data collected, what checks are run, how is it gridded, how is the day defined, how are values revised and flagged, and who does each step?",
+    "What does its calibration depend on, and who runs each part?",
+    "What software and facilities produce it?",
+    "Would CPC's and PSL's READMEs, Xie et al. (2007), Chen et al. (2008) and the UCAR Climate Data Guide let a newcomer run the processing, or do they only describe the method (P-3)?",
+    "How FAIR is each format and access route?"
+  ]
+}

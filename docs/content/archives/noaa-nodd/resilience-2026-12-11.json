@@ -1,0 +1,11 @@
+{
+  "question": "How resilient is NOAA's Open Data Dissemination program (NODD) as the home of MRMS QPE's record, held in the AWS bucket noaa-mrms-pds, judged by its feed and copies, gaps, integrity, recovery, agreements and staff, and track record, and does each finding support or contradict RRS-1, RRS-2, RRS-3, RRS-5, D-2 and D-3?",
+  "searched_on": [
+    "Who loads the buckets, and from which NCEP system? Are the Google and Azure copies loaded separately from NOAA or copied from AWS, is the AWS bucket replicated to another region, does anyone keep the October 2020–July 2022 files outside AWS, and are the copies checked against each other (RRS-1, D-2)?",
+    "Which days or hours are missing from the CONUS 1-hour Pass 2 record, especially around NCEP's April 2024 outage?",
+    "Does the bucket use versioning or object lock, are checksums published or checked and how often, and does NOAA treat it as a record under a records schedule (RRS-2)?",
+    "Is there a disaster recovery plan for NODD's buckets, when was it last tested, and with what results (RRS-3)?",
+    "What do NODD's agreements say about keeping data and about exit, how is the program funded and staffed, and what does NWS's move away from on-premises IDP mean for the MRMS feed (D-3)?",
+    "What is NODD's track record through the 2019 move from CRADAs to contracts, the 2023 backfill, NEXRAD's move to a new bucket, and NCEP's 2024 and 2026 outages (RRS-5)?"
+  ]
+}

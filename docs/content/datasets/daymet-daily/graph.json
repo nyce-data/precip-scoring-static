@@ -1,0 +1,889 @@
+{
+ "dataset_id": "daymet-daily",
+ "has_graph": true,
+ "focus": "daymet-daily",
+ "samples": [
+  "cocorahs",
+  "daymet-daily",
+  "ghcn-daily"
+ ],
+ "owners": {
+  "daymet-daily": "daymet-daily"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Daymet input processing",
+   "entities": [
+    "daymet-station-screening",
+    "daymet-obs-time-shift"
+   ]
+  },
+  {
+   "label": "Daymet V4 algorithm",
+   "entities": [
+    "daymet-station-selection",
+    "daymet-interpolation"
+   ]
+  }
+ ],
+ "nodes": {
+  "cccs-stations": {
+   "label": "Canadian Centre for Climate Services station data",
+   "name": "Canadian Centre for Climate Services station data",
+   "kind": "dataset",
+   "organization": "Canadian Centre for Climate Services",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Direct input",
+     "note": "For 2024 and 2025, Canadian station files came straight from Environment and Climate Change Canada's Canadian Centre for Climate Services, because of problems with Environment Canada's feed to GHCN-Daily; GHCN-Daily's Canadian (CA0) stations were dropped for 2024.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "cocorahs": {
+   "label": "CoCoRaHS",
+   "name": "CoCoRaHS (Community Collaborative Rain, Hail and Snow Network)",
+   "kind": "network",
+   "organization": "CoCoRaHS",
+   "dataset_id": "cocorahs",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Contributing network",
+     "note": "Volunteer observers, through GHCN-Daily, since 2000; all CoCoRaHS totals are moved back a day, since they are read in the morning.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "coop": {
+   "label": "COOP",
+   "name": "U.S. Cooperative Observer Program (COOP)",
+   "kind": "network",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Contributing network",
+     "note": "The NWS Cooperative Observer Program, in the contiguous U.S., Hawaii and Puerto Rico, through GHCN-Daily.",
+     "source": [
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "daymet-annual": {
+   "label": "Daymet annual summaries",
+   "name": "Daymet V4 R1 annual climate summaries",
+   "kind": "dataset",
+   "organization": "ORNL DAAC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Built from it",
+     "note": "Annual summaries from the daily data (DOI 10.3334/ORNLDAAC/2130).",
+     "source": "pt1"
+    }
+   ]
+  },
+  "daymet-daily": {
+   "label": "Daymet V4 R1",
+   "name": "Daymet V4 R1 (Daily Surface Weather Data on a 1-km Grid for North America)",
+   "kind": "dataset",
+   "organization": "ORNL DAAC",
+   "dataset_id": "daymet-daily",
+   "archive_id": null,
+   "claims": []
+  },
+  "daymet-interpolation": {
+   "label": "Daymet spatial interpolation and extrapolation",
+   "name": "Daymet spatial interpolation and extrapolation",
+   "kind": "algorithm",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Processing method",
+     "note": "Estimates whether each cell is wet, then the amount on wet days, weighting the selected stations with a truncated Gaussian kernel; estimates are capped at twice the day's largest station value.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "daymet-land-water-mask": {
+   "label": "Daymet land-water mask",
+   "name": "Daymet land-water mask",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Supporting input",
+     "note": "Marks which grid cells are land, and so sets the dataset's area. Not a precipitation input.",
+     "source": [
+      "pt1",
+      {
+       "label": "Daymet overview",
+       "url": "https://daymet.ornl.gov/overview"
+      }
+     ]
+    }
+   ]
+  },
+  "daymet-monthly": {
+   "label": "Daymet monthly summaries",
+   "name": "Daymet V4 R1 monthly climate summaries",
+   "kind": "dataset",
+   "organization": "ORNL DAAC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Built from it",
+     "note": "Monthly summaries computed from the daily data: precipitation totals, means of the other variables (DOI 10.3334/ORNLDAAC/2131).",
+     "source": "pt1"
+    }
+   ]
+  },
+  "daymet-obs-time-shift": {
+   "label": "Daymet observation-time shift",
+   "name": "Daymet observation-time shift",
+   "kind": "algorithm",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Processing method",
+     "note": "Where a gauge is read before noon local time, the whole daily total is moved back one day (all CoCoRaHS stations; not Canadian or Mexican stations, whose values are already on the right day).",
+     "source": "pt2"
+    }
+   ]
+  },
+  "daymet-station-inputs": {
+   "label": "Daymet station-level inputs",
+   "name": "Daymet Station-Level Inputs and Cross-Validation V4 R1",
+   "kind": "dataset",
+   "organization": "ORNL DAAC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Companion dataset",
+     "note": "The station observations Daymet actually used and their cross-validation results, for each year and region (DOI 10.3334/ORNLDAAC/2132): the way to trace a grid value back to its stations.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "daymet-station-screening": {
+   "label": "Daymet station screening and quality control",
+   "name": "Daymet station screening and quality control",
+   "kind": "algorithm",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Quality control",
+     "note": "A station-year is dropped if more than 180 days are missing; values GHCN-Daily flagged are treated as missing; duplicate stations removed. Inputs are prepared for continental North America, Hawaii and Puerto Rico.",
+     "source": "pt2"
+    }
+   ]
+  },
+  "daymet-station-selection": {
+   "label": "Daymet station-distance and search-radius selection",
+   "name": "Daymet station-distance and search-radius selection",
+   "kind": "algorithm",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Processing method",
+     "note": "Picks the stations within a search radius of each grid cell, sized to capture the average number of stations. New in V4, replacing an iterative station-density calculation.",
+     "source": [
+      {
+       "label": "Daymet overview",
+       "url": "https://daymet.ornl.gov/overview"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "daymet-v2": {
+   "label": "Daymet V2",
+   "name": "Daymet V2",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Predecessor",
+     "note": "Version 2, published 15 May 2014, the first in ORNL DAAC's version history; now deprecated.",
+     "source": [
+      {
+       "label": "ORNL DAAC version history",
+       "url": "https://daac.ornl.gov/cgi-bin/dsviewer.pl?ds_id=1219"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "daymet-v3": {
+   "label": "Daymet V3",
+   "name": "Daymet V3",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Predecessor",
+     "note": "Version 3, published 15 July 2016; now deprecated.",
+     "source": [
+      {
+       "label": "ORNL DAAC version history",
+       "url": "https://daac.ornl.gov/cgi-bin/dsviewer.pl?ds_id=1219"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "daymet-v4": {
+   "label": "Daymet V4 (before R1)",
+   "name": "Daymet V4 (before R1)",
+   "kind": "dataset",
+   "organization": "ORNL DAAC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Predecessor",
+     "note": "Version 4, published 15 December 2020. R1 regenerated only its 2020 and 2021 grids; the algorithm is unchanged.",
+     "source": [
+      {
+       "label": "ORNL DAAC version history",
+       "url": "https://daac.ornl.gov/cgi-bin/dsviewer.pl?ds_id=1219"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "dem": {
+   "label": "Digital elevation model (DEM)",
+   "name": "Digital elevation model (DEM)",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Supporting input",
+     "note": "A 1-km digital elevation model, with horizon files derived from it, to allow for terrain between stations. Not a precipitation source.",
+     "source": [
+      "pt1",
+      {
+       "label": "Daymet overview",
+       "url": "https://daymet.ornl.gov/overview"
+      }
+     ]
+    }
+   ]
+  },
+  "eccc-stations": {
+   "label": "Environment and Climate Change Canada station data",
+   "name": "Environment and Climate Change Canada station data",
+   "kind": "dataset",
+   "organization": "Government of Canada",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Indirect input",
+     "note": "Most Canadian stations reach Daymet through GHCN-Daily's Environment Canada feed. Missing January observations in that feed led to the R1 revision of 2020 and 2021.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "ghcn-daily": {
+   "label": "GHCN-Daily",
+   "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": "ghcn-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Direct input",
+     "note": "The main input: daily precipitation and temperature from ground stations, in fixed snapshots: v3.27 for 1980–2019, v3.29 for 2020–2022, v3.31 for 2023, v3.32 for 2024 and v3.34 for 2025.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "leave-one-out-cv": {
+   "label": "Leave-one-out cross-validation",
+   "name": "Leave-one-out cross-validation",
+   "kind": "algorithm",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Evaluation method",
+     "note": "Each observation is withheld in turn and predicted from the others; the errors measure the model's performance and uncertainty, and are published each year.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "manual-rain-gauge": {
+   "label": "Manual rain gauges",
+   "name": "Manual rain gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Instrument",
+     "note": "The NWS's 8-inch and 4-inch gauges at cooperative stations, and CoCoRaHS's 4-inch gauge.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      },
+      "cocorahs:pt1"
+     ]
+    }
+   ]
+  },
+  "mexico-smn-stations": {
+   "label": "Mexico's SMN stations",
+   "name": "Mexico's National Meteorological Service (SMN, CONAGUA) stations",
+   "kind": "network",
+   "organization": "CONAGUA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Contributing network",
+     "note": "Mexico's national weather service (SMN, part of CONAGUA) stations, through GHCN-Daily; their records there have dropped sharply in recent years.",
+     "source": [
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "modis-mod44w": {
+   "label": "MODIS MOD44W",
+   "name": "MODIS land/water mask (MOD44W)",
+   "kind": "dataset",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Supporting input",
+     "note": "The MODIS land/water product (MOD44W) the mask was made from; already built into the grid.",
+     "source": [
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "ornl-daac": {
+   "label": "ORNL DAAC",
+   "name": "ORNL DAAC (Oak Ridge National Laboratory Distributed Active Archive Center)",
+   "kind": "organization",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": "ornl-daac",
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Maintained and distributed by",
+     "note": "One of NASA's data centers: converts the output to netCDF, mosaics the tiles, publishes the DOI, and archives and distributes Daymet and its companion datasets.",
+     "source": [
+      "pt1",
+      {
+       "label": "ORNL DAAC version history",
+       "url": "https://daac.ornl.gov/cgi-bin/dsviewer.pl?ds_id=1219"
+      }
+     ]
+    }
+   ]
+  },
+  "snotel": {
+   "label": "SNOTEL",
+   "name": "SNOTEL",
+   "kind": "network",
+   "organization": "USDA Natural Resources Conservation Service",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Contributing network",
+     "note": "The NRCS's snow-monitoring sites in the western U.S., through GHCN-Daily.",
+     "source": "pt5"
+    }
+   ]
+  },
+  "snow-swe-instruments": {
+   "label": "Snow gauges and snow-water-equivalent instruments",
+   "name": "Snow gauges and snow-water-equivalent instruments",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Instrument",
+     "note": "SNOTEL's storage precipitation gauge (rain and snow), snow pillow (snow water equivalent) and snow-depth sensor.",
+     "source": [
+      {
+       "label": "NRCS NEH 622, Chapter 8",
+       "url": "https://directives.nrcs.usda.gov/sites/default/files2/1712930525/22448.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "srtm": {
+   "label": "SRTM elevation data",
+   "name": "Shuttle Radar Topography Mission (SRTM) elevation data",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Supporting input",
+     "note": "NASA's SRTM 30 arc-second digital elevation model, version 2.1: the elevation behind the DEM.",
+     "source": [
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "tipping-bucket-gauge": {
+   "label": "Tipping-bucket rain gauges",
+   "name": "Tipping-bucket rain gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Instrument",
+     "note": "At some SNOTEL sites, for rain only.",
+     "source": [
+      {
+       "label": "NRCS NEH 622, Chapter 8",
+       "url": "https://directives.nrcs.usda.gov/sites/default/files2/1712930525/22448.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "weighing-gauge": {
+   "label": "Weighing precipitation gauges",
+   "name": "Weighing precipitation gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "daymet-daily",
+     "relation": "Instrument",
+     "note": "The Fischer-Porter weighing gauges at some cooperative stations.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "ghcn-daily",
+   "to": "daymet-station-screening",
+   "owner": "daymet-daily",
+   "entity": "ghcn-daily",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cccs-stations",
+   "to": "daymet-station-screening",
+   "owner": "daymet-daily",
+   "entity": "cccs-stations",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "eccc-stations",
+   "to": "ghcn-daily",
+   "owner": "daymet-daily",
+   "entity": "eccc-stations",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "coop",
+   "to": "ghcn-daily",
+   "owner": "daymet-daily",
+   "entity": "coop",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cocorahs",
+   "to": "ghcn-daily",
+   "owner": "daymet-daily",
+   "entity": "cocorahs",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "snotel",
+   "to": "ghcn-daily",
+   "owner": "daymet-daily",
+   "entity": "snotel",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "mexico-smn-stations",
+   "to": "ghcn-daily",
+   "owner": "daymet-daily",
+   "entity": "mexico-smn-stations",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "daymet-v4",
+   "to": "daymet-daily",
+   "owner": "daymet-daily",
+   "entity": "daymet-v4",
+   "type": "predecessor",
+   "relation": "Predecessor",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "daymet-v3",
+   "to": "daymet-v4",
+   "owner": "daymet-daily",
+   "entity": "daymet-v3",
+   "type": "predecessor",
+   "relation": "Predecessor",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "daymet-v2",
+   "to": "daymet-v3",
+   "owner": "daymet-daily",
+   "entity": "daymet-v2",
+   "type": "predecessor",
+   "relation": "Predecessor",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "manual-rain-gauge",
+   "to": "coop",
+   "owner": "daymet-daily",
+   "entity": "manual-rain-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "manual-rain-gauge",
+   "to": "cocorahs",
+   "owner": "daymet-daily",
+   "entity": "manual-rain-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "weighing-gauge",
+   "to": "coop",
+   "owner": "daymet-daily",
+   "entity": "weighing-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "tipping-bucket-gauge",
+   "to": "snotel",
+   "owner": "daymet-daily",
+   "entity": "tipping-bucket-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "snow-swe-instruments",
+   "to": "snotel",
+   "owner": "daymet-daily",
+   "entity": "snow-swe-instruments",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "dem",
+   "to": "daymet-interpolation",
+   "owner": "daymet-daily",
+   "entity": "dem",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "srtm",
+   "to": "dem",
+   "owner": "daymet-daily",
+   "entity": "srtm",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "daymet-land-water-mask",
+   "to": "daymet-daily",
+   "owner": "daymet-daily",
+   "entity": "daymet-land-water-mask",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "modis-mod44w",
+   "to": "daymet-land-water-mask",
+   "owner": "daymet-daily",
+   "entity": "modis-mod44w",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "daymet-station-screening",
+   "to": "daymet-obs-time-shift",
+   "owner": "daymet-daily",
+   "entity": "daymet-station-screening",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "daymet-obs-time-shift",
+   "to": "daymet-station-selection",
+   "owner": "daymet-daily",
+   "entity": "daymet-obs-time-shift",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "daymet-station-selection",
+   "to": "daymet-interpolation",
+   "owner": "daymet-daily",
+   "entity": "daymet-station-selection",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "daymet-interpolation",
+   "to": "daymet-daily",
+   "owner": "daymet-daily",
+   "entity": "daymet-interpolation",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "leave-one-out-cv",
+   "to": "daymet-daily",
+   "owner": "daymet-daily",
+   "entity": "leave-one-out-cv",
+   "type": "evaluation-method",
+   "relation": "Evaluation method",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "daymet-station-inputs",
+   "to": "daymet-daily",
+   "owner": "daymet-daily",
+   "entity": "daymet-station-inputs",
+   "type": "companion-dataset",
+   "relation": "Companion dataset",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "daymet-daily",
+   "to": "daymet-monthly",
+   "owner": "daymet-daily",
+   "entity": "daymet-monthly",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "daymet-daily",
+   "to": "daymet-annual",
+   "owner": "daymet-daily",
+   "entity": "daymet-annual",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "daymet-daily",
+   "to": "ornl-daac",
+   "owner": "daymet-daily",
+   "entity": "ornl-daac",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

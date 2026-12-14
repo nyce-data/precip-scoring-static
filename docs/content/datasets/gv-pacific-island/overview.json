@@ -1,0 +1,300 @@
+{
+  "schema_version": "0.1",
+  "id": "gv-pacific-island",
+  "identification": {
+    "full_name": "TRMM Ground Validation Rain Gauge Rain Rate (2A56), Kwajalein site (networks KWA and RMI)",
+    "abbreviations": [
+      "GV Pacific Island series",
+      "TRMM_2A56 (KWAJ)",
+      "KWA",
+      "RMI"
+    ],
+    "version": "V7 (GES DISC collection); file versions 3 and 4",
+    "doi": "10.5067/JNWQ3L5UJG7O",
+    "doi_url": "https://doi.org/10.5067/JNWQ3L5UJG7O",
+    "doi_note": "The DOI is the GES DISC collection's (\"TRMM Ground Validation Rain Gauge Rain Rate L2 1 month V7 (TRMM_2A56) at GES DISC\", Wolff and Biggerstaff, 2011), which holds the gauge files of every TRMM GV site. No DOI was found for the Kwajalein files alone, for the KWA network, or for anything named \"GV Pacific Island series\". The KPOL radar collection at GHRC has no DOI either.",
+    "project": "TRMM Ground Validation (GV) program, NASA Goddard Space Flight Center (now part of GPM Ground Validation at Wallops Flight Facility)",
+    "data_provider": "NASA Goddard Space Flight Center: the TRMM Ground Validation team (Wallops Flight Facility) made the files; NASA GES DISC archives them. Aeromet ran the Kwajalein Atoll gauges and the Republic of the Marshall Islands weather service the gauges on other atolls",
+    "dataset_type": "Station (rain gauge) precipitation rate records",
+    "description": "1-minute rain rates from tipping-bucket rain gauges at the TRMM Ground Validation program's Pacific island site, Kwajalein in the Republic of the Marshall Islands. The rgmin program fits a cubic spline to each gauge's tip times to give rain rates (mm/h) for each minute with rain. Files are ASCII, one per gauge per month: 3,943 for the Kwajalein Atoll network (KWA), June 1997 to April 2015, and 343 for the Republic of the Marshall Islands network (RMI), January 1997 to June 2001. The files are part of GES DISC's TRMM_2A56 V7 collection, with the program's other sites (Darwin, Houston, Melbourne and Florida networks).",
+    "citation": "Wolff, D., & Biggerstaff, M. (2011). TRMM Ground Validation Rain Gauge Rain Rate L2 1 month V7 (TRMM_2A56) at GES DISC [Data set]. NASA Goddard Earth Sciences Data and Information Services Center. https://doi.org/10.5067/JNWQ3L5UJG7O"
+  },
+  "archives": [
+    {
+      "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+      "role": "primary",
+      "description": "The TRMM_2A56 V7 collection (95,742 files, 1995-2016, all TRMM GV sites; marked complete). Its Kwajalein files are named 2A56_KWAJ_KWA_… and 2A56_KWAJ_RMI_…. Downloads need a free Earthdata login; the files are also in GES DISC's AWS cloud store (us-west-2)"
+    },
+    {
+      "name": "NASA GPM Ground Validation data archive (gpm-gv.gsfc.nasa.gov), GSFC and Wallops Flight Facility",
+      "role": "project",
+      "description": "The GV program's own gauge archive. Its gauge page lists Kwajalein (KWA) among the TRMM gauge networks, with GAG (gauge tips), GMIN (1-minute rates) and 2A56 files, site lists and a gauge inventory by year (search-engine copy; the page returned HTTP 503 on 2026-12-11)"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "TRMM_2A56 V7 collection (NASA Earthdata catalog)",
+      "url": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-trmm-2a56-7",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "Description, temporal extent, citation and DOI of the collection that holds the Kwajalein files"
+    },
+    {
+      "name": "Earthdata Search: TRMM_2A56 files",
+      "url": "https://search.earthdata.nasa.gov/search/granules?p=C1332654213-GES_DISC",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Search and download the files; the Kwajalein files are named 2A56_KWAJ_KWA_<gauge>_<YYYYMM>_<version>.asc and 2A56_KWAJ_RMI_…"
+    },
+    {
+      "name": "NASA GES DISC TRMM_2A56 V7 data folder",
+      "url": "https://data.gesdisc.earthdata.nasa.gov/data/TRMM_GV_L2/TRMM_2A56.7/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "The files by year and day of year; needs an Earthdata login"
+    },
+    {
+      "name": "CMR virtual directory: TRMM_2A56 V7",
+      "url": "https://cmr.earthdata.nasa.gov/virtual-directory/collections/C1332654213-GES_DISC",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Browse the files by date"
+    },
+    {
+      "name": "NASA GPM Ground Validation rain gauge archive",
+      "url": "https://gpm-gv.gsfc.nasa.gov/Gauge/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "GAG, GMIN and 2A56 files, site lists and inventories by network (choose KWA) and year; returned HTTP 503 on 2026-12-11"
+    },
+    {
+      "name": "DOI of the TRMM_2A56 V7 collection",
+      "url": "https://doi.org/10.5067/JNWQ3L5UJG7O",
+      "role": "documentation",
+      "type": "doi"
+    },
+    {
+      "name": "TRMM 2A56 data format",
+      "url": "https://gpm-gv.gsfc.nasa.gov/Gauge/2A56_format.html",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "File names, header and records of the 2A56 ASCII files"
+    },
+    {
+      "name": "TRMM GMIN data format",
+      "url": "https://gpm-gv.gsfc.nasa.gov/Gauge/GMIN_format.html",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "1-minute rain rate files, including the version 4 change of March 2003"
+    },
+    {
+      "name": "GAG data format",
+      "url": "https://gpm-gv.gsfc.nasa.gov/Gauge/GAG_format.html",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Gauge tip files (one record per 0.01-inch tip)"
+    },
+    {
+      "name": "Kwajalein rain gauges (University of Washington)",
+      "url": "https://atmos.uw.edu/MG/KWAJ/GAUGES/raingauges_text.html",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "The Aeromet and RMI gauge sites, gauges and loggers"
+    }
+  ],
+  "access_note": "Free; GES DISC downloads need a free NASA Earthdata login. The collection mixes every TRMM GV site, so pick the Kwajalein files by name (2A56_KWAJ_…). The GPM GV gauge archive (gpm-gv.gsfc.nasa.gov/Gauge/) returned HTTP 503 on 2026-12-11, while its format pages loaded. ChatGPT's TRMM archive link on lake.nascom.nasa.gov no longer exists.",
+  "people": {
+    "curator": {
+      "name": "David B. Wolff",
+      "organization": "NASA Goddard Space Flight Center, Wallops Flight Facility",
+      "role": "TRMM Ground Validation manager; technical contact for the TRMM_2A56 collection and NASA Official for the GPM GV web pages"
+    },
+    "leads": null,
+    "contributors": [
+      "Jianxin Wang (NASA GSFC; web curator of the GPM GV and Wallops PRF pages; co-author of Wolff and others 2005)",
+      "Michael Biggerstaff (Texas A&M University; co-creator of the TRMM_2A56 collection in its DOI record)",
+      "Aeromet Inc. (ran the Kwajalein Atoll gauges)",
+      "Republic of the Marshall Islands weather service (ran the gauges on other atolls)"
+    ],
+    "note": "Not checked against sources apart from the names above (the scope of this check). ChatGPT named Jianxin Wang as curator; he is the web curator of the GV pages, so the card uses Wolff. ChatGPT also named the NASA TRMM/GPM GV program as project leader with no single network PI."
+  },
+  "instruments": {
+    "summary": "Tipping-bucket rain gauges (0.01 inch, 0.254 mm, per tip) with data loggers, on islands of Kwajalein Atoll and other Marshall Islands atolls.",
+    "categories": [
+      {
+        "name": "Qualimetrics tipping-bucket rain gauges",
+        "type": "in-situ gauge",
+        "role": "The measurements: the time of each 0.01-inch tip"
+      },
+      {
+        "name": "Unidata Starloggers; MadgeTech data loggers",
+        "type": "data logger",
+        "role": "Record the tips (every 15 seconds on the Aeromet gauges, 10 seconds on the RMI gauges)"
+      }
+    ],
+    "processing_chain": [
+      "Gauge tips (GAG files)",
+      "Quality control",
+      "Cubic-spline interpolation of the tips (rgmin) to 1-minute rain rates (GMIN, 2A56)"
+    ],
+    "note": "From ChatGPT's answer; not checked. ChatGPT said seven Aeromet sites and ten RMI gauges; the University of Washington's gauge page lists nine Aeromet and thirteen RMI gauges within 200 km of the radar."
+  },
+  "temporal": {
+    "start": "1997-01",
+    "end": "2015-04",
+    "frequency": "1-minute rain rates (minutes with rain), in one file per gauge per month",
+    "update_frequency": "None: the collection is complete",
+    "note": "From the file dates in NASA's CMR: the RMI network's files run from January 1997 to June 2001 (343 files) and the KWA network's from June 1997 to April 2015 (3,943 files). Months with no files for a gauge were not counted. The whole TRMM_2A56 collection runs from 3 January 1995 to 31 July 2016. ChatGPT said the network started in 1988 (not checked) and that the record ran \"at least March 1997 - March 1999\"."
+  },
+  "spatial": {
+    "coverage": "Sites on tropical Pacific islands: Kwajalein Atoll and nearby atolls and islands of the Republic of the Marshall Islands, within about 200 km of the Kwajalein radar",
+    "extent": {
+      "lat_min": 6.8,
+      "lat_max": 10.6,
+      "lon_min": 165.8,
+      "lon_max": 169.7
+    },
+    "land_ocean": "Island gauges in the open ocean",
+    "resolution": "Station points; irregular",
+    "grid": null,
+    "station_count": "22 gauges on the University of Washington's list: 9 Aeromet gauges on Kwajalein Atoll (Kwajalein, Carlos, Meck, Legan, Illeginni, Gagan, Roi and two \"Meso\" gauges at Legan and Roi) and 13 RMI gauges on other islands (among them Lae, Lib and Namu). How many have 2A56 files was not counted",
+    "note": "The extent is the area within about 200 km of the Kwajalein radar (the bounding box of GHRC's KPOL record), not the gauges' own coordinates; each file's header gives its gauge's latitude and longitude. The GES DISC collection's extent (40°S to 40°N, all longitudes) covers every TRMM GV site."
+  },
+  "data_format": {
+    "format": "ASCII text (.asc), one file per gauge per month",
+    "units": "mm/h (rain rate); GAG tip files in inches (0.01 inch per tip)",
+    "file_size": "About 5–110 KB per gauge per month, most 15–40 KB (granule sizes in NASA's CMR for the Kwajalein files)",
+    "formats": [
+      {
+        "format": "2A56 ASCII",
+        "extension": ".asc",
+        "description": "1-minute rain rates with a header of gauge name, type, location and radar range; the GES DISC files"
+      },
+      {
+        "format": "GMIN ASCII",
+        "extension": ".gmin",
+        "description": "1-minute rain rates, one file per gauge per year; GPM GV archive"
+      },
+      {
+        "format": "GAG ASCII",
+        "extension": ".gag",
+        "description": "The time of each tip; one file per gauge per year; GPM GV archive"
+      }
+    ],
+    "note": "NASA's CMR record lists the collection's format as HDF, but the Kwajalein files are ASCII (.asc). File version 3 is the older layout; version 4 (from 7 March 2003) changed the GMIN layout and the event window."
+  },
+  "status": {
+    "state": "Legacy",
+    "label": "Legacy / complete",
+    "evidence": [
+      "GES DISC marks TRMM_2A56 V7 \"COMPLETE\"; it was last updated 9 May 2016",
+      "The last Kwajalein files are from April 2015, when the TRMM satellite stopped collecting data",
+      "The RMI network's files stop in June 2001"
+    ]
+  },
+  "versions": [
+    {
+      "version": "V7",
+      "status": "current",
+      "doi": "10.5067/JNWQ3L5UJG7O",
+      "start": "1997-01",
+      "note": "The only version at GES DISC, published 1 July 2011 and complete. The Kwajalein files carry file version 3 (from 1997) or 4 (later files, after the March 2003 change)."
+    }
+  ],
+  "related_products": [
+    {
+      "name": "KPOL Precipitation Observations for GPM Ground Validation (GHRC DAAC)",
+      "difference": "The Kwajalein Polarimetric S-band Weather Radar, not gauges: 2014-01-01 to 2026-04-01 in GHRC's record, netCDF, no DOI. ChatGPT's first answer took this radar to be the \"GV Pacific Island series\""
+    },
+    {
+      "name": "KPOL gridded precipitation for IMERG comparisons (Wallops PRF)",
+      "difference": "KPOL rain gridded to 0.1° about every 10 minutes, ±1.1° around 8.75°N 167.75°E, from 2014, NetCDF (gridded by Dave Marks and Jason Pippitt)"
+    },
+    {
+      "name": "TRMM Ground Validation radar products for Kwajalein (TRMM_2A53, 2A54, 2A55, 3A53, 3A54, 3A55; GES DISC)",
+      "difference": "Radar rain maps at 2 km from the earlier Kwajalein radar, 1997 to 2015"
+    },
+    {
+      "name": "University of Washington Kwajalein ground validation rain maps",
+      "difference": "Gridded radar rain maps for Kwajalein, using disdrometer-based relationships"
+    },
+    {
+      "name": "TRMM Kwajalein Experiment (KWAJEX)",
+      "difference": "A field campaign at Kwajalein, 23 July to 15 September 1999, not the gauge record"
+    },
+    {
+      "name": "PACRAIN (Comprehensive Pacific Rainfall Database)",
+      "difference": "Atoll and island rain gauges across the tropical Pacific, from another source; used to check TRMM and IMERG over the ocean. Not part of the GV program (from the check, not ChatGPT's answer)"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA Earthdata – TRMM Ground Validation Rain Gauge Rain Rate L2 1 month V7 (TRMM_2A56)",
+      "url": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-trmm-2a56-7",
+      "type": "metadata",
+      "doi": "10.5067/JNWQ3L5UJG7O"
+    },
+    {
+      "title": "NASA GPM Ground Validation – TRMM and GPM rain gauge archive",
+      "url": "https://gpm-gv.gsfc.nasa.gov/Gauge/",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA GPM Ground Validation – TRMM 2A56 data format",
+      "url": "https://gpm-gv.gsfc.nasa.gov/Gauge/2A56_format.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA GPM Ground Validation – TRMM GMIN data format",
+      "url": "https://gpm-gv.gsfc.nasa.gov/Gauge/GMIN_format.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA GPM Ground Validation – GAG data format",
+      "url": "https://gpm-gv.gsfc.nasa.gov/Gauge/GAG_format.html",
+      "type": "documentation"
+    },
+    {
+      "title": "University of Washington – Kwajalein rain gauges",
+      "url": "https://atmos.uw.edu/MG/KWAJ/GAUGES/raingauges_text.html",
+      "type": "documentation"
+    },
+    {
+      "title": "Wolff and others (2005), Ground Validation for the Tropical Rainfall Measuring Mission (TRMM), Journal of Atmospheric and Oceanic Technology",
+      "url": "https://doi.org/10.1175/JTECH1700.1",
+      "type": "paper",
+      "doi": "10.1175/JTECH1700.1"
+    },
+    {
+      "title": "Henderson, Kummerow and Marks (2017), Sensitivity of Rain-Rate Estimates Related to Convective Organization: Observations from the Kwajalein, RMI, Radar, Journal of Applied Meteorology and Climatology",
+      "url": "https://doi.org/10.1175/JAMC-D-16-0218.1",
+      "type": "paper",
+      "doi": "10.1175/JAMC-D-16-0218.1",
+      "overview": false
+    },
+    {
+      "title": "NASA Earthdata – KPOL Precipitation Observations for GPM Ground Validation (GHRC DAAC)",
+      "url": "https://www.earthdata.nasa.gov/data/catalog/ghrc-daac-kpol-1",
+      "type": "metadata",
+      "overview": false
+    },
+    {
+      "title": "NASA Wallops PRF – KPOL and IMERG precipitation comparisons",
+      "url": "https://wallops-prf.gsfc.nasa.gov/KPOL_IMERG/index.php",
+      "type": "documentation",
+      "overview": false
+    },
+    {
+      "title": "University of Washington – Kwajalein ground validation rain maps, product documentation",
+      "url": "https://atmos.uw.edu/MG/KWAJ/NewProductDocumentation010919.pdf",
+      "type": "documentation",
+      "overview": false
+    },
+    {
+      "title": "NASA CASEI – TRMM Kwajalein Experiment (KWAJEX)",
+      "url": "https://impact.earthdata.nasa.gov/casei/campaign/TRMM-KWAJEX/",
+      "type": "documentation",
+      "overview": false
+    }
+  ]
+}

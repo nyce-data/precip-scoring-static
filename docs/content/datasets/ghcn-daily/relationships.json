@@ -1,0 +1,1393 @@
+{
+  "dataset_id": "ghcn-daily",
+  "has_relationships": true,
+  "summary": "GHCN-Daily is a composite, station-based dataset kept by NOAA's National Centers for Environmental Information (NCEI). It has no single instrument, satellite or parent dataset: it brings together daily reports from many sources (U.S. archives, national weather services' databases, volunteer networks and the WMO's Global Telecommunication System), matches their stations, combines them by a set order of preference and quality-controls the result. It is updated daily and rebuilt from all of its sources each week.\n\nIt holds records from over 80,000 stations in 180 countries and territories; about two-thirds report precipitation only. Its core elements are precipitation, snowfall, snow depth and maximum and minimum temperature. It is not homogenized. Since 2011 it has been the official archive of U.S. daily data.",
+  "groups": [
+    {
+      "id": "inputs",
+      "heading": "Input datasets and data streams",
+      "rows": [
+        {
+          "entity": "dsi-3200",
+          "name": "Cooperative Summary of the Day (DSI-3200)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Daily summaries from over 20,000 stations, mostly volunteer Cooperative Observers but also some first-order sites; most records begin in 1948 or later. Source flag `0`. It ends in December 2010: since 2011 GHCN-Daily itself is the official archive of U.S. Cooperative Observer data.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "dsi-3206",
+          "name": "CDMP Cooperative Summary of the Day (DSI-3206)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Daily summaries, mostly before 1948, from more than 11,000 Cooperative Observer stations, keyed by NCDC's Climate Database Modernization Program. Source flag `6`.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "dsi-3207",
+          "name": "WxCoder3 Cooperative Summary of the Day (DSI-3207)",
+          "kind": "dataset",
+          "organization": "NOAA NWS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Cooperative Observer summaries received through the NWS WxCoder3 system since 2011, updated monthly. Source flag `7`.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "ghcnd-coop-paper-forms",
+          "name": "Cooperative Summary of the Day keyed from paper forms",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Newly keyed Cooperative Observer paper forms (2011 to now). Source flag `K`.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "dsi-3210",
+          "name": "U.S. First Order Summary of the Day (DSI-3210)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Manual and automated observations from about 1,600 synoptic stations: U.S. first-order stations, some Canadian sites and U.S.-run stations abroad, added two to three months after they are taken. Source flag `X`.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "asos",
+          "name": "ASOS (Automated Surface Observing System)",
+          "kind": "network",
+          "organization": "NOAA NWS, FAA and DoD",
+          "dataset_id": "asos",
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Automated observations from U.S. airport stations: real-time data since 2006 (flag `A`), the ASOS Summary of the Day for October 2000 to December 2005 (DSI-3211, flag `B`), the METAR Monthly Airways Extract for 1996–2002 (DSI-6407, flag `M`) and the WBAN/ASOS Summary of the Day from the Integrated Surface Dataset (flag `W`).",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "cocorahs",
+          "name": "CoCoRaHS (Community Collaborative Rain, Hail and Snow Network)",
+          "kind": "network",
+          "organization": "CoCoRaHS",
+          "dataset_id": "cocorahs",
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Daily rain and snow measurements from CoCoRaHS volunteers, from 1998, updated daily; observers are asked to report at 7 a.m. Source flag `N`.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "uscrn",
+          "name": "USCRN (U.S. Climate Reference Network)",
+          "kind": "network",
+          "organization": "NOAA",
+          "dataset_id": "uscrn-daily",
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "The U.S. Climate Reference Network's daily summaries, from 2001, updated at least weekly: the NCEI Reference Network Database (source flag `R`), which also holds the Regional Climate Reference Network. Second in the priority order.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "eca-d",
+          "name": "European Climate Assessment & Dataset (ECA&D)",
+          "kind": "dataset",
+          "organization": "European climate organizations",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Daily data from over 1,500 stations in more than 50 countries. Early versions (before 2004) are in the international collection; the latest version has been ingested operationally since 2011, with monthly updates. Source flag `E`.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "eccc-stations",
+          "name": "Environment and Climate Change Canada station data",
+          "kind": "dataset",
+          "organization": "Government of Canada",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Environment Canada gave its complete daily database, more than 7,500 station records, through a government exchange. Source flag `C`.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "bom-stations",
+          "name": "Australian Bureau of Meteorology station data",
+          "kind": "dataset",
+          "organization": "Australian Bureau of Meteorology",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "The Bureau of Meteorology gave its complete daily database, more than 17,000 station records, through a government exchange. Source flag `a`.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "national-met-services",
+          "name": "Other national meteorological and hydrological services",
+          "kind": "organization",
+          "organization": "National governments",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Government exchange data: daily data given under official GCOS or bilateral agreements. Besides Canada, Australia and ECA&D: the All-Russian Research Institute of Hydrometeorological Information (flag `r`), China (`s`), Mexico's CONAGUA (`m`), Fiji (`f`), Belarus (`b`), Ukraine (`u`) and Uzbekistan (`z`); other government-supplied and GCOS data (`G`), among them 76 services' data for GSN stations; and African data withheld until permission was given (`Q`).",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "ghcnd-international-collection",
+          "name": "GHCN-Daily international collection",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Historical records for about 20,000 places in over 100 countries outside the United States, gathered mostly for GDCN through personal contacts (Météo-France for West Africa; the Kenyan, South African and Chinese services; NCAR for India, Japan and Thailand; Brazil's ANEEL; Mexico; the former USSR). Not updated. Source flag `I`.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "hprcc",
+          "name": "High Plains Regional Climate Center (HPRCC)",
+          "kind": "organization",
+          "organization": "High Plains Regional Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Real-time Cooperative Observer summaries for several thousand U.S. stations, passed on from NOAA's daily transmissions (flag `H`), and short-delay NWS CF6 summaries and Daily Summary Messages (flags `D` and `d`).",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "nws-cf6",
+          "name": "NWS CF6 daily climate summaries",
+          "kind": "dataset",
+          "organization": "NOAA NWS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "The National Weather Service's CF6 daily climate summaries (flag `1`; also through the HPRCC as `D`).",
+          "source": [
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "datzilla",
+          "name": "Datzilla official additions and replacements",
+          "kind": "dataset",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Official additions and replacements, first in the priority order. Source flag `Z`.",
+          "source": [
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "us-fort-data",
+          "name": "U.S. Fort data",
+          "kind": "dataset",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Nineteenth-century observations keyed by the Climate Database Modernization Program: U.S. Army forts in the early 1800s and the Smithsonian's volunteer networks later, which became the Weather Bureau's cooperative network and then COOP. Source flag `F`.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "gsod",
+          "name": "Global Summary of the Day (GSOD)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Secondary input",
+          "note": "24-hour summaries in the climatological code group of SYNOP reports on the GTS; precipitation is used when it can be summed from two 12-hour or four 6-hour totals. Last in the priority order: used only when no other source has that station, month and element. Source flag `S`.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            },
+            {
+              "label": "NCEI product page",
+              "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"
+            }
+          ]
+        },
+        {
+          "entity": "ssod-v2",
+          "name": "Synoptic Summary of the Day, version 2 (SSOD)",
+          "kind": "dataset",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Secondary input",
+          "note": "The Global Summary of the Day's successor, just above it in the priority order. Source flag `2`.",
+          "source": [
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "isd",
+          "name": "Integrated Surface Database (ISD)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Indirect input",
+          "note": "NCDC's Integrated Surface Dataset (DSI-3505) archives the SYNOP reports the Global Summary of the Day is built from. It also feeds GHCN-Daily directly: the WBAN/ASOS Summary of the Day comes from it (flag `W`).",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "snotel",
+          "name": "SNOTEL",
+          "kind": "network",
+          "organization": "USDA Natural Resources Conservation Service",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Snowpack telemetry data from the USDA Natural Resources Conservation Service. Source flag `T`.",
+          "source": [
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "raws",
+          "name": "RAWS (Remote Automatic Weather Stations)",
+          "kind": "network",
+          "organization": "Bureau of Land Management and other land-management agencies",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "Remote Automatic Weather Station data from the Western Regional Climate Center. Source flag `U`.",
+          "source": [
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networks",
+      "heading": "Observing networks and programs",
+      "rows": [
+        {
+          "entity": "coop",
+          "name": "U.S. Cooperative Observer Program (COOP)",
+          "kind": "network",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributing network",
+          "note": "The NOAA/NWS Cooperative Observer Program's volunteer observers, mostly reading once a day. Their data reach GHCN-Daily through the Cooperative Summary of the Day archives (DSI-3200, DSI-3206), WxCoder3 (DSI-3207), newly keyed paper forms and the HPRCC's real-time feed.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "gsn",
+          "name": "GCOS Surface Network (GSN)",
+          "kind": "network",
+          "organization": "WMO / GCOS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributing network",
+          "note": "The GCOS Surface Network: 76 national services gave daily data for just over half of its stations, as government exchange data. GHCN-Daily is the GSN's official daily archive (see the GSN subset below).",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            },
+            {
+              "label": "NCEI product page",
+              "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predecessors",
+      "heading": "Predecessors and history",
+      "rows": [
+        {
+          "entity": "gdcn",
+          "name": "Global Daily Climatology Network (GDCN)",
+          "kind": "dataset",
+          "organization": "NOAA NCDC and international partners",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Predecessor",
+          "note": "The Global Daily Climatology Network, released in 2002 (Gleason et al. 2002), the predecessor of GHCN-Daily, which supersedes it; the international collection largely reflects GDCN's collecting.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "NCEI product page",
+              "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"
+            }
+          ]
+        },
+        {
+          "entity": "ghcn-daily-v2",
+          "name": "GHCN-Daily Version 2",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Earlier version",
+          "note": "Version 2 is superseded by Version 3 (now release 3.35); NCEI says users should not use it except in rare cases.",
+          "source": [
+            {
+              "label": "NCEI metadata record",
+              "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00861"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instruments",
+      "heading": "Instruments and observing systems",
+      "rows": [
+        {
+          "entity": "manual-rain-gauge",
+          "name": "Manual rain gauges",
+          "kind": "instrument",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Instrument",
+          "note": "Cooperative Observers read the NWS's 8-inch standard gauge or a 4-inch plastic gauge, once a day; CoCoRaHS volunteers read a 4-inch manual gauge, about 7 a.m. each day.",
+          "source": [
+            {
+              "label": "NWS Manual 10-1315",
+              "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+            },
+            "cocorahs:pt1"
+          ]
+        },
+        {
+          "entity": "tipping-bucket-gauge",
+          "name": "Tipping-bucket rain gauges",
+          "kind": "instrument",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Instrument",
+          "note": "ASOS's original precipitation gauge; the AWPAG, a weighing gauge, has replaced it at NWS-sponsored sites.",
+          "source": "asos:pt1"
+        },
+        {
+          "entity": "weighing-gauge",
+          "name": "Weighing precipitation gauges",
+          "kind": "instrument",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Instrument",
+          "note": "ASOS's All-Weather Precipitation Accumulation Gauge (AWPAG, made by Ott), at NWS-sponsored sites; the Geonor gauges of the U.S. Climate Reference Network; and at some Cooperative Observer stations the Fischer-Porter weighing gauge, converted to the electronic Fischer-Porter Rebuild from 2009 to 2014.",
+          "source": [
+            "asos:pt1",
+            "uscrn-daily:pt1",
+            {
+              "label": "NWS Manual 10-1315",
+              "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "snow-swe-instruments",
+          "name": "Snow gauges and snow-water-equivalent instruments",
+          "kind": "instrument",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Instrument",
+          "note": "Each SNOTEL site has a storage precipitation gauge, which catches rain and snow; a snow pillow, its primary sensor, for snow water equivalent; and a sonic snow-depth sensor above the pillow.",
+          "source": [
+            {
+              "label": "NRCS NEH 622, Chapter 8",
+              "url": "https://directives.nrcs.usda.gov/sites/default/files2/1712930525/22448.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "synop-gts",
+          "name": "SYNOP reports over the WMO Global Telecommunication System",
+          "kind": "observing-system",
+          "organization": "WMO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "Stations send coded observations, with 6- or 12-hour precipitation totals and an optional 24-hour climatological summary, over the WMO Global Telecommunication System.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "heading": "Algorithms and methods",
+      "rows": [
+        {
+          "entity": "ghcnd-location-screening",
+          "name": "GHCN-Daily step 1: screening out stations whose location is unknown or questionable",
+          "kind": "algorithm",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "Step 1, whenever a new source or station arrives: a station's record is kept only if it has a name and coordinates, 100 or more values of a core element, and passes the check for duplicate records within its source.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            }
+          ]
+        },
+        {
+          "entity": "ghcnd-station-matching",
+          "name": "GHCN-Daily step 2: classifying and matching stations",
+          "kind": "algorithm",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "Step 2: each station is matched to one already in GHCN-Daily by cross-referenced IDs (NCDC's Multinetwork Metadata System), by matching values over their overlap (at least 50%, within 40 km), or by name and coordinates; otherwise it is a new station.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            }
+          ]
+        },
+        {
+          "entity": "ghcnd-source-hierarchy",
+          "name": "GHCN-Daily step 3: combining the sources by the hierarchy of source precedence",
+          "kind": "algorithm",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "Step 3, in every weekly rebuild: the station records are recombined from all their sources by the hierarchy of source precedence, day by day, keeping as much data as possible while mixing sources as little as possible. Better-reviewed data win over automated real-time streams; at U.S. stations, the cooperative summaries come first.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "ghcnd-automated-qa",
+          "name": "Comprehensive automated quality assurance (Durre et al. 2010)",
+          "kind": "algorithm",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Quality control",
+          "note": "After a format check, 19 automated tests in five groups, run in this order: basic integrity, outliers, internal and temporal consistency, spatial consistency and \"megaconsistency\". They flag about 0.3% of values, an estimated 98–99% of them true errors.",
+          "source": [
+            {
+              "label": "Durre et al. (2010)",
+              "url": "https://doi.org/10.1175/2010JAMC2375.1"
+            },
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "NCEI product page",
+              "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"
+            }
+          ]
+        },
+        {
+          "entity": "ghcnd-record-integrity-checks",
+          "name": "GHCN-Daily record integrity checks (occasional)",
+          "kind": "algorithm",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Quality control",
+          "note": "A second tier, run only occasionally and partly by hand: station climatologies that don't fit the location, large jumps in annual totals (found with the standard normal homogeneity test) and clusters of failed values. Stations that fail are removed or quarantined, not adjusted.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "heading": "Quality-control and validation references",
+      "rows": [
+        {
+          "entity": "neighboring-stations",
+          "name": "Neighboring station observations",
+          "kind": "reference",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Used in quality control",
+          "note": "The spatial consistency checks compare a precipitation total with the values at the nearest three to seven neighbors on the day before, the day itself and the day after.",
+          "source": [
+            {
+              "label": "Durre et al. (2010)",
+              "url": "https://doi.org/10.1175/2010JAMC2375.1"
+            },
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            }
+          ]
+        },
+        {
+          "entity": "station-climatologies",
+          "name": "Station climatologies",
+          "kind": "reference",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Used in quality control",
+          "note": "The outlier checks: a total is flagged at nine times the station's 95th percentile for that 29-day window (five times when the day's mean temperature is below freezing).",
+          "source": [
+            {
+              "label": "Durre et al. (2010)",
+              "url": "https://doi.org/10.1175/2010JAMC2375.1"
+            }
+          ]
+        },
+        {
+          "entity": "world-precip-extremes",
+          "name": "WMO World Weather/Climate Extremes Archive",
+          "kind": "reference",
+          "organization": "WMO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Used in quality control",
+          "note": "The world record exceedance checks use the limits of the WMO World Weather/Climate Extremes Archive (Cerveny et al. 2007).",
+          "source": [
+            {
+              "label": "Durre et al. (2010)",
+              "url": "https://doi.org/10.1175/2010JAMC2375.1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "downstream",
+      "heading": "Datasets built from it",
+      "rows": [
+        {
+          "entity": "ghcn-monthly",
+          "name": "GHCN-Monthly (GHCNm)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "Since version 4, GHCN-Daily is GHCN-Monthly's primary source, with the two sharing station identifiers: about 75% of its monthly mean temperatures (2018) and almost 85% of its monthly precipitation totals (a beta release, 2024) come from GHCN-Daily; the rest from monthly-only collections.",
+          "source": [
+            {
+              "label": "GHCNm product page",
+              "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-monthly"
+            },
+            {
+              "label": "Menne et al. (2018)",
+              "url": "https://doi.org/10.1175/JCLI-D-18-0094.1"
+            },
+            {
+              "label": "Applequist et al. (2024)",
+              "url": "https://doi.org/10.1038/s41597-024-03457-z"
+            }
+          ]
+        },
+        {
+          "entity": "hadghcnd",
+          "name": "HadGHCND",
+          "kind": "dataset",
+          "organization": "Met Office Hadley Centre",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "A gridded dataset of daily maximum and minimum temperatures (2.5° by 3.75°), made by the Met Office Hadley Centre with NCEI from GHCN-Daily's station data; the readme has a directory for it.",
+          "source": [
+            {
+              "label": "Met Office HadGHCND page",
+              "url": "https://www.metoffice.gov.uk/hadobs/hadghcnd/"
+            },
+            {
+              "label": "Caesar et al. (2006)",
+              "url": "https://doi.org/10.1029/2005JD006280"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        },
+        {
+          "entity": "gsom",
+          "name": "Global Summary of the Month (GSOM)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "NCEI's monthly station summaries (48 climate variables), computed entirely from GHCN-Daily and recomputed each week after it is rebuilt; flagged daily values are left out. GSOM replaced the COOP Summary of the Month (DSI-3220) in 2011; the Global Summary of the Year comes from the same process.",
+          "source": [
+            {
+              "label": "GSOM/GSOY description (NCEI)",
+              "url": "https://www.ncei.noaa.gov/pub/data/cdo/documentation/gsom-gsoy_documentation.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "ushcn",
+          "name": "U.S. Historical Climatology Network (USHCN)",
+          "kind": "dataset",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "USHCN's daily records are offered as a separate subset of GHCN-Daily, used since 2006 to update USHCN version 2's monthly temperatures.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            }
+          ]
+        },
+        {
+          "entity": "ghcnd-gsn-subset",
+          "name": "GSN subset of GHCN-Daily (the GSN's official daily archive)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "GHCN-Daily is the official archive of the GSN's daily records; the merged GSN stations are offered as a subset (ghcnd-gsn.tar.gz).",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "GHCN-Daily readme",
+              "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distribution",
+      "heading": "Archives and distribution",
+      "rows": [
+        {
+          "entity": "noaa-ncei",
+          "name": "NOAA National Centers for Environmental Information (NCEI)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": "noaa-ncei",
+          "relation": "Maintained and distributed by",
+          "note": "Keeps GHCN-Daily: daily updates within a day or two at many thousands of stations, a full rebuild from every source each week, and every version archived with its processing code.",
+          "source": [
+            {
+              "label": "Menne et al. (2012)",
+              "url": "https://doi.org/10.1175/JTECH-D-11-00103.1"
+            },
+            {
+              "label": "NCEI product page",
+              "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"
+            }
+          ]
+        },
+        {
+          "entity": "aws-noaa-open-data",
+          "name": "Amazon Web Services (AWS), NOAA Open Data Dissemination",
+          "kind": "organization",
+          "organization": "Amazon",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "Bucket `noaa-ghcn-pds` through NOAA Open Data Dissemination, managed by NOAA and updated daily; its files are yearly CSV files.",
+          "source": [
+            {
+              "label": "AWS Registry of Open Data",
+              "url": "https://registry.opendata.aws/noaa-ghcn/"
+            }
+          ]
+        },
+        {
+          "entity": "gcp-noaa-open-data",
+          "name": "Google Cloud Platform (GCP), NOAA Open Data Dissemination",
+          "kind": "organization",
+          "organization": "Google",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "NCEI's metadata record links the Google Cloud Marketplace listing.",
+          "source": [
+            {
+              "label": "NCEI metadata record",
+              "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00861"
+            }
+          ]
+        },
+        {
+          "entity": "noaa-cdo",
+          "name": "NOAA Climate Data Online (CDO)",
+          "kind": "organization",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "Listed among the access methods on NCEI's product page.",
+          "source": [
+            {
+              "label": "NCEI product page",
+              "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organizations",
+      "heading": "Organizations and funders",
+      "rows": [
+        {
+          "entity": "noaa-ncei",
+          "name": "NOAA National Centers for Environmental Information (NCEI)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": "noaa-ncei",
+          "relation": "Produces it",
+          "note": "Makes GHCN-Daily; NOAA's 2021 stewardship review calls it operational and supported by NCEI.",
+          "source": "pt3"
+        },
+        {
+          "entity": "noaa-nesdis",
+          "name": "NOAA NESDIS (National Environmental Satellite, Data, and Information Service)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "Pays for it mainly from the NCEI subactivity of NESDIS's Operations, Research, and Facilities (ORF) appropriation, set each year. NOAA publishes no figure for GHCN-Daily's own share.",
+          "source": "pt3"
+        },
+        {
+          "entity": "noaa-cpo",
+          "name": "NOAA Climate Program Office (CPO)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Smaller funding route",
+          "note": "One of the smaller federal funding routes.",
+          "source": "pt3"
+        },
+        {
+          "entity": "cisess",
+          "name": "CISESS (Cooperative Institute for Satellite Earth System Studies)",
+          "kind": "organization",
+          "organization": "NC State NCICS and the University of Maryland",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Cooperative institute",
+          "note": "Development tasks, not routine production: a cloud processing prototype (2019–20) and a GHCN-D graph database (2021–23). Based at NC State's NCICS in Asheville; the University of Maryland holds the agreement.",
+          "source": "pt3"
+        },
+        {
+          "entity": "riverside-technology",
+          "name": "Riverside Technology, Inc.",
+          "kind": "organization",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contractor",
+          "note": "Much of the hands-on team are Riverside Technology contractors at NCEI.",
+          "source": "pt6"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "heading": "People",
+      "rows": [
+        {
+          "entity": "ghcnd-operations-team",
+          "name": "GHCNd Operations Team",
+          "kind": "team",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "The contact NOAA's metadata names; its mailbox is ncdc.ghcnd@noaa.gov.",
+          "title": "Point of contact and dataset curator",
+          "source": [
+            {
+              "label": "NCEI metadata record",
+              "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00861"
+            }
+          ]
+        },
+        {
+          "entity": "matthew-menne",
+          "name": "Matthew J. Menne",
+          "kind": "person",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "Lead author of the 2012 GHCN-Daily overview paper. The one named federal scientist the dataset now depends on.",
+          "title": "Technical and scientific lead; principal investigator",
+          "status": "At NCEI (first author of NCEI work in 2025 and 2026)",
+          "source": "pt6"
+        },
+        {
+          "entity": "russell-vose",
+          "name": "Russell S. Vose",
+          "kind": "person",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Oversees the team",
+          "note": "Co-author of the 2012 overview paper and a Version 3 citation author.",
+          "title": "Branch chief above the GHCN-Daily team",
+          "status": "At NCEI",
+          "source": "pt6"
+        },
+        {
+          "entity": "imke-durre",
+          "name": "Imke Durre",
+          "kind": "person",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Former team member",
+          "note": "Co-author of the 2012 overview paper; NOAA's metadata still names her as a principal investigator.",
+          "title": "Co-principal investigator; Products Section Chief (2017–2025)",
+          "status": "Left NCEI on 30 April 2025 (her ORCID record)",
+          "source": "pt6"
+        },
+        {
+          "entity": "byron-gleason",
+          "name": "Byron E. Gleason",
+          "kind": "person",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2012 overview paper; Version 3 citation author",
+          "status": "Not confirmed after 2019",
+          "source": "pt6"
+        },
+        {
+          "entity": "tamara-houston",
+          "name": "Tamara G. Houston",
+          "kind": "person",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2012 overview paper; Version 3 citation author",
+          "status": "At NCEI (a March 2024 talk); no evidence of a GHCN-Daily role after 2024",
+          "source": "pt6"
+        },
+        {
+          "entity": "xungang-yin",
+          "name": "Xungang Yin",
+          "kind": "person",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Version 3 citation author",
+          "status": "At NCEI, in Coasts, Oceans & Geophysics (December 2024)",
+          "source": "pt6"
+        },
+        {
+          "entity": "nancy-casey",
+          "name": "Nancy W. Casey",
+          "kind": "person",
+          "organization": "Riverside Technology",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "Named on the team in the 2023 GHCN talk.",
+          "title": "Scientific Programmer/Analyst",
+          "status": "Contractor (Riverside Technology) at NCEI since 2019",
+          "source": "pt6"
+        },
+        {
+          "entity": "bryant-korzeniewski",
+          "name": "Bryant Korzeniewski",
+          "kind": "person",
+          "organization": "Riverside Technology",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "GHCN-Daily team member (NCEI, 2021); Version 3 citation author",
+          "status": "Contractor (Riverside Technology at NOAA/NCEI, 2020); no evidence of current status after 2024",
+          "source": "pt6"
+        },
+        {
+          "entity": "shelley-mcneill",
+          "name": "Shelley McNeill",
+          "kind": "person",
+          "organization": "Riverside Technology",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Version 3 citation author; named on the team in the 2023 GHCN talk",
+          "status": "Probably a contractor (Riverside Technology)",
+          "source": "pt6"
+        },
+        {
+          "entity": "diana-kantor",
+          "name": "Diana Kantor",
+          "kind": "person",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Named on the team in the 2023 GHCN talk",
+          "status": "No evidence of current status after 2024",
+          "source": "pt6"
+        },
+        {
+          "entity": "kristy-thomas",
+          "name": "Kristy Thomas",
+          "kind": "person",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Version 3 citation author",
+          "status": "No record found after 2012",
+          "source": "pt6"
+        },
+        {
+          "entity": "steven-anthony",
+          "name": "Steven Anthony",
+          "kind": "person",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Version 3 citation author",
+          "status": "No record found after 2012",
+          "source": "pt6"
+        },
+        {
+          "entity": "ron-ray",
+          "name": "Ron Ray",
+          "kind": "person",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Version 3 citation author",
+          "status": "No record found after 2012",
+          "source": "pt6"
+        }
+      ]
+    }
+  ],
+  "used_by": [
+    {
+      "dataset_id": "chirps-v3-daily",
+      "relation": "Direct input"
+    },
+    {
+      "dataset_id": "daymet-daily",
+      "relation": "Direct input"
+    },
+    {
+      "dataset_id": "nclimgrid-daily",
+      "relation": "Direct input"
+    },
+    {
+      "dataset_id": "prism",
+      "relation": "Direct input"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Where the observations come from",
+      "group": "inputs",
+      "markdown": "Menne et al. (2012) sort GHCN-Daily's sources into four collections:\n\n- **The U.S. collection:** a dozen NCDC datasets, from the nineteenth-century forts and volunteer observers to the U.S. Climate Reference Network, kept up to date by real-time and delayed feeds.\n- **Government exchange data:** national databases given under official GCOS or bilateral agreements: Environment Canada's and the Bureau of Meteorology's complete databases, ECA&D, the Russian institute's and others, and daily data for GCOS Surface Network stations.\n- **The international collection:** historical records for about 20,000 places outside the United States, gathered mostly for GDCN through personal contacts. It isn't updated.\n- **The Global Summary of the Day:** daily summaries rebuilt from SYNOP reports on the GTS. It is the least preferred source, but the only source of updates for many stations.\n\nWhen several sources report the same station and day, the most preferred one is kept. Data that have been reviewed most win over automated real-time streams; at U.S. stations the cooperative summaries come first, as the largest source; outside the United States, government exchange data win over the international collection. The real-time U.S. feeds and the Global Summary of the Day are used only when no other source has that station, month and element."
+    },
+    {
+      "heading": "Tracing a value to its source: source flags",
+      "group": "inputs",
+      "markdown": "Each value in GHCN-Daily carries a source flag naming where it came from. The readme lists them from the highest priority to the lowest:\n\n| Flag | Source |\n| --- | --- |\n| `Z` | Datzilla official additions and replacements |\n| `R` | NCEI Reference Network Database (the U.S. Climate Reference Network and the Regional CRN) |\n| `W` | WBAN/ASOS Summary of the Day from the Integrated Surface Dataset |\n| `D` | Short-delay NWS CF6 daily summaries, through the High Plains Regional Climate Center |\n| `d` | Short-delay NWS Daily Summary Messages, through the High Plains Regional Climate Center |\n| `1` | NWS CF6 daily climate summaries |\n| `0` | U.S. Cooperative Summary of the Day (DSI-3200) |\n| `6` | CDMP Cooperative Summary of the Day (DSI-3206) |\n| `C` | Environment Canada |\n| `X` | U.S. First Order Summary of the Day (DSI-3210) |\n| `K` | Cooperative Summary of the Day keyed from paper forms |\n| `7` | Cooperative Summary of the Day through WxCoder3 (DSI-3207) |\n| `F` | U.S. Fort data |\n| `B` | ASOS, October 2000 to December 2005 (DSI-3211) |\n| `M` | Monthly METAR Extract (more ASOS data) |\n| `f` | Fiji Meteorological Service |\n| `m` | Mexico's National Water Commission (CONAGUA) |\n| `r` | All-Russian Research Institute of Hydrometeorological Information, World Data Center |\n| `E` | European Climate Assessment and Dataset |\n| `z` | Uzbekistan |\n| `u` | Ukraine |\n| `b` | Belarus |\n| `s` | China Meteorological Administration |\n| `a` | Australian Bureau of Meteorology |\n| `G` | Official GCOS or other government-supplied data |\n| `Q` | African data withheld until permission was given |\n| `I` | International collection |\n| `A` | ASOS real-time data (since 2006) |\n| `N` | CoCoRaHS |\n| `T` | SNOTEL (USDA Natural Resources Conservation Service) |\n| `U` | RAWS (Western Regional Climate Center) |\n| `H` | High Plains Regional Climate Center real-time data |\n| `2` | Synoptic Summary of the Day, version 2 |\n| `S` | Global Summary of the Day (DSI-9618) |"
+    },
+    {
+      "heading": "Instruments",
+      "group": "instruments",
+      "markdown": "GHCN-Daily has no precipitation instrument of its own: each station's gauge is its network's. From this site's research on the networks that feed it:\n\n- **CoCoRaHS** volunteers read the same 4-inch manual gauge, at about 7 a.m.\n- **ASOS** began with a tipping-bucket gauge; at NWS-sponsored sites the All-Weather Precipitation Accumulation Gauge (AWPAG), a weighing gauge, has replaced it.\n- **The U.S. Climate Reference Network** uses Geonor weighing gauges.\n- **Cooperative Observers** read an 8-inch standard gauge or a 4-inch plastic gauge once a day; some stations have a Fischer-Porter weighing gauge instead. They measure snowfall by hand, with a stick on a snow board, and its water content by melting what the gauge caught.\n- **SNOTEL** sites have a storage precipitation gauge, a snow pillow for snow water equivalent and a sonic snow-depth sensor.\n\nSome daily precipitation totals are sums of shorter reports (the 6- or 12-hour totals in SYNOP messages); measurement flags mark them."
+    },
+    {
+      "heading": "How the records are combined",
+      "group": "algorithms",
+      "markdown": "Menne et al. (2012) describe three steps:\n\n1. **Screening.** A station's record from a source is kept only if it has a name and coordinates, 100 or more values of a core element, and passes a check for duplicated records within its source.\n2. **Classifying and matching.** Each station is matched to one already in GHCN-Daily, or added as new. Matches are made by cross-referenced station IDs (NCDC's Multinetwork Metadata System joins, for example, an airport's WBAN number to its cooperative station number), by values that agree over the overlap (at least 50%, within 40 km), or by name and coordinates.\n3. **Combining.** The station records are rebuilt from all their sources by the hierarchy of source precedence, day by day, keeping as much data as possible while mixing sources as little as possible. Precipitation, snowfall and snow depth may come from different sources in a month; a station's maximum and minimum temperatures always come from the same source.\n\nThe first two steps run when a new source or station arrives; the combining runs in every weekly rebuild, after which every value goes through the latest quality checks. Each update and rebuild gets its own version number and is archived with its processing code."
+    },
+    {
+      "heading": "Quality control",
+      "group": "validation",
+      "markdown": "After a format check, the automated system of Durre et al. (2010) runs 19 tests in five groups, in this order:\n\n| Group | What it looks for |\n| --- | --- |\n| Basic integrity | Repeated or duplicated values (zeros, duplicated months or years, streaks, frequent values) and values beyond world records |\n| Outliers | Large gaps in a station's distribution of values, and totals far above its own climatology |\n| Internal and temporal consistency | Values out of line with the station's other elements or the days around them |\n| Spatial consistency | Values out of line with neighboring stations |\n| Megaconsistency | The integrity of the values still unflagged |\n\n**World records.** The limits are those of the WMO World Weather/Climate Extremes Archive.\n\n**Climatological outliers.** A day's total is flagged at nine times the station's 95th percentile for that 29-day window, or five times when the day's mean temperature is below freezing.\n\n**Spatial consistency.** A total is compared with the values at the nearest three to seven neighbors on the day before, the day itself and the day after.\n\nThe system flags about 0.3% of over 2 billion values, and an estimated 98–99% of those are true errors (Menne et al. 2012). A second tier of record integrity checks runs occasionally, partly by hand: station climatologies that don't fit the location, large jumps in annual totals and clusters of failed values; stations with wrong coordinates were also found by comparing elevations and long-term averages with gridded datasets. Stations that fail are removed or quarantined."
+    },
+    {
+      "heading": "GHCN-Daily is not homogenized",
+      "group": "algorithms",
+      "markdown": "GHCN-Daily's checks flag suspect values but don't adjust records for changes in instruments or observing practice: it \"has not been homogenized\" (Menne et al. 2012; NCEI's product page), so users must judge whether such changes matter for their use. This matters when comparing it with homogenized datasets.\n\nA homogeneity test does appear in the quality control: the standard normal homogeneity test finds stations with large jumps in their annual precipitation totals, and those stations are removed, not adjusted."
+    },
+    {
+      "heading": "History",
+      "group": "predecessors",
+      "markdown": "1. **Nineteenth century:** observations at U.S. Army forts and in the Smithsonian's volunteer networks, which became the Weather Bureau's cooperative network and then COOP (now the U.S. Fort data).\n2. **2002:** the Global Daily Climatology Network (GDCN) gathers historical daily data from national services around the world.\n3. **GHCN-Daily** supersedes GDCN, with more historical sources, frequent updates and fuller quality assurance (Menne et al. 2012).\n4. **2011:** GHCN-Daily becomes the official archive of U.S. daily data, replacing DSI-3200; ECA&D's updates are ingested operationally.\n5. **Today:** Version 3, release 3.35; Version 2 is superseded (NCEI's metadata record). Updated daily, rebuilt weekly, every version archived."
+    }
+  ],
+  "differences": [],
+  "sources": [
+    {
+      "title": "GHCN-Daily product page (NOAA NCEI)",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "note": "Updates, quality control, bias adjustment, access; read 2026-12-06.",
+      "id": "product-page",
+      "short": "NCEI product page"
+    },
+    {
+      "title": "GHCN-Daily readme (version 3.35)",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+      "note": "The source flags, their priority order, the elements and the flags; read 2026-12-06.",
+      "id": "readme",
+      "short": "GHCN-Daily readme"
+    },
+    {
+      "title": "GHCN-Daily documentation (PDF)",
+      "url": "https://www.ncei.noaa.gov/pub/data/cdo/documentation/GHCND_documentation.pdf",
+      "note": "Source flag definitions."
+    },
+    {
+      "title": "GHCN-Daily metadata record (NOAA NCEI)",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00861",
+      "note": "Version 3; its point of contact; Version 2 as superseded; the Google Cloud listing; read 2026-12-06.",
+      "id": "iso-record",
+      "short": "NCEI metadata record"
+    },
+    {
+      "id": "aws-registry",
+      "title": "AWS Registry of Open Data: NOAA Global Historical Climatology Network",
+      "short": "AWS Registry of Open Data",
+      "url": "https://registry.opendata.aws/noaa-ghcn/",
+      "note": "The noaa-ghcn-pds bucket, through NOAA Open Data Dissemination; read 2026-12-06."
+    },
+    {
+      "title": "GHCN-Daily dataset DOI: 10.7289/V5D21VHZ",
+      "url": "https://doi.org/10.7289/V5D21VHZ",
+      "note": null
+    },
+    {
+      "title": "Menne et al. (2012), An Overview of the Global Historical Climatology Network-Daily Database, J. Atmos. Oceanic Technol. 29, 897–910",
+      "url": "https://doi.org/10.1175/JTECH-D-11-00103.1",
+      "note": "The central methods paper: the database's design, its sources and how they are combined.",
+      "id": "menne-2012",
+      "short": "Menne et al. (2012)"
+    },
+    {
+      "title": "Durre et al. (2010), Comprehensive Automated Quality Assurance of Daily Surface Observations, J. Appl. Meteor. Climatol. 49, 1615–1633",
+      "url": "https://doi.org/10.1175/2010JAMC2375.1",
+      "note": "The quality-control checks.",
+      "id": "durre-2010",
+      "short": "Durre et al. (2010)"
+    },
+    {
+      "title": "Durre et al. (2008)",
+      "url": null,
+      "note": "Methods for evaluating quality-assurance procedures."
+    },
+    {
+      "title": "Peterson & Vose (1997)",
+      "url": null,
+      "note": "The development of the Global Historical Climatology Network."
+    },
+    {
+      "title": "NOAA Data Stewardship Maturity Report (PDF)",
+      "url": "https://repository.library.noaa.gov/view/noaa/34330/noaa_34330_DS1.pdf#page=9",
+      "note": "Stewardship and provenance documentation."
+    },
+    {
+      "title": "GHCN-Daily: A treasure trove of climate data awaiting discovery",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0098300418304230",
+      "note": "Its history and international coverage."
+    },
+    {
+      "id": "nwsm-10-1315",
+      "title": "NWS Manual 10-1315, Cooperative Station Observations and Maintenance (2023)",
+      "short": "NWS Manual 10-1315",
+      "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf",
+      "note": "Appendix A: the rain gauges approved for the Cooperative Observer Program. Read for the relationships check (the user's research run of 2026-12-06)."
+    },
+    {
+      "id": "nrcs-neh-622",
+      "title": "USDA NRCS, National Engineering Handbook Part 622, Chapter 8: Standards and Specifications (2015)",
+      "short": "NRCS NEH 622, Chapter 8",
+      "url": "https://directives.nrcs.usda.gov/sites/default/files2/1712930525/22448.pdf",
+      "note": "SNOTEL's sensors: the storage precipitation gauge, snow pillow and snow-depth sensor. Read for the relationships check (the user's research run of 2026-12-06)."
+    },
+    {
+      "id": "gsom-doc",
+      "title": "NOAA NCEI, Global Summary of the Month and Year: Dataset Description Document (version 1.0.1, 2017)",
+      "short": "GSOM/GSOY description (NCEI)",
+      "url": "https://www.ncei.noaa.gov/pub/data/cdo/documentation/gsom-gsoy_documentation.pdf",
+      "note": "GSOM's variables, all computed from GHCN-Daily. Read for the relationships check (the user's research run of 2026-12-06)."
+    },
+    {
+      "id": "ghcnm-page",
+      "title": "GHCN-Monthly product page (NOAA NCEI)",
+      "short": "GHCNm product page",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-monthly",
+      "note": "GHCN-Daily as GHCNm's primary source. Read for the relationships check (the user's research run of 2026-12-06)."
+    },
+    {
+      "id": "menne-2018",
+      "title": "Menne et al. (2018), The Global Historical Climatology Network Monthly Temperature Dataset, Version 4, J. Climate 31",
+      "short": "Menne et al. (2018)",
+      "url": "https://doi.org/10.1175/JCLI-D-18-0094.1",
+      "note": "About 75% of GHCNm v4's monthly temperatures come from GHCN-Daily. Read for the relationships check (the user's research run of 2026-12-06)."
+    },
+    {
+      "id": "applequist-2024",
+      "title": "Applequist, Durre and Vose (2024), The Global Historical Climatology Network Monthly Precipitation Dataset, Version 4, Scientific Data 11",
+      "short": "Applequist et al. (2024)",
+      "url": "https://doi.org/10.1038/s41597-024-03457-z",
+      "note": "Almost 85% of GHCNm v4's monthly precipitation totals come from GHCN-Daily. Read for the relationships check (the user's research run of 2026-12-06)."
+    },
+    {
+      "id": "hadghcnd-page",
+      "title": "HadGHCND: gridded daily temperatures (Met Office Hadley Centre)",
+      "short": "Met Office HadGHCND page",
+      "url": "https://www.metoffice.gov.uk/hadobs/hadghcnd/",
+      "note": "Made from GHCN-Daily's station observations, with NCEI. Read for the relationships check (the user's research run of 2026-12-06)."
+    },
+    {
+      "id": "caesar-2006",
+      "title": "Caesar, Alexander and Vose (2006), Large-scale changes in observed daily maximum and minimum temperatures, J. Geophys. Res. 111",
+      "short": "Caesar et al. (2006)",
+      "url": "https://doi.org/10.1029/2005JD006280",
+      "note": "HadGHCND's methods paper; GHCN-Daily (version 1.0) as its main station source. Read for the relationships check (the user's research run of 2026-12-06)."
+    }
+  ],
+  "checked_on": "2026-12-06"
+}

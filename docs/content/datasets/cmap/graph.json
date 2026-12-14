@@ -1,0 +1,882 @@
+{
+ "dataset_id": "cmap",
+ "has_graph": true,
+ "focus": "cmap",
+ "samples": [
+  "cmap",
+  "merra-2",
+  "narr-daily"
+ ],
+ "owners": {
+  "cmap": "cmap"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Step 1: maximum likelihood merging",
+   "entities": [
+    "cmap-max-likelihood"
+   ]
+  },
+  {
+   "label": "Step 2: blending with the gauges",
+   "entities": [
+    "cmap-gauge-blending",
+    "cmap-ocean-adjustment"
+   ]
+  }
+ ],
+ "nodes": {
+  "atoll-gauges": {
+   "label": "Pacific atoll gauges",
+   "name": "Pacific atoll and small-island rain gauges (Morrissey and Greene 1991)",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Direct input",
+     "note": "Monthly rainfall from over 100 gauges on atolls and small islands, mainly in the western Pacific (Morrissey and Greene 1991), which set the error structure of the satellite and model estimates and the ocean bias.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "avhrr-olr": {
+   "label": "AVHRR OLR",
+   "name": "Outgoing longwave radiation (OLR) from AVHRR on NOAA polar-orbiting satellites",
+   "kind": "observing-system",
+   "organization": "NOAA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Observing system",
+     "note": "Outgoing longwave radiation from the NOAA polar orbiters, behind the OPI, which fills the years before the geostationary and microwave estimates.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "cams": {
+   "label": "CAMS",
+   "name": "CAMS (Climate Anomaly Monitoring System) monthly station reports",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Indirect input",
+     "note": "CPC's Climate Anomaly Monitoring System gauge reports (GTS and CLIMAT, about 6,000 stations a month), one of the two sources of Xie et al. (1996).",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "cmap": {
+   "label": "CMAP",
+   "name": "CMAP (CPC Merged Analysis of Precipitation)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": "cmap",
+   "archive_id": null,
+   "claims": []
+  },
+  "cmap-gauge-blending": {
+   "label": "Gauge blending (Reynolds 1988)",
+   "name": "Step 2 over land: blending with the gauge analysis by Reynolds' (1988) method",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Processing method",
+     "note": "Step 2 over land: the gauge analysis and the step-1 field are blended by the method of Reynolds (1988), the gauges giving the amplitude and the satellites the shape.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "cmap-max-likelihood": {
+   "label": "Maximum likelihood merging",
+   "name": "Step 1: satellite (and model) estimates combined by maximum likelihood, weighted by their random errors",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Processing method",
+     "note": "Step 1: the satellite estimates (and, for the enhanced fields, the model's) are combined linearly by maximum likelihood, each weighted inversely to its local random-error variance. Bias passes through.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "cmap-ocean-adjustment": {
+   "label": "Ocean bias removal (atoll gauges)",
+   "name": "Step 2 over the ocean: bias removed against the atoll gauges, tapered from the tropics",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Processing method",
+     "note": "Step 2 over the ocean: the step-1 bias is removed by comparison with the atoll gauges in the tropics (in full from 20°N to 20°S, tapering to none by 40°) and by assumption in the extratropics.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "geostationary-ir-satellites": {
+   "label": "Geostationary IR satellites",
+   "name": "Geostationary weather satellites' thermal infrared imagers (GOES, Meteosat, Himawari and others)",
+   "kind": "observing-system",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Observing system",
+     "note": "Three-hourly geostationary infrared, \"available during 1986\", behind the GPI.",
+     "source": [
+      {
+       "label": "CPC CMAP page",
+       "url": "https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.cmap.html"
+      },
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "ghcn-v2": {
+   "label": "GHCN v2 (monthly)",
+   "name": "GHCN version 2 monthly precipitation (NOAA NCDC, now NCEI)",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Indirect input",
+     "note": "The Global Historical Climatology Network's monthly gauges (then at DOE's CDIAC), the other source of Xie et al. (1996).",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      }
+     ]
+    }
+   ]
+  },
+  "gpcc": {
+   "label": "GPCC",
+   "name": "GPCC (Global Precipitation Climatology Centre) gauge analysis",
+   "kind": "dataset",
+   "organization": "Deutscher Wetterdienst",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Direct input",
+     "note": "GPCC's monthly gauge analysis (Rudolf et al. 1994: over 6,700 stations, spherical Shepard interpolation) was the land gauge input from 1986 in the 1997 analysis. Chen et al. (2008) describe CMAP's gauge analysis as interpolated CAMS reports, and no current CMAP document names it.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpcp-v1": {
+   "label": "GPCP V1",
+   "name": "GPCP Version 1 merged analysis (Huffman et al. 1997)",
+   "kind": "dataset",
+   "organization": "GPCP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Validated against",
+     "note": "Xie and Arkin compared CMAP with the merged analysis of Huffman et al. (GPCP): close over land and the tropical and subtropical oceans, different over the extratropical oceans. GPCP is an independent product, not a predecessor; it inter-adjusts its satellite estimates where CMAP combines them linearly.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpcp-v21-pentad": {
+   "label": "GPCP V2.1 pentads",
+   "name": "GPCP V2.1 pentad analysis (disaggregated from the V2.1 monthly by CPC), 1979–August 2009",
+   "kind": "dataset",
+   "organization": "NOAA CPC (from GPCP)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Built from it",
+     "note": "CPC's GPCP V2.1 pentads split each GPCP V2.1 monthly total into pentads with CMAP's pentads.",
+     "source": [
+      {
+       "label": "Reichle and Liu (2014)",
+       "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "gpi": {
+   "label": "GPI",
+   "name": "GPI (GOES Precipitation Index; Arkin and Meisner 1987) infrared estimates",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Direct input",
+     "note": "The GOES Precipitation Index (Arkin and Meisner 1987): area-mean rain from the fraction of cold cloud in the infrared. Good over the tropical oceans; biased high over tropical and subtropical land.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      {
+       "label": "CPC CMAP monthly doc (v2611)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/cmap/monthly/cmap_mon_v2611.doc"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "merra-2": {
+   "label": "MERRA-2",
+   "name": "MERRA-2 (Modern-Era Retrospective analysis for Research and Applications, Version 2)",
+   "kind": "dataset",
+   "organization": "NASA GMAO",
+   "dataset_id": "merra-2",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Built from it",
+     "note": "MERRA-2's corrected land precipitation uses CMAP's real-time pentads over Africa, rescaled to GPCP V2.1, since September 2009.",
+     "source": [
+      "pt5",
+      "merra-2:pt1"
+     ]
+    }
+   ]
+  },
+  "msu": {
+   "label": "MSU",
+   "name": "MSU (Microwave Sounding Unit) on the NOAA polar orbiters",
+   "kind": "observing-system",
+   "organization": "NOAA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Observing system",
+     "note": "The Microwave Sounding Unit on the NOAA polar orbiters, behind Spencer's ocean estimates.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "msu-spencer": {
+   "label": "MSU estimates (Spencer)",
+   "name": "Spencer (1993) MSU ocean precipitation estimates",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Direct input",
+     "note": "Spencer's (1993) emission-based ocean estimates from the MSU, used before the SSM/I.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      {
+       "label": "CPC CMAP page",
+       "url": "https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.cmap.html"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "narr-daily": {
+   "label": "NARR Daily",
+   "name": "NARR Daily (PSL's daily files from the North American Regional Reanalysis)",
+   "kind": "dataset",
+   "organization": "NOAA PSL",
+   "dataset_id": "narr-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Built from it",
+     "note": "NARR took its precipitation over the oceans and land south of Mexico from CMAP's pentads in its 1979–2002 run.",
+     "source": "narr-daily:pt1"
+    }
+   ]
+  },
+  "ncep-ncar-r1": {
+   "label": "NCEP/NCAR R1",
+   "name": "NCEP/NCAR Reanalysis (R1)",
+   "kind": "dataset",
+   "organization": "NOAA NCEP and NCAR",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Direct input",
+     "note": "Enhanced fields only: the NCEP–NCAR reanalysis's precipitation forecasts, given \"very little weight unless no other observations are available\". R1 ended in March 2026, and CPC's doc now says only \"numerical model predictions\"; what fills the enhanced fields since isn't published.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      {
+       "label": "CPC CMAP monthly doc (v2611)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/cmap/monthly/cmap_mon_v2611.doc"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "noaa-cpc": {
+   "label": "NOAA CPC",
+   "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+   "kind": "organization",
+   "organization": "NOAA NWS",
+   "dataset_id": null,
+   "archive_id": "noaa-cpc",
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Maintained and distributed by",
+     "note": "CPC's own server holds the native files (ASCII monthly, binary pentads); not a formal archive.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "noaa-psl": {
+   "label": "NOAA PSL",
+   "name": "NOAA Physical Sciences Laboratory (PSL)",
+   "kind": "organization",
+   "organization": "NOAA OAR",
+   "dataset_id": null,
+   "archive_id": "noaa-psl",
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Maintained and distributed by",
+     "note": "PSL converts CPC's files to netCDF and serves them (THREDDS, OPeNDAP, downloads); the monthly files match CPC's, the real-time pentads lag about a month.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "opi": {
+   "label": "OPI",
+   "name": "OPI (OLR Precipitation Index) satellite estimates",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Direct input",
+     "note": "The OLR Precipitation Index (Xie and Arkin), CPC's estimate from polar-orbiter OLR, available continuously from 1979; still in the real-time pentads.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      {
+       "label": "CPC CMAP monthly doc (v2611)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/cmap/monthly/cmap_mon_v2611.doc"
+      },
+      {
+       "label": "CPC CMAP real-time pentad doc",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/cmap/pentad_rt/cmap_pen_rt_v0011.doc"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "ssmi-emission-estimates": {
+   "label": "SSM/I emission estimates",
+   "name": "Chang SSM/I emission-based ocean precipitation estimates (Wilheit et al. 1991)",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Direct input",
+     "note": "Chang's SSM/I emission-based estimates (Wilheit et al. 1991), from July 1987, over the ocean.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      {
+       "label": "CPC CMAP monthly doc (v2611)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/cmap/monthly/cmap_mon_v2611.doc"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "ssmi-scattering-estimates": {
+   "label": "SSM/I scattering estimates",
+   "name": "NOAA/NESDIS SSM/I scattering-based precipitation estimates (Grody 1991; Ferraro et al. 1994)",
+   "kind": "dataset",
+   "organization": "NOAA NESDIS",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Direct input",
+     "note": "NOAA/NESDIS's SSM/I scattering-based estimates (Grody 1991; Ferraro et al. 1994), from July 1987, over land and ocean.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      {
+       "label": "CPC CMAP monthly doc (v2611)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/cmap/monthly/cmap_mon_v2611.doc"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "ssmi-ssmis": {
+   "label": "DMSP SSM/I and SSMIS",
+   "name": "SSM/I and SSMIS microwave imagers on DMSP satellites",
+   "kind": "observing-system",
+   "organization": "U.S. Department of Defense (DMSP)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Observing system",
+     "note": "The DMSP SSM/I, from July 1987, behind both microwave estimates. No CMAP document says whether SSMIS or later sensors feed recent months.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      {
+       "label": "CPC CMAP page",
+       "url": "https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.cmap.html"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "xie-1996": {
+   "label": "Xie et al. (1996)",
+   "name": "CPC gauge-based monthly analysis of Xie et al. (1996)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cmap",
+     "relation": "Direct input",
+     "note": "CPC's own gauge analysis (Xie et al. 1996), interpolated like GPCC's from over 6,000 CAMS and GHCN gauges, completed 1979–1985 in the 1997 analysis.",
+     "source": [
+      {
+       "label": "Xie and Arkin (1997)",
+       "url": "https://doi.org/10.1175/1520-0477(1997)078<2539:GPAYMA>2.0.CO;2"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "geostationary-ir-satellites",
+   "to": "gpi",
+   "owner": "cmap",
+   "entity": "geostationary-ir-satellites",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "avhrr-olr",
+   "to": "opi",
+   "owner": "cmap",
+   "entity": "avhrr-olr",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ssmi-ssmis",
+   "to": "ssmi-scattering-estimates",
+   "owner": "cmap",
+   "entity": "ssmi-ssmis",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ssmi-ssmis",
+   "to": "ssmi-emission-estimates",
+   "owner": "cmap",
+   "entity": "ssmi-ssmis",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "msu",
+   "to": "msu-spencer",
+   "owner": "cmap",
+   "entity": "msu",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpi",
+   "to": "cmap-max-likelihood",
+   "owner": "cmap",
+   "entity": "gpi",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "opi",
+   "to": "cmap-max-likelihood",
+   "owner": "cmap",
+   "entity": "opi",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ssmi-scattering-estimates",
+   "to": "cmap-max-likelihood",
+   "owner": "cmap",
+   "entity": "ssmi-scattering-estimates",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ssmi-emission-estimates",
+   "to": "cmap-max-likelihood",
+   "owner": "cmap",
+   "entity": "ssmi-emission-estimates",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "msu-spencer",
+   "to": "cmap-max-likelihood",
+   "owner": "cmap",
+   "entity": "msu-spencer",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ncep-ncar-r1",
+   "to": "cmap-max-likelihood",
+   "owner": "cmap",
+   "entity": "ncep-ncar-r1",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcc",
+   "to": "cmap-gauge-blending",
+   "owner": "cmap",
+   "entity": "gpcc",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "xie-1996",
+   "to": "cmap-gauge-blending",
+   "owner": "cmap",
+   "entity": "xie-1996",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cams",
+   "to": "xie-1996",
+   "owner": "cmap",
+   "entity": "cams",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ghcn-v2",
+   "to": "xie-1996",
+   "owner": "cmap",
+   "entity": "ghcn-v2",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "atoll-gauges",
+   "to": "cmap-ocean-adjustment",
+   "owner": "cmap",
+   "entity": "atoll-gauges",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cmap-max-likelihood",
+   "to": "cmap-gauge-blending",
+   "owner": "cmap",
+   "entity": "cmap-max-likelihood",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cmap-max-likelihood",
+   "to": "cmap-ocean-adjustment",
+   "owner": "cmap",
+   "entity": "cmap-max-likelihood",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cmap-gauge-blending",
+   "to": "cmap",
+   "owner": "cmap",
+   "entity": "cmap-gauge-blending",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cmap-ocean-adjustment",
+   "to": "cmap",
+   "owner": "cmap",
+   "entity": "cmap-ocean-adjustment",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-v1",
+   "to": "cmap",
+   "owner": "cmap",
+   "entity": "gpcp-v1",
+   "type": "validated-against",
+   "relation": "Validated against",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "cmap",
+   "to": "narr-daily",
+   "owner": "cmap",
+   "entity": "narr-daily",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cmap",
+   "to": "merra-2",
+   "owner": "cmap",
+   "entity": "merra-2",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cmap",
+   "to": "gpcp-v21-pentad",
+   "owner": "cmap",
+   "entity": "gpcp-v21-pentad",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cmap",
+   "to": "noaa-cpc",
+   "owner": "cmap",
+   "entity": "noaa-cpc",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cmap",
+   "to": "noaa-psl",
+   "owner": "cmap",
+   "entity": "noaa-psl",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

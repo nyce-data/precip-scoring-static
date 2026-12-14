@@ -1,0 +1,11 @@
+{
+  "question": "What has happened between January 1, 2025 and December 2026 to the funding, staff and access of NARR Daily (the daily files of NCEP's North American Regional Reanalysis), its producers (the NCEP centers that make it, and PSL for the daily files) and the systems that serve it (PSL's data services, NCEI's archive, GDEX and READY)? How do each development and the dataset overall rate (imminent, emerging, no current threat found), and does each finding support or contradict D-1, D-3, D-5, P-2, P-4 and RRS-4?",
+  "searched_on": [
+    "Is the funding stable, cut or threatened, is there any proposal to end or retire NARR or its products, and what followed the CR to Dec 11, 2026?",
+    "What has happened to NCAR and GDEX since Dec 2025, what does the wind-down plan mean for NARR, and what about GDEX's funding and outages?",
+    "What happened next to the two reported merger plans, the Climate Prediction Center (CPC) with the Weather Prediction Center (WPC), and a weather service laboratory with \"an environmental modeling center in suburban Maryland\" (possibly NCEP's Environmental Modeling Center, EMC), and does any source tie either to NARR?",
+    "Have layoffs, buyouts, freezes, reorganizations or contract changes affected the producers and hosts?",
+    "Have there been outages, access limits, removal, alteration or political pressure at PSL, NCEI, GDEX, READY or the CPC FTP?",
+    "What news from Jan 2024 to Dec 2026 names the dataset, its producers or its people?"
+  ]
+}

@@ -1,0 +1,825 @@
+{
+  "dataset_id": "persiann-cdr-daily",
+  "has_relationships": true,
+  "summary": "PERSIANN-CDR is a NOAA Climate Data Record of daily precipitation at 0.25° between 60°S and 60°N, from 1 January 1983 to a few months before the present. UC Irvine's Center for Hydrometeorology and Remote Sensing (CHRS) produces it, extending it about quarterly, and NOAA NCEI archives and distributes it (v01r01, DOI 10.7289/V51V5BWQ).\n\nIt has two inputs. A neural network, the PERSIANN model, pretrained on NCEP Stage IV radar data and then held fixed, turns NCEI's GridSat-B1 geostationary infrared (made from the ISCCP B1 archive) into 3-hourly rain rates (\"PERSIANN-B1\"). Each month these are scaled to the GPCP monthly analysis at 2.5°, which brings in the GPCC gauges, and summed to days. NCEI's documents still name GPCP v2.2; the file headers show v2.3 in every batch made since March 2016.",
+  "groups": [
+    {
+      "id": "inputs",
+      "heading": "Input datasets and data streams",
+      "rows": [
+        {
+          "entity": "gridsat-b1",
+          "name": "GridSat-B1 geostationary infrared archive (3-hourly, 1981–)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "The main input: GridSat-B1's 3-hourly infrared window channel (about 10–12 µm) at 0.07°, regridded to 0.25°. Each daily file lists the eight GridSat-B1 v02r01 files it was made from. GridSat-B1 changed its calibration reference from HIRS to VIIRS in October 2024; no PERSIANN-CDR document says whether its later months use the new calibration. The first release (v01r00) was withdrawn because of noisy GridSat input.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt1",
+            "pt2",
+            "pt6",
+            "pt8"
+          ]
+        },
+        {
+          "entity": "isccp-b1",
+          "name": "ISCCP B1 geostationary satellite archive",
+          "kind": "dataset",
+          "organization": "International Satellite Cloud Climatology Project; NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Indirect input",
+          "note": "The historical archive of geostationary observations, collected for the International Satellite Cloud Climatology Project, from which GridSat-B1 is gridded and intercalibrated. Its gap over the Indian Ocean before 1997 carries into PERSIANN-CDR.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt6"
+          ]
+        },
+        {
+          "entity": "gpcp-monthly-v23",
+          "name": "GPCP Monthly V2.3 satellite–gauge analysis (2.5°; V2.2 before it)",
+          "kind": "dataset",
+          "organization": "GPCP; NOAA NCEI archives it",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "The 2.5° monthly satellite–gauge analysis each month is scaled to. NCEI's documents, the 2025 user guide included, say v2.2; the file headers name v2.3 (gpcpv23_m) for files made from March 2016 on, July 2015 onward, and older files kept the v2.2 name. The developers' statement that v2.3 replaced v2.2 for 2009–2013 isn't borne out by NCEI's file dates.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt1",
+            "pt8"
+          ]
+        },
+        {
+          "entity": "gpcc",
+          "name": "GPCC (Global Precipitation Climatology Centre) gauge analysis",
+          "kind": "dataset",
+          "organization": "Deutscher Wetterdienst",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Indirect input",
+          "note": "GPCP's gauge part: its satellite estimates are adjusted to GPCC's gauge analyses, so PERSIANN-CDR isn't independent of gauges.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "tovs-precip",
+          "name": "TOVS precipitation estimates (HIRS2 and MSU on NOAA polar orbiters)",
+          "kind": "dataset",
+          "organization": "NASA GSFC Sounder Research Team",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Indirect input",
+          "note": "GPCP v2.3's sounder estimates until December 2002.",
+          "source": "pt6"
+        },
+        {
+          "entity": "airs-precip",
+          "name": "AIRS V6 infrared-only precipitation estimates (Aqua)",
+          "kind": "dataset",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Indirect input",
+          "note": "GPCP v2.3's sounder estimates from January 2003 (infrared only from September 2016).",
+          "source": "pt6"
+        }
+      ]
+    },
+    {
+      "id": "predecessors",
+      "heading": "Predecessors and history",
+      "rows": [
+        {
+          "entity": "stage-iv",
+          "name": "NWS AHPS Stage IV radar–gauge precipitation analysis (ST4)",
+          "kind": "dataset",
+          "organization": "NOAA NWS River Forecast Centers and NCEP",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Historical source",
+          "note": "The PERSIANN network was pretrained on NCEP Stage IV hourly radar–gauge precipitation and its parameters then kept fixed for the whole record (Ashouri et al. 2015; the period and region used aren't published). Stage IV is also one of the evaluation references (Hurricane Katrina, 2005).",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instruments",
+      "heading": "Instruments and observing systems",
+      "rows": [
+        {
+          "entity": "geostationary-ir-satellites",
+          "name": "Geostationary weather satellites' thermal infrared imagers (GOES, Meteosat, Himawari and others)",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "The GOES, Meteosat, GMS (later MTSAT and Himawari) and FY-2 series; GridSat-B1's file headers name 36 satellites from 1983 to 2026. Their infrared also makes GPCP's geostationary estimates.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt6"
+          ]
+        },
+        {
+          "entity": "ssmi-ssmis",
+          "name": "SSM/I and SSMIS microwave imagers on DMSP satellites",
+          "kind": "observing-system",
+          "organization": "U.S. Department of Defense (DMSP)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "GPCP v2.3's microwave estimates: SSM/I on DMSP F08, F11 and F13 (1987–2008), then SSMIS on F17 alone. PERSIANN-CDR itself uses no microwave data.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "heading": "Algorithms and methods",
+      "rows": [
+        {
+          "entity": "persiann-cdr-qc",
+          "name": "Automated input checks (missing and corrupt files, abnormal infrared pixels)",
+          "kind": "algorithm",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Quality control",
+          "note": "Automated checks in CHRS's code: missing input files replaced or the time step dropped, corrupt GridSat-B1 files set aside, abnormal infrared pixels removed. There is no manual review and no quality flag; a month that can't be cleaned is dropped whole (February 1992).",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "persiann-cdr-ir-prep",
+          "name": "GridSat-B1 infrared prepared: 0.07° to 0.25°, in overlapping sub-regions",
+          "kind": "algorithm",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The GridSat-B1 data are read, regridded from 0.07° to 0.25° (filtered for out-of-range values) and split into overlapping sub-regions for parallel runs.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "persiann-ann",
+          "name": "PERSIANN artificial neural network (pretrained, fixed parameters)",
+          "kind": "algorithm",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The neural network turns each pixel's brightness temperature, with statistics of its 3×3 and 5×5 neighbourhoods, into a 3-hourly rain rate: PERSIANN-B1. Unlike the near-real-time PERSIANN, it has no adaptive training.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "persiann-cdr-threshold",
+          "name": "Noise threshold on the 3-hourly rain rates (0.1 mm/hr)",
+          "kind": "algorithm",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "Rain rates below 0.1 mm/hr are removed as noise. The threshold and the adjustment's cap were chosen together to minimise the error against GPCP-1DD.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "persiann-cdr-gpcp-adjustment",
+          "name": "Monthly bias adjustment to GPCP (ratio capped at 20)",
+          "kind": "algorithm",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "PERSIANN-B1 is summed to 2.5° monthly totals; the ratio of GPCP to PERSIANN-B1 (at most 20) is interpolated across the cell boundaries and applied to every 3-hourly 0.25° pixel, so the monthly totals match GPCP while the finer patterns stay PERSIANN's.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "persiann-cdr-daily-sum",
+          "name": "Daily accumulation of the adjusted 3-hourly estimates",
+          "kind": "algorithm",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The adjusted 3-hourly estimates are summed to daily totals (00–24 UTC) and written as netCDF.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "heading": "Quality-control and validation references",
+      "rows": [
+        {
+          "entity": "gpcp-1dd-v13",
+          "name": "GPCP One-Degree Daily (1DD) V1.3",
+          "kind": "dataset",
+          "organization": "UMD ESSIC; NOAA NCEI archives it",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Validated against",
+          "note": "GPCP's 1° daily product is used to evaluate PERSIANN-CDR and to choose its noise threshold and adjustment cap.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "cpc-unified",
+          "name": "CPC Unified Gauge-Based Analysis of Global Daily Precipitation",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": "cpc-unified",
+          "archive_id": null,
+          "relation": "Validated against",
+          "note": "Its frequency distribution over the contiguous US is compared with CPC's gauge analysis; NCEI's guide says evaluation against CPC Unified and Stage IV is ongoing.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "heading": "Related datasets (not inputs)",
+      "rows": [
+        {
+          "entity": "tmpa",
+          "name": "TRMM Multi-satellite Precipitation Analysis (TMPA; 3B42, 3B43)",
+          "kind": "dataset",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Related, not an input",
+          "note": "A comparison product in the evaluation (against Stage IV for Hurricane Katrina, PERSIANN-CDR correlated better and TMPA v7 had the smaller bias); not an input.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "persiann-nrt",
+          "name": "PERSIANN near-real-time product (adaptive training, CPC infrared, 2000 on)",
+          "kind": "dataset",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Related, not an input",
+          "note": "CHRS's near-real-time parent algorithm, run on CPC infrared since March 2000 with adaptive training, which the CDR's fixed parameters leave out.",
+          "source": "pt1"
+        },
+        {
+          "entity": "persiann-ccs",
+          "name": "PERSIANN-CCS (Cloud Classification System) and its climate record PERSIANN-CCS-CDR",
+          "kind": "dataset",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Related, not an input",
+          "note": "CHRS's 0.04° cloud-classification products, real time and a separate climate record (PERSIANN-CCS-CDR), also adjusted to GPCP; not inputs.",
+          "source": "pt1"
+        }
+      ]
+    },
+    {
+      "id": "downstream",
+      "heading": "Datasets built from it",
+      "rows": [
+        {
+          "entity": "gpcp-monthly-v33",
+          "name": "GPCP V3.3 Monthly satellite–gauge analysis",
+          "kind": "dataset",
+          "organization": "NASA GSFC and the GPCP team",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "GPCP V3.3 Monthly takes UC Irvine's PERSIANN-CDR 3-hourly files as its geostationary infrared estimate, calibrated to its own microwave estimates (the GPCP team: \"PERSIANN-RAW instead of PERSIANN calibrated by GPCP V2.3\").",
+          "source": [
+            {
+              "label": "GPCP V3.3 Monthly ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf"
+            },
+            "pt8"
+          ]
+        },
+        {
+          "entity": "imerg-late-run",
+          "name": "IMERG Late Run V07 (NASA GPM)",
+          "kind": "dataset",
+          "organization": "NASA",
+          "dataset_id": "imerg-late-run",
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "IMERG V07's infrared step, PDIR, uses PERSIANN-CDR with WorldClim v2 to build its brightness temperature–rain rate curves.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distribution",
+      "heading": "Archives and distribution",
+      "rows": [
+        {
+          "entity": "noaa-ncei",
+          "name": "NOAA National Centers for Environmental Information (NCEI)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": "noaa-ncei",
+          "relation": "Maintained and distributed by",
+          "note": "The archive of record and official distributor, within the NOAA CDR Program: HTTPS, THREDDS, ERDDAP and its cloud copies (to 31 July 2026 when checked).",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt1",
+            "pt8"
+          ]
+        },
+        {
+          "entity": "uci-chrs",
+          "name": "Center for Hydrometeorology and Remote Sensing (CHRS), University of California, Irvine",
+          "kind": "organization",
+          "organization": "University of California, Irvine",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Maintained and distributed by",
+          "note": "CHRS serves its own copy, with monthly and yearly sums, on its Data Portal and FTP server.",
+          "source": "pt1"
+        },
+        {
+          "entity": "aws-noaa-open-data",
+          "name": "Amazon Web Services (AWS), NOAA Open Data Dissemination",
+          "kind": "organization",
+          "organization": "Amazon",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "NOAA's open-data bucket noaa-cdr-precip-persiann-pds.",
+          "source": [
+            "pt1",
+            "pt8"
+          ]
+        },
+        {
+          "entity": "google-earth-engine",
+          "name": "Google Earth Engine data catalog",
+          "kind": "organization",
+          "organization": "Google",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "NOAA/PERSIANN-CDR, 1983 to 31 July 2026 when checked.",
+          "source": [
+            "pt1",
+            "pt8"
+          ]
+        },
+        {
+          "entity": "azure-noaa-open-data",
+          "name": "Microsoft Azure, NOAA Open Data Dissemination",
+          "kind": "organization",
+          "organization": "Microsoft",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "NOAA's CDR container on Microsoft Azure (precip-persiann at noaacdr.blob.core.windows.net); how current it is wasn't checked.",
+          "source": "pt1"
+        },
+        {
+          "entity": "gcp-noaa-open-data",
+          "name": "Google Cloud Platform (GCP), NOAA Open Data Dissemination",
+          "kind": "organization",
+          "organization": "Google",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "Linked from NCEI's product page; its holdings weren't checked.",
+          "source": "pt1"
+        },
+        {
+          "entity": "ncei-thredds",
+          "name": "NCEI THREDDS Data Server",
+          "kind": "organization",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "NCEI's THREDDS catalogue of the daily files.",
+          "source": "pt1"
+        },
+        {
+          "entity": "ncei-erddap",
+          "name": "NCEI ERDDAP server",
+          "kind": "organization",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "Gridded access and subsetting (cdr_persiann_by_time_lon_lat); its metadata carries each file's creator and input files.",
+          "source": [
+            "pt1",
+            "pt8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organizations",
+      "heading": "Organizations and funders",
+      "rows": [
+        {
+          "entity": "uci-chrs",
+          "name": "Center for Hydrometeorology and Remote Sensing (CHRS), University of California, Irvine",
+          "kind": "organization",
+          "organization": "University of California, Irvine",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Produces it",
+          "note": "Produces the record on its own servers (PI Soroosh Sorooshian; algorithm by Kuolin Hsu, Hamed Ashouri and Dan Braithwaite), with its own published code.",
+          "source": [
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "noaa-cdr-program",
+          "name": "NOAA Climate Data Record (CDR) Program",
+          "kind": "organization",
+          "organization": "NOAA NESDIS / NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "Funded the record's development (2009–2014) through a CICS sub-award to UC Irvine; what pays for production now isn't published.",
+          "source": [
+            "pt1",
+            "pt3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "heading": "People",
+      "rows": [
+        {
+          "entity": "amir-aghakouchak",
+          "name": "Amir AghaKouchak",
+          "kind": "person",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Oversees the team",
+          "note": "",
+          "title": "Director of CHRS, the producing group, since mid-2025",
+          "status": "Chancellor's Professor at UC Irvine; no PERSIANN-CDR role of his own is published (co-author of the 2026 PERSIANN-CCS-CDR V2.0 paper)",
+          "source": [
+            "pt7",
+            "pt1"
+          ]
+        },
+        {
+          "entity": "soroosh-sorooshian",
+          "name": "Soroosh Sorooshian",
+          "kind": "person",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "PERSIANN began in his group in the 1990s.",
+          "title": "Principal investigator of record (NCEI's landing and product pages); first author of the dataset citation; submitted the algorithm to NCDC",
+          "status": "Distinguished Professor Emeritus and CHRS's Founding Director, retired by UC Irvine's directory; handed CHRS's directorship to Amir AghaKouchak in 2025. NCEI's July 2026 record still names him PI",
+          "source": [
+            "pt1",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "kuolin-hsu",
+          "name": "Kuolin Hsu",
+          "kind": "person",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Dataset citation, C-ATBD and 2015 methods paper author",
+          "status": "Professor at UC Irvine and in CHRS, with PERSIANN-family papers in 2026; no current PERSIANN-CDR role is named",
+          "source": [
+            "pt1",
+            "pt7",
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "dan-braithwaite",
+          "name": "Dan Braithwaite",
+          "kind": "person",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "The only person named in the newest files' metadata (creator, files of October 2026); dataset citation, C-ATBD and 2015 methods paper author",
+          "status": "A \"UCI Retiree\" in UC Irvine's directory and not on CHRS's; whether he still runs the quarterly extension isn't published",
+          "source": [
+            "pt1",
+            "pt7",
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "phu-nguyen",
+          "name": "Phu Nguyen",
+          "kind": "person",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Lead author of the 2019 paper on the CHRS Data Portal, which serves the record; CHRS Associate Director",
+          "status": "Associate Adjunct Professor at UC Irvine; his 2023–2026 NOAA award was for a different record (PERSIANN-CCS-CDR v2), and no PERSIANN-CDR role is named",
+          "source": [
+            "pt1",
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "hamed-ashouri",
+          "name": "Hamed Ashouri",
+          "kind": "person",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Former team member",
+          "note": "",
+          "title": "Lead author of the 2015 methods paper; dataset citation and C-ATBD author",
+          "status": "Listed as an alumnus on CHRS's directory",
+          "source": [
+            "pt1",
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "mojtaba-sadeghi",
+          "name": "Mojtaba Sadeghi",
+          "kind": "person",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Former team member",
+          "note": "",
+          "title": "Lead author of Sadeghi et al. (2019), the developers' account of moving the record to GPCP v2.3",
+          "status": "Left CHRS (Ph.D. 2021); now a data scientist in industry",
+          "source": [
+            "pt7",
+            "pt8"
+          ]
+        },
+        {
+          "entity": "k-r-knapp",
+          "name": "K. R. Knapp",
+          "kind": "person",
+          "organization": "NOAA NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2015 methods paper; author of GridSat-B1, its infrared input",
+          "status": "Left NCEI in 2025 by search snippets only; now writes GridSat-B1's calibration as Knapp WeatherSat Services",
+          "source": [
+            "pt1",
+            "pt8",
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "l-d-cecil",
+          "name": "L. D. Cecil",
+          "kind": "person",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2015 methods paper",
+          "status": "No other PERSIANN-CDR role in the research",
+          "source": [
+            "pt1",
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "b-r-nelson",
+          "name": "B. R. Nelson",
+          "kind": "person",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2015 methods paper",
+          "status": "No other PERSIANN-CDR role in the research",
+          "source": [
+            "pt1",
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "o-p-prat",
+          "name": "O. P. Prat",
+          "kind": "person",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2015 methods paper",
+          "status": "No other PERSIANN-CDR role in the research",
+          "source": [
+            "pt1",
+            {
+              "label": "PERSIANN CDR User Guide",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "used_by": [
+    {
+      "dataset_id": "gpcp-daily",
+      "relation": "Indirect input"
+    },
+    {
+      "dataset_id": "imerg-late-run",
+      "relation": "Secondary input"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Infrared for the patterns, GPCP for the totals",
+      "group": "inputs",
+      "markdown": "GridSat-B1's geostationary infrared is the only input the neural network sees; GPCP's monthly analysis sets each month's totals, and through it the GPCC gauges and GPCP's microwave and sounder estimates reach the record. Stage IV radar data trained the network once, before the record was made, and are not a production input."
+    },
+    {
+      "heading": "From brightness temperature to daily totals",
+      "group": "algorithms",
+      "markdown": "In the order of NCEI's user guide:\n\n1. **Input checks** on the GridSat-B1 files and pixels.\n2. **Infrared preparation:** 0.07° to 0.25°, in sub-regions.\n3. **PERSIANN neural network:** 3-hourly rain rates (PERSIANN-B1).\n4. **Noise threshold** of 0.1 mm/hr.\n5. **GPCP bias adjustment:** monthly ratios at 2.5°, capped at 20.\n6. **Daily accumulation.**"
+    },
+    {
+      "heading": "The PERSIANN family and what uses it",
+      "group": "related",
+      "markdown": "PERSIANN-CDR is the climate-record member of CHRS's PERSIANN family; the near-real-time PERSIANN and the PERSIANN-CCS products are related but not inputs. GPCP V3.3 Monthly uses its infrared estimates, and IMERG V07's PDIR uses it to build its rain-rate curves."
+    }
+  ],
+  "differences": [],
+  "sources": [
+    {
+      "id": "user-guide",
+      "title": "NOAA NCEI (2025), Precipitation – PERSIANN CDR 01B-16 User Guide, CDRP-GUID-1665 Rev 0",
+      "short": "PERSIANN CDR User Guide",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf",
+      "note": "The inputs (4.1, 4.2), the processing outline (4.3), the evaluation (5.2) and the limitations (5.3). Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "gpcp-atbd-monthly",
+      "title": "Huffman, G. J., et al. (2026), ATBD for GPCP Version 3.3 Monthly Precipitation Data, NASA GES DISC",
+      "short": "GPCP V3.3 Monthly ATBD",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Monthly.pdf",
+      "note": "Its Table 1 lists PERSIANN-CDR 3-hourly files from UC Irvine. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "imerg-atbd",
+      "title": "Huffman, G. J., et al. (2026), IMERG Algorithm Theoretical Basis Document, Version 07",
+      "short": "IMERG V07 ATBD",
+      "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf",
+      "note": "Section 3.6: PDIR's use of PERSIANN-CDR. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "title": "NOAA NCEI (2014), Precipitation – PERSIANN-CDR Climate Algorithm Theoretical Basis Document, CDRP-ATBD-0286 (01B-16)",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/AlgorithmDescription_01B-16.pdf",
+      "note": null
+    },
+    {
+      "title": "Ashouri, H., et al. (2015), PERSIANN-CDR: Daily Precipitation Climate Data Record from Multisatellite Observations for Hydrological and Climate Studies, Bulletin of the American Meteorological Society, 96, 69–83",
+      "url": "https://doi.org/10.1175/BAMS-D-13-00068.1",
+      "note": "The methods paper (read by this site's research, Parts 1, 2 and 6)."
+    },
+    {
+      "title": "NOAA NCEI, PERSIANN-CDR landing page (C00854)",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00854",
+      "note": null
+    }
+  ],
+  "checked_on": "2026-12-07"
+}

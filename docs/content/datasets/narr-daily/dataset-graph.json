@@ -1,0 +1,936 @@
+{
+ "dataset_id": "narr-daily",
+ "has_graph": true,
+ "hub": {
+  "id": "narr-daily",
+  "label": "NARR Daily",
+  "name": "NARR Daily (PSL's daily files from the North American Regional Reanalysis)",
+  "organization": "NOAA PSL"
+ },
+ "branches": [
+  {
+   "id": "organizations",
+   "label": "Organizations and funders",
+   "nodes": [
+    {
+     "id": "noaa-psl",
+     "label": "NOAA PSL",
+     "name": "NOAA Physical Sciences Laboratory (PSL)",
+     "kind": "organization",
+     "organization": "NOAA OAR",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Makes the daily files from NCEP's 3-hourly output; its distribution is supported by NOAA's Arctic Research Office.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": "noaa-psl",
+     "link_tab": null
+    },
+    {
+     "id": "noaa-cpc",
+     "label": "NOAA CPC",
+     "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+     "kind": "organization",
+     "organization": "NOAA NWS",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Prepares the precipitation analyses and runs R-CDAS, NARR's near-real-time continuation since 2003, on NCEP's WCOSS2.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": "noaa-cpc",
+     "link_tab": null
+    },
+    {
+     "id": "ncep-emc",
+     "label": "NCEP EMC",
+     "name": "NOAA NCEP Environmental Modeling Center (EMC)",
+     "kind": "organization",
+     "organization": "NOAA NWS",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Built NARR (the Eta model and EDAS) with its partners and made the 1979–2002 retrospective run.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-ogp",
+     "label": "NOAA OGP",
+     "name": "NOAA Office of Global Programs (GAPP/GCIP)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Funded NARR's development through GAPP/GCIP; who pays now wasn't found.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-aro",
+     "label": "NOAA ARO",
+     "name": "NOAA Arctic Research Office",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Smaller funding route",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Supports PSL's distribution of NARR.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-oar",
+     "label": "NOAA OAR",
+     "name": "NOAA Office of Oceanic and Atmospheric Research (OAR)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "OAR's \"Climate Laboratories & Cooperative Institutes\" line pays for PSL, which makes and serves the daily files ($102.3 million enacted in FY2024); no line names NARR. The FY2026 and FY2027 budget requests proposed closing PSL, which Congress rejected.",
+     "source": [
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-nws",
+     "label": "NOAA NWS",
+     "name": "NOAA National Weather Service (NWS)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "NWS's \"Analyze, Forecast and Support\" line supports the NCEP centers, CPC among them, which runs R-CDAS; its \"Central Processing\" line pays for the WCOSS2 computers it runs on. Neither names NARR.",
+     "source": "pt3",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "groups": [
+    {
+     "id": "noaa-cpc",
+     "label": "NOAA CPC",
+     "nodes": [
+      {
+       "id": "wesley-ebisuzaki",
+       "label": "Wesley Ebisuzaki",
+       "name": "Wesley Ebisuzaki",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "R-CDAS lead and maintainer (2003–2015 documented): signed CPC's 2015 NARR update note (rerun 4) and wrote the 2004 DSI-6175 documentation; author of the 2006 NARR paper",
+       "status": "In CPC's 2026 staff directory, with no title shown; no current page names him, or anyone, as R-CDAS's operator, so that he still runs it is an inference",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "NARR update, rerun 4 (2015)",
+         "url": "https://osdata.gdex.ucar.edu/web/datasets/d608000/docs/rr4.pdf"
+        },
+        {
+         "label": "NCDC DSI-6175 (2004)",
+         "url": "https://www.ncei.noaa.gov/sites/default/files/2022-06/ncdc-narrdsi-6175-final.pdf"
+        },
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "yun-fan",
+       "label": "Yun Fan",
+       "name": "Yun Fan",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Still in CPC's staff directory; any NARR role since wasn't checked (Part 3)",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "wayne-higgins",
+       "label": "R. Wayne Higgins",
+       "name": "R. Wayne Higgins",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "wei-shi",
+       "label": "Wei Shi",
+       "name": "Wei Shi",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "ncep-emc",
+     "label": "NCEP EMC",
+     "nodes": [
+      {
+       "id": "fedor-mesinger",
+       "label": "Fedor Mesinger",
+       "name": "Fedor Mesinger",
+       "kind": "person",
+       "organization": "NCEP EMC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Lead author of the 2006 NARR paper; NARR project from its start in 1997",
+       "status": "No current tie to NARR found; now with the Serbian Academy (Part 3)",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "geoff-dimego",
+       "label": "Geoff DiMego",
+       "name": "Geoff DiMego",
+       "kind": "person",
+       "organization": "NCEP EMC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper (the NCEP team of 1997–2006)",
+       "status": "No current tie to NARR found (Part 3)",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "perry-c-shafran",
+       "label": "Perry C. Shafran",
+       "name": "Perry C. Shafran",
+       "kind": "person",
+       "organization": "NCEP EMC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper (the NCEP team of 1997–2006)",
+       "status": "At EMC through the contractor SAIC in 2006; no current tie to NARR found (Part 3)",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "eric-rogers",
+       "label": "Eric Rogers",
+       "name": "Eric Rogers",
+       "kind": "person",
+       "organization": "NCEP EMC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper (the NCEP team of 1997–2006)",
+       "status": "No current tie to NARR found (Part 3)",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "ying-lin",
+       "label": "Ying Lin",
+       "name": "Ying Lin",
+       "kind": "person",
+       "organization": "NCEP EMC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper (the NCEP team of 1997–2006)",
+       "status": "No current tie to NARR found (Part 3)",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "none",
+     "label": "Organization not given",
+     "nodes": [
+      {
+       "id": "eugenia-kalnay",
+       "label": "Eugenia Kalnay",
+       "name": "Eugenia Kalnay",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper; their affiliation then wasn't read",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "kenneth-mitchell",
+       "label": "Kenneth Mitchell",
+       "name": "Kenneth Mitchell",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper; their affiliation then wasn't read",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "dusan-jovic",
+       "label": "Dušan Jović",
+       "name": "Dušan Jović",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper; their affiliation then wasn't read",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "jack-woollen",
+       "label": "Jack Woollen",
+       "name": "Jack Woollen",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper; their affiliation then wasn't read",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "ernesto-h-berbery",
+       "label": "Ernesto H. Berbery",
+       "name": "Ernesto H. Berbery",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper; their affiliation then wasn't read",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "michael-b-ek",
+       "label": "Michael B. Ek",
+       "name": "Michael B. Ek",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper; their affiliation then wasn't read",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "robert-grumbine",
+       "label": "Robert Grumbine",
+       "name": "Robert Grumbine",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper; their affiliation then wasn't read",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "hong-li",
+       "label": "Hong Li",
+       "name": "Hong Li",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper; their affiliation then wasn't read",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "geoff-manikin",
+       "label": "Geoff Manikin",
+       "name": "Geoff Manikin",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper; their affiliation then wasn't read",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "david-parrish",
+       "label": "David Parrish",
+       "name": "David Parrish",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the 2006 NARR paper",
+       "status": "Named in the sources only as an author of the 2006 paper; their affiliation then wasn't read",
+       "note": "",
+       "source": [
+        {
+         "label": "Mesinger et al. (2006)",
+         "url": "https://doi.org/10.1175/BAMS-87-3-343"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "label": "Archives",
+   "nodes": [
+    {
+     "id": "noaa-psl",
+     "label": "NOAA PSL",
+     "name": "NOAA Physical Sciences Laboratory (PSL)",
+     "kind": "organization",
+     "organization": "NOAA OAR",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The only host of the daily files (1979 on, about two months behind), on its download server and THREDDS. NCEP's original 3-hourly files are at NCAR's GDEX (d608000, the only complete long-term copy), NCEI (to 2014) and, for the past year, CPC's FTP.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": "noaa-psl",
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "predecessors",
+   "label": "Predecessors and versions",
+   "nodes": [
+    {
+     "id": "cpc-canada-gauge-analysis",
+     "label": "Canada gauge analysis (1°)",
+     "name": "CPC's 1° daily gauge analysis over Canada (to 2002)",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Historical source",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "A 1° Cressman gauge analysis over Canada, used in the 1979–2002 run only: \"Over Canada, no precipitation is assimilated\" in R-CDAS, so Canada has been model-only since 2003.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cmap",
+     "label": "CMAP",
+     "name": "CMAP (CPC Merged Analysis of Precipitation)",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Historical source",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "CMAP's 2.5° pentads gave the precipitation over the oceans and land south of Mexico in the 1979–2002 run (not over tropical cyclones). CMAP isn't available in real time, so CMORPH replaced it in R-CDAS.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt5"
+     ],
+     "dataset_id": "cmap",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    },
+    {
+     "id": "cpc-hourly-gauge-analysis",
+     "label": "Hourly gauge analysis (2.5°)",
+     "name": "CPC's 2.5° hourly gauge analysis over the US",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Historical source",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "A 2.5° hourly gauge analysis gave the hourly weights for the CONUS daily analysis in the 1979–2002 run.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "inputs",
+   "label": "Input datasets",
+   "nodes": [
+    {
+     "id": "cpc-conus-gauge-narr",
+     "label": "CPC CONUS gauge analysis (1/8°)",
+     "name": "CPC's 1/8° daily gauge analysis over the conterminous US (with PRISM), as prepared for NARR",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CPC's 24-hour gauge-only analysis on a 1/8° grid over the conterminous US (Schaake's inverse square-distance weighting with a PRISM climatology, in the reviewed paper; the EMC FAQ says least-squares), the main observed precipitation over land. It now draws on 8,000–9,000 daily reports.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "prism",
+     "label": "PRISM",
+     "name": "PRISM (Parameter-elevation Regressions on Independent Slopes Model)",
+     "kind": "dataset",
+     "organization": "PRISM Group, Oregon State University",
+     "relation": "Indirect input",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "A fixed PRISM precipitation climatology (the \"mountain mapper\") shapes CPC's CONUS gauge analysis for terrain.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt5"
+     ],
+     "dataset_id": "prism",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    },
+    {
+     "id": "cpc-mexico-gauge-analysis",
+     "label": "Mexico gauge analysis (1°)",
+     "name": "CPC's 1° daily gauge analysis over Mexico",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "A 1° Cressman gauge analysis over Mexico. Its source was replaced in April 2009, when the earlier one ceased production; mishandled units in it were fixed by rerun 4 (April 2009 to January 2015).",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cmorph",
+     "label": "CMORPH",
+     "name": "CMORPH (CPC MORPHing technique) satellite precipitation estimates",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Since 2003, CPC's 8 km, 30-minute CMORPH (V0.x), averaged to hourly, gives the ocean precipitation in place of CMAP, kept over tropical cyclones too.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "stage-iv",
+     "label": "Stage IV",
+     "name": "NWS AHPS Stage IV radar–gauge precipitation analysis (ST4)",
+     "kind": "dataset",
+     "organization": "NOAA NWS River Forecast Centers and NCEP",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Since 2003 the hourly weights over the CONUS come from the 4 km WSR-88D Stage IV radar analyses.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "ncep-doe-r2",
+     "label": "NCEP–DOE R2",
+     "name": "NCEP–DOE Reanalysis 2 (R2; CDAS2)",
+     "kind": "dataset",
+     "organization": "NOAA NCEP",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Two roles: R2's precipitation forecasts split the Mexican (and Canadian) daily analyses into hours, and R2 gives the Eta model its lateral boundaries. NCEP stopped distributing CDAS2 in March 2026, but R-CDAS still reads it internally.",
+     "source": [
+      {
+       "label": "NCDC DSI-6175 (2004)",
+       "url": "https://www.ncei.noaa.gov/sites/default/files/2022-06/ncdc-narrdsi-6175-final.pdf"
+      },
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "coads",
+     "label": "COADS",
+     "name": "COADS marine reports (ships and buoys)",
+     "kind": "dataset",
+     "organization": null,
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "COADS marine reports from ships and buoys, among the observations assimilated.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "platforms",
+   "label": "Observing platforms",
+   "nodes": [
+    {
+     "id": "radiosondes",
+     "label": "Radiosondes",
+     "name": "Radiosondes (upper-air soundings)",
+     "kind": "observing-system",
+     "organization": null,
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Upper-air soundings, as in the global reanalyses R1 and R2. Six NWS sites were cut to one flight a day in 2025.",
+     "source": [
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "aircraft-observations",
+     "label": "Aircraft reports",
+     "name": "Aircraft weather reports",
+     "kind": "observing-system",
+     "organization": null,
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Aircraft weather reports, through the NWS's MDCRS contract today.",
+     "source": "pt5",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "surface-observations",
+     "label": "Surface observations",
+     "name": "Surface weather observations (land stations)",
+     "kind": "observing-system",
+     "organization": null,
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Surface station data: NARR assimilates more surface data than the global reanalysis (surface winds as well as observed precipitation).",
+     "source": [
+      {
+       "label": "NCDC DSI-6175 (2004)",
+       "url": "https://www.ncei.noaa.gov/sites/default/files/2022-06/ncdc-narrdsi-6175-final.pdf"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "wind-profilers",
+     "label": "Wind profilers",
+     "name": "Wind profilers",
+     "kind": "observing-system",
+     "organization": null,
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Wind profiler soundings, among the observations assimilated.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "tovs-radiances",
+     "label": "TOVS-1B radiances",
+     "name": "TOVS-1B satellite radiances (TIROS Operational Vertical Sounder)",
+     "kind": "observing-system",
+     "organization": "NOAA",
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "TOVS-1B satellite radiances, among the observations assimilated.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "nexrad",
+     "label": "NEXRAD radars",
+     "name": "NEXRAD (WSR-88D) weather radars",
+     "kind": "observing-system",
+     "organization": "NOAA NWS, FAA and DoD",
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The WSR-88D radars behind Stage IV.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "instruments",
+   "label": "Instruments",
+   "nodes": [
+    {
+     "id": "rain-gauges",
+     "label": "Rain gauges",
+     "name": "Rain gauges (types not named)",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The gauges behind CPC's analyses (and, until 2002, its Canadian and hourly ones); their types and counts aren't given for NARR.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  }
+ ]
+}

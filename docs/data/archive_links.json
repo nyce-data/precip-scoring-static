@@ -1,0 +1,30 @@
+{
+  "_about": "Website for each archive name used in datasets.json data_archive (split on ';'). Blank url = link not filled in yet (shows as a placeholder link).",
+  "archive_links": {
+    "C3S Climate Data Store": "",
+    "CoCoRaHS (Colorado State University)": "https://www.cocorahs.org/",
+    "Colorado Climate Center": "",
+    "DWD/GPCC": "",
+    "ECMWF MARS": "",
+    "GloH2O": "",
+    "JAXA EORC": "",
+    "JMA": "",
+    "NASA GES DISC": "https://disc.gsfc.nasa.gov/",
+    "NASA PPS": "https://pps.gsfc.nasa.gov/",
+    "NCAR GDEX": "",
+    "NCAR RDA": "",
+    "NERSC": "",
+    "NOAA NCEI": "https://www.ncei.noaa.gov/",
+    "NOAA NCEI (copy in GHCN-Daily)": "https://www.ncei.noaa.gov/",
+    "NOAA NCEI (to October 2, 2014)": "https://www.ncei.noaa.gov/",
+    "NOAA PSL": "",
+    "NOAA PSL THREDDS": "",
+    "ORNL DAAC": "",
+    "PRISM Climate Group, Oregon State University": "",
+    "UCI/CHRS Data Portal": "",
+    "UCSB Climate Hazards Center (CHC)": "",
+    "University of Delaware": "",
+    "University of Idaho": "",
+    "WorldClim / Univ. of California Davis": ""
+  }
+}

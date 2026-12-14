@@ -1,0 +1,1216 @@
+{
+ "dataset_id": "chirps-v3-daily",
+ "has_graph": true,
+ "hub": {
+  "id": "chirps-v3-daily",
+  "label": "CHIRPS v3 Daily",
+  "name": "CHIRPS v3 Daily (RNL and SAT)",
+  "organization": "UCSB Climate Hazards Center"
+ },
+ "branches": [
+  {
+   "id": "organizations",
+   "label": "Organizations and funders",
+   "nodes": [
+    {
+     "id": "ucsb-chc",
+     "label": "UCSB CHC",
+     "name": "UCSB Climate Hazards Center (CHC)",
+     "kind": "organization",
+     "organization": "University of California, Santa Barbara",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Produces and maintains both daily products, with its own IDL code (published, but not as an installable package).",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": "ucsb-chc",
+     "link_tab": null
+    },
+    {
+     "id": "usgs-eros",
+     "label": "USGS EROS",
+     "name": "U.S. Geological Survey Earth Resources Observation and Science Center (USGS EROS)",
+     "kind": "organization",
+     "organization": "U.S. Geological Survey",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "USGS cooperative agreement G24AC00087 (2024–2029) funded CHPclim v2 and CHIRPS3; USGS EROS collaborates and serves the pentadal and monthly files.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      {
+       "label": "CHIRPS v3.0 README",
+       "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+      },
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "fews-net",
+     "label": "FEWS NET",
+     "name": "Famine Early Warning Systems Network (FEWS NET)",
+     "kind": "organization",
+     "organization": "U.S. Department of State (USAID until July 2025)",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Named with USGS as the funding without which CHPclim v2 and CHIRPS3 \"would have been impossible\"; CHIRPS is FEWS NET's standard precipitation dataset.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      {
+       "label": "CHIRPS v3.0 README",
+       "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+      },
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "nasa-measures-gpcp",
+     "label": "NASA MEaSUREs (U. Arizona)",
+     "name": "NASA MEaSUREs grant for the next-generation GPCP (led by the University of Arizona)",
+     "kind": "organization",
+     "organization": "NASA",
+     "relation": "Smaller funding route",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "A NASA MEaSUREs grant led by the University of Arizona helped enhance the CHC station archive.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "ucar-emnp",
+     "label": "UCAR EMNP",
+     "name": "UCAR Enhancing Meteorological Networks Partnership (EMNP)",
+     "kind": "organization",
+     "organization": "UCAR",
+     "relation": "Smaller funding route",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "UCAR's Enhancing Meteorological Networks Partnership helped enhance the CHC station archive.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "groups": [
+    {
+     "id": "ucsb-chc",
+     "label": "UCSB CHC",
+     "nodes": [
+      {
+       "id": "chris-funk",
+       "label": "Chris Funk",
+       "name": "Chris Funk",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "CHC Research Director; led the development and evaluation of CHIRP3 and CHPclim v2",
+       "status": "On CHC's people page in December 2026. A USGS page of about 2019 also calls him a USGS EROS Research Geographer; which employer pays him is unresolved",
+       "note": "Lead and corresponding author of the version 3 paper.",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "pete-peterson",
+       "label": "Pete Peterson",
+       "name": "Pete Peterson",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Lead CHIRPS programmer and CHIRPS Curator; leads the monthly QC \"reality checks\" and led the station-archive improvements",
+       "status": "Listed as CHIRPS Curator on CHC's people page in December 2026; at UCSB since 1984",
+       "note": "Implemented and tested the CHIRP3 changes. Part 3 finds no one else named for the blending code.",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "gregory-husak",
+       "label": "Gregory Husak",
+       "name": "Gregory Husak",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Oversees the team",
+       "strength": "solid",
+       "title": "Lead FEWS NET principal investigator at UC Santa Barbara; directed the CHIRPS science team",
+       "status": "On CHC's people page (Part 3); at CHC since its start in 2003",
+       "note": "Also evaluated successive versions of CHPclim v2 and CHIRPS3 and made figures for the paper.",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "laura-harrison",
+       "label": "Laura Harrison",
+       "name": "Laura Harrison",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Operations Analyst; evaluated successive versions of CHIRP3, which led to its climatological adjustments and dry-season mask",
+       "status": "Active (her CV, September 2025); most of her support comes from the USGS agreement G24AC00087",
+       "note": "Co-wrote the version 3 paper.",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "robert-saldivar",
+       "label": "Robert Saldivar",
+       "name": "Robert Saldivar",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Maintains the CHC station archive; supported the CHIRPS3 development",
+       "status": "On CHC's people page (Part 3); at CHC since March 2021",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "seth-peterson",
+       "label": "Seth Peterson",
+       "name": "Seth Peterson",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Key CHIRPS quality-control \"reality checker\"; evaluated successive versions of CHPclim v2 and CHIRPS3",
+       "status": "On CHC's people page (Part 3); at CHC since 2015",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "william-turner",
+       "label": "William Turner",
+       "name": "William Turner",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Key CHIRPS quality-control \"reality checker\"; evaluated successive versions of CHPclim v2 and CHIRPS3",
+       "status": "Active at CHC (Part 3); a CHC intern from 2013",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "shraddhanand-shukla",
+       "label": "Shraddhanand Shukla",
+       "name": "Shraddhanand Shukla",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Led the evaluation of CHIRPS3 daily and of CHIRPS3's global mean values",
+       "status": "Active at CHC (Part 3)",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "frank-davenport",
+       "label": "Frank Davenport",
+       "name": "Frank Davenport",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Helped produce and evaluate CHPclim v2",
+       "status": "Active at CHC (Part 3)",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "austin-sonnier",
+       "label": "Austin Sonnier",
+       "name": "Austin Sonnier",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Helped review the CHC station archive and find problem stations and wrong observations",
+       "status": "Named in the research only as an author of the 2026 paper",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "daniella-alaso",
+       "label": "Daniella Alaso",
+       "name": "Daniella Alaso",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Helped with the quality control of CHIRPS data and with writing and proofing the version 3 paper",
+       "status": "Named in the research only as an author of the 2026 paper",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "martin-landsfeld",
+       "label": "Martin Landsfeld",
+       "name": "Martin Landsfeld",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Former team member",
+       "strength": "dashed",
+       "title": "CHIRPS programmer (by 2014); developed the processes for finding problem stations and evaluated variants of CHPclim v2 and CHIRP3",
+       "status": "Moved to CHC's alumni list between January and June 2026",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "disha-hauzaree",
+       "label": "Disha Hauzaree",
+       "name": "Disha Hauzaree",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Former team member",
+       "strength": "dashed",
+       "title": "Contributed to the development of quality-control algorithms",
+       "status": "Now listed among CHC's alumni",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "mohamed-naim",
+       "label": "Mohamed Naim",
+       "name": "Mohamed Naim",
+       "kind": "person",
+       "organization": "UCSB CHC",
+       "relation": "Former team member",
+       "strength": "dashed",
+       "title": "Led the Morocco validation analysis in the version 3 paper",
+       "status": "Now listed among CHC's alumni",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "usgs-eros",
+     "label": "USGS EROS",
+     "nodes": [
+      {
+       "id": "diego-pedreros",
+       "label": "Diego Pedreros",
+       "name": "Diego Pedreros",
+       "kind": "person",
+       "organization": "USGS EROS",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Led the exchanges with Latin and South American agencies that brought many of their stations into CHIRPS",
+       "status": "At USGS EROS (his USGS profile; Part 3)",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "michael-budde",
+       "label": "Michael Budde",
+       "name": "Michael Budde",
+       "kind": "person",
+       "organization": "USGS EROS",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Leads the USGS CHIRPS user team and manages the USGS–CHC collaboration; USGS FEWS NET Program Manager",
+       "status": "Still listed as the USGS FEWS NET program manager in 2026 (his USGS profile)",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "kit-imk",
+     "label": "KIT",
+     "nodes": [
+      {
+       "id": "andreas-h-fink",
+       "label": "Andreas H. Fink",
+       "name": "Andreas H. Fink",
+       "kind": "person",
+       "organization": "KIT",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Contributed hundreds of new station time series from KIT's station archives",
+       "status": "Named in the research only as an author of the 2026 paper",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "ssai-gsfc",
+     "label": "SSAI and NASA GSFC",
+     "nodes": [
+      {
+       "id": "karyn-tabor",
+       "label": "Karyn Tabor",
+       "name": "Karyn Tabor",
+       "kind": "person",
+       "organization": "SSAI and NASA GSFC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Leads FEWS NET's inter-agency science team (USGS, NASA and NOAA) and coordinates the FEWS NET–CHC collaboration",
+       "status": "Named in the research only as an author of the 2026 paper",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "james-verdin",
+       "label": "James Verdin",
+       "name": "James Verdin",
+       "kind": "person",
+       "organization": "SSAI and NASA GSFC",
+       "relation": "Former team member",
+       "strength": "dashed",
+       "title": "Previously led FEWS NET's inter-agency science team; gave the primary motivation and guidance for CHIRPS3",
+       "status": "The 2026 paper puts his science-team lead in the past; Part 3 places him at USAID in 2022",
+       "note": "",
+       "source": [
+        {
+         "label": "Funk et al. (2026)",
+         "url": "https://doi.org/10.1038/s41597-026-07096-4"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "label": "Archives",
+   "nodes": [
+    {
+     "id": "ucsb-chc",
+     "label": "UCSB CHC",
+     "name": "UCSB Climate Hazards Center (CHC)",
+     "kind": "organization",
+     "organization": "University of California, Santa Barbara",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CHC's data server holds the Final RNL and SAT and the Preliminary SAT files, with the station lists and diagnostics; DOI 10.15780/G2JQ0P.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": "ucsb-chc",
+     "link_tab": null
+    },
+    {
+     "id": "wfp-source-coop",
+     "label": "WFP (Source Cooperative)",
+     "name": "World Food Programme copies on Source Cooperative",
+     "kind": "organization",
+     "organization": "World Food Programme",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The World Food Programme's processed copies of RNL and SAT on Source Cooperative (AWS eu-central-1).",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "dynamical-org",
+     "label": "dynamical.org",
+     "name": "dynamical.org (on AWS Open Data)",
+     "kind": "organization",
+     "organization": "dynamical.org",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "A reformatted copy on AWS Open Data (us-west-2): final RNL, and preliminary SAT from 2025; values rounded.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "google-earth-engine",
+     "label": "Google Earth Engine",
+     "name": "Google Earth Engine data catalog",
+     "kind": "organization",
+     "organization": "Google",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The UCSB-CHC/CHIRPS/V3/DAILY_RNL and DAILY_SAT collections.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "hugging-face-chirps-rnl",
+     "label": "Hugging Face (RNL copy)",
+     "name": "Hugging Face copy of CHIRPS v3 Daily RNL (a personal account; the CGIAR Climate Data Hub's code uses it)",
+     "kind": "organization",
+     "organization": "Hugging Face",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "A copy of the RNL product under a personal Hugging Face account, current to 2026-10-31 with its precision changed; the CGIAR Climate Data Hub's code reads it. Where it is stored isn't stated.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "climate-engine",
+     "label": "Climate Engine",
+     "name": "Climate Engine (a data service built on Google Earth Engine)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Climate Engine's SAT page (1998 to the present) serves Earth Engine's DAILY_SAT collection, with no sign of a copy of its own; its menu also lists RNL.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "predecessors",
+   "label": "Predecessors and versions",
+   "nodes": [
+    {
+     "id": "chirps-v2",
+     "label": "CHIRPS v2",
+     "name": "CHIRPS v2.0",
+     "kind": "dataset",
+     "organization": "UCSB Climate Hazards Center",
+     "relation": "Predecessor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CHIRPS v2.0 (50°S–50°N) set up the climatology–infrared–station framework that v3 keeps. Its CHIRP2 was a regression trained on NASA's TMPA and CHPclim v1, its gaps were filled with CFS, and its daily files were split with CFSv2. December 2026 is its last month.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      {
+       "label": "CHIRPS v3.0 README",
+       "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+      },
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "inputs",
+   "label": "Input datasets",
+   "nodes": [
+    {
+     "id": "chpclim-v2",
+     "label": "CHPclim v2",
+     "name": "CHPclim v2 (Climate Hazards Center Precipitation Climatology, version 2, 1991–2020)",
+     "kind": "dataset",
+     "organization": "UCSB Climate Hazards Center",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CHC's 1991–2020 monthly climatology, made by moving-window regression and interpolation and disaggregated to smooth pentadal means at 0.05°. It sets the slope that turns cold cloud duration into rain, the nudge factors and the dry mask, and is the spatial component of CHIRP3.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      {
+       "label": "CHIRPS v3.0 README",
+       "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+      },
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "gpcc-normals",
+     "label": "GPCC normals",
+     "name": "GPCC gauge-undercatch-corrected climate normals",
+     "kind": "dataset",
+     "organization": "Deutscher Wetterdienst",
+     "relation": "Indirect input",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "GPCC's gauge-undercatch-corrected long-term monthly normals, with CHC's own station normals: more than 84,000 normals in all went into CHPclim v2. CHC's documents give GPCC's share as about 72,000 (the paper) or about 80,000 (the v3.0 README).",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      {
+       "label": "CHIRPS v3.0 README",
+       "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "imerg-v06-final",
+     "label": "IMERG V06 Final",
+     "name": "IMERG V06 Final Run (NASA GPM)",
+     "kind": "dataset",
+     "organization": "NASA",
+     "relation": "Indirect input",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Two roles: mean monthly IMERG V06 Final precipitation is one of CHPclim v2's inputs, and its 2001–2023 monthly values give the station blending its local decorrelation slopes, which set how far each station's influence reaches (IMERG V07 was tried and judged less suitable).",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "chpclim-v1",
+     "label": "CHPclim v1",
+     "name": "CHPclim v1 (Climate Hazards Center Precipitation Climatology, version 1)",
+     "kind": "dataset",
+     "organization": "UCSB Climate Hazards Center",
+     "relation": "Indirect input",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The first CHC climatology, which CHIRPS v2 was built on. It is one of CHPclim v2's inputs.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "dem",
+     "label": "Digital elevation model (DEM)",
+     "name": "Digital elevation model (DEM)",
+     "kind": "dataset",
+     "organization": null,
+     "relation": "Indirect input",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Elevation (not precipitation) is one of CHPclim v2's inputs, to resolve terrain-driven gradients; the elevation model isn't named.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "gridsat-b1",
+     "label": "GridSat-B1",
+     "name": "GridSat-B1 geostationary infrared archive (3-hourly, 1981–)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "NOAA NCEI's intercalibrated, 3-hourly geostationary infrared archive (1981 on). CHIRP3 uses it for 1981–2000, adjusted to match the CPC record.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cpc-merged-ir",
+     "label": "CPC merged IR",
+     "name": "NOAA CPC merged geostationary infrared (half-hourly, 4 km, 2000–)",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "NOAA CPC's half-hourly global merged infrared (2000 on; Janowiak et al. 2001), the main basis of CHIRP3: its 2001–2022 record was used to develop the method. Which feed CHC uses since 2023 isn't published.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "era5",
+     "label": "ERA5",
+     "name": "ERA5 (ECMWF Reanalysis v5)",
+     "kind": "dataset",
+     "organization": "ECMWF",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Two roles. RNL's daily split: each day's share of ERA5's pentad total (ERA5 arrives about 5 days late, so there is no preliminary RNL). And unbiased preliminary ERA5 filled pentads with missing or bad infrared in 1981–2022 (20% of CHIRP3's land values in the 1980s, 0.4% in the 2010s), so some ERA5 is in SAT too; from 2023 such gaps are −9999.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      {
+       "label": "CHIRPS v3.0 README",
+       "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+      },
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "imerg-late-run",
+     "label": "IMERG Late V07",
+     "name": "IMERG Late Run V07 (NASA GPM)",
+     "kind": "dataset",
+     "organization": "NASA",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "SAT's daily split: each day's share of IMERG Late V07's pentad total. It is the only split for the preliminary daily data. NASA now runs Late in a hybrid mode (V07 algorithm, GPROF V08 input) until it moves to V08.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": "imerg-late-run",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    },
+    {
+     "id": "chc-station-archive",
+     "label": "CHC station archive",
+     "name": "CHC station archive (all CHIRPS station sources)",
+     "kind": "dataset",
+     "organization": "UCSB Climate Hazards Center",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CHC's archive of station observations from all its sources: in December 2024, 29 sources for the Final product, 21,528 unique monthly stations, 17,882 for Final pentads and 12,290 for Preliminary pentads. The station lists and values are published each month.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      {
+       "label": "CHIRPS v3.0 README",
+       "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "ghcn-daily",
+     "label": "GHCN-Daily",
+     "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "About 6,600 daily stations, used in the Preliminary and Final products.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      {
+       "label": "CHIRPS v3.0 README",
+       "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+      },
+      "pt1"
+     ],
+     "dataset_id": "ghcn-daily",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    },
+    {
+     "id": "ghcn-monthly",
+     "label": "GHCN-Monthly (GHCNm)",
+     "name": "GHCN-Monthly (GHCNm)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "GHCN-Monthly version 4 precipitation: about 12,000 monthly stations, Final only. Left out of the September and October 2025 Final products after the US government shutdown.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cpc-cadb",
+     "label": "GTS (CPC CADB)",
+     "name": "GTS station reports in NOAA CPC's Climate Anomaly Database (CADB v2)",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "About 6,400 daily GTS stations, cited to NOAA CPC's Climate Anomaly Database (CADB v2), used in the Preliminary and Final products.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      {
+       "label": "CHIRPS v3.0 README",
+       "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "gsod",
+     "label": "Global Summary of the Day (GSOD)",
+     "name": "Global Summary of the Day (GSOD)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "About 5,400 daily stations, Preliminary and Final, until NOAA ended GSOD on 29 August 2025.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "ssod-v2",
+     "label": "SSOD version 2",
+     "name": "Synoptic Summary of the Day, version 2 (SSOD)",
+     "kind": "dataset",
+     "organization": null,
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "GSOD's successor, now listed among the Preliminary sources.",
+     "source": [
+      {
+       "label": "CHIRPS v3.0 README",
+       "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+      },
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "mcdw",
+     "label": "MCDW",
+     "name": "Monthly Climatic Data for the World (MCDW)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "About 2,000 monthly stations, Final only.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "platforms",
+   "label": "Observing platforms",
+   "nodes": [
+    {
+     "id": "national-met-services",
+     "label": "Other national met services",
+     "name": "Other national meteorological and hydrological services",
+     "kind": "organization",
+     "organization": "National governments",
+     "relation": "Contributing network",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "National and regional services share their stations with CHC: in December 2024 among others Brazil's CEMADEN (2,300) and INMET, Germany's DWD (1,872), the Meteorological Service of Canada (842, monthly only), Mexico's Conagua (800), Korea's KMA (700), Colombia's IDEAM, SISSA for southern South America, and services in Chile, Central America, Ethiopia, Kenya, Somalia and Zimbabwe. The Karlsruhe Institute of Technology and Florida State University add stations in Africa.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      {
+       "label": "CHIRPS v3.0 README",
+       "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "geostationary-ir-satellites",
+     "label": "Geostationary IR satellites",
+     "name": "Geostationary weather satellites' thermal infrared imagers (GOES, Meteosat, Himawari and others)",
+     "kind": "observing-system",
+     "organization": null,
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The thermal infrared imagers of the geostationary weather satellites (GOES, Meteosat, Himawari and others), whose cloud-top brightness temperatures make both infrared archives.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "imerg-late-run:pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "passive-microwave-constellation",
+     "label": "GPM microwave constellation",
+     "name": "GPM constellation of passive-microwave imagers and sounders",
+     "kind": "observing-system",
+     "organization": "NASA, JAXA, NOAA, EUMETSAT and others",
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The GPM constellation's passive-microwave imagers and sounders, calibrated to the GPM Core Observatory, are IMERG's main input (with infrared between overpasses).",
+     "source": "imerg-late-run:pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "instruments",
+   "label": "Instruments",
+   "nodes": [
+    {
+     "id": "rain-gauges",
+     "label": "Rain gauges",
+     "name": "Rain gauges (types not named)",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The rain gauges of every station source in CHC's archive; the CHIRPS documents don't give their types. CHC corrects their readings for wind-driven undercatch.",
+     "source": [
+      {
+       "label": "Funk et al. (2026)",
+       "url": "https://doi.org/10.1038/s41597-026-07096-4"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  }
+ ]
+}

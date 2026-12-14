@@ -1,0 +1,251 @@
+{
+  "schema_version": "0.1",
+  "id": "prec",
+  "identification": {
+    "full_name": "Precipitation Reconstruction (PREC)",
+    "abbreviations": [
+      "PREC"
+    ],
+    "version": "V1.0",
+    "doi": null,
+    "doi_note": "No dataset DOI was found (the NOAA Data Catalog, PSL's page and DataCite searches list none). The DOI of Chen et al. (2002) is the paper's, not the dataset's.",
+    "data_provider": "NOAA Climate Prediction Center (CPC)",
+    "dataset_type": "Gridded gauge analysis (land) and statistical reconstruction (ocean)",
+    "description": "A global monthly precipitation analysis that combines land rain-gauge observations with reconstructed ocean precipitation. CPC's README calls it \"The CPC Monthly PRECipitation REConstruction data set (PREC)\"."
+  },
+  "archives": [
+    {
+      "name": "NOAA Physical Sciences Laboratory (PSL)",
+      "role": "primary",
+      "description": "Primary public distribution: netCDF copies converted from CPC's files (monthly anomalies, 1948 to the present, and a 1991-2020 mean), over HTTPS, THREDDS/OPeNDAP and FTP. PSL calls itself a distributor, not an operational center; its THREDDS server was down (HTTP 503) on 5 December 2026 while its downloads worked"
+    },
+    {
+      "name": "NOAA CPC FTP server",
+      "role": "project",
+      "description": "The producer's own files, served over HTTPS at ftp.cpc.ncep.noaa.gov from NCEP's College Park data center: yearly binary and text files of the monthly anomalies, 1948 on. No source names it, or anyone, the archive of record"
+    },
+    {
+      "name": "NOAA ERDDAP",
+      "role": "access-service",
+      "description": "Re-serves PSL's OPeNDAP files for extraction and subsetting; not a separate copy"
+    },
+    {
+      "name": "Data.gov",
+      "role": "secondary",
+      "description": "Federal catalog and metadata record (harvested from PSL's metadata); not a data archive"
+    },
+    {
+      "name": "NOAA NCEI",
+      "role": "secondary",
+      "description": "Catalog record only, harvested from PSL's metadata; NCEI holds no copy of PREC"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "PREC dataset page (NOAA PSL)",
+      "url": "https://www.psl.noaa.gov/data/gridded/data.prec.html",
+      "role": "primary",
+      "type": "landing-page"
+    },
+    {
+      "name": "PREC THREDDS catalog",
+      "url": "https://psl.noaa.gov/thredds/catalog/Datasets/prec/catalog.html",
+      "role": "alternative",
+      "type": "catalog"
+    },
+    {
+      "name": "PSL download directory",
+      "url": "https://downloads.psl.noaa.gov/Datasets/prec/",
+      "role": "alternative",
+      "type": "download"
+    },
+    {
+      "name": "PREC files (NOAA CPC server)",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "The producer's yearly binary (format_bin) and text (format_txt) files of the monthly anomalies, 1948 on"
+    },
+    {
+      "name": "PREC OPeNDAP access",
+      "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/prec/precip.mon.anom.nc.html",
+      "role": "alternative",
+      "type": "subsetting-service"
+    },
+    {
+      "name": "PREC on NOAA ERDDAP",
+      "url": "https://upwell.pfeg.noaa.gov/erddap/griddap/noaa_psl_073c_dc5d_113f.html",
+      "role": "alternative",
+      "type": "subsetting-service"
+    },
+    {
+      "name": "CPC 50-Year Reconstruction page",
+      "url": "https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.50yrrec.html",
+      "role": "documentation",
+      "type": "documentation",
+      "details": "Last modified September 2006; still says the ocean analysis is in progress"
+    },
+    {
+      "name": "PREC Data.gov entry",
+      "url": "https://catalog.data.gov/dataset/precipitation-reconstruction-prec",
+      "role": "documentation",
+      "type": "metadata"
+    }
+  ],
+  "access_note": "PSL's and CPC's copies need no login. CPC's files carry no licence statement; PSL calls its server content public domain unless annotated, and ERDDAP adds a free-use licence.",
+  "people": {
+    "curator": {
+      "name": "NOAA Climate Prediction Center (CPC)",
+      "organization": "NOAA NWS NCEP",
+      "role": "Producer; makes and serves the original files"
+    },
+    "leads": [
+      {
+        "name": "Mingyue Chen",
+        "organization": "NOAA NWS NCEP Climate Prediction Center (CPC)",
+        "role": "Lead author and the only named contact, in CPC's product file and on PSL's PREC page"
+      }
+    ],
+    "contributors": [
+      "Pingping Xie (CPC; co-developer, coordinates CPC's precipitation work)",
+      "Wei Shi (CPC; listed for Precipitation Analyses, no PREC role stated)",
+      "Shaorong Wu (CPC; listed for Precipitation Analyses, no PREC role stated)",
+      "John E. Janowiak (2002 co-author; no longer involved)",
+      "Phillip A. Arkin (2002 co-author; retired from NOAA in 2002)",
+      "Thomas M. Smith (NCDC; co-author of the 2003-2004 ocean reconstruction papers)"
+    ],
+    "note": "From the Part 3 run (2026-12-05). No page names who runs the monthly job or who maintains the ocean part (PREC/O). CPC is being merged into the Weather Prediction Center (announced in February 2026). PSL names only the role \"PSL/NOAA Data Curator\"."
+  },
+  "instruments": {
+    "summary": "Land rain gauges, with satellite-based OPI estimates used only to build the ocean reconstruction's fixed patterns.",
+    "categories": [
+      {
+        "name": "Rain gauges",
+        "type": "in-situ gauge",
+        "role": "Land values, and island and land gauge records for the ocean reconstruction"
+      },
+      {
+        "name": "Outgoing Longwave Radiation Precipitation Index (OPI)",
+        "type": "satellite-derived estimate",
+        "role": "1979-1998 estimates (from AVHRR on NOAA polar orbiters) used to derive the ocean reconstruction's patterns (EOFs); no satellite data enter after that"
+      }
+    ],
+    "input_products": [
+      "Climate Anomaly Monitoring System (CAMS) monthly station reports from CPC's CADB (from GTS SYNOP and CLIMAT reports); the only station source since 2009",
+      "GHCN Version 2 (NOAA NCDC, now NCEI), used until 2009",
+      "OPI (1979-1998), for the ocean patterns",
+      "COADS ship present-weather reports (named on CPC's older ocean page)"
+    ],
+    "note": "PREC/L was built from more than 23,000 stations, 17,493 of which met the 1951-1990 climatology rule. The gauges counted in PREC/L's files fell from about 2,450 a month to 970-1,377 a month from April-June 2024 on (Part 5 run). No gauge or satellite sensor models are identified."
+  },
+  "temporal": {
+    "start": "1948-01",
+    "end": "present",
+    "end_note": "When checked on 4-5 December 2026, CPC's 2026 file held January-November 2026 (rewritten 4 December) and PSL listed 1948/01 to 2026/11.",
+    "frequency": "Monthly",
+    "update_frequency": "Monthly",
+    "latency": "About one month (inferred from file dates; no written schedule)",
+    "note": "The climatology periods are 1951–1990 (land) and 1979–1998 (ocean)."
+  },
+  "spatial": {
+    "coverage": "Global land and ocean",
+    "extent": {
+      "lat_min": -88.75,
+      "lat_max": 88.75,
+      "lon_min": 1.25,
+      "lon_max": 358.75
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "2.5° × 2.5°",
+    "grid": {
+      "spacing_deg": 2.5,
+      "dimensions": "144 × 72",
+      "type": "Regular latitude-longitude"
+    },
+    "note": "The ocean reconstruction covers 60°S-75°N."
+  },
+  "data_format": {
+    "format": "netCDF4 from NOAA PSL; binary with a GrADS control file, and text, from NOAA CPC",
+    "units": null,
+    "variable": "precip (monthly precipitation anomaly)",
+    "formats": [
+      {
+        "format": "netCDF4",
+        "extension": ".nc",
+        "description": "From PSL: monthly anomalies (precip.mon.anom.nc) and 1991–2020 long-term monthly means (precip.mon.1991-2020.ltm.nc); CF-1.2 attributes, no standard_name; over HTTPS, THREDDS and OPeNDAP"
+      },
+      {
+        "format": "Binary (GrADS)",
+        "extension": null,
+        "description": "CPC's yearly files of monthly anomalies, big-endian (\"sgi\") binary described by a GrADS .ctl file"
+      },
+      {
+        "format": "Text",
+        "extension": null,
+        "description": "CPC's yearly text files (format_txt) of the same anomalies"
+      }
+    ],
+    "note": "Open formats that need no login or proprietary software. ERDDAP can export PSL's files in other formats."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / updated monthly",
+    "evidence": [
+      "CPC's 2026 PREC file was rewritten on 4 December 2026 with January-November 2026",
+      "PSL listed 1948/01 to 2026/11 in early December 2026",
+      "The producer, CPC, is being merged into the Weather Prediction Center; no source ties this to the dataset"
+    ]
+  },
+  "versions": [
+    {
+      "version": "V1.0",
+      "status": "current",
+      "doi": null,
+      "resolution": "2.5° × 2.5°",
+      "start": "1948-01",
+      "note": "The only version found; published as anomalies"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "PREC/L",
+      "difference": "The land part of PREC (0.5°, 1.0° and 2.5°, with gauge counts), listed as its own dataset (precl)"
+    },
+    {
+      "name": "PREC/O",
+      "difference": "The ocean reconstruction inside PREC; not published on its own"
+    },
+    {
+      "name": "CMAP",
+      "difference": "CPC's merged gauge and satellite analysis from 1979; shares OPI with PREC/O"
+    }
+  ],
+  "references": [
+    {
+      "title": "Data.gov – PREC metadata",
+      "url": "https://catalog.data.gov/dataset/precipitation-reconstruction-prec",
+      "type": "metadata"
+    },
+    {
+      "title": "NOAA PSL – PREC documentation",
+      "url": "https://www.psl.noaa.gov/data/gridded/data.prec.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA CPC – 50-Year Reconstruction page",
+      "url": "https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.50yrrec.html",
+      "type": "documentation"
+    },
+    {
+      "title": "Chen et al. (2002), Global Land Precipitation: A 50-yr Monthly Analysis Based on Gauge Observations, Journal of Hydrometeorology",
+      "url": "https://doi.org/10.1175/1525-7541(2002)003%3C0249:GLPAYM%3E2.0.CO;2",
+      "doi": "10.1175/1525-7541(2002)003<0249:GLPAYM>2.0.CO;2",
+      "type": "paper"
+    },
+    {
+      "title": "Chen et al. (2003), AMS preprint on the ocean reconstruction (PREC/O)",
+      "url": "https://ams.confex.com/ams/pdfpapers/54461.pdf",
+      "type": "paper"
+    }
+  ]
+}

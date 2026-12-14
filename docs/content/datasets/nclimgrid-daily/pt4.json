@@ -1,0 +1,10 @@
+{
+  "question": "What happened between 2025-01-01 and December 2026 to the funding, staff and access of nClimGrid-Daily, its producers (NCEI's product team, CISESS and contract staff) and the systems that serve it (NCEI access systems and the NODD cloud copies)?",
+  "searched_on": [
+    "Was funding stable, cut or threatened in 2025-2026, and was there any proposal to retire or stop updating nClimGrid-Daily or its products? What were the FY2026 enacted budget and the FY2027 request and bills, and what followed the CR to Dec 11, 2026?",
+    "What layoffs, buyouts, hiring freezes, reorganizations or contract changes in 2025-2026 affected NCEI's product team, CISESS and contract staff, and how did Durre's departure affect the dataset?",
+    "Did the data stay current through NCEI's cloud move in 2025-2026? Were there outages, access limits, removals, alterations or political pressure on nClimGrid-Daily and the systems that serve it (NCEI HTTPS/THREDDS, NODD AWS/GCP/Azure)?",
+    "What news from January 2024 to December 2026 names nClimGrid or nClimGrid-Daily, its product team or its people, with the outlet, date and headline, and does each name it directly or only its parent?",
+    "How does each development rate (imminent, emerging or no current threat), what is the overall rating, and what are the verdicts on D-1, D-3, D-5, P-2, P-4 and RRS-4?"
+  ]
+}

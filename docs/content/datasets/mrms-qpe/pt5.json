@@ -1,0 +1,11 @@
+{
+  "question": "Which of MRMS QPE's inputs faced funding cuts, termination, end of life or operational disruption between January 2024 and December 2026, and what could replace them or MRMS itself?",
+  "searched_on": [
+    "What happened to the WSR-88D (NEXRAD) network and its maintenance (the ROC, SLEP, Radar Next), and what do MRMS's radar notices say?",
+    "What happened to ECCC's radars and the agreement that shares their data, to the FAA's TDWRs, and to gap-filling radars?",
+    "What happened to the HADS and MADIS gauge feeds and the networks behind them (USGS, state networks, CoCoRaHS)?",
+    "What happened to the PRISM climatology used by Mountain Mapper, and to any external calibration services?",
+    "What happened to the HRRR and RAP forecasts and their replacement RRFS, and to the gap filling outside CONUS?",
+    "What could substitute for lost inputs and for MRMS itself (Stage IV, RFC QPE, AORC, NLDAS, PRISM daily, nClimGrid-Daily, CPC Unified, IMERG, CaPA)?"
+  ]
+}

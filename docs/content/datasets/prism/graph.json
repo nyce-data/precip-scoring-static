@@ -1,0 +1,1502 @@
+{
+ "dataset_id": "prism",
+ "has_graph": true,
+ "focus": "prism",
+ "samples": [
+  "asos",
+  "cocorahs",
+  "daymet-daily",
+  "ghcn-daily",
+  "nclimgrid-daily",
+  "prism",
+  "uscrn"
+ ],
+ "owners": {
+  "prism": "prism"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Data quality control",
+   "entities": [
+    "prism-station-screening",
+    "prism-reapportioning",
+    "prism-radar-spatial-qc",
+    "prism-manual-qc"
+   ]
+  },
+  {
+   "label": "Spatial interpolation",
+   "entities": [
+    "prism-cai",
+    "prism-rai-besting"
+   ]
+  },
+  {
+   "label": "Temporal consistency",
+   "entities": [
+    "prism-daily-monthly"
+   ]
+  }
+ ],
+ "nodes": {
+  "agrimet": {
+   "label": "AgriMet",
+   "name": "AgriMet (Bureau of Reclamation Agricultural Weather Network)",
+   "kind": "network",
+   "organization": "U.S. Bureau of Reclamation",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "The Bureau of Reclamation's agricultural weather network (89 stations on 1 July 2026).",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "agweathernet": {
+   "label": "AgWeatherNet",
+   "name": "AgWeatherNet (Washington State University)",
+   "kind": "network",
+   "organization": "Washington State University",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "Washington State University's agricultural network: precipitation used in May to September only. Listed in PRISM's 2024 and 2025 station lists, not in 2026's.",
+     "source": [
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "aorc": {
+   "label": "AORC",
+   "name": "AORC (Analysis of Record for Calibration) v1.1",
+   "kind": "dataset",
+   "organization": "NOAA NWS Office of Water Prediction",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Built from it",
+     "note": "Its precipitation is bias-corrected to PRISM's 1981–2010 normals.",
+     "source": "pt5"
+    }
+   ]
+  },
+  "asos": {
+   "label": "ASOS",
+   "name": "ASOS (Automated Surface Observing System)",
+   "kind": "network",
+   "organization": "NOAA NWS, FAA and DoD",
+   "dataset_id": "asos",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "PRISM's network ASOS/ISH (ASOS, related networks such as AWOS, and the Integrated Surface Hourly network): precipitation used in May to September only, because of its poor snowfall instruments; 44 stations on 1 July 2026.",
+     "source": [
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "cdec": {
+   "label": "CDEC",
+   "name": "California Data Exchange Center (CDEC)",
+   "kind": "network",
+   "organization": "California Department of Water Resources",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "A collection of California stations from various networks (138 stations on 1 July 2026).",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "cocorahs": {
+   "label": "CoCoRaHS",
+   "name": "CoCoRaHS (Community Collaborative Rain, Hail and Snow Network)",
+   "kind": "network",
+   "organization": "CoCoRaHS",
+   "dataset_id": "cocorahs",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "The largest network, over 10,000 reports a day (14,143 stations on 1 July 2026, 53.5% of the total), taken in daily from CoCoRaHS itself.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "coop": {
+   "label": "COOP",
+   "name": "U.S. Cooperative Observer Program (COOP)",
+   "kind": "network",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "The second-largest and longest-running network, also volunteer: about 4,000 daily observations (3,966 stations on 1 July 2026). Its off-time reports (25–30% of them) and multi-day totals are re-apportioned to the PRISM day.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "daymet-daily": {
+   "label": "Daymet V4 R1",
+   "name": "Daymet V4 R1 (Daily Surface Weather Data on a 1-km Grid for North America)",
+   "kind": "dataset",
+   "organization": "ORNL DAAC",
+   "dataset_id": "daymet-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Related, not an input",
+     "note": "An independent daily grid at 1 km; it shares PRISM's GHCN-Daily stations.",
+     "source": "pt5"
+    }
+   ]
+  },
+  "dem": {
+   "label": "Digital elevation model (DEM)",
+   "name": "Digital elevation model (DEM)",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Supporting input",
+     "note": "The predictor grid of the precipitation normals, and the base of the elevation and topographic-facet grids by which the PRISM regression weights each station, in the normals and in CAI. The current DEM isn't named; for the 1971–2000 normals PRISM used a 30-arcsec (about 800 m) grid made from the USGS National Elevation Dataset, smoothed for precipitation, from which its topographic facets were also made.",
+     "source": [
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      {
+       "label": "Daly et al. (2008)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2008_daly-etal_ijoc.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "eccc-stations": {
+   "label": "Environment and Climate Change Canada station data",
+   "name": "Environment and Climate Change Canada station data",
+   "kind": "dataset",
+   "organization": "Government of Canada",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Indirect input",
+     "note": "Environment and Climate Change Canada's stations near the border, read from GHCN-Daily (network code EC in PRISM's tables).",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "ghcn-daily": {
+   "label": "GHCN-Daily",
+   "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": "ghcn-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Direct input",
+     "note": "PRISM reads the NWS COOP stations (about 4,000 daily observations), the Weather Bureau–Army–Navy (WBAN) stations and the Canadian and Mexican stations from NCEI's GHCN-Daily. Stations with no reported observation time in GHCN-Daily are assumed to keep the PRISM day.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gridmet": {
+   "label": "gridMET",
+   "name": "gridMET",
+   "kind": "dataset",
+   "organization": "Climatology Lab",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Built from it",
+     "note": "Takes PRISM's daily anomalies and monthly corrections, so it isn't independent of PRISM.",
+     "source": "pt5"
+    }
+   ]
+  },
+  "manual-rain-gauge": {
+   "label": "Manual rain gauges",
+   "name": "Manual rain gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Instrument",
+     "note": "COOP's standard 8-inch gauge and CoCoRaHS's 4-inch plastic gauge, read by volunteers once a day.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      },
+      "cocorahs:pt1"
+     ]
+    }
+   ]
+  },
+  "mesowest": {
+   "label": "MesoWest / Synoptic",
+   "name": "MesoWest / Synoptic Data feeds (state and local mesonets)",
+   "kind": "dataset",
+   "organization": "University of Utah and Synoptic Data",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Direct input",
+     "note": "Selected networks, many state mesonets, air-quality and transport networks among them, read through the MesoWest / Synoptic Data feeds (3,261 MESOWEST stations on 1 July 2026). Other state networks, such as North Dakota's and Minnesota's volunteer networks, come directly.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "mexico-smn-stations": {
+   "label": "Mexico's SMN stations",
+   "name": "Mexico's National Meteorological Service (SMN, CONAGUA) stations",
+   "kind": "network",
+   "organization": "CONAGUA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "Mexican stations near the border, read from GHCN-Daily (\"Global Historical Climate Network – Mexico\" in PRISM's network table).",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "mrms": {
+   "label": "MRMS",
+   "name": "MRMS (Multi-Radar Multi-Sensor) precipitation",
+   "kind": "dataset",
+   "organization": "NOAA NSSL and NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Direct input",
+     "note": "Since July 2020 NCEP's 24-hour radar-only MRMS product (12:00–12:00 UTC) sets the radar weight in the besting step, because it holds no station data. PRISM has archived MRMS since late 2014, expecting to replace Stage IV with it one day.",
+     "source": [
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "nclimgrid-daily": {
+   "label": "nClimGrid-Daily",
+   "name": "nClimGrid-Daily",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": "nclimgrid-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Related, not an input",
+     "note": "An independent NOAA daily grid; it shares PRISM's core stations (COOP, ASOS, SNOTEL; not CoCoRaHS), and its authors compared it with PRISM.",
+     "source": "pt5"
+    }
+   ]
+  },
+  "nexrad": {
+   "label": "NEXRAD radars",
+   "name": "NEXRAD (WSR-88D) weather radars",
+   "kind": "observing-system",
+   "organization": "NOAA NWS, FAA and DoD",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Observing system",
+     "note": "The NWS's network of WSR-88D radars, behind both Stage IV and MRMS.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "nrcs-snow-courses": {
+   "label": "NRCS snow courses",
+   "name": "NRCS snow courses",
+   "kind": "network",
+   "organization": "USDA Natural Resources Conservation Service",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "Used in the 1991–2020 normals only: an algorithm relates the 1 April snow water equivalent at each snow course to the winter precipitation, for remote mountains with no gauges.",
+     "source": [
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "nws-hyd-feed": {
+   "label": "NWS HYD feed (HADS, ALERT)",
+   "name": "NWS Daily Hydrometeorological Products (HYD) feed: AHPS River Forecast Centers' stations (HADS, ALERT)",
+   "kind": "dataset",
+   "organization": "NOAA NWS",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Direct input",
+     "note": "The AHPS River Forecast Centers' stations, through the NWS HYD feed: networks PRISM has no direct access to, such as HADS and ALERT. Stations PRISM gets directly from their networks are left out.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "prism": {
+   "label": "PRISM",
+   "name": "PRISM (Parameter-elevation Regressions on Independent Slopes Model)",
+   "kind": "dataset",
+   "organization": "PRISM Group, Oregon State University",
+   "dataset_id": "prism",
+   "archive_id": null,
+   "claims": []
+  },
+  "prism-cai": {
+   "label": "CAI (PRISM regression)",
+   "name": "Climatologically aided interpolation (CAI) with the PRISM regression",
+   "kind": "algorithm",
+   "organization": "PRISM Group",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Processing method",
+     "note": "At each grid cell PRISM fits a local regression of the station data on the normals, weighting each station by how much its physiography (location, elevation, coastal proximity, topographic facet, vertical atmospheric layer, terrain) resembles the cell's: the PRISM model of Daly et al. (1994, 2008), applied with the normals in place of elevation. The only method in the West, and everywhere before 2002.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "Daly et al. (2008)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2008_daly-etal_ijoc.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "prism-daily-monthly": {
+   "label": "Daily–monthly consistency",
+   "name": "Daily–monthly consistency (reconciliation)",
+   "kind": "algorithm",
+   "organization": "PRISM Group",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Processing method",
+     "note": "At the end of each month the daily and monthly grids are made equal: in the western mountains the daily grids are scaled to the monthly CAI grid (wet days added where needed); elsewhere the monthly grid is the sum of the dailies. A station must pass both the daily and the monthly checks.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "prism-group": {
+   "label": "PRISM Group (OSU)",
+   "name": "PRISM Group (named PRISM Climate Group until 2025), part of NACSE, Oregon State University",
+   "kind": "organization",
+   "organization": "Oregon State University",
+   "dataset_id": null,
+   "archive_id": "prism",
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Maintained and distributed by",
+     "note": "OSU's FTP site, data directory and the services.nacse.org web service hold the only current, complete copy; each grid is remade up to eight times (daily) or seven (monthly) over six months, each release overwriting the last.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "prism-lt81m": {
+   "label": "PRISM LT81m",
+   "name": "PRISM long-term monthly time series (LT81m)",
+   "kind": "dataset",
+   "organization": "PRISM Group, Oregon State University",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Companion dataset",
+     "note": "PRISM's long-term monthly series from 1895, for consistency over time: only networks with stations of 20 years or more, no radar, 800 m only, interpolated by CAI on the 1981–2010 normals.",
+     "source": [
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "prism-manual-qc": {
+   "label": "Manual QC review",
+   "name": "Manual QC review",
+   "kind": "algorithm",
+   "organization": "PRISM Group",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Quality control",
+     "note": "Each month analysts review the past six months of daily and monthly maps in an in-house web application, flag or reinstate values, and the grids are made again; the early releases (a day and five days after the day) rest on the automated checks only.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "prism-norm91d": {
+   "label": "PRISM daily normals",
+   "name": "PRISM 1991–2020 daily normals (Norm91d)",
+   "kind": "dataset",
+   "organization": "PRISM Group, Oregon State University",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Built from it",
+     "note": "PRISM's daily normals for 1991–2020 are made from the AN daily grids and reconciled with the monthly normals.",
+     "source": [
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "prism-normals": {
+   "label": "PRISM normals",
+   "name": "PRISM 1991–2020 monthly normals (Norm91m; 1981–2010 normals for grids through 2020)",
+   "kind": "dataset",
+   "organization": "PRISM Group, Oregon State University",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Direct input",
+     "note": "PRISM's own monthly normals are the predictor grid, the first guess, of the climatologically aided interpolation: the 1981–2010 normals for grids through 2020, the 1991–2020 normals (version M4 since January 2023) from 2021. They were mapped from about 26,600 precipitation stations with the PRISM regression, a digital elevation model as the predictor.",
+     "source": [
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "prism-radar-spatial-qc": {
+   "label": "Radar and spatial QC",
+   "name": "Radar QC and spatial QC (jackknife cross-validation)",
+   "kind": "algorithm",
+   "organization": "PRISM Group",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Quality control",
+     "note": "Radar QC (daily, east of 105°W only): an observation fails if Stage IV around it disagrees too much. Spatial QC (at the monthly step): jackknife cross-validation with the PRISM interpolation, a station failing when it lies too many standard deviations from its estimate, repeated until no more fail.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "prism-rai-besting": {
+   "label": "Radar-aided interpolation and besting",
+   "name": "Radar-aided interpolation (RAI) and besting",
+   "kind": "algorithm",
+   "organization": "PRISM Group",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Processing method",
+     "note": "East of the Rockies from 2002, a second interpolation uses Stage IV as the predictor. Pixel by pixel, a besting step compares how well the normals and the radar-only grid (MRMS since July 2020, Stage II before) predict the stations, gives the radar a weight from 0 to 1, and averages the two grids.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "prism-reapportioning": {
+   "label": "PRISM-day re-apportioning",
+   "name": "Re-apportioning to the PRISM day (off-time and multi-day reports)",
+   "kind": "algorithm",
+   "organization": "PRISM Group",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Processing method",
+     "note": "The PRISM day runs 12:00 to 12:00 UTC (7 to 7 a.m. EST), as the AHPS day does. COOP reports taken at other times and multi-day totals are re-apportioned into PRISM days from the relative amounts of a first grid made from on-time stations, then added to the station data for a second run (version D2, since July 2015).",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "prism-station-screening": {
+   "label": "Station screening and checks",
+   "name": "Network-level screening and single-station checks",
+   "kind": "algorithm",
+   "organization": "PRISM Group",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Quality control",
+     "note": "Each network gets its own ingest script into PRISM's database. Networks whose gauges aren't built for winter are dropped from October to April; a daily value fails above 115% of the state's 24-hour record, a monthly value above 115% of the world monthly record, and a station-month with more than two days missing fails entirely.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "raws": {
+   "label": "RAWS",
+   "name": "RAWS (Remote Automatic Weather Stations)",
+   "kind": "network",
+   "organization": "Bureau of Land Management and other land-management agencies",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "The Forest Service and Bureau of Land Management's remote automatic stations (1,276 on 1 July 2026). Their gauges aren't built for freezing conditions, so their precipitation is used in May to September only.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "snotel": {
+   "label": "SNOTEL",
+   "name": "SNOTEL",
+   "kind": "network",
+   "organization": "USDA Natural Resources Conservation Service",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "The NRCS network that gives PRISM its precipitation data for the western mountains (800 stations on 1 July 2026).",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "snow-swe-instruments": {
+   "label": "Snow gauges and snow-water-equivalent instruments",
+   "name": "Snow gauges and snow-water-equivalent instruments",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Instrument",
+     "note": "SNOTEL's storage precipitation gauge and snow pillow.",
+     "source": [
+      {
+       "label": "NRCS NEH 622, Chapter 8",
+       "url": "https://directives.nrcs.usda.gov/sites/default/files2/1712930525/22448.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "stage-ii": {
+   "label": "Stage II unbiased",
+   "name": "NWS AHPS Stage II unbiased radar analysis (ST2un)",
+   "kind": "dataset",
+   "organization": "NOAA NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Historical source",
+     "note": "Stage II unbiased set the radar weight in the besting step from 2002 until July 2020, when it was discontinued: unlike Stage IV it holds no station data, which makes a fair comparison with CAI.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "stage-iv": {
+   "label": "Stage IV",
+   "name": "NWS AHPS Stage IV radar–gauge precipitation analysis (ST4)",
+   "kind": "dataset",
+   "organization": "NOAA NWS River Forecast Centers and NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Direct input",
+     "note": "The NWS AHPS Stage IV 24-hour, 4 km radar–rain gauge analysis, downscaled to 800 m, is the predictor grid of the radar-aided interpolation from 1 January 2002, east of the Rockies only (Stage IV itself uses PRISM's normals in the West). The daily radar QC also compares each observation with it.",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "tipping-bucket-gauge": {
+   "label": "Tipping-bucket rain gauges",
+   "name": "Tipping-bucket rain gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Instrument",
+     "note": "ASOS's heated tipping bucket, still at most FAA sites.",
+     "source": "asos:pt1"
+    }
+   ]
+  },
+  "uscrn": {
+   "label": "USCRN",
+   "name": "USCRN (U.S. Climate Reference Network)",
+   "kind": "network",
+   "organization": "NOAA",
+   "dataset_id": "uscrn-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "NOAA's Climate Reference Network, one of the automated national networks PRISM uses (96 stations on 1 July 2026).",
+     "source": [
+      {
+       "label": "Daly et al. (2021)",
+       "url": "https://prism.oregonstate.edu/pubs/link/2021_daly-etal_jtech.pdf"
+      },
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "uslter": {
+   "label": "LTER sites",
+   "name": "NSF Long Term Ecological Research (LTER) sites",
+   "kind": "network",
+   "organization": "NSF",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "Selected stations of four NSF Long Term Ecological Research sites, used in the 1991–2020 precipitation normals only.",
+     "source": [
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "weighing-gauge": {
+   "label": "Weighing precipitation gauges",
+   "name": "Weighing precipitation gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Instrument",
+     "note": "COOP's Fischer-Porter and other recording gauges, and ASOS's All Weather Precipitation Accumulation Gauge.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      },
+      "asos:pt1"
+     ]
+    }
+   ]
+  },
+  "wrcc": {
+   "label": "WRCC",
+   "name": "Western Regional Climate Center (WRCC) stations",
+   "kind": "network",
+   "organization": "NOAA Regional Climate Centers",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "prism",
+     "relation": "Contributing network",
+     "note": "The Western Regional Climate Center's stations, used in every PRISM precipitation dataset.",
+     "source": [
+      {
+       "label": "PRISM datasets document (2026)",
+       "url": "https://prism.oregonstate.edu/documents/PRISM_datasets.pdf"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "ghcn-daily",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "ghcn-daily",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism-normals",
+   "to": "prism-cai",
+   "owner": "prism",
+   "entity": "prism-normals",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "stage-iv",
+   "to": "prism-rai-besting",
+   "owner": "prism",
+   "entity": "stage-iv",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "mrms",
+   "to": "prism-rai-besting",
+   "owner": "prism",
+   "entity": "mrms",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "eccc-stations",
+   "to": "ghcn-daily",
+   "owner": "prism",
+   "entity": "eccc-stations",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "mexico-smn-stations",
+   "to": "ghcn-daily",
+   "owner": "prism",
+   "entity": "mexico-smn-stations",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "coop",
+   "to": "ghcn-daily",
+   "owner": "prism",
+   "entity": "coop",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cocorahs",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "cocorahs",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "snotel",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "snotel",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "raws",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "raws",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "asos",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "asos",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "uscrn",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "uscrn",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "agrimet",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "agrimet",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "agweathernet",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "agweathernet",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cdec",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "cdec",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "wrcc",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "wrcc",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "nws-hyd-feed",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "nws-hyd-feed",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "mesowest",
+   "to": "prism-station-screening",
+   "owner": "prism",
+   "entity": "mesowest",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "nrcs-snow-courses",
+   "to": "prism-normals",
+   "owner": "prism",
+   "entity": "nrcs-snow-courses",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "uslter",
+   "to": "prism-normals",
+   "owner": "prism",
+   "entity": "uslter",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "dem",
+   "to": "prism-cai",
+   "owner": "prism",
+   "entity": "dem",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "manual-rain-gauge",
+   "to": "coop",
+   "owner": "prism",
+   "entity": "manual-rain-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "manual-rain-gauge",
+   "to": "cocorahs",
+   "owner": "prism",
+   "entity": "manual-rain-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "weighing-gauge",
+   "to": "coop",
+   "owner": "prism",
+   "entity": "weighing-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "weighing-gauge",
+   "to": "asos",
+   "owner": "prism",
+   "entity": "weighing-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "tipping-bucket-gauge",
+   "to": "asos",
+   "owner": "prism",
+   "entity": "tipping-bucket-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "snow-swe-instruments",
+   "to": "snotel",
+   "owner": "prism",
+   "entity": "snow-swe-instruments",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "nexrad",
+   "to": "stage-iv",
+   "owner": "prism",
+   "entity": "nexrad",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "nexrad",
+   "to": "mrms",
+   "owner": "prism",
+   "entity": "nexrad",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "stage-ii",
+   "to": "prism-rai-besting",
+   "owner": "prism",
+   "entity": "stage-ii",
+   "type": "historical-source",
+   "relation": "Historical source",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "prism-station-screening",
+   "to": "prism-reapportioning",
+   "owner": "prism",
+   "entity": "prism-station-screening",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism-reapportioning",
+   "to": "prism-radar-spatial-qc",
+   "owner": "prism",
+   "entity": "prism-reapportioning",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism-radar-spatial-qc",
+   "to": "prism-manual-qc",
+   "owner": "prism",
+   "entity": "prism-radar-spatial-qc",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism-manual-qc",
+   "to": "prism-cai",
+   "owner": "prism",
+   "entity": "prism-manual-qc",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism-cai",
+   "to": "prism-rai-besting",
+   "owner": "prism",
+   "entity": "prism-cai",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism-rai-besting",
+   "to": "prism-daily-monthly",
+   "owner": "prism",
+   "entity": "prism-rai-besting",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism-daily-monthly",
+   "to": "prism",
+   "owner": "prism",
+   "entity": "prism-daily-monthly",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism",
+   "to": "prism-norm91d",
+   "owner": "prism",
+   "entity": "prism-norm91d",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism",
+   "to": "gridmet",
+   "owner": "prism",
+   "entity": "gridmet",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism",
+   "to": "aorc",
+   "owner": "prism",
+   "entity": "aorc",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism-lt81m",
+   "to": "prism",
+   "owner": "prism",
+   "entity": "prism-lt81m",
+   "type": "companion-dataset",
+   "relation": "Companion dataset",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "nclimgrid-daily",
+   "to": "prism",
+   "owner": "prism",
+   "entity": "nclimgrid-daily",
+   "type": "related",
+   "relation": "Related, not an input",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "daymet-daily",
+   "to": "prism",
+   "owner": "prism",
+   "entity": "daymet-daily",
+   "type": "related",
+   "relation": "Related, not an input",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "prism",
+   "to": "prism-group",
+   "owner": "prism",
+   "entity": "prism-group",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

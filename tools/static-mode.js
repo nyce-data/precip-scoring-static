@@ -16,7 +16,8 @@
    - asks for at least one Dataset experience box before Download score, as the site asks before Save score, since
      the file is the submission here;
    - hides links to pages that aren't in the copy (tabs and the top bar), and turns other such links into plain text;
-   - adds a footer with the build date and the framework version, so a file sent in can be matched to its copy.
+   - adds a footer with the build date and the framework version, so a file sent in can be matched to its copy, and
+     a link to "How this copy works" (start.html; the landing page until step 4 put the dashboard first).
 
    The pages draw their headers and save areas from script, and again when the dataset changes, so the changes are
    made again on every change to the page (a MutationObserver). Each change checks first, so it settles at once. */
@@ -398,6 +399,12 @@
     footer.id = "static-footer";
     footer.className = "static-footer";
     footer.textContent = parts.join(" · ");
+    if (BUILD.start && !location.pathname.endsWith("/" + BUILD.start)) {
+      const a = document.createElement("a");
+      a.href = new URL(BUILD.start, ROOT).href;
+      a.textContent = "How this copy works";
+      footer.append(" · ", a);
+    }
     document.body.append(footer);
   }
 

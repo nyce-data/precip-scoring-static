@@ -1,0 +1,360 @@
+{
+  "schema_version": "0.1",
+  "id": "gpm-gv",
+  "identification": {
+    "full_name": "NASA Global Precipitation Measurement Ground Validation",
+    "abbreviations": [
+      "GPM GV",
+      "GPMGV"
+    ],
+    "version": "Varies by dataset (most V1; some V2 or V3)",
+    "doi": null,
+    "doi_url": null,
+    "doi_note": "No DOI for the GPM GV program as a whole. GHRC gives each field campaign a collection DOI (10.5067/GPMGV/<CAMPAIGN>/DATA101) and each dataset its own; DataCite lists 266 DOIs that start with 10.5067/GPMGV (11 December 2026). Cite the DOI of each dataset used.",
+    "other_dois": [
+      {
+        "doi": "10.5067/GPMGV/C3VP/DATA101",
+        "issuer": "NASA GHRC DAAC",
+        "note": "GPM Ground Validation Canadian CloudSat/CALIPSO Validation Programme (C3VP) Data Collection (Ontario, 2006–2007)"
+      },
+      {
+        "doi": "10.5067/GPMGV/LPVEX/DATA101",
+        "issuer": "NASA GHRC DAAC",
+        "note": "GPM Ground Validation LPVEx Field Campaign Data Collection (Gulf of Finland, September–October 2010)"
+      },
+      {
+        "doi": "10.5067/GPMGV/MC3E/DATA101",
+        "issuer": "NASA GHRC DAAC",
+        "note": "GPM Ground Validation MC3E Field Campaign Data Collection (Oklahoma, April–June 2011)"
+      },
+      {
+        "doi": "10.5067/GPMGV/GCPEX/DATA101",
+        "issuer": "NASA GHRC DAAC",
+        "note": "GPM Ground Validation GCPEx Field Campaign Data Collection (Ontario, January–February 2012)"
+      },
+      {
+        "doi": "10.5067/GPMGV/IFLOODS/DATA101",
+        "issuer": "NASA GHRC DAAC",
+        "note": "GPM Ground Validation Iowa Flood Studies (IFloodS) Field Campaign Data Collection (Iowa, May–June 2013)"
+      },
+      {
+        "doi": "10.5067/GPMGV/IPHEX/DATA101",
+        "issuer": "NASA GHRC DAAC",
+        "note": "GPM Ground Validation Integrated Precipitation and Hydrology Experiment (IPHEx) Field Campaign Data Collection (North Carolina, May–June 2014)"
+      },
+      {
+        "doi": "10.5067/GPMGV/OLYMPEX/DATA101",
+        "issuer": "NASA GHRC DAAC",
+        "note": "GPM Ground Validation OLYMPEX Field Campaign Data Collection (Washington State, November 2015–January 2016)"
+      },
+      {
+        "doi": "10.5067/GPMGV/ICEPOP/DATA101",
+        "issuer": "NASA GHRC DAAC",
+        "note": "ICE-POP Collection (South Korea, 2017–2018)"
+      },
+      {
+        "doi": "10.5067/GPMGV/WFF/MULTIPLE/DATA101",
+        "issuer": "NASA GHRC DAAC",
+        "note": "GPM Ground Validation Validation Network (VN) V1: ground radar and GPM satellite matchups, March 2014 to July 2021, complete"
+      },
+      {
+        "doi": "10.5067/KPOL/DATA101",
+        "issuer": "NASA GHRC DAAC",
+        "note": "Kwajalein Polarimetric S-band Weather Radar (KPOL) Precipitation Observations for GPM Ground Validation, January 2014 to April 2026"
+      }
+    ],
+    "project": "NASA Global Precipitation Measurement (GPM) Ground Validation program",
+    "data_provider": "NASA Global Hydrometeorology Resource Center DAAC (GHRC, NASA Marshall Space Flight Center) archives and publishes it; NASA GSFC's GPM Ground Validation team at Wallops Flight Facility and the campaigns' investigators collect the data",
+    "dataset_type": "Program collection of ground-based and airborne observations (radar, disdrometer, gauge, aircraft) from field campaigns and standing sites",
+    "description": "The data of NASA's GPM Ground Validation program, collected to check and improve the rain and snow estimates of the GPM and TRMM satellites. GHRC DAAC holds 256 GPM GV collections (CMR, 11 December 2026): field campaigns from C3VP (2006–2007) to the UConn winter campaigns (2021–2024 at GHRC), standing sites at Wallops, Huntsville and Kwajalein, and the Validation Network matchups of ground radars with the GPM satellite. The datasets differ in period, format, resolution and version.",
+    "citation": "No single citation. GHRC gives one for each dataset and campaign collection, for example: Petersen, W., and R. Houze (2025). GPM Ground Validation OLYMPEX Field Campaign Data Collection. NASA Global Hydrometeorology Resource Center DAAC. https://doi.org/10.5067/GPMGV/OLYMPEX/DATA101"
+  },
+  "archives": [
+    {
+      "name": "NASA Global Hydrometeorology Resource Center DAAC (GHRC), Earthdata Cloud",
+      "role": "primary",
+      "description": "The archive of record: 256 GPM GV collections in CMR (December 2026), with a DOI for each campaign collection and dataset. Served over HTTPS and from S3 (us-west-2); download needs a free Earthdata login. GHRC's old site ghrc.nsstc.nasa.gov did not answer in December 2026; its dataset and campaign pages are now on www.earthdata.nasa.gov"
+    },
+    {
+      "name": "NASA GSFC Wallops Precipitation Research Facility (PRF)",
+      "role": "project",
+      "description": "The GPM GV team's own site: current gauge, disdrometer and radar data and plots from Wallops and its other networks (daily gauge reports in December 2026), and the field-campaign list"
+    },
+    {
+      "name": "NASA PMM GV server (pmm-gv.gsfc.nasa.gov)",
+      "role": "project",
+      "description": "The Validation Network archive: matchups of ground radars with TRMM (from August 2006) and GPM overpasses, in netCDF; some folders updated in December 2026"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "GPM GV at NASA Earthdata (GHRC DAAC project page)",
+      "url": "https://www.earthdata.nasa.gov/data/projects/gpm-gv",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "GHRC's GPM GV project page and its datasets; each campaign has its own page at /data/projects/<campaign>/collection"
+    },
+    {
+      "name": "GPM Ground Validation collections (NASA Earthdata Search)",
+      "url": "https://search.earthdata.nasa.gov/search?q=GPM%20Ground%20Validation",
+      "role": "alternative",
+      "type": "search",
+      "purpose": "Find and download the GHRC collections and files (free Earthdata login)"
+    },
+    {
+      "name": "GHRC GPM GV collections in NASA CMR",
+      "url": "https://cmr.earthdata.nasa.gov/search/collections.json?provider=GHRC_DAAC&keyword=GPM%20Ground%20Validation&page_size=500",
+      "role": "alternative",
+      "type": "metadata",
+      "purpose": "Machine-readable list of the 256 collections, with dates and links"
+    },
+    {
+      "name": "GPM Validation Network data (NASA PMM GV server)",
+      "url": "https://pmm-gv.gsfc.nasa.gov/pub/gpm-validation/data/gpmgv/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Validation Network matchup files and related folders"
+    },
+    {
+      "name": "GPM Precipitation Research Facility at Wallops",
+      "url": "https://wallops-prf.gsfc.nasa.gov/",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "Current radar, gauge and disdrometer data and plots from the GV team"
+    },
+    {
+      "name": "NASA GPM – Ground Validation Data",
+      "url": "https://gpm.nasa.gov/data/ground-validation",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Overview of the GV data and the campaign collection DOIs (page dated June 2020)"
+    },
+    {
+      "name": "Wallops PRF – Field Campaigns",
+      "url": "https://wallops-prf.gsfc.nasa.gov/Field_Campaigns/index.php",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "The GV field campaigns with places and dates, to UConn 2026"
+    }
+  ],
+  "access_note": "Free; GHRC downloads need a free NASA Earthdata login. Each campaign and dataset has its own page, DOI, format and documentation. The links in older documents to ghrc.nsstc.nasa.gov (refused the connection) and gpm-gv.gsfc.nasa.gov (503 errors) did not work on 11 December 2026; GHRC's pages are now on NASA Earthdata.",
+  "people": {
+    "curator": {
+      "name": "NASA GHRC DAAC",
+      "organization": "NASA Marshall Space Flight Center",
+      "role": "Data curator and archive manager, in coordination with the GPM Ground Validation team and the campaign investigators"
+    },
+    "leads": [
+      {
+        "name": "Walter A. Petersen",
+        "organization": "NASA",
+        "role": "GPM GV scientist; contributor to the Validation Network dataset"
+      }
+    ],
+    "contributors": null,
+    "note": "As ChatGPT gave it; not checked. Each field campaign has its own principal investigators and partner institutions, so no one person leads every GPM GV collection."
+  },
+  "instruments": {
+    "summary": "Ground radars, disdrometers, rain and snow gauges and profilers, with airborne radars and microphysics probes in field campaigns; GPM DPR and GMI for comparison.",
+    "categories": [
+      {
+        "name": "NPOL S-band dual-polarimetric radar",
+        "type": "ground radar",
+        "role": "Ground-based weather radar"
+      },
+      {
+        "name": "NASA D3R (Ka/Ku band)",
+        "type": "ground radar",
+        "role": "Dual-frequency radar"
+      },
+      {
+        "name": "NOAA WSR-88D / NEXRAD",
+        "type": "ground radar",
+        "role": "Operational weather radar"
+      },
+      {
+        "name": "Micro Rain Radar (MRR)",
+        "type": "profiling radar",
+        "role": "Vertical precipitation structure"
+      },
+      {
+        "name": "Two-Dimensional Video Disdrometer (2DVD), OTT Parsivel, Joss-Waldvogel",
+        "type": "disdrometer",
+        "role": "Drop size distributions"
+      },
+      {
+        "name": "Tipping-bucket rain gauges, high-density gauge networks",
+        "type": "in-situ gauge",
+        "role": "Rainfall"
+      },
+      {
+        "name": "Pluvio and other weighing precipitation gauges",
+        "type": "in-situ gauge",
+        "role": "Snow and rain"
+      },
+      {
+        "name": "NASA ER-2 and DC-8 radar systems",
+        "type": "airborne radar",
+        "role": "Field campaigns"
+      },
+      {
+        "name": "In-situ cloud and precipitation particle probes",
+        "type": "airborne microphysics",
+        "role": "Field campaigns"
+      },
+      {
+        "name": "GPM DPR and GMI",
+        "type": "satellite",
+        "role": "Used for comparison"
+      }
+    ],
+    "note": "From ChatGPT's answer; not checked."
+  },
+  "temporal": {
+    "start": "2005-11",
+    "end": "present",
+    "frequency": "Varies by instrument: about 1-minute gauge and disdrometer records, radar volume scans every few minutes, and matchups at each satellite overpass",
+    "update_frequency": "Not regular: new datasets are added after each campaign; the standing sites (Wallops, Kwajalein) add files as they run",
+    "latency": "Not fixed: campaign data reach GHRC months to years after the campaign (the newest UConn data at GHRC end in 2024)",
+    "note": "Separate campaign and site periods, not one continuous record. GHRC's earliest GPM GV data are the C3VP surface weather station from 1 November 2005 (the C3VP campaign itself was winter 2006–2007); the Validation Network's TRMM matchups start in August 2006 (pmm-gv server). Campaigns at GHRC: C3VP (Ontario, 2006–2007), LPVEx (Gulf of Finland, September–October 2010), MC3E (Oklahoma, April–June 2011), GCPEx (Ontario, January–February 2012), HyMeX (southern France and northern Italy, September–November 2012), IFloodS (Iowa, May–June 2013), IPHEx (North Carolina, May–June 2014), OLYMPEX (Washington State, November 2015–January 2016), ICE-POP (South Korea, 2017–2018) and UConn (Connecticut, winters 2021–2024). The Wallops PRF list adds IMPACTS 2022 and 2023, UConn 2025 (December 2024–March 2025) and UConn 2026 (from November 2026). The newest GHRC files are Kwajalein radar scans to 1 April 2026."
+  },
+  "spatial": {
+    "coverage": "Sites, not a continuous area: field campaigns in the United States (Oklahoma, Iowa, North Carolina, Washington State, Connecticut), Canada (Ontario), Finland, South Korea, and southern France and northern Italy; standing sites at Wallops (Virginia), Huntsville (Alabama) and Kwajalein (Marshall Islands); and ground radars matched to satellite overpasses (Validation Network)",
+    "extent": null,
+    "land_ocean": "Mostly land sites; the Kwajalein radar and some instruments observe over the ocean",
+    "resolution": "Varies: point instruments (gauges, disdrometers) and radar scans; no common grid",
+    "grid": null,
+    "note": "No single extent fits the collection. The Validation Network V1 collection's box in CMR is 31.8°S to 65.6°N, spanning the date line; the Kwajalein radar's is 6.8–10.6°N, 165.8–169.6°E. Some collections are smaller sites outside the list above (for example EPFL Lausanne, Switzerland, 2008–2010)."
+  },
+  "data_format": {
+    "format": "Varies by dataset: mostly ASCII text and netCDF; also radar formats (UF, CF/Radial netCDF), HDF, binary, images and TAR bundles",
+    "units": "Varies by dataset: for example rain in mm and mm/h, radar reflectivity in dBZ",
+    "file_size": "Varies widely (CMR granule sizes, December 2026): gauge and disdrometer text files are well under 0.01 MB; a Kwajalein radar volume scan is about 1.1–1.3 MB (gzip CF/Radial, March 2026); Validation Network matchup files are about 0.2–1.7 MB (gzip netCDF, July 2021); NPOL's daily radar bundles at Wallops are about 0.8–4 GB (tar.gz, April 2017)",
+    "formats": [
+      {
+        "format": "ASCII text",
+        "extension": ".txt",
+        "description": "The most common (105 collections in CMR): gauge and disdrometer records, including the GV gauge formats GAG and GMIN"
+      },
+      {
+        "format": "netCDF",
+        "extension": ".nc, .nc.gz",
+        "description": "66 collections, including the Validation Network matchups (netCDF-3) and Kwajalein radar (netCDF-4 CF/Radial)"
+      },
+      {
+        "format": "Universal Format (UF) radar files",
+        "extension": ".uf",
+        "description": "12 collections of radar data"
+      },
+      {
+        "format": "HDF",
+        "extension": ".hdf",
+        "description": "12 collections"
+      },
+      {
+        "format": "Binary and instrument formats",
+        "extension": null,
+        "description": "35 binary collections, plus a few in NIDS, RB5 and other radar formats"
+      },
+      {
+        "format": "TAR bundles",
+        "extension": ".tar, .tar.gz",
+        "description": "Daily bundles of instrument files (for example NPOL at Wallops)"
+      },
+      {
+        "format": "Images and documents",
+        "extension": ".png, .gif, .pdf",
+        "description": "Quick-look images and campaign reports"
+      }
+    ],
+    "note": "Counts are from CMR's format facet for the 256 GHRC collections (11 December 2026); a collection can have more than one format."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing program; most campaign collections complete",
+    "evidence": [
+      "The Wallops PRF field-campaign list shows UConn 2026 (Storrs, Connecticut) running since November 2026",
+      "GHRC's Kwajalein radar collection has files to 1 April 2026",
+      "Wallops PRF posted a daily gauge report on 11 December 2026, and a Validation Network folder on the pmm-gv server was updated on 10 December 2026",
+      "David B. Wolff is GPM Ground Validation System Manager (since May 2017) and GPM Deputy Project Scientist for Ground Validation (since August 2021) (NASA GSFC bio)"
+    ]
+  },
+  "versions": null,
+  "related_products": [
+    {
+      "name": "GV-MRMS (GPM Ground Validation MRMS Precipitation Reanalysis)",
+      "difference": "One GPM GV product, with its own card (gv-mrms) and DOI"
+    },
+    {
+      "name": "GPM GV Pacific Island series",
+      "difference": "GPM GV products for Pacific island sites, with their own card (gv-pacific-island)"
+    },
+    {
+      "name": "GPM Validation Network (VN)",
+      "difference": "The GV matchups of ground radars with GPM DPR, GMI and combined products; part of this collection, with its own DOI"
+    },
+    {
+      "name": "GPM DPR and GMI products",
+      "difference": "The satellite products that GPM GV validates"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA Earthdata – GPM GV project (GHRC DAAC)",
+      "url": "https://www.earthdata.nasa.gov/data/projects/gpm-gv",
+      "type": "overview"
+    },
+    {
+      "title": "NASA GPM – Ground Validation Data",
+      "url": "https://gpm.nasa.gov/data/ground-validation",
+      "type": "overview"
+    },
+    {
+      "title": "NASA GPM – Ground Validation",
+      "url": "https://gpm.nasa.gov/science/ground-validation",
+      "type": "overview"
+    },
+    {
+      "title": "NASA GPM – Validation Network",
+      "url": "https://gpm.nasa.gov/science/ground-validation/validation",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA GSFC – GPM Precipitation Research Facility at Wallops",
+      "url": "https://wallops-prf.gsfc.nasa.gov/",
+      "type": "overview"
+    },
+    {
+      "title": "NASA GSFC Wallops PRF – Field Campaigns",
+      "url": "https://wallops-prf.gsfc.nasa.gov/Field_Campaigns/index.php",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA CMR – GHRC collections matching \"GPM Ground Validation\"",
+      "url": "https://cmr.earthdata.nasa.gov/search/collections.json?provider=GHRC_DAAC&keyword=GPM%20Ground%20Validation&page_size=500",
+      "type": "metadata"
+    },
+    {
+      "title": "GPM Ground Validation Validation Network (VN) V1 (NASA GHRC DAAC)",
+      "url": "https://doi.org/10.5067/GPMGV/WFF/MULTIPLE/DATA101",
+      "type": "metadata",
+      "doi": "10.5067/GPMGV/WFF/MULTIPLE/DATA101"
+    },
+    {
+      "title": "GPM Validation Network data user guide (GHRC)",
+      "url": "https://ghrc.earthdata.nasa.gov/browseui/#pub/gpmvn__1/docs/gpmvn_dataset.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "GPM Ground Validation OLYMPEX Field Campaign Data Collection (NASA GHRC DAAC)",
+      "url": "https://doi.org/10.5067/GPMGV/OLYMPEX/DATA101",
+      "type": "metadata",
+      "doi": "10.5067/GPMGV/OLYMPEX/DATA101"
+    },
+    {
+      "title": "NASA GSFC – David B. Wolff, GPM Ground Validation System Manager",
+      "url": "https://science.gsfc.nasa.gov/spso/bio/david.b.wolff",
+      "type": "documentation"
+    }
+  ]
+}

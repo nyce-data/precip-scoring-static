@@ -1,0 +1,9 @@
+{
+  "question": "What is nClimGrid-Daily (v1.0.0), where is it stored and served, what goes into it, and which organizations make it, with a focus on precipitation, and what are the verdicts on RRS-1, D-2, DIRS-3 and DIRS-4?",
+  "searched_on": [
+    "Which places hold a copy, and what is each copy's role, completeness and currency? Which is the archive of record, and what are the DOI and the NCEI record?",
+    "What kind of dataset is it, what are its inputs (GHCN-Daily, station networks, monthly nClimGrid, elevation), and what is the status of CoCoRaHS?",
+    "What is the method: how are stations selected, how are values interpolated and scaled, how do preliminary values become final, which values are measured and which computed, and what are the period, grid and schedule?",
+    "What do the organizations do: NCEI, the cooperative institutes, contractors, the NODD providers and the station networks?"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "question": "How resilient is NOAA NCEI as a home for GPCP Daily, PERSIANN-CDR Daily and its holdings as a whole, judged against RRS-1, RRS-2, RRS-3 and RRS-5?",
+  "searched_on": [
+    "What are the DSMM integrity scores for GPCP Daily and PERSIANN-CDR Daily, are the NODD copies checked against NCEI's archive, and what does NCEI's CoreTrustSeal application say about fixity (RRS-2)?",
+    "Are there copies in Boulder or elsewhere outside Asheville, where do copies sit after the AWS move and what happened to tape, and what action closed OIG's single-region recommendation (RRS-1)?",
+    "What do the State of the Service summaries show about holdings, ingest backlogs and data loss at the 2015 merger, in 2025 and in the 2026 cloud migration, and what DR test results are documented (RRS-5, RRS-3)?"
+  ]
+}

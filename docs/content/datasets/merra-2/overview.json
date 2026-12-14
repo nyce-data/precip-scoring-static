@@ -1,0 +1,316 @@
+{
+  "schema_version": "0.1",
+  "id": "merra-2",
+  "identification": {
+    "full_name": "Modern-Era Retrospective analysis for Research and Applications, Version 2 (MERRA-2)",
+    "abbreviations": [
+      "MERRA-2"
+    ],
+    "version": "2",
+    "doi": null,
+    "doi_note": "No DOI covers MERRA-2 as a whole: NASA gives each collection its own DOI, so cite the collection the precipitation came from (listed under Other DOIs). 10.1175/JCLI-D-16-0758.1 is the overview paper (Gelaro et al. 2017), not the data.",
+    "other_dois": [
+      {
+        "doi": "10.5067/7MCPBJ41Y0K6",
+        "issuer": "NASA GES DISC",
+        "note": "M2T1NXFLX: hourly surface flux diagnostics, with total and bias-corrected precipitation"
+      },
+      {
+        "doi": "10.5067/L0T5GEG1NYFA",
+        "issuer": "NASA GES DISC",
+        "note": "M2T1NXLFO: hourly land-surface forcing, with the corrected precipitation"
+      },
+      {
+        "doi": "10.5067/5V7K6LJD44SY",
+        "issuer": "NASA GES DISC",
+        "note": "M2TMNXLFO: monthly land-surface forcing, with the corrected precipitation"
+      }
+    ],
+    "project": "NASA Global Modeling and Assimilation Office (GMAO)",
+    "data_provider": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC); produced by NASA GMAO",
+    "dataset_type": "Global atmospheric reanalysis",
+    "description": "A global atmospheric reanalysis that combines observations with a numerical weather model to give a consistent record from 1980. NASA GMAO produces it on NASA's NCCS supercomputers and GES DISC archives and distributes it."
+  },
+  "archives": [
+    {
+      "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+      "role": "primary",
+      "description": "Archive of record: all 104 MERRA-2 collections, 1980 to the latest month, in one NASA Earthdata Cloud bucket in AWS us-west-2 (HTTPS, S3, OPeNDAP, Giovanni). Its on-premises servers keep only a rolling pass-through since 30 September 2026"
+    },
+    {
+      "name": "NASA Earthdata",
+      "role": "access-service",
+      "description": "Dataset discovery, collection metadata (CMR) and the Earthdata Login needed for downloads"
+    },
+    {
+      "name": "Registry of Open Data on AWS",
+      "role": "access-service",
+      "description": "A catalog entry pointing to GES DISC's own Earthdata Cloud bucket, not a separate copy; access needs GES DISC credentials"
+    },
+    {
+      "name": "NASA Center for Climate Simulation (NCCS)",
+      "role": "secondary",
+      "description": "GMAO's own product files on the Discover supercomputer's nobackup file system at Goddard, for NCCS account holders only; how complete it is is not stated"
+    },
+    {
+      "name": "NSF NCAR Geoscience Data Exchange (GDEX)",
+      "role": "mirror",
+      "description": "d927358: a reorganized \"convenience copy\" of one collection, the monthly single-level diagnostics (M2TMNXSLV), to May 2026, updated irregularly. It holds no precipitation collection"
+    },
+    {
+      "name": "Google Earth Engine",
+      "role": "mirror",
+      "description": "Ingested images of selected collections, including M2T1NXFLX (to 1 November 2026), in Earth Engine's own format; needs an Earth Engine account"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "NASA GES DISC: MERRA-2 collections",
+      "url": "https://disc.gsfc.nasa.gov/datasets?project=MERRA-2",
+      "role": "primary",
+      "type": "catalog"
+    },
+    {
+      "name": "NASA Earthdata: MERRA-2 project page (data in the cloud)",
+      "url": "https://www.earthdata.nasa.gov/data/projects/merra-2",
+      "role": "alternative",
+      "type": "landing-page"
+    },
+    {
+      "name": "NASA GES DISC data portal",
+      "url": "https://disc.gsfc.nasa.gov/",
+      "role": "alternative",
+      "type": "landing-page"
+    },
+    {
+      "name": "MERRA-2 on the Registry of Open Data on AWS",
+      "url": "https://registry.opendata.aws/nasa-merra-2/",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "NSF NCAR GDEX d927358 (monthly single-level copy, no precipitation)",
+      "url": "https://gdex.ucar.edu/datasets/d927358/",
+      "role": "alternative",
+      "type": "landing-page"
+    },
+    {
+      "name": "NASA GMAO MERRA-2 project page",
+      "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/",
+      "role": "documentation",
+      "type": "landing-page"
+    },
+    {
+      "name": "MERRA-2 documentation",
+      "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/documentation_merra-2/",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "MERRA-2 system characteristics",
+      "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/system-characteristics_merra-2/",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "MERRA-2 data citation and DOI tables",
+      "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/citing-merra-2-data_merra-2/",
+      "role": "documentation",
+      "type": "doi"
+    },
+    {
+      "name": "GES DISC record of MERRA-2 reprocessing and service changes",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MERRA/Records_MERRA-2_Data_Reprocessing_and_Service_Changes.pdf",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "GMAO production status",
+      "url": "https://gmao.gsfc.nasa.gov/operations/status.php",
+      "role": "documentation",
+      "type": "landing-page"
+    }
+  ],
+  "access_note": "Downloads from GES DISC need a free NASA Earthdata Login and acceptance of GES DISC's licence agreement. Since 30 September 2026 the data are served from Earthdata Cloud only; the old on-premises HTTPS and OPeNDAP addresses, THREDDS, GDS and the L34RS subsetter have ended. Direct S3 access works only from inside AWS us-west-2. For precipitation, look for M2T1NXFLX, M2T1NXLFO and M2TMNXLFO.",
+  "people": {
+    "curator": {
+      "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+      "organization": "NASA",
+      "role": "Archive and distribution"
+    },
+    "leads": [
+      {
+        "name": "Steven Pawson",
+        "organization": "NASA Global Modeling and Assimilation Office (GMAO)",
+        "role": "GMAO Chief and the Responsible NASA Official on GMAO's MERRA-2 pages; 2017 co-author"
+      },
+      {
+        "name": "Michael G. Bosilovich",
+        "organization": "NASA Global Modeling and Assimilation Office (GMAO)",
+        "role": "MERRA-2's \"Operational contact point\" and the only Investigator in NASA's catalog; lead author of the file specification"
+      }
+    ],
+    "contributors": [
+      "Ronald Gelaro (lead author of the 2017 MERRA-2 paper; led the MERRA-2 Science Team; appears to have retired in 2026)",
+      "Rolf Reichle (the observation-corrected land precipitation)",
+      "Andrea Molod (GEOS model physics)",
+      "Ricardo Todling (data assimilation)",
+      "Robert Lucchesi (file specification co-author; contractor)",
+      "Allison Collow (precipitation and aerosol evaluation)"
+    ],
+    "note": "NASA GMAO (Goddard Code 610.1) produces the reanalysis; GES DISC (Code 610.2) archives and distributes it. No source names who runs the monthly production. GMAO lists about 130 people, 18 of them NASA civil servants; the rest are contractor and university staff."
+  },
+  "instruments": {
+    "summary": "No single instrument: a weather model constrained by the global observing system, with its land precipitation corrected by gauge and satellite-gauge analyses.",
+    "categories": [
+      {
+        "name": "CPC Unified Gauge-Based Analysis (CPCU)",
+        "type": "in-situ gauge analysis",
+        "role": "Daily 0.5° precipitation correction over land outside Africa (V1.0 for 1979-2005, the real-time product from 2006)"
+      },
+      {
+        "name": "CPC Merged Analysis of Precipitation (CMAP)",
+        "type": "merged satellite and gauge product",
+        "role": "Pentad precipitation correction over Africa, rescaled to the GPCP v2.1 climatology"
+      },
+      {
+        "name": "GPCP Version 2.1",
+        "type": "merged satellite and gauge product",
+        "role": "Fixed reference climatology (1979-2008 pentads); used directly through September 2009 in GMAO's 2014 plan"
+      },
+      {
+        "name": "Satellite sounders, imagers and GNSS radio occultation",
+        "type": "satellite",
+        "role": "Assimilated radiances and bending angles: AMSU-A, ATMS, MHS, IASI, AIRS, CrIS and others; since June 2025 Metop-C, NOAA-20 and NOAA-21 replace the POES sounders"
+      },
+      {
+        "name": "Radiosondes, aircraft and surface reports",
+        "type": "in-situ",
+        "role": "Conventional observations, mainly through NCEP; ships through ICOADS"
+      },
+      {
+        "name": "MODIS aerosol optical depth (Terra and Aqua)",
+        "type": "satellite",
+        "role": "The only aerosol observations assimilated since October 2014"
+      }
+    ],
+    "input_products": [
+      "CPC Unified Gauge-Based Analysis (CPCU)",
+      "CPC Merged Analysis of Precipitation (CMAP)",
+      "GPCP Version 2.1 (reference climatology)",
+      "NOAA OISST (1982 to March 2006) and the UK Met Office's OSTIA (from April 2006) for sea surface temperature and sea ice"
+    ],
+    "gauge_adjustment": "Full correction with CPCU equatorward of 42.5° latitude over land outside Africa (CMAP over Africa), tapering between 42.5° and 62.5°, none poleward of 62.5°. The corrected field forces the land surface; the atmosphere's precipitation (PRECTOT) is not corrected.",
+    "note": "MERRA-2's precipitation is an observation-corrected model field, not a satellite or gauge measurement. SSM/I (1987-2009) and TMI (1998-2015) rain rates were assimilated in the past; neither runs to the present."
+  },
+  "temporal": {
+    "start": "1980-01-01",
+    "end": "present",
+    "frequency": "Hourly and monthly (precipitation)",
+    "update_frequency": "Monthly",
+    "latency": "About three weeks after the end of each month (17-28 days, median 21, from May 2024 to October 2026)",
+    "note": "Production began in June 2014 in four streams, which merged into one near-real-time stream in mid-2015. MERRA-2 continued the original MERRA, which ended in February 2016. Hourly values are averages timestamped at the middle of each hour (00:30, 01:30 UTC and so on). Months found faulty after release were reissued with the run ID 401: April 2019 (monthly 3D collections only), September 2020 and June-September 2021.",
+    "other_frequencies": [
+      {
+        "frequency": "3-hourly",
+        "availability": "Mostly three-dimensional atmospheric variables"
+      },
+      {
+        "frequency": "6-hourly",
+        "availability": "Analysis variables"
+      },
+      {
+        "frequency": "Daily",
+        "availability": "Daily statistics, including some precipitation variables"
+      }
+    ]
+  },
+  "spatial": {
+    "coverage": "Global",
+    "extent": {
+      "lat_min": -90,
+      "lat_max": 90,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land and ocean, including the polar regions",
+    "resolution": "0.5° latitude × 0.625° longitude (about 50 km)",
+    "grid": {
+      "dimensions": "576 × 361",
+      "type": "Regular latitude-longitude",
+      "approx_km_at_equator": 50
+    },
+    "vertical": "72 model levels or 42 pressure levels",
+    "note": "The model runs on a cubed-sphere grid; the files are interpolated to the latitude-longitude grid."
+  },
+  "data_format": {
+    "format": "NetCDF-4 (.nc4)",
+    "units": null,
+    "variable": "Total (PRECTOT) and bias-corrected (PRECTOTCORR) precipitation in M2T1NXFLX (hourly surface fluxes); the corrected precipitation in M2T1NXLFO (hourly land-surface forcing) and M2TMNXLFO (monthly)",
+    "formats": [
+      {
+        "format": "NetCDF-4",
+        "extension": ".nc4",
+        "description": "The format NASA GES DISC distributes; documented, though not fully CF-compliant"
+      }
+    ]
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / updated monthly",
+    "evidence": [
+      "October 2026 was posted on 25 November 2026; no month from May 2024 to October 2026 is missing",
+      "GMAO's status page listed MERRA-2 as \"Nominal\" on 7 December 2026, completed through 27 November 2026",
+      "GMAO lists it as \"1/1/1980 - ongoing\" and has published no end date"
+    ]
+  },
+  "versions": null,
+  "related_products": [
+    {
+      "name": "MERRA (the original reanalysis)",
+      "difference": "1979 to February 2016; ended, and MERRA-2 replaced it"
+    },
+    {
+      "name": "MERRA-21C",
+      "difference": "GMAO's next reanalysis, from 1998 at about 25 km with mainly IMERG-based precipitation corrections; in production but not released (\"Data release coming soon\")"
+    },
+    {
+      "name": "GEOS-IT",
+      "difference": "GMAO's 1998-to-present system on GEOS-5.29.4, for approved instrument teams only"
+    }
+  ],
+  "references": [
+    {
+      "title": "Gelaro et al. (2017), The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2), Journal of Climate",
+      "url": "https://doi.org/10.1175/JCLI-D-16-0758.1",
+      "doi": "10.1175/JCLI-D-16-0758.1",
+      "type": "paper"
+    },
+    {
+      "title": "Bosilovich et al., MERRA-2: File Specification (GMAO Office Note 9)",
+      "url": "https://gmao.gsfc.nasa.gov/pubs/docs/Bosilovich785.pdf",
+      "type": "report"
+    },
+    {
+      "title": "Reichle and Liu (2014), Observation-Corrected Precipitation Estimates in GEOS-5 (NASA TM vol. 35)",
+      "url": "https://ntrs.nasa.gov/api/citations/20150000725/downloads/20150000725.pdf",
+      "type": "report"
+    },
+    {
+      "title": "Reichle et al. (2017), Land Surface Precipitation and Hydrology in MERRA-2 (slides)",
+      "url": "https://ntrs.nasa.gov/api/citations/20170011571/downloads/20170011571.pdf",
+      "type": "report"
+    },
+    {
+      "title": "McCarty et al. (2016), MERRA-2 Input Observations (NASA TM vol. 46)",
+      "url": "https://gmao.gsfc.nasa.gov/pubs/docs/McCarty885.pdf",
+      "type": "report",
+      "overview": false
+    },
+    {
+      "title": "NASA GMAO – MERRA-2 data citation and DOI tables",
+      "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/citing-merra-2-data_merra-2/",
+      "type": "documentation"
+    }
+  ]
+}

@@ -1,0 +1,632 @@
+{
+  "datasets": [
+    {
+      "id": "ghcn-daily",
+      "research_folder": "ghcn-daily",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "Funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        },
+        {
+          "part": 6,
+          "topic": "People"
+        },
+        {
+          "part": 7,
+          "topic": "Repository"
+        },
+        {
+          "part": 8,
+          "topic": "Infrastructure"
+        },
+        {
+          "part": 9,
+          "topic": "Repository resilience"
+        }
+      ]
+    },
+    {
+      "id": "gpcp-daily",
+      "research_folder": "gpcp-daily",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People"
+        },
+        {
+          "part": 4,
+          "topic": "Funding and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        },
+        {
+          "part": 6,
+          "topic": "Satellites"
+        },
+        {
+          "part": 7,
+          "topic": "People and production",
+          "folder": "2026-11-24_gpcp-daily-people-production-pt7"
+        },
+        {
+          "part": 8,
+          "topic": "Calibration and copies",
+          "folder": "2026-11-24_gpcp-daily-calibration-copies-pt7"
+        }
+      ]
+    },
+    {
+      "id": "imerg-late-run",
+      "research_folder": "imerg-late-run",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Processing and quality control"
+        },
+        {
+          "part": 3,
+          "topic": "Formats and people"
+        },
+        {
+          "part": 4,
+          "topic": "Funding"
+        },
+        {
+          "part": 5,
+          "topic": "News"
+        },
+        {
+          "part": 6,
+          "topic": "Threats to inputs"
+        },
+        {
+          "part": 7,
+          "topic": "People and production",
+          "folder": "2026-11-24_imerg-late-run-people-production-pt7"
+        },
+        {
+          "part": 8,
+          "topic": "Calibration and copies",
+          "folder": "2026-11-24_imerg-late-run-calibration-copies-pt7"
+        }
+      ]
+    },
+    {
+      "id": "persiann-cdr-daily",
+      "research_folder": "persiann-cdr-daily",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "Funding"
+        },
+        {
+          "part": 4,
+          "topic": "News"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        },
+        {
+          "part": 6,
+          "topic": "Satellites"
+        },
+        {
+          "part": 7,
+          "topic": "People and production"
+        },
+        {
+          "part": 8,
+          "topic": "Calibration and copies"
+        }
+      ]
+    },
+    {
+      "id": "cocorahs",
+      "research_folder": "cocorahs",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "uscrn-daily",
+      "research_folder": "uscrn-daily",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "asos",
+      "research_folder": "asos",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "cpc-unified",
+      "research_folder": "cpc-unified",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "narr-daily",
+      "research_folder": "narr-daily",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "nclimgrid-daily",
+      "research_folder": "nclimgrid-daily",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "chirps-v3-daily",
+      "research_folder": "chirps-v3-daily",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "daymet-daily",
+      "research_folder": "daymet-daily",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "prism",
+      "research_folder": "prism",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "prec",
+      "research_folder": "prec",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "precl",
+      "research_folder": "precl",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "terraclimate",
+      "research_folder": "terraclimate",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "cmorph-cdr",
+      "research_folder": "cmorph-cdr",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "merra-2",
+      "research_folder": "merra-2",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "cmap",
+      "research_folder": "cmap",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "gpm-2adpr",
+      "research_folder": "gpm-2adpr",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "stage4-qpe",
+      "research_folder": "stage4-qpe",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    },
+    {
+      "id": "mrms-qpe",
+      "research_folder": "mrms-qpe",
+      "parts": [
+        {
+          "part": 1,
+          "topic": "Overview"
+        },
+        {
+          "part": 2,
+          "topic": "Quality control and formats"
+        },
+        {
+          "part": 3,
+          "topic": "People and funding"
+        },
+        {
+          "part": 4,
+          "topic": "Threats and news"
+        },
+        {
+          "part": 5,
+          "topic": "Threats to inputs"
+        }
+      ]
+    }
+  ]
+}

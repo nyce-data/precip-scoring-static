@@ -1,0 +1,440 @@
+{
+  "schema_version": "0.1",
+  "id": "mrms-qpe",
+  "identification": {
+    "full_name": "Multi-Radar Multi-Sensor MultiSensor Quantitative Precipitation Estimate",
+    "abbreviations": [
+      "MRMS QPE",
+      "MRMS MultiSensor QPE",
+      "MS QPE"
+    ],
+    "version": "MRMS v12.3.2",
+    "doi": null,
+    "doi_url": null,
+    "doi_note": "No DOI identifies the operational MultiSensor QPE record. NSF NCAR EOL's DOIs 10.26023/3DV0-MMTQ-XP01 (2016), 10.26023/R5QJ-VEPF-P00D (2017) and 10.26023/4WM5-Y4PF-8D03 (2018) are subsets of selected days for the VORTEX-SE field campaigns, from before MultiSensor QPE existed, and NSSL's DOI 10.25923/1gcs-6p40 is a report on the v12.3 QPE updates, not data.",
+    "other_dois": [
+      {
+        "doi": "10.26023/3DV0-MMTQ-XP01",
+        "issuer": "NSF NCAR Earth Observing Laboratory",
+        "note": "\"Multi-Radar/Multi-Sensor (MRMS) Precipitation Data\" Version 1.0: a VORTEX-SE 2016 campaign subset of selected days, 12 March to 2 May 2016, GRIB2 in TAR files"
+      },
+      {
+        "doi": "10.26023/R5QJ-VEPF-P00D",
+        "issuer": "NSF NCAR Earth Observing Laboratory",
+        "note": "The same for the VORTEX-SE 2017 campaign (EOL dataset 541.033): selected days, GRIB2 in TAR files"
+      },
+      {
+        "doi": "10.26023/4WM5-Y4PF-8D03",
+        "issuer": "NSF NCAR Earth Observing Laboratory",
+        "note": "The same for the VORTEX-SE 2018 campaign: selected days in March and April 2018"
+      },
+      {
+        "doi": "10.25923/1gcs-6p40",
+        "issuer": "NOAA National Severe Storms Laboratory",
+        "note": "Report \"MRMS v12.3 QPE Updates\" (2026), not a dataset"
+      }
+    ],
+    "project": "Multi-Radar Multi-Sensor (MRMS) system, NOAA",
+    "data_provider": "NOAA National Weather Service: NCEP Central Operations (NCO) runs MRMS operationally as an Integrated Dissemination Program (IDP) application; NOAA's National Severe Storms Laboratory (NSSL) and the University of Oklahoma's Cooperative Institute for Severe and High-Impact Weather Research and Operations (CIWRO) develop it",
+    "dataset_type": "Gridded merged radar and gauge precipitation analysis",
+    "description": "Hourly gridded precipitation estimates on a 0.01° (about 1 km) grid for the contiguous United States, Alaska, Hawaii, the Caribbean and Guam, from NOAA's Multi-Radar Multi-Sensor system. The MultiSensor algorithm prefers radar QPE corrected with gauges and fills in with Mountain Mapper (gauges with PRISM climatology) and HRRR/RAP model forecasts where radar coverage is poor. Accumulations of 1, 3, 6, 12, 24, 48 and 72 hours come in two passes, the second with more gauges. It started with MRMS v12.0 on 14 October 2020.",
+    "citation": "Zhang, J., and others (2016). Multi-Radar Multi-Sensor (MRMS) Quantitative Precipitation Estimation: Initial Operating Capabilities. Bulletin of the American Meteorological Society, 97, 621–638. https://doi.org/10.1175/BAMS-D-14-00174.1"
+  },
+  "archives": [
+    {
+      "name": "NOAA Open Data Dissemination (NODD) on Amazon Web Services",
+      "role": "primary",
+      "description": "Public S3 bucket noaa-mrms-pds (us-east-1), managed by NOAA and loaded through NODD: MultiSensor QPE for every domain from 14 October 2020, the only NOAA copy of the full record. Its October 2020 to June 2022 files were written in March 2023 (a backfill). It has a folder for every day to December 2026, with at least one hour missing (2021-06-15 08Z), and S3 versioning keeps no earlier copies. The registry warns about the v11 products released before 14 October 2020"
+    },
+    {
+      "name": "NOAA Open Data Dissemination (NODD) on Google Cloud",
+      "role": "secondary",
+      "description": "Public bucket noaa-mrms: the same Pass 1 and Pass 2 folders, from 21 July 2022"
+    },
+    {
+      "name": "NOAA National Centers for Environmental Prediction (NCEP)",
+      "role": "project",
+      "description": "The operational source: NCEP Central Operations runs MRMS as an IDP application (College Park primary, Boulder backup) and serves the newest files at mrms.ncep.noaa.gov over HTTPS, keeping only about one day, and by LDM and SBN/NOAAPort; a real-time feed, not an archive"
+    },
+    {
+      "name": "Microsoft Planetary Computer",
+      "role": "secondary",
+      "description": "NODD's Azure copy (westeurope), served by Microsoft: MRMS QPE 1-hour Pass 1 and Pass 2 and 24-hour Pass 2 as Cloud Optimized GeoTIFF and GRIB2, from 21 July 2022, for all five domains. Its STAC licence reads \"proprietary\""
+    },
+    {
+      "name": "Iowa Environmental Mesonet (IEM), Iowa State University",
+      "role": "secondary",
+      "description": "Selected MRMS GRIB fields from October 2014 in its MTArchive, including CONUS 1-hour Pass 2 MultiSensor QPE captured in real time from October 2020 (three sample days in 2020-2022 complete; not checked against NODD's copy). Its hourly zip files became a rolling 30-day cache on 16 September 2026"
+    },
+    {
+      "name": "NSF NCAR Earth Observing Laboratory (EOL)",
+      "role": "secondary",
+      "description": "Subsets of selected days for the VORTEX-SE field campaigns (2016, 2017 and 2018), with DOIs; from before MRMS v12, so not MultiSensor QPE or the operational record"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "NOAA MRMS on AWS (Registry of Open Data)",
+      "url": "https://registry.opendata.aws/noaa-mrms-pds/",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "Archive documentation and access instructions"
+    },
+    {
+      "name": "NOAA MRMS AWS S3 bucket",
+      "url": "https://noaa-mrms-pds.s3.amazonaws.com/",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "The files, by domain and product (for example CONUS/MultiSensor_QPE_01H_Pass2_00.00/)"
+    },
+    {
+      "name": "NOAA MRMS on Google Cloud (NODD)",
+      "url": "https://storage.googleapis.com/storage/v1/b/noaa-mrms/o?delimiter=/&prefix=CONUS/MultiSensor_QPE_01H_Pass2_00.00/&maxResults=20",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "NODD's Google Cloud copy of the files, from 21 July 2022 (a JSON listing of the CONUS 1-hour Pass 2 folder)"
+    },
+    {
+      "name": "NOAA NCEP MRMS data",
+      "url": "https://mrms.ncep.noaa.gov/data/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Real-time HTTPS access; about one day of files"
+    },
+    {
+      "name": "NOAA NCEP MRMS 2D products",
+      "url": "https://mrms.ncep.noaa.gov/data/2D/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "MultiSensor_QPE_01H to _72H, Pass 1 and Pass 2, for CONUS; ALASKA/, HAWAII/, CARIB/ and GUAM/ for the other domains"
+    },
+    {
+      "name": "Microsoft Planetary Computer: MRMS QPE 1-hour Pass 2",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/noaa-mrms-qpe-1h-pass2",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "STAC collection, Cloud Optimized GeoTIFF and GRIB2, from 21 July 2022"
+    },
+    {
+      "name": "Iowa Environmental Mesonet MRMS archive",
+      "url": "https://mesonet.agron.iastate.edu/archive/mrms.php",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Selected MRMS fields from October 2014"
+    },
+    {
+      "name": "MRMS Operational Product Viewer (NOAA NSSL)",
+      "url": "https://mrms.nssl.noaa.gov/qvs/product_viewer/",
+      "role": "documentation",
+      "type": "viewer",
+      "purpose": "Interactive maps of MRMS products"
+    },
+    {
+      "name": "MRMS v12.2 Supplemental (NWS)",
+      "url": "https://www.weather.gov/idp/MRMS_v12.2_Supplemental",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Product names, domains and GRIB2 distribution"
+    },
+    {
+      "name": "MRMS GRIB2 tables (NOAA NSSL, mrms-support on GitHub)",
+      "url": "https://github.com/NOAA-National-Severe-Storms-Laboratory/mrms-support",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "The local GRIB2 tables (discipline 209) needed to decode the files"
+    }
+  ],
+  "access_note": "Free, with no registration. NCEP's server keeps only about a day of files; use the AWS bucket for older ones (Google Cloud and Planetary Computer hold them from July 2022). The GRIB2 files use MRMS's own local tables (discipline 209), which NSSL publishes on GitHub. The NOAA GIS image service \"obs/mrms_qpe\" serves RadarOnly QPE, not this product.",
+  "people": {
+    "curator": {
+      "name": "NOAA National Severe Storms Laboratory (NSSL)",
+      "organization": "NOAA Office of Oceanic and Atmospheric Research",
+      "role": "Develops MRMS and its QPE, with the University of Oklahoma's CIWRO; NOAA NCEP runs it operationally"
+    },
+    "leads": [
+      {
+        "name": "Race Clark",
+        "organization": "NOAA NSSL",
+        "role": "MRMS Portfolio Manager"
+      },
+      {
+        "name": "Jian Zhang",
+        "organization": "NOAA NSSL",
+        "role": "NSSL Technical Lead"
+      },
+      {
+        "name": "Steven Martinaitis",
+        "organization": "University of Oklahoma CIWRO",
+        "role": "CIWRO Team and Branch Lead"
+      }
+    ],
+    "contributors": [
+      "Travis Smith (University of Oklahoma CIWRO; CIWRO Team Lead, listed with the NSSL ACME and Visualization Teams)"
+    ],
+    "note": "From the MRMS QPE team page (inside.nssl.noaa.gov/mrms/team/). Zhang and others (2016) describe the system's first operational version; Martinaitis and others (2021) the Pass 1 and Pass 2 gauge design. No source names one person as the dataset's curator."
+  },
+  "instruments": {
+    "summary": "NEXRAD WSR-88D and Canadian weather radars, and rain gauges; Mountain Mapper and model forecasts fill radar gaps.",
+    "categories": [
+      {
+        "name": "NEXRAD WSR-88D weather radars (dual-polarization), S-band",
+        "type": "ground radar",
+        "role": "The main precipitation observations (about 146 radars in the first version)"
+      },
+      {
+        "name": "Canadian weather radars (Environment and Climate Change Canada), S-band since v12.2",
+        "type": "ground radar",
+        "role": "Coverage near and across the northern border: C-band radars until v12.2 (21 April 2022), then 23 of the 25 Canadian S-band radars; out of MRMS from 5 June to 28 November 2023 after an ECCC scan change"
+      },
+      {
+        "name": "Rain gauges: HADS and MADIS",
+        "type": "in-situ gauge",
+        "role": "Correct the radar estimates and fill gaps; MADIS gauges added to the real-time feed in May 2018"
+      }
+    ],
+    "input_products": [
+      "Radar QPE with gauge correction (preferred)",
+      "Mountain Mapper QPE: gauges with PRISM monthly climatology",
+      "HRRR/RAP model precipitation forecasts (CONUS), where radar and gauges fall short"
+    ],
+    "note": "A merged analysis, not a measurement from one instrument. NSSL's project page lists commercial radars and the FAA's TDWRs under \"current work\"; no source shows they feed MultiSensor QPE. NOAA's training guide and NSSL's 2021 review slides list the gauge feeds as HADS, MADIS and \"RR5HFO\", about 20,000 gauges hourly (what RR5HFO is wasn't found)."
+  },
+  "temporal": {
+    "start": "2020-10-14",
+    "end": "present",
+    "frequency": "Hourly (1-hour accumulations every hour; also 3, 6, 12, 24, 48 and 72-hour accumulations)",
+    "update_frequency": "Every hour, in two passes",
+    "latency": "Pass 1 about 20 minutes and Pass 2 about 60 minutes after the hour (since v12.1.0, 24 February 2021; 60 and 120 minutes before). NCEP's listing showed Pass 2 files posted 56-57 minutes after their hour (December 2026)",
+    "note": "MultiSensor QPE began with MRMS v12.0 on 14 October 2020, in every domain. MRMS has run operationally at NCEP since 29 September 2014 (v10.0), but before v12.0 it issued GaugeCorr_QPE and Mountain Mapper QPE instead; IEM keeps some of those from October 2014. On AWS, the October 2020 to June 2022 files were loaded in March 2023 and real-time writing had begun by July 2022. NCEI's Precipitation Time Series Explorer gives \"Oct. 1, 2020\" and dynamical.org 15 October 2020 as the start; the first files weren't checked one by one."
+  },
+  "spatial": {
+    "coverage": "United States: the contiguous United States (CONUS), with separate Alaska, Hawaii, Caribbean and Guam domains",
+    "extent": {
+      "lat_min": 20,
+      "lat_max": 55,
+      "lon_min": -130,
+      "lon_max": -60
+    },
+    "land_ocean": "Land and nearby ocean within radar range",
+    "resolution": "0.01° × 0.01° (about 1 km)",
+    "grid": {
+      "spacing_deg": 0.01,
+      "dimensions": "7000 longitude × 3500 latitude (CONUS)",
+      "type": "Regular latitude-longitude"
+    },
+    "note": "The extent is the CONUS domain's; Alaska, Hawaii, the Caribbean and Guam are separate grids and files. A 0.01° cell is about 1.1 km north to south and 0.6 to 1 km east to west."
+  },
+  "data_format": {
+    "format": "GRIB2, gzip-compressed (NCEP and AWS); Cloud Optimized GeoTIFF and GRIB2 (Planetary Computer)",
+    "units": "mm",
+    "file_size": "About 0.4–1 MB for a CONUS 1-hour file and 2–6 MB for a 24-hour file (gzip GRIB2, from the NCEP and AWS listings, December 2026 and July 2025); larger when more of the grid has rain",
+    "formats": [
+      {
+        "format": "GRIB2, gzip-compressed",
+        "extension": ".grib2.gz",
+        "description": "The operational files, at NCEP and on AWS"
+      },
+      {
+        "format": "Cloud Optimized GeoTIFF",
+        "extension": ".tif",
+        "description": "Planetary Computer's copy (which also has GRIB2)"
+      },
+      {
+        "format": "TAR",
+        "extension": ".tar",
+        "description": "NSF NCAR EOL's campaign subsets (GRIB2 inside)"
+      }
+    ],
+    "note": "Open formats read by free tools, but the GRIB2 uses MRMS's local discipline 209, which WMO hasn't adopted: decoding needs NSSL's UserTable_MRMS_v12.x.csv (on GitHub; wgrib2, METplus and GDAL accept such tables). -1 marks missing values and -3 no coverage. No GeoTIFF download of MultiSensor QPE was found apart from Planetary Computer's."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / operational",
+    "evidence": [
+      "New files every hour at NCEP and in NODD's AWS and Google copies (both received 1-hour Pass 2 files on 10 December 2026)",
+      "MRMS v12.3.2 went operational in June 2026; v12.4.0 is planned for December 2026 (NSSL's MRMS QPE page)",
+      "No budget document, notice or news item proposes ending MRMS; the 2025-2026 service change notices are upgrades (v12.3, v12.3.1)",
+      "Operational at NCEP since 29 September 2014; MultiSensor QPE since 14 October 2020"
+    ]
+  },
+  "versions": [
+    {
+      "version": "v12.4.0",
+      "status": "planned",
+      "doi": null,
+      "start": "2026-12",
+      "note": "Planned for December 2026 (NSSL)"
+    },
+    {
+      "version": "v12.3.2",
+      "status": "current",
+      "doi": null,
+      "start": "2026-06",
+      "note": "June 2026 update (NSSL's MRMS QPE page; no service change notice for it was found)"
+    },
+    {
+      "version": "v12.3.1",
+      "status": "superseded",
+      "doi": null,
+      "start": "2026-02-04",
+      "note": "A patch release (SCN 26-07)"
+    },
+    {
+      "version": "v12.3",
+      "status": "superseded",
+      "doi": null,
+      "start": "2025-08-05",
+      "note": "Support for the WSR-88D's VCP 34, and dealiasing, melting-layer and QC changes (SCN 25-46; NSSL report, DOI 10.25923/1gcs-6p40)"
+    },
+    {
+      "version": "v12.2",
+      "status": "superseded",
+      "doi": null,
+      "start": "2022-04-21",
+      "note": "Replaced the Canadian C-band radars with 23 of the 25 Canadian S-band radars (SCN 22-27)"
+    },
+    {
+      "version": "v12.1.0",
+      "status": "superseded",
+      "doi": null,
+      "start": "2021-02-24",
+      "note": "Cut latency: Pass 1 from 60 to 20 minutes, Pass 2 from 120 to 60 minutes (NSSL's date; SCN 21-17 gives 23 February 2021)"
+    },
+    {
+      "version": "v12.0",
+      "status": "superseded",
+      "doi": null,
+      "start": "2020-10-14",
+      "note": "Introduced MultiSensor QPE, and the Alaska, Hawaii, Caribbean and Guam domains"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "MRMS RadarOnly QPE",
+      "difference": "Radar alone, without the gauge correction, climatology and model gap filling; the NOAA GIS image service \"obs/mrms_qpe\" serves it"
+    },
+    {
+      "name": "MRMS GaugeCorr_QPE and Mountain Mapper QPE (v10–v11)",
+      "difference": "The earlier MRMS products, from September 2014 to October 2020, that MultiSensor QPE replaced"
+    },
+    {
+      "name": "MRMS Reanalysis",
+      "difference": "MRMS rerun for past years (NASA GHRC GPM ground validation, 10.5067/gpmgv/mrms/data101; IMPACTS, 10.5067/impacts/mrms/data101); NCEI's restricted NEXRAD QPE Climate Data Record (10.7289/V58C9TG0) is built from it for 2002–2011"
+    },
+    {
+      "name": "Stage IV QPE",
+      "difference": "NCEP's national mosaic of the River Forecast Centers' radar-gauge analyses, about 4 km, from 2002"
+    }
+  ],
+  "references": [
+    {
+      "title": "NOAA NSSL – MRMS project page",
+      "url": "https://www.nssl.noaa.gov/projects/mrms/",
+      "type": "overview"
+    },
+    {
+      "title": "NOAA NSSL – MRMS QPE development and updates",
+      "url": "https://inside.nssl.noaa.gov/mrms/",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NSSL – MRMS QPE development team",
+      "url": "https://inside.nssl.noaa.gov/mrms/team/",
+      "type": "documentation",
+      "overview": false
+    },
+    {
+      "title": "NOAA NSSL – MRMS v12.0 (MultiSensor QPE, 14 October 2020)",
+      "url": "https://inside.nssl.noaa.gov/mrms/?p=480",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NSSL – MRMS v12.1.0 (reduced latency, 24 February 2021)",
+      "url": "https://inside.nssl.noaa.gov/mrms/?p=482",
+      "type": "documentation"
+    },
+    {
+      "title": "NWS – MRMS v12.2 Supplemental (products, domains, GRIB2)",
+      "url": "https://www.weather.gov/idp/MRMS_v12.2_Supplemental",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA WDTD (VLab) – Multi-Sensor QPE product guide",
+      "url": "https://vlab.noaa.gov/web/wdtd/-/multi-sensor-qpe",
+      "type": "documentation"
+    },
+    {
+      "title": "NWS – Technical Implementation Notice 14-49: MRMS operational production (29 September 2014)",
+      "url": "https://www.weather.gov/media/notification/tins/tin14-49mrms_ccb.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NWS – Service Change Notice 20-72: MRMS v12.0 (14 October 2020)",
+      "url": "https://www.weather.gov/media/notification/pdf2/scn20-72mrms_v12_aaa.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NWS – Service Change Notice 22-27: MRMS v12.2 (21 April 2022)",
+      "url": "https://www.weather.gov/media/notification/pdf2/scn22-27_mrms_v12.2_aaa.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NWS – Service Change Notice 25-46: MRMS v12.3 (5 August 2025)",
+      "url": "https://www.weather.gov/media/notification/pdf_2025/scn25-46_Updated_MRMS_v12.3.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NWS – Service Change Notice 26-07: MRMS v12.3.1 (4 February 2026)",
+      "url": "https://www.weather.gov/media/notification/pdf_2026/scn26-07_MRMS_patch_v12.3.1_Upated_aaa.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NSSL – MRMS GRIB2 tables (mrms-support on GitHub)",
+      "url": "https://github.com/NOAA-National-Severe-Storms-Laboratory/mrms-support",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA – Open Data Dissemination (NODD) datasets",
+      "url": "https://www.noaa.gov/nodd/datasets",
+      "type": "documentation"
+    },
+    {
+      "title": "AWS Registry of Open Data – NOAA MRMS",
+      "url": "https://registry.opendata.aws/noaa-mrms-pds/",
+      "type": "documentation"
+    },
+    {
+      "title": "Microsoft Planetary Computer – NOAA MRMS QPE 1-hour Pass 2",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/noaa-mrms-qpe-1h-pass2",
+      "type": "metadata"
+    },
+    {
+      "title": "Iowa Environmental Mesonet – MRMS archive",
+      "url": "https://mesonet.agron.iastate.edu/archive/mrms.php",
+      "type": "documentation"
+    },
+    {
+      "title": "NSF NCAR EOL – MRMS Precipitation Data (VORTEX-SE 2016 subset)",
+      "url": "https://doi.org/10.26023/3DV0-MMTQ-XP01",
+      "type": "metadata",
+      "doi": "10.26023/3DV0-MMTQ-XP01"
+    },
+    {
+      "title": "Zhang and others (2016), Multi-Radar Multi-Sensor (MRMS) Quantitative Precipitation Estimation: Initial Operating Capabilities, Bulletin of the American Meteorological Society",
+      "url": "https://doi.org/10.1175/BAMS-D-14-00174.1",
+      "type": "paper",
+      "doi": "10.1175/BAMS-D-14-00174.1"
+    },
+    {
+      "title": "Martinaitis and others (2020), the MRMS MultiSensor QPE method (gap filling with Mountain Mapper and model forecasts), Journal of Hydrometeorology (NOAA Repository copy)",
+      "url": "https://repository.library.noaa.gov/view/noaa/26144/noaa_26144_DS1.pdf",
+      "type": "paper"
+    },
+    {
+      "title": "Martinaitis and others (2021), the MRMS MultiSensor QPE Pass 1 and Pass 2 design, Journal of Hydrometeorology",
+      "url": "https://doi.org/10.1175/JHM-D-20-0234.1",
+      "type": "paper",
+      "doi": "10.1175/JHM-D-20-0234.1"
+    }
+  ]
+}

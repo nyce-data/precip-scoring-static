@@ -1,0 +1,11 @@
+{
+  "question": "How are PREC and PREC/L (NOAA's monthly precipitation reconstructions) processed, quality-controlled and calibrated, what software produces them, and how open are their formats and access routes (D-4, P-3, DIRS-1, DIRS-4)?",
+  "searched_on": [
+    "How are PREC/L (land), PREC/O (the ocean part) and the combined PREC processed and quality-controlled: how are station reports checked, merged and gridded, how is the ocean part reconstructed, how are the two joined and new months added, and who does each step?",
+    "Which calibration does each part depend on, and who runs it (DIRS-1)?",
+    "What software and computers produce PREC and PREC/L, who owns and runs them, and is the code published (DIRS-4)?",
+    "Would the published documentation let a newcomer run the processing, or does it only describe the method (P-3)?",
+    "How FAIR is each format, rated together with the access route it is served by (D-4)?",
+    "What do the findings say for D-4 (formats obsolete or proprietary), P-3 (critical knowledge undocumented), DIRS-1 (depends on an external calibration service that could be disrupted) and DIRS-4 (needs outside processing infrastructure)?"
+  ]
+}

@@ -1,0 +1,827 @@
+{
+ "dataset_id": "nclimgrid-daily",
+ "has_graph": true,
+ "focus": "nclimgrid-daily",
+ "samples": [
+  "asos",
+  "daymet-daily",
+  "ghcn-daily",
+  "nclimgrid-daily",
+  "prism"
+ ],
+ "owners": {
+  "nclimgrid-daily": "nclimgrid-daily"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "NOAA quality control",
+   "entities": [
+    "ghcnd-automated-qa"
+   ]
+  },
+  {
+   "label": "Station network and observation-time filtering",
+   "entities": [
+    "nclimgrid-network-time-filter"
+   ]
+  },
+  {
+   "label": "Spatial interpolation (TPSS, ANUSPLIN)",
+   "entities": [
+    "tpss",
+    "anusplin"
+   ]
+  },
+  {
+   "label": "Precipitation postprocessing",
+   "entities": [
+    "nclimgrid-precip-postprocessing"
+   ]
+  },
+  {
+   "label": "Monthly nClimGrid consistency",
+   "entities": [
+    "nclimgrid-monthly-alignment"
+   ]
+  }
+ ],
+ "nodes": {
+  "anusplin": {
+   "label": "ANUSPLIN",
+   "name": "ANUSPLIN",
+   "kind": "algorithm",
+   "organization": "Australian National University",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Processing method",
+     "note": "The Australian National University's software that runs the thin-plate smoothing splines (Hutchinson 2007).",
+     "source": [
+      {
+       "label": "nClimGrid-Daily user guide",
+       "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/doc/nclimgrid-daily_v1-0-0_user-guide.pdf"
+      },
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ]
+    }
+   ]
+  },
+  "asos": {
+   "label": "ASOS",
+   "name": "ASOS (Automated Surface Observing System)",
+   "kind": "network",
+   "organization": "NOAA NWS, FAA and DoD",
+   "dataset_id": "asos",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Contributing network",
+     "note": "The NWS's automated airport stations, 1992 to the present, midnight observations: precipitation and temperature.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ]
+    }
+   ]
+  },
+  "coop": {
+   "label": "COOP",
+   "name": "U.S. Cooperative Observer Program (COOP)",
+   "kind": "network",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Contributing network",
+     "note": "The NWS Cooperative Observer Program, all states, 1951 to the present: precipitation and temperature read in the morning (5–9 a.m.) or at midnight. Most of the reports used.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "daymet-daily": {
+   "label": "Daymet V4 R1",
+   "name": "Daymet V4 R1 (Daily Surface Weather Data on a 1-km Grid for North America)",
+   "kind": "dataset",
+   "organization": "ORNL DAAC",
+   "dataset_id": "daymet-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Validated against",
+     "note": "Daymet version 4's 1-km fields were compared with the same station observations, in the methods paper's validation.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ]
+    }
+   ]
+  },
+  "ghcn-daily": {
+   "label": "GHCN-Daily",
+   "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": "ghcn-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Direct input",
+     "note": "The only source of its station values: daily `PRCP`, `TMAX` and `TMIN` reports for the contiguous U.S., used only if they passed all of GHCN-Daily's logical, serial and spatial quality checks.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "ghcnd-automated-qa": {
+   "label": "Automated quality assurance (Durre et al. 2010)",
+   "name": "Comprehensive automated quality assurance (Durre et al. 2010)",
+   "kind": "algorithm",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Quality control",
+     "note": "GHCN-Daily's logical, serial and spatial checks (Durre et al. 2010); only values that pass every check are used.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "gtopo30": {
+   "label": "GTOPO30 elevation data",
+   "name": "GTOPO30 elevation data",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Supporting input",
+     "note": "Elevation, one of the spline's predictors with latitude and longitude, and the two slope-aspect indices used for precipitation, as in the monthly nClimGrid (Vose et al. 2014). A fixed grid, not a feed.",
+     "source": [
+      "pt5",
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ]
+    }
+   ]
+  },
+  "manual-rain-gauge": {
+   "label": "Manual rain gauges",
+   "name": "Manual rain gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Instrument",
+     "note": "The NWS's 8-inch standard and 4-inch plastic gauges, read once a day by cooperative observers.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "nclimdiv": {
+   "label": "nClimDiv",
+   "name": "nClimDiv",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Related, not an input",
+     "note": "The area-average counterpart of the monthly nClimGrid, for climate divisions; not an input.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "nclimgrid-area-averages": {
+   "label": "nClimGrid-Daily area averages",
+   "name": "nClimGrid-Daily area averages (counties, states, climate divisions, watersheds, census tracts, CONUS)",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Built from it",
+     "note": "Daily averages over nine kinds of region: census tracts, counties, states, climate divisions, NCA regions, NCEI regions, HUC-1 watersheds, NWS forecast office areas and the contiguous U.S. (36 CSV files a month).",
+     "source": [
+      {
+       "label": "nClimGrid-Daily readme",
+       "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/doc/nclimgrid-daily_v1-0-0_readme-web.txt"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "nclimgrid-daily": {
+   "label": "nClimGrid-Daily",
+   "name": "nClimGrid-Daily",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": "nclimgrid-daily",
+   "archive_id": null,
+   "claims": []
+  },
+  "nclimgrid-monthly": {
+   "label": "nClimGrid-Monthly",
+   "name": "nClimGrid-Monthly",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Consistency reference",
+     "note": "The monthly \"sister dataset\", from 1895, also made with thin-plate splines; the daily grids are scaled to its monthly totals. A target for consistency, not a source of daily values.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      },
+      {
+       "label": "nClimGrid-Daily readme",
+       "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/doc/nclimgrid-daily_v1-0-0_readme-web.txt"
+      }
+     ]
+    }
+   ]
+  },
+  "nclimgrid-monthly-alignment": {
+   "label": "Monthly nClimGrid consistency",
+   "name": "nClimGrid-Daily alignment with the monthly nClimGrid",
+   "kind": "algorithm",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Processing method",
+     "note": "Each month's daily totals at each grid point are scaled to match the monthly nClimGrid, about the 4th of the next month; until then the files are \"prelim\".",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      },
+      {
+       "label": "nClimGrid-Daily readme",
+       "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/doc/nclimgrid-daily_v1-0-0_readme-web.txt"
+      }
+     ]
+    }
+   ]
+  },
+  "nclimgrid-network-time-filter": {
+   "label": "Network and observing-time filter",
+   "name": "nClimGrid-Daily station-network and observation-time filtering",
+   "kind": "algorithm",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Processing method",
+     "note": "Keeps the four networks' observations taken at 5–9 a.m. or midnight, so that nearby stations' totals cover comparable days; an NWS midnight station within 100 km and 100 m of elevation of a morning station is dropped.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ]
+    }
+   ]
+  },
+  "nclimgrid-precip-postprocessing": {
+   "label": "Precipitation postprocessing",
+   "name": "nClimGrid-Daily precipitation postprocessing (dry grid points)",
+   "kind": "algorithm",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Processing method",
+     "note": "Masking by precipitation occurrence: a grid point is set to zero where the spline-based chance of rain is below 0.4 and an inverse-distance one below 0.9, removing the light rain the smoothing spreads around showers.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ]
+    }
+   ]
+  },
+  "noaa-ncei": {
+   "label": "NOAA NCEI",
+   "name": "NOAA National Centers for Environmental Information (NCEI)",
+   "kind": "organization",
+   "organization": "NOAA",
+   "dataset_id": null,
+   "archive_id": "noaa-ncei",
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Maintained and distributed by",
+     "note": "Produces and archives nClimGrid-Daily and distributes it as NetCDF and CSV files.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "pha": {
+   "label": "PHA",
+   "name": "Pairwise Homogenization Algorithm (PHA)",
+   "kind": "algorithm",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Indirect method",
+     "note": "The monthly nClimGrid's temperatures are adjusted for inhomogeneities (Menne and Williams 2009), and the daily temperatures take those adjustments on when they are aligned with it. Not a precipitation method: monthly precipitation isn't homogeneity-adjusted.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ]
+    }
+   ]
+  },
+  "prism": {
+   "label": "PRISM",
+   "name": "PRISM (Parameter-elevation Regressions on Independent Slopes Model)",
+   "kind": "dataset",
+   "organization": "PRISM Group, Oregon State University",
+   "dataset_id": "prism",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Validated against",
+     "note": "PRISM's 4-km daily fields were compared with the same station observations on days of major weather, in the methods paper's validation.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ]
+    }
+   ]
+  },
+  "raws": {
+   "label": "RAWS",
+   "name": "RAWS (Remote Automatic Weather Stations)",
+   "kind": "network",
+   "organization": "Bureau of Land Management and other land-management agencies",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Contributing network",
+     "note": "The Remote Automatic Weather Stations of the land-management agencies, 1983 to the present: temperature only. Their precipitation isn't used, because their unheated gauges are unreliable below freezing.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ]
+    }
+   ]
+  },
+  "snotel": {
+   "label": "SNOTEL",
+   "name": "SNOTEL",
+   "kind": "network",
+   "organization": "USDA Natural Resources Conservation Service",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Contributing network",
+     "note": "The NRCS's high-elevation western sites, 1978 to the present, midnight observations: precipitation and temperature.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      }
+     ]
+    }
+   ]
+  },
+  "snow-swe-instruments": {
+   "label": "Snow gauges and snow-water-equivalent instruments",
+   "name": "Snow gauges and snow-water-equivalent instruments",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Instrument",
+     "note": "SNOTEL's storage precipitation gauge (rain and snow), snow pillow (snow water equivalent) and snow-depth sensor.",
+     "source": [
+      {
+       "label": "NRCS NEH 622, Chapter 8",
+       "url": "https://directives.nrcs.usda.gov/sites/default/files2/1712930525/22448.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "tipping-bucket-gauge": {
+   "label": "Tipping-bucket rain gauges",
+   "name": "Tipping-bucket rain gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Instrument",
+     "note": "ASOS's original precipitation gauge; the AWPAG, a weighing gauge, has replaced it at NWS-sponsored sites.",
+     "source": "asos:pt1"
+    }
+   ]
+  },
+  "tpss": {
+   "label": "Thin-plate smoothing splines (TPSS)",
+   "name": "Thin-plate smoothing splines (TPSS)",
+   "kind": "algorithm",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Processing method",
+     "note": "Thin-plate smoothing splines fitted directly to each day's observations (square roots of the precipitation), with latitude, longitude, elevation and two slope-aspect indices as predictors; the smoothing is set automatically.",
+     "source": [
+      {
+       "label": "Durre et al. (2022)",
+       "url": "https://doi.org/10.1175/JTECH-D-22-0024.1"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "weighing-gauge": {
+   "label": "Weighing precipitation gauges",
+   "name": "Weighing precipitation gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "nclimgrid-daily",
+     "relation": "Instrument",
+     "note": "ASOS's All-Weather Precipitation Accumulation Gauge (AWPAG), and the Fischer-Porter gauges at some cooperative stations.",
+     "source": [
+      "asos:pt1",
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "ghcn-daily",
+   "to": "ghcnd-automated-qa",
+   "owner": "nclimgrid-daily",
+   "entity": "ghcn-daily",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "coop",
+   "to": "ghcn-daily",
+   "owner": "nclimgrid-daily",
+   "entity": "coop",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "asos",
+   "to": "ghcn-daily",
+   "owner": "nclimgrid-daily",
+   "entity": "asos",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "snotel",
+   "to": "ghcn-daily",
+   "owner": "nclimgrid-daily",
+   "entity": "snotel",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "raws",
+   "to": "ghcn-daily",
+   "owner": "nclimgrid-daily",
+   "entity": "raws",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "manual-rain-gauge",
+   "to": "coop",
+   "owner": "nclimgrid-daily",
+   "entity": "manual-rain-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "tipping-bucket-gauge",
+   "to": "asos",
+   "owner": "nclimgrid-daily",
+   "entity": "tipping-bucket-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "weighing-gauge",
+   "to": "asos",
+   "owner": "nclimgrid-daily",
+   "entity": "weighing-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "weighing-gauge",
+   "to": "coop",
+   "owner": "nclimgrid-daily",
+   "entity": "weighing-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "snow-swe-instruments",
+   "to": "snotel",
+   "owner": "nclimgrid-daily",
+   "entity": "snow-swe-instruments",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gtopo30",
+   "to": "tpss",
+   "owner": "nclimgrid-daily",
+   "entity": "gtopo30",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ghcnd-automated-qa",
+   "to": "nclimgrid-network-time-filter",
+   "owner": "nclimgrid-daily",
+   "entity": "ghcnd-automated-qa",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "nclimgrid-network-time-filter",
+   "to": "tpss",
+   "owner": "nclimgrid-daily",
+   "entity": "nclimgrid-network-time-filter",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "tpss",
+   "to": "anusplin",
+   "owner": "nclimgrid-daily",
+   "entity": "tpss",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "anusplin",
+   "to": "nclimgrid-precip-postprocessing",
+   "owner": "nclimgrid-daily",
+   "entity": "anusplin",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "nclimgrid-precip-postprocessing",
+   "to": "nclimgrid-monthly-alignment",
+   "owner": "nclimgrid-daily",
+   "entity": "nclimgrid-precip-postprocessing",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "nclimgrid-monthly-alignment",
+   "to": "nclimgrid-daily",
+   "owner": "nclimgrid-daily",
+   "entity": "nclimgrid-monthly-alignment",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "pha",
+   "to": "nclimgrid-daily",
+   "owner": "nclimgrid-daily",
+   "entity": "pha",
+   "type": "indirect-method",
+   "relation": "Indirect method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": false
+  },
+  {
+   "from": "nclimgrid-monthly",
+   "to": "nclimgrid-daily",
+   "owner": "nclimgrid-daily",
+   "entity": "nclimgrid-monthly",
+   "type": "consistency-reference",
+   "relation": "Consistency reference",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "prism",
+   "to": "nclimgrid-daily",
+   "owner": "nclimgrid-daily",
+   "entity": "prism",
+   "type": "validated-against",
+   "relation": "Validated against",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "daymet-daily",
+   "to": "nclimgrid-daily",
+   "owner": "nclimgrid-daily",
+   "entity": "daymet-daily",
+   "type": "validated-against",
+   "relation": "Validated against",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "nclimdiv",
+   "to": "nclimgrid-daily",
+   "owner": "nclimgrid-daily",
+   "entity": "nclimdiv",
+   "type": "related",
+   "relation": "Related, not an input",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "nclimgrid-daily",
+   "to": "nclimgrid-area-averages",
+   "owner": "nclimgrid-daily",
+   "entity": "nclimgrid-area-averages",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "nclimgrid-daily",
+   "to": "noaa-ncei",
+   "owner": "nclimgrid-daily",
+   "entity": "noaa-ncei",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

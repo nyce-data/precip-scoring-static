@@ -1,0 +1,365 @@
+{
+  "schema_version": "0.1",
+  "id": "pmp",
+  "identification": {
+    "full_name": "NOAA Probable Maximum Precipitation Studies (Hydrometeorological Reports)",
+    "abbreviations": [
+      "PMP",
+      "HMR",
+      "NWS PMP studies"
+    ],
+    "version": "No single version: each report is fixed as published (the newest is HMR 59, 1999)",
+    "doi": null,
+    "doi_url": null,
+    "doi_note": "No DOI for the PMP studies as a whole or for the reports (the NOAA Institutional Repository record for HMR 51 lists none). The National Academies report on modernizing PMP has a DOI, but it is a report, not PMP estimates.",
+    "other_dois": [
+      {
+        "doi": "10.17226/27460",
+        "issuer": "National Academies Press",
+        "note": "Report \"Modernizing Probable Maximum Precipitation Estimation\" (2024), requested by NOAA; not a dataset"
+      }
+    ],
+    "project": "NOAA Probable Maximum Precipitation (PMP) Estimation Modernization (NOAA PSL leads; the NWS Office of Water Prediction is to host the estimates)",
+    "data_provider": "NOAA National Weather Service, Office of Water Prediction, Hydrometeorological Design Studies Center (HDSC); several reports were made with the U.S. Army Corps of Engineers, and some for the Tennessee Valley Authority and other agencies",
+    "dataset_type": "Design estimates (derived): probable maximum precipitation depths in reports, maps and some GIS files; not measurements",
+    "description": "Probable maximum precipitation (PMP) is the greatest depth of rain meteorologically possible over an area for a given duration, as estimated for designing high-hazard dams and nuclear plants. The NWS (earlier the Weather Bureau) published its PMP estimates in Hydrometeorological Reports (HMRs), Technical Papers and HYDRO memoranda. The HDSC page keeps 19 of them, from 1961 to 1999: generalized studies for most of the United States (HMR 51 and HMR 52 east of the 105th meridian, HMR 55A to the Continental Divide, HMR 49, HMR 57, HMR 58 and HMR 59 in the West, and studies for Alaska, Hawaii, Puerto Rico and the Virgin Islands), and studies for single river basins. The NWS stopped its PMP work when funding ended; NOAA is now modernizing the estimates.",
+    "citation": "For a single report, for example: Schreiner, L.C., and Riedel, J.T. (1978). Probable Maximum Precipitation Estimates, United States East of the 105th Meridian. Hydrometeorological Report No. 51. NOAA National Weather Service and U.S. Army Corps of Engineers. https://www.weather.gov/media/owp/hdsc_documents/PMP/HMR51.pdf"
+  },
+  "archives": [
+    {
+      "name": "NOAA NWS Office of Water Prediction, Hydrometeorological Design Studies Center (HDSC)",
+      "role": "primary",
+      "description": "The HDSC PMP page serves PDFs of 19 PMP documents (1961-1999) from weather.gov and hdsc.nws.noaa.gov, the HMR 51 digitized maps and the HMR 58/59 shapefiles. The NWS says it continues to provide copies of the studies there"
+    },
+    {
+      "name": "NOAA Central Library, NOAA Institutional Repository",
+      "role": "secondary",
+      "description": "Catalog records with PDFs of NWS reports, for example HMR 51 (repository.library.noaa.gov/view/noaa/6499, 3.39 MB, no DOI)"
+    },
+    {
+      "name": "NOAA Physical Sciences Laboratory (PSL)",
+      "role": "project",
+      "description": "Leads the PMP modernization research; its project page and Historical Extreme Precipitation Events library (40 storms, 1996-2024) are project material, not PMP estimates yet"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "HDSC PMP documents (NWS Office of Water Prediction)",
+      "url": "https://www.weather.gov/owp/hdsc_pmp",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "The list of NWS PMP reports with PDF links, sizes and a map of the regions each covers"
+    },
+    {
+      "name": "HMR 51 digitized maps (HDSC server)",
+      "url": "https://hdsc.nws.noaa.gov/pub/hdsc/data/HMR51/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "HMR 51's 30 PMP maps as ESRI grids, georeferenced TIFF plates and shapefiles (made for the Bureau of Reclamation, 2011), with a readme"
+    },
+    {
+      "name": "HMR 58 and HMR 59 shapefiles (zip)",
+      "url": "https://www.weather.gov/source/owp/HMR58_HMR59_Shapefiles.zip",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "ESRI shapefiles of the California PMP isolines and regions"
+    },
+    {
+      "name": "HDSC papers folder",
+      "url": "https://hdsc.nws.noaa.gov/pub/hdsc/data/papers/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "PDFs of HMR 55A and HMR 57 (and other older NWS technical papers)"
+    },
+    {
+      "name": "NOAA Institutional Repository: HMR 51",
+      "url": "https://repository.library.noaa.gov/view/noaa/6499",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "Catalog record and PDF of HMR 51"
+    },
+    {
+      "name": "HDSC publications (all NWS hydrometeorological reports)",
+      "url": "https://www.weather.gov/owp/hdsc_publications",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Older and superseded HMRs and Technical Papers, with notes on which are superseded"
+    },
+    {
+      "name": "NOAA PSL: PMP Estimation Modernization",
+      "url": "https://psl.noaa.gov/precip/pmp/",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "The modernization project: goals, timeline, updates"
+    },
+    {
+      "name": "NOAA PSL: Historical Extreme Precipitation Events",
+      "url": "https://psl.noaa.gov/psd/precip/historicalevents/index.html",
+      "role": "documentation",
+      "type": "viewer",
+      "purpose": "Interactive viewer of 40 extreme storms (1996-2024) studied for the modernization"
+    }
+  ],
+  "access_note": "Free, with no registration. The reports are scanned PDFs (1.4 to 103.5 MB); the HMR 51 and HMR 58/59 GIS files need GIS software. The HMR 51 readme says the grids are not clipped and should not be used outside the isolines, and to ask the Bureau of Reclamation, not HDSC, about them.",
+  "people": {
+    "curator": {
+      "name": "NOAA NWS Hydrometeorological Design Studies Center (HDSC)",
+      "organization": "NOAA NWS Office of Water Prediction",
+      "role": "Historically made the NWS PMP studies; serves the legacy reports"
+    },
+    "leads": [
+      {
+        "name": "NOAA Physical Sciences Laboratory (PSL)",
+        "organization": "NOAA Research",
+        "role": "Leads the national PMP modernization research, with NOAA research laboratories and cooperative institutes"
+      }
+    ],
+    "contributors": null,
+    "note": "From ChatGPT's answer; not checked. In passing, PSL's project updates page (October 2026) names Kelly Mahoney as the modernization's project lead, and the HMR 51 maps readme names John F. England Jr. (Bureau of Reclamation) as the contact for the digitized maps."
+  },
+  "instruments": {
+    "summary": "No instrument measures PMP: it is calculated from past storm observations and meteorology.",
+    "categories": [
+      {
+        "name": "Rain gauges",
+        "type": "in-situ gauge",
+        "role": "Historical precipitation depths and storm measurements"
+      },
+      {
+        "name": "Weather radar",
+        "type": "ground radar",
+        "role": "Spatial distribution and intensity of precipitation (newer studies)"
+      },
+      {
+        "name": "Satellite precipitation observations",
+        "type": "satellite",
+        "role": "Large-scale precipitation estimates, mainly in newer studies"
+      },
+      {
+        "name": "Radiosondes",
+        "type": "upper-air",
+        "role": "Atmospheric moisture and temperature profiles"
+      },
+      {
+        "name": "Surface weather stations",
+        "type": "in-situ station",
+        "role": "Dew point, temperature, pressure and wind observations"
+      }
+    ],
+    "input_products": [
+      "Reanalysis datasets: historical atmospheric conditions and storm environments"
+    ],
+    "note": "From ChatGPT's answer; not checked. ChatGPT lists these as possible inputs to PMP studies in general, not as the inputs of each NWS report."
+  },
+  "temporal": {
+    "start": "1961",
+    "end": "1999",
+    "frequency": "Not a time series: each report gives PMP depths for storm durations, about 1 to 72 hours depending on the report (HMR 51: 6 to 72 hours)",
+    "update_frequency": "None: the reports are fixed as published. The PRECIP Act asks NOAA to update modernized estimates at least every 10 years",
+    "note": "Start and end are the publication years of the oldest and newest document on the HDSC PMP page (TP 42, 1961; HMR 59, 1999), not dates of data. The storms behind the estimates are older records. NOAA's modernized estimates are due by June 2030, if fully funded (PSL)."
+  },
+  "spatial": {
+    "coverage": "United States, by region: east of the 105th meridian (HMR 51, 52, 53), between the Continental Divide and the 103rd meridian (HMR 55A), the Colorado River and Great Basin (HMR 49), the Pacific Northwest (HMR 57), California (HMR 58, 59), Southeast Alaska (HMR 54) and Alaska (TP 47), Hawaii (HMR 39), and Puerto Rico and the Virgin Islands (TP 42); plus single river basins (Tennessee, Red River of the North and Souris, Deerfield, Johns Creek) and the Mekong River basin (HMR 46)",
+    "extent": null,
+    "land_ocean": "Land",
+    "resolution": "No fixed grid: isoline (contour) maps of PMP depth for set storm areas (HMR 51: 10 to 20,000 square miles), and procedures to apply them to a basin",
+    "grid": null,
+    "note": "The regions overlap and differ by report; the HDSC page has a map of the regions each document covers (as of 2015). The HMR 51 ESRI grids were interpolated from the isolines; their cell size was not checked. Extent is null because the reports cover separate regions (CONUS, Alaska, Hawaii, the Caribbean and one Asian basin)."
+  },
+  "data_format": {
+    "format": "PDF reports (scanned); ESRI grids, georeferenced TIFF plates and shapefiles for HMR 51; shapefiles for HMR 58/59",
+    "units": "inches (PMP depth)",
+    "file_size": "PDF reports 1.4 to 103.5 MB (HMR 55A is the largest) on the HDSC page; HMR 51 maps: grids zip 866 MB, plates zip 41 MB, shapefiles zip 306 KB; HMR 58/59 shapefiles zip 2.9 MB",
+    "formats": [
+      {
+        "format": "PDF",
+        "extension": ".pdf",
+        "description": "The reports, scanned"
+      },
+      {
+        "format": "ESRI grid (zip)",
+        "extension": ".zip",
+        "description": "HMR 51's 30 PMP grids and a stipple-region grid, interpolated from the isolines"
+      },
+      {
+        "format": "Georeferenced TIFF",
+        "extension": ".tif",
+        "description": "HMR 51's map figures (Figures 18-47), in a zip"
+      },
+      {
+        "format": "ESRI shapefile (zip)",
+        "extension": ".zip",
+        "description": "PMP isolines for HMR 51, and isolines and regions for HMR 58/59"
+      }
+    ],
+    "note": "No ASCII grids found on the NOAA pages. The GeoTIFF files ChatGPT lists are the HydroShare global PMP grids, a separate university product (see related products)."
+  },
+  "status": {
+    "state": "Legacy",
+    "label": "Legacy reports / modernization under way",
+    "evidence": [
+      "The HDSC page says NWS PMP funding \"gradually ceased\" and the NWS could not continue PMP work; it still serves copies of the studies",
+      "The newest report on the HDSC page is HMR 59 (1999)",
+      "The National Academies report \"Modernizing Probable Maximum Precipitation Estimation\" came out on 18 June 2024",
+      "NOAA PSL leads the modernization; PSL's October 2026 update plans model evaluation in 2026, model-based datasets in 2027-2028 and modernized PMP guidance in 2030; funding after 2026 is not confirmed"
+    ]
+  },
+  "versions": [
+    {
+      "version": "NOAA modernized PMP estimates",
+      "status": "planned",
+      "doi": null,
+      "start": "2030-06",
+      "note": "Due within six years of the National Academies report, so by June 2030 if fully funded; to be hosted by the NWS Office of Water Prediction (PSL)"
+    },
+    {
+      "version": "HMR 59: Probable Maximum Precipitation for California",
+      "status": "legacy",
+      "doi": null,
+      "start": "1999",
+      "note": "With HMR 58 (1998), the calculation procedures; shapefiles available"
+    },
+    {
+      "version": "HMR 57: Probable Maximum Precipitation, Pacific Northwest States",
+      "status": "legacy",
+      "doi": null,
+      "start": "1994",
+      "note": "Columbia River (with parts of Canada), Snake River and Pacific coastal drainages; replaced HMR 43"
+    },
+    {
+      "version": "HMR 55A: PMP Estimates, United States Between the Continental Divide and the 103rd Meridian",
+      "status": "legacy",
+      "doi": null,
+      "start": "1988"
+    },
+    {
+      "version": "HMR 54: PMP and Snowmelt Criteria for Southeast Alaska",
+      "status": "legacy",
+      "doi": null,
+      "start": "1983"
+    },
+    {
+      "version": "HMR 52: Application of PMP Estimates, United States East of the 105th Meridian",
+      "status": "legacy",
+      "doi": null,
+      "start": "1982",
+      "note": "How to apply HMR 51's estimates to a basin; HMR 53 (1980) gives their seasonal variation for 10 square miles"
+    },
+    {
+      "version": "HMR 51: PMP Estimates, United States East of the 105th Meridian",
+      "status": "legacy",
+      "doi": null,
+      "start": "1978",
+      "note": "Schreiner and Riedel, with the U.S. Army Corps of Engineers; digitized maps available (2011)"
+    },
+    {
+      "version": "HMR 49: PMP Estimates, Colorado River and Great Basin Drainages",
+      "status": "legacy",
+      "doi": null,
+      "start": "1977"
+    },
+    {
+      "version": "HMR 39: Probable Maximum Precipitation in the Hawaiian Islands",
+      "status": "legacy",
+      "doi": null,
+      "start": "1963"
+    },
+    {
+      "version": "TP 47: PMP and Rainfall-Frequency Data for Alaska",
+      "status": "legacy",
+      "doi": null,
+      "start": "1963",
+      "note": "Its rainfall-frequency part is superseded by NOAA Atlas 14 Volume 7; its PMP part is not marked superseded"
+    },
+    {
+      "version": "TP 42: Generalized Estimates of PMP and Rainfall-Frequency Data for Puerto Rico and Virgin Islands",
+      "status": "legacy",
+      "doi": null,
+      "start": "1961",
+      "note": "Its rainfall-frequency part is superseded by NOAA Atlas 14 Volume 3; its PMP part is not marked superseded"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "USACE Extreme Storms Database",
+      "difference": "A U.S. Army Corps of Engineers database of historical extreme storms (depth-area-duration tables, precipitation totals) used as a basis for PMP; storm data, not PMP estimates (xstorms.sec.usace.army.mil). PSL's October 2026 update says USACE is adding about 1,190 HMR storms and 555 gridded storms to it"
+    },
+    {
+      "name": "Global Probable Maximum Precipitation (PMP) Datasets (CUAHSI HydroShare)",
+      "difference": "Semi-global PMP grids by Ekpetere and others (2023, University of Kansas), from GPM IMERG 30-minute data with the Hershfield statistical method; GeoTIFF, 0.5 hours to 3 days, 359.5 MB, no DOI. Not a NOAA product (hydroshare.org/resource/9bed05f68ad444e8ad371d9db001007a)"
+    },
+    {
+      "name": "NOAA PSL Historical Extreme Precipitation Events",
+      "difference": "40 extreme storms (1996-2024) studied for the PMP modernization, in an interactive viewer; storm analyses, not PMP estimates"
+    },
+    {
+      "name": "Older NWS PMP reports (superseded)",
+      "difference": "Earlier HMRs and Technical Papers from 1943 on (for example HMR 33, HMR 36, HMR 43, TP 38), listed as superseded on the HDSC publications page"
+    }
+  ],
+  "references": [
+    {
+      "title": "NOAA NWS OWP – HDSC PMP documents",
+      "url": "https://www.weather.gov/owp/hdsc_pmp",
+      "type": "overview"
+    },
+    {
+      "title": "NOAA NWS OWP – HDSC publications",
+      "url": "https://www.weather.gov/owp/hdsc_publications",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NWS OWP – HDSC frequently asked questions (PMP status)",
+      "url": "https://www.weather.gov/owp/hdsc_faqs",
+      "type": "documentation"
+    },
+    {
+      "title": "HDSC – HMR 51 digitized maps readme (2011)",
+      "url": "https://hdsc.nws.noaa.gov/pub/hdsc/data/HMR51/Readme_HMR_51_Maps.txt",
+      "type": "documentation"
+    },
+    {
+      "title": "Schreiner and Riedel (1978), Probable Maximum Precipitation Estimates, United States East of the 105th Meridian, Hydrometeorological Report No. 51",
+      "url": "https://www.weather.gov/media/owp/hdsc_documents/PMP/HMR51.pdf",
+      "type": "report"
+    },
+    {
+      "title": "NOAA Institutional Repository – HMR 51 record",
+      "url": "https://repository.library.noaa.gov/view/noaa/6499",
+      "type": "metadata"
+    },
+    {
+      "title": "NOAA PSL – Probable Maximum Precipitation Estimation Modernization",
+      "url": "https://psl.noaa.gov/precip/pmp/",
+      "type": "overview"
+    },
+    {
+      "title": "NOAA PSL – PMP modernization project updates",
+      "url": "https://psl.noaa.gov/psl/precip/pmp/updates.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA PSL – Historical Extreme Precipitation Events",
+      "url": "https://psl.noaa.gov/psd/precip/historicalevents/index.html",
+      "type": "documentation"
+    },
+    {
+      "title": "National Academies of Sciences, Engineering, and Medicine (2024), Modernizing Probable Maximum Precipitation Estimation",
+      "url": "https://doi.org/10.17226/27460",
+      "type": "report",
+      "doi": "10.17226/27460"
+    },
+    {
+      "title": "Ekpetere and others (2023), Global Probable Maximum Precipitation (PMP) Datasets, HydroShare",
+      "url": "https://www.hydroshare.org/resource/9bed05f68ad444e8ad371d9db001007a/",
+      "type": "dataset",
+      "overview": false
+    },
+    {
+      "title": "U.S. Army Corps of Engineers – Extreme Storms Database",
+      "url": "https://xstorms.sec.usace.army.mil/",
+      "type": "dataset",
+      "overview": false
+    }
+  ]
+}

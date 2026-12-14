@@ -1,0 +1,351 @@
+{
+  "schema_version": "0.1",
+  "id": "tmpa",
+  "identification": {
+    "full_name": "TRMM Multi-satellite Precipitation Analysis (TMPA) 3-hourly research product, Version 7 (3B42)",
+    "abbreviations": [
+      "TMPA",
+      "TMPA 3B42",
+      "TRMM 3B42",
+      "TRMM_3B42"
+    ],
+    "product": "TRMM (TMPA) Rainfall Estimate L3 3 hour 0.25 degree x 0.25 degree V7 (TRMM_3B42)",
+    "version": "V7 (files for January 2000 to September 2010 are labelled 7A, after a reprocessing)",
+    "processing_level": "Level 3",
+    "project": "Tropical Rainfall Measuring Mission (TRMM), NASA and JAXA",
+    "doi": "10.5067/TRMM/TMPA/3H/7",
+    "doi_url": "https://doi.org/10.5067/TRMM/TMPA/3H/7",
+    "doi_note": "GES DISC's DOI for the 3-hourly research product (3B42 V7), assigned in April 2018. The monthly (3B43), daily and near-real-time (3B42RT) products have their own DOIs (under Other DOIs).",
+    "other_dois": [
+      {
+        "doi": "10.5067/TRMM/TMPA/MONTH/7",
+        "issuer": "NASA GES DISC",
+        "note": "TMPA 3B43 V7, monthly satellite-gauge analysis (TRMM_3B43)"
+      },
+      {
+        "doi": "10.5067/TRMM/TMPA/DAY/7",
+        "issuer": "NASA GES DISC",
+        "note": "TMPA 3B42 V7 daily sums, made at GES DISC from the 3-hourly files (TRMM_3B42_Daily)"
+      },
+      {
+        "doi": "10.5067/TRMM/TMPA/3H-E/7",
+        "issuer": "NASA GES DISC",
+        "note": "TMPA-RT 3B42RT V7, the near-real-time 3-hourly product (TRMM_3B42RT), a separate product"
+      }
+    ],
+    "data_provider": "NASA Goddard Space Flight Center: the TMPA team in the Mesoscale Atmospheric Processes Laboratory (G.J. Huffman, D.T. Bolvin, E.J. Nelkin, R.F. Adler) and the Precipitation Processing System (PPS; E.F. Stocker) made it; NASA GES DISC archives it",
+    "publisher": "Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+    "dataset_type": "Gridded satellite-derived precipitation estimates (multi-satellite, with a monthly gauge adjustment)",
+    "description": "Precipitation estimates every 3 hours on a 0.25° grid between 50°S and 50°N, from January 1998 to December 2019. Passive microwave estimates from TRMM and other satellites are calibrated to TRMM's combined radar and microwave imager product and merged; geostationary infrared estimates, calibrated to the microwave, fill the gaps. In each grid box the 3-hourly values are then scaled to sum to the monthly satellite-gauge analysis (3B43), which uses GPCC gauge analyses. From October 2014 the calibration was climatological, because TRMM's radar data ended. The technical documentation calls the data set the \"TRMM and Other Data Precipitation Data Set\".",
+    "citation": "Tropical Rainfall Measuring Mission (TRMM) (2011), TRMM (TMPA) Rainfall Estimate L3 3 hour 0.25 degree x 0.25 degree V7, Greenbelt, MD, Goddard Earth Sciences Data and Information Services Center (GES DISC), Accessed: [Data Access Date], 10.5067/TRMM/TMPA/3H/7",
+    "citation_source": "https://cmr.earthdata.nasa.gov/search/concepts/C1281704371-GES_DISC.umm_json"
+  },
+  "archives": [
+    {
+      "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+      "role": "primary",
+      "description": "The archive of record: 3B42 (1998-2019), 3B43, the daily sums and 3B42RT, with HTTPS, OPeNDAP, Earthdata Search and its Earthdata Cloud copy in Amazon S3 (us-west-2). Downloads need a NASA Earthdata Login account"
+    },
+    {
+      "name": "NASA Precipitation Processing System (PPS)",
+      "role": "project",
+      "description": "Made the products with the TMPA team. In April 2020 it announced HDF5 copies of all V7 3B42 and 3B43 files in its research archive (arthurhou, \"trmmdata\" directory) and in its STORM ordering system. Free, with an email registration"
+    },
+    {
+      "name": "NASA Giovanni (GES DISC)",
+      "role": "access-service",
+      "description": "Web maps, time series and averages of 3B42 and 3B43 without downloading files"
+    },
+    {
+      "name": "CEDA (Centre for Environmental Data Analysis, UK)",
+      "role": "secondary",
+      "description": "A copy of 3B42 V7 in HDF for registered CEDA users; its catalogue record still says \"Ongoing\", with a last update of 9 March 2024"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "TMPA 3B42 V7 – 3-hourly data (GES DISC)",
+      "url": "https://disc.gsfc.nasa.gov/datasets/TRMM_3B42_7/summary",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "Dataset page with download, subsetting and documentation links"
+    },
+    {
+      "name": "TMPA 3B42 V7 DOI",
+      "url": "https://doi.org/10.5067/TRMM/TMPA/3H/7",
+      "role": "alternative",
+      "type": "doi",
+      "purpose": "Resolves to NASA Earthdata's catalog page for the dataset"
+    },
+    {
+      "name": "TMPA 3B43 V7 – monthly data (GES DISC)",
+      "url": "https://disc.gsfc.nasa.gov/datasets/TRMM_3B43_7/summary",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "The monthly satellite-gauge product"
+    },
+    {
+      "name": "TMPA 3B42 V7 – daily sums (GES DISC)",
+      "url": "https://disc.gsfc.nasa.gov/datasets/TRMM_3B42_Daily_7/summary",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "Daily totals made at GES DISC from the 3-hourly files, in netCDF"
+    },
+    {
+      "name": "TMPA 3B42 V7 – OPeNDAP (GES DISC)",
+      "url": "https://disc2.gesdisc.eosdis.nasa.gov/opendap/TRMM_L3/TRMM_3B42.7/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "OPeNDAP folders by year, 1997-2019, for subsetting without downloading whole files"
+    },
+    {
+      "name": "NASA Earthdata Search – TMPA 3B42 V7 files",
+      "url": "https://search.earthdata.nasa.gov/search/granules?p=C1281704371-GES_DISC",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Search and download the 3-hourly files by date and area"
+    },
+    {
+      "name": "NASA PPS STORM ordering",
+      "url": "https://storm.pps.eosdis.nasa.gov/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "PPS's ordering system (HDF5 copies since June 2020); needs a free registration"
+    },
+    {
+      "name": "NASA Giovanni – TMPA 3B42",
+      "url": "https://giovanni.gsfc.nasa.gov/giovanni/#dataKeyword=TRMM_3B42",
+      "role": "documentation",
+      "type": "viewer",
+      "purpose": "Maps, time series and averages online"
+    },
+    {
+      "name": "TMPA V7 technical documentation (Huffman and Bolvin, 2018)",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/GPM/3B42_3B43_doc_V7.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Inputs, algorithm, grid, file contents, known issues and DOIs"
+    },
+    {
+      "name": "The transition from TMPA to IMERG (Huffman, 2020)",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/GPM/TMPA-to-IMERG_transition.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Why and when TMPA ended, and how it compares with IMERG"
+    }
+  ],
+  "access_note": "Free. Downloads from GES DISC need a NASA Earthdata Login account; PPS asks for an email registration. The makers recommend using 3B42 only from January 1998 to September 2014 when homogeneity matters most: from October 2014 its calibration changed after TRMM's radar data ended.",
+  "people": {
+    "curator": {
+      "name": "George J. Huffman",
+      "organization": "NASA Goddard Space Flight Center",
+      "role": "Project leader"
+    },
+    "leads": [
+      {
+        "name": "George J. Huffman",
+        "organization": "NASA Goddard Space Flight Center",
+        "role": "Project leader"
+      }
+    ],
+    "contributors": [
+      "David T. Bolvin (NASA GSFC)",
+      "Robert F. Adler (NASA GSFC)",
+      "Edward J. Nelkin (NASA GSFC)",
+      "Eric F. Stocker (NASA GSFC Precipitation Processing System)"
+    ],
+    "note": "From ChatGPT's answer (\"other principal developers\"); not checked. ChatGPT also names the GSFC Precipitation Processing System and the TRMM science team."
+  },
+  "instruments": {
+    "summary": "Passive microwave radiometers and sounders on many satellites, the TRMM Precipitation Radar and Microwave Imager for calibration, geostationary infrared, and monthly rain-gauge analyses.",
+    "categories": [
+      {
+        "name": "TRMM Precipitation Radar (PR)",
+        "type": "satellite radar",
+        "role": "Calibration reference (with TMI) while it operated"
+      },
+      {
+        "name": "TRMM Microwave Imager (TMI)",
+        "type": "passive microwave radiometer",
+        "role": "Precipitation estimates and calibration reference"
+      },
+      {
+        "name": "AMSR-E (Aqua)",
+        "type": "passive microwave radiometer",
+        "role": "Precipitation estimates"
+      },
+      {
+        "name": "SSM/I (DMSP)",
+        "type": "passive microwave radiometer",
+        "role": "Precipitation estimates"
+      },
+      {
+        "name": "SSMIS (DMSP)",
+        "type": "passive microwave radiometer",
+        "role": "Precipitation estimates"
+      },
+      {
+        "name": "AMSU-B (NOAA satellites)",
+        "type": "microwave sounder",
+        "role": "Precipitation estimates"
+      },
+      {
+        "name": "MHS (NOAA and MetOp satellites)",
+        "type": "microwave sounder",
+        "role": "Precipitation estimates"
+      },
+      {
+        "name": "Geostationary infrared (GOES, Meteosat, MTSAT, Himawari)",
+        "type": "satellite infrared",
+        "role": "Fill gaps between microwave overpasses"
+      },
+      {
+        "name": "Rain gauges (GPCC analyses)",
+        "type": "in-situ gauge",
+        "role": "Monthly adjustment of the satellite estimates"
+      }
+    ],
+    "gauge_adjustment": "Monthly rain-gauge analyses are used to adjust the estimates; 3B42 and 3B43 do not use exactly the same gauge-adjustment procedure (ChatGPT).",
+    "note": "From ChatGPT's answer; not checked."
+  },
+  "temporal": {
+    "start": "1998-01-01",
+    "end": "2019-12-31",
+    "frequency": "3-hourly (files centred on 00, 03, ..., 21 UTC); monthly in 3B43; daily sums in the GES DISC daily product",
+    "update_frequency": "None: production has ended",
+    "latency": "None now. While it ran, 3B42 came out about two months after the end of each month (3B42RT about 8 hours after observation).",
+    "note": "The first file, 00 UTC 1 January 1998, covers 22:30 UTC 31 December 1997 to 01:30 UTC 1 January 1998, so NASA's catalog starts the record on 31 December 1997; it holds only 1.5 hours of data. TRMM's radar data ended on 8 October 2014 and TMI was switched off on 8 April 2015; from October 2014, 3B42 used a climatological calibration, a slight inhomogeneity mostly over the oceans. Production continued alongside IMERG until the data for December 2019."
+  },
+  "spatial": {
+    "coverage": "Quasi-global: 50°S–50°N, land and ocean",
+    "extent": {
+      "lat_min": -50,
+      "lat_max": 50,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "0.25° × 0.25°",
+    "grid": {
+      "spacing_deg": 0.25,
+      "dimensions": "1440 longitude × 400 latitude",
+      "type": "Regular latitude-longitude (cylindrical equidistant), WGS84"
+    },
+    "note": "A 0.25° cell is about 28 km across at the equator. The near-real-time 3B42RT has a 60°S–60°N grid, but NASA calls its values outside 50°S–50°N highly experimental."
+  },
+  "data_format": {
+    "format": "HDF4 at GES DISC (3B42, 3B43); HDF5 copies at NASA PPS (since 2020); netCDF for GES DISC's daily product and through OPeNDAP",
+    "units": "mm/hr (average precipitation rate)",
+    "variable": "precipitation",
+    "file_size": "About 0.6–0.8 MB per 3-hourly 3B42 file as stored at GES DISC (CMR granule sizes for 1998, 2010 and 2019; CMR's average is 530 KB); about 11 MB once read uncompressed (technical documentation). Monthly 3B43 files are about 3.8 MB (2010; CMR's average is 4.9 MB).",
+    "formats": [
+      {
+        "format": "HDF4",
+        "extension": ".HDF",
+        "description": "GES DISC's native 3B42 and 3B43 files (one file per 3 hours or per month)"
+      },
+      {
+        "format": "HDF5",
+        "extension": ".HDF5",
+        "description": "PPS's conversion of all V7 3B42 and 3B43 files, announced in April 2020"
+      },
+      {
+        "format": "netCDF",
+        "extension": ".nc4",
+        "description": "GES DISC's daily sums (TRMM_3B42_Daily), and OPeNDAP output"
+      }
+    ],
+    "note": "Each 3B42 file holds the precipitation rate, its random error, the observation time, the microwave and infrared estimates and a source identifier. Open formats read by free tools."
+  },
+  "status": {
+    "state": "Legacy",
+    "label": "Legacy (ended December 2019)",
+    "evidence": [
+      "NASA's catalog (CMR) lists the collection as complete, 1998 to 31 December 2019, and says it was discontinued as of 31 December 2019",
+      "Huffman's TMPA-to-IMERG transition note (2 October 2020): TMPA and TMPA-RT stopped after the products through December 2019 were made",
+      "IMERG's retrospective processing back over the TRMM era stood in for a final \"TRMM Version 8\" of TMPA, which was never made"
+    ],
+    "purpose": "Fine-scale precipitation estimates for the tropics and subtropics, from 1998, for research and applications"
+  },
+  "versions": [
+    {
+      "version": "V7 (some files labelled 7A)",
+      "status": "legacy",
+      "doi": "10.5067/TRMM/TMPA/3H/7",
+      "resolution": "0.25° × 0.25°",
+      "start": "1998-01",
+      "note": "The last version, January 1998 to December 2019. GES DISC gives 1 July 2011 as its release date; files for January 2000 to September 2010 were reprocessed in 2012 and are labelled 7A."
+    },
+    {
+      "version": "V6",
+      "status": "superseded",
+      "doi": null,
+      "resolution": "0.25° × 0.25°",
+      "note": "Replaced by V7 (not checked further)"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "TMPA 3B43 (monthly)",
+      "difference": "Monthly precipitation at 0.25°, January 1998 to December 2019; the monthly satellite-gauge combination the 3-hourly 3B42 is scaled to (DOI 10.5067/TRMM/TMPA/MONTH/7)"
+    },
+    {
+      "name": "TMPA 3B42RT (near-real-time)",
+      "difference": "Near-real-time 3-hourly estimates; its archive begins in 2000 and ends 31 December 2019; nominal 60°S–60°N grid, experimental outside 50°S–50°N (DOI 10.5067/TRMM/TMPA/3H-E/7)"
+    },
+    {
+      "name": "IMERG (GPM)",
+      "difference": "The successor: different algorithms and satellite inputs, 0.1° grid, half-hourly, and retrospectively processed over the TRMM era; not a renamed or continued TMPA"
+    }
+  ],
+  "references": [
+    {
+      "title": "Huffman and Bolvin (2018), TRMM and Other Data Precipitation Data Set Documentation (TMPA V7 technical documentation)",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/GPM/3B42_3B43_doc_V7.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "Huffman (2020), The Transition in Multi-Satellite Products from TRMM to GPM (TMPA to IMERG)",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/GPM/TMPA-to-IMERG_transition.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA GES DISC – README Document for TRMM Version 7",
+      "url": "https://disc2.gesdisc.eosdis.nasa.gov/data/TRMM_L3/TRMM_3B42/doc/README.TRMM_V7.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA CMR – TRMM (TMPA) Rainfall Estimate L3 3 hour 0.25 degree x 0.25 degree V7 (TRMM_3B42)",
+      "url": "https://cmr.earthdata.nasa.gov/search/concepts/C1281704371-GES_DISC.html",
+      "type": "metadata"
+    },
+    {
+      "title": "DataCite – DOI 10.5067/TRMM/TMPA/3H/7",
+      "url": "https://api.datacite.org/dois/10.5067/TRMM/TMPA/3H/7",
+      "type": "metadata",
+      "doi": "10.5067/TRMM/TMPA/3H/7"
+    },
+    {
+      "title": "NASA GPM – PPS announces conversion of 3B42 and 3B43 TMPA products to HDF5 (23 April 2020)",
+      "url": "https://gpm.nasa.gov/data/news/pps-announces-conversion-3b42-3b43-tmpa-products-hdf5",
+      "type": "news"
+    },
+    {
+      "title": "CEDA – TRMM Rainfall Estimate L3 3 hour 0.25 degree x 0.25 degree (TRMM_3B42)",
+      "url": "https://catalogue.ceda.ac.uk/uuid/92c7a6a0824f4d18afa70aa1b86c103f/",
+      "type": "metadata"
+    },
+    {
+      "title": "Huffman and others (2007), The TRMM Multisatellite Precipitation Analysis (TMPA): Quasi-Global, Multiyear, Combined-Sensor Precipitation Estimates at Fine Scales, Journal of Hydrometeorology",
+      "url": "https://doi.org/10.1175/JHM560.1",
+      "type": "paper",
+      "doi": "10.1175/JHM560.1"
+    },
+    {
+      "title": "NCAR Climate Data Guide – TRMM: Tropical Rainfall Measuring Mission",
+      "url": "https://climatedataguide.ucar.edu/climate-data/trmm-tropical-rainfall-measuring-mission",
+      "type": "overview",
+      "overview": false
+    }
+  ]
+}

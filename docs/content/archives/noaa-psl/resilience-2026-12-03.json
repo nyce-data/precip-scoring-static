@@ -1,0 +1,9 @@
+{
+  "question": "How resilient is NOAA PSL's gridded climate data service (gridded data pages, THREDDS/OPeNDAP, downloads.psl.noaa.gov) as a home for CPC Unified, PREC, PREC/L and NARR Daily, judged against RRS-1, RRS-2, RRS-3, RRS-5, D-2 and D-3?",
+  "searched_on": [
+    "Is PSL an archive or a distributor for CPC Unified, PREC, PREC/L and NARR daily, do NOAA rules make NCEI the archive, and has NCEI taken in PSL files?",
+    "Which other sites hold copies, are they complete, current, independent and cross-checked, and where are PSL's servers and backups?",
+    "What fixity checks, certification and disaster recovery does PSL have, and how are its data systems designed and staffed?",
+    "What is PSL's track record through the ESRL-to-PSL change, the NARR replacements, the 2025 shutdown and the Wayback outages?"
+  ]
+}

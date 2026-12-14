@@ -1,0 +1,295 @@
+{
+  "schema_version": "0.1",
+  "id": "aorc",
+  "identification": {
+    "full_name": "Analysis of Record for Calibration",
+    "abbreviations": [
+      "AORC"
+    ],
+    "version": "1.1",
+    "doi": null,
+    "doi_url": null,
+    "doi_note": "No DOI identifies the dataset: DataCite has no record with its title, and the AWS registry, the USGS catalog entry and the methods document give none. The registry asks users to cite the registry page with an access date. The DOI 10.1111/1752-1688.13143 is the version 1.1 paper (Fall and others, 2023), not data.",
+    "other_dois": [
+      {
+        "doi": "10.4211/hs.c738c05278a34bc9848dd14d61cffab9",
+        "issuer": "CUAHSI HydroShare",
+        "note": "\"AORC atmospheric forcing data across CAMELS US basins, 1980 - 2024\" (Frame, Wood and Frazier, 2025): AORC from AWS averaged over CAMELS basins, a derived subset (3.7 GB)"
+      }
+    ],
+    "project": "NOAA NWS Office of Water Prediction; forcing for National Water Model calibration and retrospective runs",
+    "data_provider": "NOAA National Weather Service, Office of Water Prediction (OWP)",
+    "dataset_type": "Gridded merged hourly precipitation and near-surface weather analysis",
+    "description": "An hourly gridded record of eight near-surface variables (precipitation, 2-m temperature and specific humidity, surface pressure, downward shortwave and longwave radiation, and 10-m wind components) on a 30 arc-second (about 800 m) latitude-longitude grid, made by NOAA NWS OWP to calibrate and force hydrologic models such as the National Water Model. The CONUS domain (\"superCONUS\") includes the parts of Canada and Mexico that drain into the United States and runs from February 1979; an Alaska domain runs from 1981. Precipitation combines the best available input at each time and place (radar, gauge-radar analyses, satellite, model and reanalysis precipitation), bias-corrected to gauge-based monthly climatologies, with daily or multi-hourly inputs split into hours.",
+    "citation": "Fall, G., Kitzmiller, D., Pavlovic, S., Zhang, Z., Patrick, N., St. Laurent, M., Trypaluk, C., Wu, W., and Miller, D. (2023). The Office of Water Prediction's Analysis of Record for Calibration, version 1.1: Dataset description and precipitation evaluation. JAWRA Journal of the American Water Resources Association, 59(6), 1246–1272. https://doi.org/10.1111/1752-1688.13143"
+  },
+  "archives": [
+    {
+      "name": "NOAA Open Data Dissemination (NODD) on Amazon Web Services",
+      "role": "primary",
+      "description": "Public S3 bucket noaa-nws-aorc-v1-1-1km (us-east-1), managed by NOAA: the 1-km CONUS grid as one Zarr store per year, 1979 (from 1 February) to 2025. The 2025 store was written in February and March 2026. On 2 April 2026 the registry said some Zarr files were being regenerated to fix wrongly masked rows (0.04%)"
+    },
+    {
+      "name": "NOAA NWS Office of Water Prediction (OWP)",
+      "role": "project",
+      "description": "The producer. hydrology.nws.noaa.gov/pub/AORC/V1.1/ holds the documents, 4-km precipitation and temperature subsets for the 12 CONUS River Forecast Centers (February 1979 to October 2026, monthly zip files), Alaska (APRFC, 4 km, January 1981 to December 2019) and 1-km files for the Northwest RFC (monthly tar files, February 1979 to October 2026)"
+    },
+    {
+      "name": "NOAA National Water Model retrospective v3.0 on AWS (NODD)",
+      "role": "secondary",
+      "description": "Bucket noaa-nwm-retrospective-3-0-pds holds the model's input forcing, which is AORC v1.1 on the NWM grid for CONUS (February 1979 to January 2023) and AORC Alaska forcing for the Alaska run"
+    },
+    {
+      "name": "CUAHSI HydroShare",
+      "role": "secondary",
+      "description": "Derived copies only: AORC averaged over CAMELS basins (1980–2024, with a DOI) and Jupyter notebooks that read the AWS Zarr"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "NOAA AORC on AWS (Registry of Open Data)",
+      "url": "https://registry.opendata.aws/noaa-nws-aorc/",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "Archive documentation, variables, contacts and access instructions"
+    },
+    {
+      "name": "NOAA AORC v1.1 AWS S3 bucket",
+      "url": "https://noaa-nws-aorc-v1-1-1km.s3.amazonaws.com/",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "1-km CONUS Zarr stores, one per year (1979.zarr to 2025.zarr); no AWS account needed"
+    },
+    {
+      "name": "NOAA NWS OWP AORC v1.1 directory",
+      "url": "https://hydrology.nws.noaa.gov/pub/AORC/V1.1/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "4-km precipitation and temperature by River Forecast Center (monthly zip), Alaska 4 km to 2019, NWRFC 1 km (monthly tar), and the documents"
+    },
+    {
+      "name": "AORC Version 1.1: Sources, Methods, and Verification (NOAA NWS OWP, October 2021)",
+      "url": "https://www.weather.gov/media/owp/operations/aorc_v1_1_methods.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Inputs, methods, domains, file names and verification"
+    },
+    {
+      "name": "USGS Water Mission Area catalog: AORC dataset",
+      "url": "https://water.usgs.gov/catalog/datasets/e9d27490-b301-48d6-8f3e-0a1612a3870d",
+      "role": "documentation",
+      "type": "metadata",
+      "purpose": "Catalog record pointing to the AWS copy"
+    },
+    {
+      "name": "AORC Jupyter notebooks (NOAA-OWP, GitHub)",
+      "url": "https://github.com/NOAA-OWP/AORC-jupyter-notebooks",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Notebooks for reading the AWS Zarr"
+    }
+  ],
+  "access_note": "Free, with no registration. The 1-km grid is public only as Zarr on AWS, for CONUS, to December 2025; OWP's server has newer months as 4-km River Forecast Center subsets (and 1 km for the Northwest RFC). The 1-km Alaska grid is not public (the methods document lists it as \"Not publicly available\"). The page hydrology.nws.noaa.gov/aorc-historic/ answers 403 Forbidden. Questions about the data go to aorc.info@noaa.gov.",
+  "people": {
+    "curator": {
+      "name": "Greg Fall",
+      "organization": "NOAA NWS Office of Water Prediction",
+      "role": "Corresponding author of the version 1.1 paper; conceptualization, data curation, methodology, project administration (as ChatGPT gives it)"
+    },
+    "leads": [
+      {
+        "name": "David Kitzmiller",
+        "organization": "NOAA NWS Office of Water Prediction",
+        "role": "Data curation, methodology, project administration"
+      },
+      {
+        "name": "Sandra Pavlovic",
+        "organization": "NOAA NWS Office of Water Prediction",
+        "role": "Analysis, methodology, project administration"
+      }
+    ],
+    "contributors": [
+      "Nathan Patrick (data curation and methodology)",
+      "Wanru Wu (software and validation)",
+      "Dennis Miller (validation and research)",
+      "Ziya Zhang, Michael St. Laurent and Carl Trypaluk (co-authors of the version 1.1 paper)"
+    ],
+    "note": "From ChatGPT's reading of the author contributions in Fall and others (2023); not checked. The institutional curator is NOAA NWS OWP."
+  },
+  "instruments": {
+    "summary": "A merged analysis: radar, rain gauges and satellite estimates, through gridded input products and reanalyses, not one instrument.",
+    "categories": [
+      {
+        "name": "NEXRAD WSR-88D weather radar",
+        "type": "ground radar",
+        "role": "Radar precipitation estimates through NEXRAD Stage II and Stage IV"
+      },
+      {
+        "name": "Earlier weather radars (WSR-57 and WSR-74)",
+        "type": "ground radar",
+        "role": "Historical reflectivity through the Manually Digitized Radar (MDR) product"
+      },
+      {
+        "name": "Rain gauges",
+        "type": "in-situ gauge",
+        "role": "Gauge-adjusted radar estimates and climatological corrections (Stage IV/MPE, NCEI, Livneh, SMN, Environment Canada)"
+      },
+      {
+        "name": "Passive microwave satellite sensors",
+        "type": "satellite",
+        "role": "Satellite precipitation estimates through CMORPH"
+      },
+      {
+        "name": "Infrared satellite observations",
+        "type": "satellite",
+        "role": "Supplement the microwave estimates in CMORPH"
+      }
+    ],
+    "input_products": [
+      "NEXRAD Stage IV (2002–present)",
+      "NEXRAD Stage II (1996–2002)",
+      "WSI NOWrad (1996–2001)",
+      "Manually Digitized Radar, MDR (1979–1994)",
+      "CMORPH (1998–present)",
+      "NLDAS-2 (1979–present)",
+      "GDAS (1979–present)",
+      "CFSR (1979–2015)",
+      "NARR (Alaska)",
+      "CaPA (2012–present, Canada)",
+      "Livneh (1979–2015)",
+      "PRISM climatology"
+    ],
+    "note": "From ChatGPT's answer; the periods are ChatGPT's and were not checked. Some daily inputs are bias-corrected with climatologies and split into hours using radar, satellite or model precipitation."
+  },
+  "temporal": {
+    "start": "1979-02-01",
+    "end": "present",
+    "frequency": "Hourly (1-hour precipitation accumulation ending at the top of each hour)",
+    "update_frequency": "Monthly on OWP's server; about once a year on AWS (the registry lists the update frequency as \"To be determined\")",
+    "latency": "Made with a 10-day lag so corrections to the Stage IV and NLDAS inputs can be used (AWS registry). OWP posted October 2026 on 17 November 2026; AWS's 2025 store was written in February and March 2026",
+    "note": "The methods document and the registry say CONUS from 1979 and Alaska from 1981, to the near present. The data start on 1 February 1979 (AWS's 1979 store has 8,016 hours; OWP's files start at 197902). Public Alaska data are the 4-km precipitation and temperature files, January 1981 to December 2019."
+  },
+  "spatial": {
+    "coverage": "Contiguous United States with the parts of Canada and Mexico that drain into it (\"superCONUS\"); Alaska as a separate domain (public only at 4 km, to 2019)",
+    "extent": {
+      "lat_min": 25,
+      "lat_max": 53,
+      "lon_min": -125,
+      "lon_max": -67
+    },
+    "land_ocean": "Land, with nearby offshore waters",
+    "resolution": "30 arc-seconds (1/120°, about 800 m); 4-km subsets by River Forecast Center",
+    "grid": {
+      "spacing_deg": 0.008333,
+      "dimensions": "8401 longitude × 4201 latitude (CONUS, AWS)",
+      "type": "Regular latitude-longitude (WGS 84)"
+    },
+    "note": "The extent is the 1-km CONUS grid on AWS; its outer rows and columns are missing values. A cell is about 926 m north to south and 394 to 834 m east to west, depending on latitude. Alaska is a separate grid."
+  },
+  "data_format": {
+    "format": "Zarr (AWS, 1 km, one store per year); monthly zip (4-km RFC subsets) and tar (NWRFC 1 km) files on OWP's server; the native output is hourly netCDF-4",
+    "units": "mm (kg m-2)",
+    "variable": "APCP_surface (1-hour total precipitation); seven other weather variables",
+    "file_size": "AWS Zarr: compressed precipitation chunks (144 hours × 128 × 256 cells) of under 1 KB to about 165 KB in the 2025 store; the registry's \"about 18 MB\" is a chunk before compression. OWP: 4-km precipitation about 5–20 MB per RFC per month and temperature 24–170 MB; Alaska 4-km precipitation 23–35 MB per month; NWRFC 1 km 2–4 GB per month (listings, December 2026)",
+    "formats": [
+      {
+        "format": "Zarr (zstd-compressed)",
+        "extension": ".zarr",
+        "description": "The 1-km CONUS grid on AWS, one store per year"
+      },
+      {
+        "format": "ZIP",
+        "extension": ".zip",
+        "description": "OWP's monthly 4-km precipitation and temperature files by River Forecast Center"
+      },
+      {
+        "format": "TAR",
+        "extension": ".tar",
+        "description": "OWP's monthly 1-km files for the Northwest RFC"
+      },
+      {
+        "format": "netCDF-4 (CF conventions)",
+        "extension": ".nc4",
+        "description": "The native hourly files (AORC-OWP_yyyymmddhh.nc4; AK_AORC-OWP_yyyymmddhh.nc4 for Alaska)"
+      }
+    ],
+    "note": "Open formats read by free tools. The contents of the zip and tar files were not opened."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / updated monthly (OWP) and yearly (AWS)",
+    "evidence": [
+      "OWP's 4-km RFC and NWRFC 1-km folders run to October 2026, posted 17 November 2026",
+      "AWS has Zarr stores for 1979 to 2025; the 2025 store was written in February and March 2026",
+      "On 2 April 2026 the AWS registry announced a fix for wrongly masked rows (0.04%) and that the Zarr files were being regenerated",
+      "Version 1.0 was finished in November 2019; version 1.1 fixed issues in the CONUS dataset"
+    ]
+  },
+  "versions": [
+    {
+      "version": "1.1",
+      "status": "current",
+      "doi": null,
+      "resolution": "30 arc-seconds (about 800 m); 4-km RFC subsets",
+      "start": "1979-02",
+      "note": "Methods document October 2021; paper Fall and others (2023). Used for the National Water Model v3.0 retrospective (1979–2023)"
+    },
+    {
+      "version": "1.0",
+      "status": "superseded",
+      "doi": null,
+      "resolution": "About 1 km; 4-km RFC subsets",
+      "start": "1979-02",
+      "note": "Finished November 2019; its 4-km RFC subsets were sent through a secure FTP site"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "AORC 4-km River Forecast Center subsets",
+      "difference": "Precipitation and temperature only, at 4 km, by River Forecast Center (ChatGPT's \"NOAA NWS AORC Historic\")"
+    },
+    {
+      "name": "AORC version 1.0",
+      "difference": "The first version, finished November 2019; version 1.1 fixed issues in it"
+    }
+  ],
+  "references": [
+    {
+      "title": "AWS Registry of Open Data – NOAA Analysis of Record for Calibration (AORC)",
+      "url": "https://registry.opendata.aws/noaa-nws-aorc/",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NWS OWP – AORC Version 1.1: Sources, Methods, and Verification (October 2021)",
+      "url": "https://www.weather.gov/media/owp/operations/aorc_v1_1_methods.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NWS OWP – AORC v1.1 directory (documents and 4-km RFC files)",
+      "url": "https://hydrology.nws.noaa.gov/pub/AORC/V1.1/",
+      "type": "documentation"
+    },
+    {
+      "title": "USGS Water Mission Area catalog – AORC dataset",
+      "url": "https://water.usgs.gov/catalog/datasets/e9d27490-b301-48d6-8f3e-0a1612a3870d",
+      "type": "metadata"
+    },
+    {
+      "title": "AWS Registry of Open Data – NOAA National Water Model retrospective (AORC forcing)",
+      "url": "https://registry.opendata.aws/nwm-archive/",
+      "type": "documentation"
+    },
+    {
+      "title": "CUAHSI HydroShare – AORC atmospheric forcing data across CAMELS US basins, 1980 - 2024",
+      "url": "https://doi.org/10.4211/hs.c738c05278a34bc9848dd14d61cffab9",
+      "type": "metadata",
+      "doi": "10.4211/hs.c738c05278a34bc9848dd14d61cffab9"
+    },
+    {
+      "title": "Fall and others (2023), The Office of Water Prediction's Analysis of Record for Calibration, version 1.1: Dataset description and precipitation evaluation, JAWRA",
+      "url": "https://doi.org/10.1111/1752-1688.13143",
+      "type": "paper",
+      "doi": "10.1111/1752-1688.13143"
+    }
+  ]
+}

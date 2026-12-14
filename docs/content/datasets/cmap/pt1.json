@@ -1,0 +1,9 @@
+{
+  "question": "What is CMAP (NOAA CPC Merged Analysis of Precipitation), in its current version: where is it stored and served, what is the status of each product (monthly, pentad, real-time pentad and climatology; standard and enhanced), what goes into it and how is it merged, and which organizations make it, with each finding tagged against RRS-1, D-2, DIRS-3 and DIRS-4?",
+  "searched_on": [
+    "Which hosts hold or list CMAP, does each store it or only list it, how complete is each, which is the archive of record, and which DOIs cover it?",
+    "What is the status of each product, and which reanalysis does the enhanced version use?",
+    "What are its inputs and method, which values are measured and which computed, and how often is it updated?",
+    "Which organizations produce, process, host and pay for it?"
+  ]
+}

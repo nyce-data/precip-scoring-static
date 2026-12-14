@@ -1,0 +1,9 @@
+{
+  "question": "What is CMORPH-CDR (the NOAA CDR of CPC Morphing Technique High Resolution Global Precipitation Estimates, Version 1; DOI 10.25921/w9va-q159), where is it stored and served, what goes into it, and which organizations make it, for the current version only (30-min 8 km, hourly 0.25°, daily 0.25°), with each finding tagged against RRS-1, D-2, DIRS-3 and DIRS-4?",
+  "searched_on": [
+    "Where is it stored and served (NCEI, CPC's server, GDEX d502002, AWS, Google Cloud, Azure and any others), and for each: what kind of host is it, how complete is it, and what is its latest date? Which is the archive of record, and is d502002 a copy?",
+    "What kind of dataset is it, and what are its inputs from 1998 to now (passive microwave sensors, IR, outside retrievals, gauges and GPCP)?",
+    "How is it made (morphing and bias correction), which values are measured and which computed, and how often is it updated?",
+    "Which organizations produce, process, host and pay for it, and what does each do?"
+  ]
+}

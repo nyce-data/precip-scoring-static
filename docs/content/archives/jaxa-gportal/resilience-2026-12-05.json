@@ -1,0 +1,11 @@
+{
+  "question": "How resilient is JAXA's G-Portal (gportal.jaxa.jp) as a home for GPM's DPR Level 2 data (DPR L2 Precipitation, KuPR L2, KaPR L2), judged against RRS-1, RRS-2, RRS-3, RRS-5, D-2 and D-3?",
+  "searched_on": [
+    "What does G-Portal hold for DPR Level 2 (versions, period, latest file), and does V08 cover 8 March 2014 onward? Is it a shared archive or JAXA's own site, and is there a long-term archive behind it?",
+    "Do separate sites hold JAXA's files, and have JAXA's and NASA's copies been checked against each other (RRS-1, D-2)?",
+    "Are fixity or checksum checks run, and how often, and does G-Portal hold CoreTrustSeal, ISO 16363 or WDS status (RRS-2)?",
+    "Is there a disaster-recovery or continuity plan, including for earthquakes, and when was it last tested, with what results (RRS-3)?",
+    "Which storage, backup and access systems does it use, and who pays for and runs them, including contractors (D-3)?",
+    "What is its track record through migrations, outages, the 2011 Tohoku earthquake and the EORC outage of 5 December 2026 (RRS-5)?"
+  ]
+}

@@ -1,0 +1,815 @@
+{
+  "dataset_id": "cmorph-cdr",
+  "has_relationships": true,
+  "summary": "CMORPH-CDR is NOAA's bias-corrected climate data record of CPC's morphing technique (CMORPH Version 1.0): satellite precipitation every 30 minutes on an 8 km grid, with hourly and daily 0.25° forms, over 60°S–60°N from 1 January 1998. NOAA CPC (Pingping Xie, principal investigator) makes it once a month on its own workstation and hands it to NCEI, the archive of record.\n\nIts rain comes only from passive-microwave retrievals made by others: NASA's GPROF and, until the end of 2020, NOAA NESDIS's MSPPS (GPROF for every sensor since 1 January 2021). CPC calibrates each sensor's rain rates to TRMM's TMI, composites them, and moves them forward and backward in time along cloud motion vectors from its own merged geostationary infrared; the infrared shapes the motion, not the rain. The result (raw CMORPH) is screened over snow and ice with NESDIS's IMS maps, then bias-corrected against CPC's daily gauge analysis over land and the GPCP pentad analysis over ocean.",
+  "groups": [
+    {
+      "id": "inputs",
+      "heading": "Input datasets and data streams",
+      "rows": [
+        {
+          "entity": "nasa-gprof-l2",
+          "name": "NASA GPROF Level 2 passive-microwave precipitation retrievals",
+          "kind": "dataset",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "NASA's Level 2 GPROF retrievals (GPROF Version 2004 in the C-ATBD) for the imagers, and for every sensor since 1 January 2021, when GPROF replaced the retired MSPPS. Which GPROF version has been used since 2021 isn't published.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            {
+              "label": "CMORPH-CDR technical note (2022)",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/TechnicalNote_01B-23.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "nesdis-mspps",
+          "name": "NOAA NESDIS MSPPS (Microwave Surface and Precipitation Products System) Level 2 retrievals, retired 2021",
+          "kind": "dataset",
+          "organization": "NOAA NESDIS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "NOAA NESDIS's Microwave Surface and Precipitation Products System gave the other sensors' Level 2 retrievals (through NOAA CLASS) until the end of 2020; NESDIS retired it and the CDR moved to GPROF, with \"minor changes\" to raw CMORPH.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            {
+              "label": "CMORPH-CDR technical note (2022)",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/TechnicalNote_01B-23.pdf"
+            },
+            "pt1",
+            "pt5"
+          ]
+        },
+        {
+          "entity": "cpc-merged-ir",
+          "name": "NOAA CPC merged geostationary infrared (half-hourly, 4 km, 2000–)",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "CPC's own full-resolution (4 km, 30-minute) composite of the infrared window channel from five geostationary satellites. Two roles: the cloud motion vectors come from it, and it helps screen the estimates over snow and ice.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "cpc-unified",
+          "name": "CPC Unified Gauge-Based Analysis of Global Daily Precipitation",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": "cpc-unified",
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "CPC's daily gauge analysis is the reference for the bias correction over land (Xie et al. 2010). It has no undercatch correction, so it runs 5–10% below GPCP's gauge totals.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "gpcp-pentad",
+          "name": "GPCP pentad merged analysis (Xie et al. 2003; 2.5°, made at NOAA CPC)",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "CPC's 2.5° pentad merged gauge–satellite analysis (Xie et al. 2003), calibrated to the monthly GPCP, is the reference over ocean. Its real-time files have held only missing values since late June 2025, and none has been posted since 4 August 2025; which reference the later CDR months use isn't stated.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt1",
+            "pt5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predecessors",
+      "heading": "Predecessors and history",
+      "rows": [
+        {
+          "entity": "cmorph",
+          "name": "CMORPH (CPC MORPHing technique) satellite precipitation estimates",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Predecessor",
+          "note": "CPC's real-time CMORPH (Version 0.x), made since December 2002 with an evolving algorithm and changing inputs, satellite only. Version 1.0 reprocessed the record from 1998 with a fixed algorithm (CPC's operational code, close to V0.x's) and fixed input versions, and added the bias-corrected products.",
+          "source": [
+            {
+              "label": "CPC CMORPH V1.0 README",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/CMORPH_V1.0_README.txt"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "cmorph-v1-cpc",
+          "name": "CPC's own CMORPH Version 1.0 (0.25°, 3-hourly; NCAR GDEX d502003)",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Earlier version",
+          "note": "CPC's own Version 1.0 release, 0.25° and 3-hourly, ending 31 July 2017 (DOI 10.5065/B4B7-KB23), which GDEX marks superseded by the CDR.",
+          "source": "pt1"
+        }
+      ]
+    },
+    {
+      "id": "instruments",
+      "heading": "Instruments and observing systems",
+      "rows": [
+        {
+          "entity": "passive-microwave-constellation",
+          "name": "GPM constellation of passive-microwave imagers and sounders",
+          "kind": "observing-system",
+          "organization": "NASA, JAXA, NOAA, EUMETSAT and others",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "The C-ATBD's Table 1 sensors: TMI (TRMM), AMSR-E (Aqua), SSM/I (DMSP F13–F15), SSMIS (F16–F18), AMSU-B (NOAA-15 to -17), MHS (NOAA-18 and -19, MetOp-A and -B) and MWRI (FY-3B); three platforms in 1998, about ten after 2007. No CDR document says whether AMSR2, GMI or ATMS have been used since 2017, and the files still carry the 2018 list.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt1",
+            "pt5"
+          ]
+        },
+        {
+          "entity": "trmm",
+          "name": "TRMM satellite (TMI radiometer and PR radar), 1997–2015",
+          "kind": "observing-system",
+          "organization": "NASA and JAXA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "TRMM's TMI is the calibrator: every other sensor's rain rates are matched to TMI's. Since TMI was lost in April 2015, fixed tables built from the historical overlap are used instead.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "geostationary-ir-satellites",
+          "name": "Geostationary weather satellites' thermal infrared imagers (GOES, Meteosat, Himawari and others)",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "GOES-West, GOES-East, Meteosat-10, Meteosat-7 and Himawari-8 as of March 2016 (the C-ATBD); GOES-8 and -10, Meteosat-5 and -7 and GMS-5 when CMORPH began (Joyce et al. 2004).",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            {
+              "label": "Joyce et al. (2004)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/REF/Joyce_et_al_2004_JHM_CMORPHP.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supporting",
+      "heading": "Supporting (non-precipitation) inputs",
+      "rows": [
+        {
+          "entity": "ncep-ncar-r1",
+          "name": "NCEP/NCAR Reanalysis (R1)",
+          "kind": "dataset",
+          "organization": "NOAA NCEP and NCAR",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Supporting input",
+          "note": "Where and when geostationary infrared is missing, the motion vectors come from the NCEP reanalysis's hourly 0.5° 700-mb winds (Kalnay et al. 1996).",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "noaa-ims",
+          "name": "IMS (Interactive Multisensor Snow and Ice Mapping System) daily 4 km snow and ice maps",
+          "kind": "dataset",
+          "organization": "NOAA NESDIS (for the U.S. National Ice Center)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Supporting input",
+          "note": "NESDIS's daily 4 km snow and sea-ice maps over the Northern Hemisphere (made under the National Ice Center's direction), used to screen out suspect estimates over snow and ice.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "heading": "Algorithms and methods",
+      "rows": [
+        {
+          "entity": "cmorph-pmw-calibration",
+          "name": "Microwave retrievals remapped to 8 km and calibrated to TRMM TMI by PDF matching (fixed tables since April 2015)",
+          "kind": "algorithm",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "Each sensor's Level 2 retrievals are remapped to the 8 km grid and calibrated to TMI by matching the probability density functions of co-located rain rates; since April 2015 with fixed historical tables. CPC tests each new retrieval version against radar and gauges.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "cmorph-mwcomb",
+          "name": "Microwave composite (MWCOMB): the best-ranked sensor in each 8 km box and half hour",
+          "kind": "algorithm",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The calibrated retrievals are composited into one 30-minute, 8 km field (MWCOMB); where several sensors overlap, the best-ranked one is used: TMI, then AMSR, MWRI, SSMIS, SSM/I, MHS and AMSU.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "cmorph-motion-vectors",
+          "name": "Cloud motion vectors by cross-correlating geostationary infrared images 30 minutes apart",
+          "kind": "algorithm",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The displacement with the highest pattern correlation between consecutive infrared images 30 minutes apart gives a motion vector every 2.5°, found in three passes and interpolated to 8 km.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            {
+              "label": "Joyce et al. (2004)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/REF/Joyce_et_al_2004_JHM_CMORPHP.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "cmorph-morphing",
+          "name": "Forward and backward propagation along the motion vectors, weighted by time (raw CMORPH)",
+          "kind": "algorithm",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The microwave rain is moved forward and backward in time along the motion vectors; raw CMORPH is their mean, each weighted by the inverse of its propagation time. The method is Joyce et al. (2004); the Kalman filter is only a planned second-generation feature.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            {
+              "label": "Joyce et al. (2004)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/REF/Joyce_et_al_2004_JHM_CMORPHP.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "cmorph-snow-qc",
+          "name": "Screening over snow and sea ice (IMS snow map and full-resolution infrared)",
+          "kind": "algorithm",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Quality control",
+          "note": "Suspect estimates over snow or sea ice are screened out with the IMS snow map and the full-resolution infrared. Anomalies are otherwise caught by comparisons and \"manual monitoring of global maps\"; the files carry no quality flags.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "cmorph-land-bias-correction",
+          "name": "Land bias correction: PDF matching to CPC's daily gauge analysis (climatological tables, then a 31-day real-time refinement)",
+          "kind": "algorithm",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "Over land, in two steps: a climatological correction from PDF tables of raw CMORPH and CPC gauges for 1998–2012 (each calendar day, 31-day windows, at least 500 pairs), times an under-estimation factor; then a real-time refinement with the same matching over the 31 days around the date.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "cmorph-ocean-bias-correction",
+          "name": "Ocean bias correction: ratio adjustment to the GPCP pentad analysis (19 pentads)",
+          "kind": "algorithm",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "Over ocean, raw CMORPH is averaged to 2.5° pentads and an adjustment factor taken as the ratio of GPCP's mean to its own over three grid boxes and 19 pentads around the target.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "cmorph-factor-merge",
+          "name": "Land and ocean adjustment factors merged, smoothed at the coasts and downscaled to 8 km and 30 minutes",
+          "kind": "algorithm",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The land and ocean factors are merged into one global daily 0.25° field, smoothed along the coasts, downscaled to 8 km and 30 minutes and applied to raw CMORPH. This is the step CPC's published code (at NCEI) covers.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "cmorph-cdr-products",
+          "name": "Bias-corrected fields written at 30 minutes and 8 km, and hourly and daily at 0.25°",
+          "kind": "algorithm",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The bias-corrected fields are written at 30 minutes and 8 km, and as hourly and daily 0.25° grids.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distribution",
+      "heading": "Archives and distribution",
+      "rows": [
+        {
+          "entity": "noaa-ncei",
+          "name": "NOAA National Centers for Environmental Information (NCEI)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": "noaa-ncei",
+          "relation": "Maintained and distributed by",
+          "note": "The archive of record and distributor (record C00948, DOI 10.25921/w9va-q159), with the C-ATBD, technical note and source code; NCAR GDEX and three NOAA Open Data Dissemination buckets copy its files.",
+          "source": "pt1"
+        },
+        {
+          "entity": "ncar-gdex",
+          "name": "NSF NCAR Geoscience Data Exchange (GDEX)",
+          "kind": "organization",
+          "organization": "NSF NCAR",
+          "dataset_id": null,
+          "archive_id": "ncar-gdex",
+          "relation": "Mirror (a copy)",
+          "note": "Dataset d502002 (DOI 10.5065/0EFN-KZ90), \"obtained from the NOAA Climate Data Record\": the three forms, 1998 to 30 June 2026, over HTTPS, Globus, THREDDS and OPeNDAP, with subsetting. CPC's own V1.0 (d502003) is a different, superseded product.",
+          "source": [
+            "pt1",
+            "pt2",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "aws-noaa-open-data",
+          "name": "Amazon Web Services (AWS), NOAA Open Data Dissemination",
+          "kind": "organization",
+          "organization": "Amazon",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "NOAA's open-data bucket noaa-cdr-precip-cmorph-pds (30-minute, hourly and daily), copied from NCEI's files; to 30 June 2026 when checked.",
+          "source": [
+            "pt1",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "gcp-noaa-open-data",
+          "name": "Google Cloud Platform (GCP), NOAA Open Data Dissemination",
+          "kind": "organization",
+          "organization": "Google",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "Bucket noaa-cdr-precip-cmorph, linked from NCEI's product page and copied from NCEI's files: its June 2026 30-minute folder has the same 12 days NCEI's has.",
+          "source": [
+            "pt1",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "azure-noaa-open-data",
+          "name": "Microsoft Azure, NOAA Open Data Dissemination",
+          "kind": "organization",
+          "organization": "Microsoft",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "NOAA's CDR container on Microsoft Azure (noaacdr/precip-cmorph), copied from NCEI's files; NCEI's product page leaves it out.",
+          "source": [
+            "pt1",
+            "pt4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organizations",
+      "heading": "Organizations and funders",
+      "rows": [
+        {
+          "entity": "noaa-cpc",
+          "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+          "kind": "organization",
+          "organization": "NOAA NWS",
+          "dataset_id": null,
+          "archive_id": "noaa-cpc",
+          "relation": "Produces it",
+          "note": "Makes it on a CPC workstation, from the inputs to the bias correction, and hands NCEI a package each month; Pingping Xie is the principal investigator.",
+          "source": [
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "noaa-cdr-program",
+          "name": "NOAA Climate Data Record (CDR) Program",
+          "kind": "organization",
+          "organization": "NOAA NESDIS / NCEI",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "Paid for building the CDR (CPC, 2015); the program ended in NCEI's 2015 reorganization, and no later funding route of the dataset's own was found: it is made from CPC's line.",
+          "source": "pt3"
+        },
+        {
+          "entity": "noaa-nws",
+          "name": "NOAA National Weather Service (NWS)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "NWS's \"Analyze, Forecast and Support\" line, which funds CPC, pays for the federal staff who make it (Xie and Wu); no line, award or contract names CMORPH, and its share isn't published. CPC has been merged into the Weather Prediction Center as its Extended Prediction Division (2026), with \"no layoffs or staff relocations\" expected.",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "noaa-nesdis",
+          "name": "NOAA NESDIS (National Environmental Satellite, Data, and Information Service)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Smaller funding route",
+          "note": "Pays for NCEI's archive and stewardship through NCEI's line of NESDIS's budget; there is no CDR line, and CMORPH's share isn't published.",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "cisess",
+          "name": "CISESS (Cooperative Institute for Satellite Earth System Studies)",
+          "kind": "organization",
+          "organization": "NC State NCICS and the University of Maryland",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Cooperative institute",
+          "note": "Scientists from CISESS and NCEI \"contributed to the development\" of the CDR; CISESS NC supplied NCEI's product lead for it (Olivier Prat, 2020–23) under the CISESS cooperative agreement.",
+          "source": [
+            "pt1",
+            "pt3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "heading": "People",
+      "rows": [
+        {
+          "entity": "pingping-xie",
+          "name": "Pingping Xie",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "Co-author of Joyce et al. (2004) and first author of the 2017 dataset paper and the C-ATBD.",
+          "title": "Principal investigator; the algorithm was \"submitted … by Dr. Pingping Xie\"; leads the CMORPH team",
+          "status": "Federal scientist at NOAA CPC, in its December 2026 directory; gave CMORPH2 talks in July and September 2026",
+          "source": [
+            "pt3",
+            "pt4",
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "shaorong-wu",
+          "name": "Shaorong Wu",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "System development and maintenance, production and customer service (2018); C-ATBD co-author",
+          "status": "CPC \"Meteorologist, Precipitation Analyses\" (federal by about 2021, an inference), in CPC's December 2026 directory; on the 2023 CMORPH2 production abstract",
+          "source": [
+            "pt3",
+            "pt4",
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "robert-j-joyce",
+          "name": "Robert J. Joyce",
+          "kind": "person",
+          "organization": "STC at NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Former team member",
+          "note": "",
+          "title": "CMORPH's originator (first author of Joyce et al. 2004); inputs and algorithm on the 2018 team; C-ATBD co-author",
+          "status": "A contractor at CPC (RS Information Systems, Wyle, Innovim); left for NASA Goddard, now Science and Technology Corp.; last CMORPH work 2020",
+          "source": [
+            "pt3",
+            {
+              "label": "Joyce et al. (2004)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/REF/Joyce_et_al_2004_JHM_CMORPHP.pdf"
+            },
+            {
+              "label": "CMORPH-CDR C-ATBD",
+              "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "john-janowiak",
+          "name": "John E. Janowiak",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Former team member",
+          "note": "",
+          "title": "Co-author of Joyce et al. (2004); infrared input (2001)",
+          "status": "Left CPC for ESSIC/CICS at the University of Maryland by 2009; last CMORPH work 2009",
+          "source": [
+            "pt3",
+            {
+              "label": "Joyce et al. (2004)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/REF/Joyce_et_al_2004_JHM_CMORPHP.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "phillip-arkin",
+          "name": "Phillip A. Arkin",
+          "kind": "person",
+          "organization": "UMD ESSIC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of Joyce et al. (2004), the morphing method (at UMD ESSIC)",
+          "status": "No other CMORPH role in the research",
+          "source": [
+            {
+              "label": "Joyce et al. (2004)",
+              "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/REF/Joyce_et_al_2004_JHM_CMORPHP.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "soo-hyun-yoo",
+          "name": "Soo-Hyun Yoo",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2017 dataset paper (Xie et al. 2017); CMAP and CMORPH error work",
+          "status": "A contractor at CPC (Wyle in the 2017 paper, Innovim in the 2019 use agreement); no sign of CMORPH work since 2017 and not in CPC's directory",
+          "source": "pt3"
+        },
+        {
+          "entity": "yelena-yarosh",
+          "name": "Yelena Yarosh",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2017 dataset paper; infrared input (2001) and CMORPH reprocessing (2008–13)",
+          "status": "A contractor at CPC (Wyle in the 2017 paper, Innovim in the 2019 use agreement); no sign since the 2020 dataset record and not in CPC's directory",
+          "source": "pt3"
+        },
+        {
+          "entity": "fengying-sun",
+          "name": "Fengying Sun",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2017 dataset paper",
+          "status": "A contractor at CPC (Innovim, 2014–17); no sign since 2020 and not in CPC's directory; possibly an NCEI contractor in 2019 (unconfirmed)",
+          "source": "pt3"
+        },
+        {
+          "entity": "roger-lin",
+          "name": "Roger (Jen-Jeng) Lin",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the 2017 dataset paper (systems analysis)",
+          "status": "A contractor at CPC (Innovim in 2017); no sign since 2017 and not in CPC's directory",
+          "source": "pt3"
+        },
+        {
+          "entity": "li-ren",
+          "name": "Li Ren",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Verification, on the 2018 CMORPH team",
+          "status": "An Innovim contractor at CPC in 2018; no later CMORPH role in the research",
+          "source": "pt3"
+        },
+        {
+          "entity": "olivier-prat",
+          "name": "Olivier Prat",
+          "kind": "person",
+          "organization": "CISESS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "NCEI Product Lead for \"Precipitation – CMORPH\" (2020–21 and 2022–23), whose duties include \"upgrades, succession, and retirement\"",
+          "status": "CISESS NC; no later role on it in the research",
+          "source": "pt3"
+        }
+      ]
+    }
+  ],
+  "used_by": [],
+  "sections": [
+    {
+      "heading": "Microwave rain, infrared motion, gauge and GPCP corrections",
+      "group": "inputs",
+      "markdown": "All of CMORPH-CDR's rain comes from passive-microwave retrievals CPC receives: NASA's GPROF and, until 2020, NESDIS's MSPPS. CPC's merged geostationary infrared gives only the motion (the NCEP reanalysis's 700-mb winds where the infrared is missing). CPC's daily gauge analysis corrects it over land and the GPCP pentad analysis over ocean; NESDIS's IMS snow maps screen it over snow and ice.\n\nTMI plays two parts: its retrievals are in the composite like any sensor's, and every other sensor is matched to it (with fixed tables since TMI ended in 2015)."
+    },
+    {
+      "heading": "From retrievals to the bias-corrected record",
+      "group": "algorithms",
+      "markdown": "In the order of the C-ATBD (2018):\n\n1. **Inter-satellite calibration** of each sensor's retrievals to TMI.\n2. **Microwave compositing** (MWCOMB), the best-ranked sensor in each box.\n3. **Cloud motion vectors** from the infrared, by cross-correlation.\n4. **Morphing:** forward and backward propagation, weighted by time (raw CMORPH).\n5. **Quality control** over snow and ice.\n6. **Bias correction:** PDF matching to CPC's gauges over land, adjustment to GPCP pentads over ocean.\n7. **Global adjustment and downscaling** of the factors to 8 km and 30 minutes.\n8. **Products** at 30 minutes and 8 km, hourly and daily 0.25°.\n\nThe land/sea masks, end-of-day table and PDF tables ChatGPT lists as ancillary data are CPC's own look-up tables for these steps, not inputs from elsewhere."
+    },
+    {
+      "heading": "Where it comes from",
+      "group": "predecessors",
+      "markdown": "Joyce et al. (2004) introduced the morphing method; CPC's real-time CMORPH (Version 0.x) has run since December 2002. Version 1.0, which this CDR is, reprocessed the record from 1998 with one fixed algorithm and fixed inputs and added the bias correction. CPC's effort has since moved to a second-generation CMORPH (CMORPH2)."
+    }
+  ],
+  "differences": [],
+  "sources": [
+    {
+      "id": "catbd",
+      "title": "NOAA CDR Program (2018), Climate Algorithm Theoretical Basis Document (C-ATBD), Precipitation – CMORPH, CDRP-ATBD-0812 Rev. 0",
+      "short": "CMORPH-CDR C-ATBD",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf",
+      "note": "The inputs (2.2, 3.3), the processing outline (3.2), the cross-correlation and PDF tables (3.4), the exception handling (5.4) and future enhancements (7). Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "technote",
+      "title": "NOAA CDR Program (2022), Technical Note for the Precipitation – CMORPH CDR v1.0 (01B-23), CDRP-RPT-1259",
+      "short": "CMORPH-CDR technical note (2022)",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/TechnicalNote_01B-23.pdf",
+      "note": "NASA GPROF in place of the retired NESDIS MSPPS from 1 January 2021. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "cpc-readme",
+      "title": "NOAA CPC, CMORPH Version 1.0 README",
+      "short": "CPC CMORPH V1.0 README",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/CMORPH_V1.0_README.txt",
+      "note": "Version 1.0 against Version 0.x. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "joyce-2004",
+      "title": "Joyce, R. J., J. E. Janowiak, P. A. Arkin and P. Xie (2004), CMORPH: A method that produces global precipitation estimates from passive microwave and infrared data at high spatial and temporal resolution, Journal of Hydrometeorology 5, 487–503",
+      "short": "Joyce et al. (2004)",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/REF/Joyce_et_al_2004_JHM_CMORPHP.pdf",
+      "note": "The morphing method and the first satellite configuration. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "title": "Xie, P., R. Joyce, S. Wu, S.-H. Yoo, Y. Yarosh, F. Sun and R. Lin (2017), Reprocessed, bias-corrected CMORPH global high-resolution precipitation estimates from 1998, Journal of Hydrometeorology 18, 1617–1641",
+      "url": "https://doi.org/10.1175/JHM-D-16-0168.1",
+      "note": null
+    },
+    {
+      "title": "NOAA NCEI, Precipitation – CMORPH CDR",
+      "url": "https://www.ncei.noaa.gov/products/climate-data-records/precipitation-cmorph",
+      "note": null
+    },
+    {
+      "title": "NSF NCAR GDEX, CMORPH Version 1 (d502002)",
+      "url": "https://gdex.ucar.edu/datasets/d502002/",
+      "note": null
+    }
+  ],
+  "checked_on": "2026-12-07"
+}

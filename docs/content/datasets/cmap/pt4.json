@@ -1,0 +1,10 @@
+{
+  "question": "What happened between 1 January 2025 and December 2026 to the funding, staff and access of CMAP (NOAA's CPC Merged Analysis of Precipitation), its producer (CPC, in NWS's NCEP) and the systems that serve it (CPC's server, PSL's data services, and GDEX's historical copy to June 2006), with every finding labelled by product? How does each development and product rate (imminent, emerging or no current threat found), and does each finding support or contradict D-1, D-3, D-5, P-2, P-4 and RRS-4?",
+  "searched_on": [
+    "Was CMAP's funding stable, cut or threatened, was there any plan to stop or retire a product, why did the standard pentad end in 2017, is enhanced CMAP among PSL's products no longer updated, and what followed the continuing resolution to 11 December 2026?",
+    "What happened to CPC after its merger into the Weather Prediction Center, and does any source tie the merger to CMAP or place CPC's precipitation group or server in the new structure?",
+    "Were there layoffs, buyouts, hiring freezes, reorganizations or contract changes affecting the people and groups that produce or serve CMAP?",
+    "Were there outages, access limits, removals, alterations or political pressure on CMAP's routes, including the THREDDS outage of 5 December 2026?",
+    "Which news items from January 2024 to December 2026 name CMAP, CPC or its people, checked against NOAA, Congress, GAO and OIG documents?"
+  ]
+}

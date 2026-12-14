@@ -1,0 +1,316 @@
+{
+  "schema_version": "0.1",
+  "id": "imerg-late-run",
+  "identification": {
+    "full_name": "Integrated Multi-satellitE Retrievals for GPM (IMERG) Late Run",
+    "abbreviations": [
+      "IMERG Late",
+      "GPM_3IMERGHHL"
+    ],
+    "short_names": {
+      "half_hourly": "GPM_3IMERGHHL",
+      "daily": "GPM_3IMERGDL",
+      "pps_half_hourly": "3IMERGHH_LATE"
+    },
+    "product": "GPM IMERG Late Precipitation L3 Half Hourly 0.1 degree x 0.1 degree V07",
+    "version": "V07 (V07B; recent files are named V07C)",
+    "processing_level": "Level 3",
+    "project": "Global Precipitation Measurement (GPM), NASA and JAXA",
+    "doi": "10.5067/GPM/IMERG/3B-HH-L/07",
+    "doi_url": "https://doi.org/10.5067/GPM/IMERG/3B-HH-L/07",
+    "doi_note": "DOI for the half-hourly Late Run product, not the Early or Final Run",
+    "data_provider": "NASA Goddard Space Flight Center",
+    "publisher": "Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+    "publication_date": "2024-06-07",
+    "dataset_type": "Gridded satellite-derived precipitation estimates",
+    "description": "A NASA Level-3 global precipitation dataset from the GPM mission, combining observations from many satellite instruments into gridded estimates. The Late Run is made for near-real-time use, with about 12–14 hours of latency.",
+    "doi_source": "https://gpm.nasa.gov/sites/default/files/2023-07/IMERG_TechnicalDocumentation_final_230713.pdf",
+    "other_dois": [
+      {
+        "doi": "10.5067/GPM/IMERGDL/DAY/07",
+        "issuer": "NASA GES DISC",
+        "note": "Daily Late Run product (GPM_3IMERGDL)"
+      }
+    ],
+    "citation": "Huffman, G.J., E.F. Stocker, D.T. Bolvin, E.J. Nelkin, J. Tan (2024). GPM IMERG Late Precipitation L3 Half Hourly 0.1 degree x 0.1 degree V07. Greenbelt, MD: Goddard Earth Sciences Data and Information Services Center (GES DISC). Accessed [date]. https://doi.org/10.5067/GPM/IMERG/3B-HH-L/07",
+    "citation_source": "https://cmr.earthdata.nasa.gov/search/collections.umm_json?short_name=GPM_3IMERGHHL&version=07"
+  },
+  "archives": [
+    {
+      "name": "NASA GES DISC",
+      "role": "primary",
+      "description": "Goddard Earth Sciences Data and Information Services Center; primary public archive and distribution service"
+    },
+    {
+      "name": "NASA PPS",
+      "role": "primary",
+      "description": "Precipitation Processing System; runs IMERG and serves the near-real-time HDF5 and GeoTIFF files (free e-mail registration)"
+    },
+    {
+      "name": "NASA Earthdata",
+      "role": "access-service",
+      "description": "Discovery and access infrastructure for NASA Earth science datasets"
+    },
+    {
+      "name": "NASA Earthdata Cloud (AWS)",
+      "role": "cloud-copy",
+      "description": "GES DISC's own copy in AWS us-west-2, listed in the AWS Registry of Open Data; needs Earthdata Login. Not a third-party mirror"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "IMERG Late Run – 30-minute data (GES DISC)",
+      "url": "https://disc.gsfc.nasa.gov/datasets/GPM_3IMERGHHL_07/summary",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "Download, subset and view metadata (half-hourly)"
+    },
+    {
+      "name": "IMERG Late Run – daily data (GES DISC)",
+      "url": "https://disc.gsfc.nasa.gov/datasets/GPM_3IMERGDL_07/summary",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "Download, subset and view metadata (daily)"
+    },
+    {
+      "name": "IMERG data directory (NASA GPM)",
+      "url": "https://gpm.nasa.gov/data/directory",
+      "role": "alternative",
+      "type": "catalog"
+    },
+    {
+      "name": "IMERG Late Run – PPS near-real-time HDF5 files",
+      "url": "https://jsimpsonhttps.pps.eosdis.nasa.gov/imerg/late/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Near-real-time HDF5 files; free PPS e-mail registration required"
+    },
+    {
+      "name": "IMERG Late Run – PPS GIS (GeoTIFF) files",
+      "url": "https://jsimpsonhttps.pps.eosdis.nasa.gov/imerg/gis/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "GeoTIFF files: 30-minute, 3-hour, 1-day, 3-day, 7-day and monthly; free PPS e-mail registration required"
+    },
+    {
+      "name": "IMERG Late Run – AWS Open Data Registry",
+      "url": "https://registry.opendata.aws/nasa-gpm3imerghhl/",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "GES DISC's Earthdata Cloud copy (half-hourly) in AWS us-west-2; needs Earthdata Login"
+    },
+    {
+      "name": "IMERG Late Run in NASA Giovanni",
+      "url": "https://giovanni.gsfc.nasa.gov/#dataKeyword=IMERGHHL",
+      "role": "alternative",
+      "type": "visualization"
+    }
+  ],
+  "access_note": "GES DISC holds the half-hourly (HDF5) and daily (netCDF-4) files, with subsetting, OPeNDAP and Giovanni; it needs a free Earthdata Login. PPS serves the near-real-time HDF5 and GeoTIFF files and needs a free e-mail registration. The AWS copy is GES DISC's own cloud copy and also needs Earthdata Login.",
+  "people": {
+    "curator": {
+      "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+      "organization": "NASA/GSFC/SED/ESD/TISL/GESDISC",
+      "role": "Dataset archive, curation and distribution; support through NASA Earthdata Support"
+    },
+    "leads": [
+      {
+        "name": "George J. Huffman",
+        "organization": "NASA Goddard Space Flight Center (GSFC)",
+        "role": "GPM Project Scientist; lead of the GPM Multi-satellite Algorithm Team; scientific lead for IMERG"
+      }
+    ],
+    "contributors": null,
+    "note": "George Huffman is the scientific lead; GES DISC manages the archived dataset and its distribution."
+  },
+  "instruments": {
+    "summary": "Passive microwave radiometers and sounders on the GPM constellation, plus geostationary infrared sensors",
+    "categories": [
+      {
+        "name": "Passive microwave (PMW) radiometers",
+        "type": "satellite passive microwave",
+        "role": "Main precipitation estimates"
+      },
+      {
+        "name": "Infrared (IR) sensors",
+        "type": "satellite infrared",
+        "role": "Cloud-top information used to fill gaps between microwave overpasses"
+      }
+    ],
+    "platforms": [
+      {
+        "instrument": "GMI – GPM Microwave Imager",
+        "type": "Passive microwave radiometer"
+      },
+      {
+        "instrument": "TMI – TRMM Microwave Imager",
+        "type": "Passive microwave radiometer"
+      },
+      {
+        "instrument": "SSMIS – Special Sensor Microwave Imager/Sounder",
+        "type": "Passive microwave radiometer/sounder"
+      },
+      {
+        "instrument": "AMSR2 – Advanced Microwave Scanning Radiometer 2",
+        "type": "Passive microwave radiometer"
+      },
+      {
+        "instrument": "AMSU-B – Advanced Microwave Sounding Unit-B",
+        "type": "Microwave sounder"
+      },
+      {
+        "instrument": "MHS – Microwave Humidity Sounder",
+        "type": "Microwave sounder"
+      },
+      {
+        "instrument": "ATMS – Advanced Technology Microwave Sounder",
+        "type": "Microwave sounder"
+      },
+      {
+        "instrument": "SAPHIR – Sounder for Atmospheric Profiling of Humidity in the Intertropics by Radiometry",
+        "type": "Microwave sounder"
+      }
+    ],
+    "gauge_adjustment": "Climatological (the Final Run uses monthly gauge analyses instead)",
+    "note": "A merged satellite product, not a single instrument. Microwave observations give the main estimates; infrared fills time gaps through interpolation."
+  },
+  "temporal": {
+    "start": "1998-01",
+    "start_note": "NASA's catalog (CMR) and the GPM Late Run page give 1 January 1998. The TRMM-era part (January 1998 to May 2014) comes from reprocessing; GPM-based calibration starts after that. The GES DISC daily product's description still says \"beginning 2000\".",
+    "end": "present",
+    "frequency": "30 minutes",
+    "other_frequencies": [
+      {
+        "frequency": "Daily",
+        "availability": "Separate product (GPM_3IMERGDL), made by GES DISC from the half-hourly files"
+      },
+      {
+        "frequency": "3-hour, 1-day, 3-day, 7-day and monthly",
+        "availability": "PPS IMERG GIS GeoTIFF files, made from the half-hourly files"
+      }
+    ],
+    "latency": "About 12–14 hours after observation",
+    "update_frequency": "New data about every 30 minutes"
+  },
+  "spatial": {
+    "coverage": "Global",
+    "extent": {
+      "lat_min": -90,
+      "lat_max": 90,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "0.1° × 0.1°",
+    "grid": {
+      "spacing_deg": 0.1,
+      "dimensions": "1800 × 3600 grid points",
+      "type": "Regular latitude–longitude grid (WGS84)",
+      "approx_km": null
+    },
+    "note": "Since V07 the grid is complete except for a handful of grid boxes, mostly at the poles. Infrared input covers only 60°N–60°S, and NASA warns of reduced skill over frozen surfaces at high latitudes. Useful over oceans and remote areas without gauges."
+  },
+  "data_format": {
+    "format": "HDF5 (.HDF5, half-hourly); netCDF-4 (.nc4, daily); GeoTIFF (.tif, PPS GIS); OPeNDAP",
+    "variable": "precipitation (multi-satellite estimate, recommended for general use)",
+    "units": "mm/hr (half-hourly); mm/day (daily mean)",
+    "formats": [
+      {
+        "format": "HDF5",
+        "extension": ".HDF5",
+        "description": "Native format of the half-hourly files (GES DISC and PPS)"
+      },
+      {
+        "format": "netCDF-4",
+        "extension": ".nc4",
+        "description": "Native format of the daily files; GES DISC can also convert half-hourly data on request"
+      },
+      {
+        "format": "GeoTIFF",
+        "extension": ".tif",
+        "description": "PPS IMERG GIS files (zipped with a .tfw world file); GES DISC can also convert on request"
+      },
+      {
+        "format": "OPeNDAP",
+        "extension": null,
+        "description": "Online access: read data remotely without downloading whole files"
+      },
+      {
+        "format": "ASCII text",
+        "extension": null,
+        "description": "Output from Giovanni's online analysis only; no stored text product"
+      }
+    ],
+    "note": "The formats offered depend on the download source and product."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing (near real time)",
+    "evidence": [
+      "NASA's catalog (CMR) lists the collection as active",
+      "New half-hourly files keep arriving at GES DISC, about 14 hours after observation (checked 2026-12-09)",
+      "GES DISC calls V07B the current version; since March 2026 the Late Run uses the V07 algorithm with GPROF V08 inputs",
+      "The V07 record was reprocessed back to January 1998"
+    ],
+    "purpose": "Near-real-time precipitation estimates. NASA describes the Late Run as suited to daily and longer applications, such as crop forecasting; it advises researchers to use the Final Run where possible."
+  },
+  "versions": [
+    {
+      "version": "V07 (V07B; recent files named V07C)",
+      "status": "current",
+      "doi": "10.5067/GPM/IMERG/3B-HH-L/07",
+      "start": "1998-01",
+      "note": "Since March 2026 the Late Run uses the V07 algorithm with GPROF V08 inputs (\"hybrid\" mode). NASA expects the Late Run to move to V08 no sooner than winter 2026."
+    }
+  ],
+  "related_products": [
+    {
+      "name": "IMERG Final Run",
+      "difference": "Uses monthly gauge analyses; not the same product as the Late Run",
+      "dashboard_id": "imerg-final-run-v07"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA GPM – IMERG V07 Technical Documentation",
+      "url": "https://gpm.nasa.gov/resources/documents/imerg-v07-technical-documentation",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA GPM – IMERG Technical Documentation (July 2023, PDF; gives the Late Run DOI)",
+      "url": "https://gpm.nasa.gov/sites/default/files/2023-07/IMERG_TechnicalDocumentation_final_230713.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA GPM – IMERG Late Run product page (record from January 1998)",
+      "url": "https://gpm.nasa.gov/taxonomy/term/1415",
+      "type": "catalog"
+    },
+    {
+      "title": "NASA GPM – Precipitation Data Directory",
+      "url": "https://gpm.nasa.gov/data/directory",
+      "type": "catalog"
+    },
+    {
+      "title": "NASA GPM – IMERG Late Run GES DISC data access page",
+      "url": "https://gpm.nasa.gov/node/3322",
+      "type": "landing-page"
+    },
+    {
+      "title": "NASA Earthdata – GPM IMERG Late Run DOI and metadata",
+      "url": "https://doi.org/10.5067/GPM/IMERG/3B-HH-L/07",
+      "type": "doi"
+    },
+    {
+      "title": "NASA GSFC – Dr. George J. Huffman biography",
+      "url": "https://science.gsfc.nasa.gov/earth/bio/george.huffman",
+      "type": "person",
+      "overview": false
+    },
+    {
+      "title": "NASA GPM – IMERG overview",
+      "url": "https://gpm.nasa.gov/data/imerg",
+      "type": "overview"
+    }
+  ]
+}

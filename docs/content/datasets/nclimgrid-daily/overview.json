@@ -1,0 +1,224 @@
+{
+  "schema_version": "0.1",
+  "id": "nclimgrid-daily",
+  "identification": {
+    "full_name": "NOAA nClimGrid-Daily Version 1 – Daily gridded temperature and precipitation for the Contiguous United States since 1951",
+    "abbreviations": [
+      "nClimGrid-Daily"
+    ],
+    "version": "v1.0.0",
+    "doi": "10.25921/c4gt-r169",
+    "doi_url": "https://doi.org/10.25921/c4gt-r169",
+    "data_provider": "NOAA National Centers for Environmental Information (NCEI)",
+    "dataset_type": "Gridded analysis interpolated from station observations",
+    "description": "Daily gridded precipitation and temperature, and regional averages, for the contiguous United States. Based on GHCN-Daily station observations.",
+    "citation": "Durre, I., Squires, M. F., Vose, R. S., Arguez, A., Gross, W. S., Rennie, J. R., & Schreck, C. J. (2022). NOAA nClimGrid-Daily Version 1 – Daily gridded temperature and precipitation for the Contiguous United States since 1951. NOAA National Centers for Environmental Information. https://doi.org/10.25921/c4gt-r169"
+  },
+  "archives": [
+    {
+      "name": "NOAA NCEI",
+      "role": "primary",
+      "description": "Data archive"
+    },
+    {
+      "name": "Amazon S3 (NOAA Open Data Dissemination)",
+      "role": "mirror",
+      "description": "Cloud copy"
+    },
+    {
+      "name": "Google Cloud Storage",
+      "role": "mirror",
+      "description": "Cloud copy, including Cloud-Optimized GeoTIFFs (cog/ folder)"
+    },
+    {
+      "name": "Microsoft Azure",
+      "role": "mirror",
+      "description": "Cloud copies in two regions: East US (nclimgrideastus, current) and West Europe (nclimgridwesteurope, whose 2026 files stop at May 2026)"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "Daily grids and area averages (NCEI)",
+      "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/",
+      "role": "primary",
+      "type": "download",
+      "purpose": "Main dataset files"
+    },
+    {
+      "name": "nClimGrid-Daily landing page (NCEI)",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/nclimgrid-daily",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "Description, documentation and access information"
+    },
+    {
+      "name": "NOAA nClimGrid-Daily on Amazon S3",
+      "url": "https://noaa-nclimgrid-daily-pds.s3.amazonaws.com/index.html",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "Daily grids THREDDS catalog",
+      "url": "https://www.ncei.noaa.gov/thredds/catalog/nclimgrid-daily/catalog.html",
+      "role": "alternative",
+      "type": "catalog",
+      "purpose": "Data by year and month"
+    },
+    {
+      "name": "nClimGrid-Daily on Google Cloud Storage",
+      "url": "https://storage.googleapis.com/noaa-ncei-nclimgrid-daily/",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "nClimGrid-Daily on Microsoft Azure (East US)",
+      "url": "https://nclimgrideastus.blob.core.windows.net/nclimgrid?restype=container&comp=list&prefix=nclimgrid-daily/access/&delimiter=/",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "Auxiliary observation counts",
+      "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily-auxiliary/access/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Observation-count data"
+    },
+    {
+      "name": "Auxiliary data THREDDS catalog",
+      "url": "https://www.ncei.noaa.gov/thredds/catalog/nclimgrid-daily-auxiliary/catalog.html",
+      "role": "alternative",
+      "type": "catalog"
+    },
+    {
+      "name": "NOAA dataset metadata record",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC01589",
+      "role": "documentation",
+      "type": "metadata"
+    }
+  ],
+  "access_note": "The FTP access point and /pub/data/daily-grids/ were retired on 30 June 2025 (NESDIS notice of 28 April 2025). NCEI's HTTPS folders are the official access points; THREDDS and the NOAA Open Data Dissemination (NODD) cloud copies on AWS, Google Cloud and Azure are the other routes.",
+  "people": {
+    "curator": {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "organization": "NOAA NCEI",
+      "role": "Maintains and archives the dataset"
+    },
+    "leads": null,
+    "contributors": [
+      "Imke Durre (left NCEI on April 30, 2025)",
+      "M. F. Squires",
+      "R. S. Vose",
+      "A. Arguez",
+      "Wendy S. Gross",
+      "J. R. Rennie",
+      "C. J. Schreck"
+    ],
+    "note": "No current project leader is named anywhere (checked to December 2026). The contributors are the dataset citation's authors. Imke Durre, lead author and NCEI Products Section Chief, left NCEI on April 30, 2025. Questions go to the group mailbox ncei.grids@noaa.gov."
+  },
+  "instruments": {
+    "summary": "Rain gauges at ground weather stations in the COOP, ASOS and SNOTEL networks, through GHCN-Daily.",
+    "categories": [
+      {
+        "name": "Rain gauges (GHCN-Daily stations: COOP, ASOS and SNOTEL)",
+        "type": "in-situ gauge",
+        "role": "Daily precipitation accumulation"
+      }
+    ],
+    "input_products": [
+      "GHCN-Daily",
+      "nClimGrid (monthly), the target each month is scaled to"
+    ],
+    "note": "A derived gridded dataset, not direct measurements. Only GHCN-Daily values that passed its quality checks and were observed at midnight or 05-09 local time are used. CoCoRaHS reports are left out, to keep the network consistent over time (Durre et al. 2022). RAWS supplies temperature only. No gauge model or manufacturer is identified."
+  },
+  "temporal": {
+    "start": "1951-01-01",
+    "end": "present",
+    "frequency": "Daily",
+    "accumulation_period": "24 hours",
+    "update_frequency": "Daily",
+    "latency": "Preliminary data usually 2-3 days after the observation date"
+  },
+  "spatial": {
+    "coverage": "Contiguous United States (CONUS)",
+    "extent": {
+      "lat_min": 24,
+      "lat_max": 49,
+      "lon_min": -125,
+      "lon_max": -67
+    },
+    "land_ocean": "Land only",
+    "resolution": "1/24° (about 0.0417°), nominally 5 km",
+    "grid": {
+      "spacing_deg": 0.0417,
+      "approx_km": 5
+    }
+  },
+  "data_format": {
+    "format": "NetCDF-4 (.nc) for the daily grids; CSV (.csv) for area averages; also Cloud-Optimized GeoTIFF on Google Cloud",
+    "units": "mm",
+    "formats": [
+      {
+        "format": "NetCDF-4",
+        "extension": ".nc",
+        "description": "The main format: daily gridded precipitation, one file per month (CF-1.7, variable prcp in millimetres)"
+      },
+      {
+        "format": "CSV",
+        "extension": ".csv",
+        "description": "Area-averaged precipitation for counties, states, climate divisions and other regions, one headerless file per month"
+      },
+      {
+        "format": "Cloud-Optimized GeoTIFF (COG)",
+        "extension": ".tif",
+        "description": "GIS raster format, in the cog/ folder of the Google Cloud copy"
+      }
+    ],
+    "note": "The gridded data are monthly NetCDF-4 files with a daily value for each grid cell."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / updated daily",
+    "evidence": [
+      "NCEI's metadata lists the dataset as ongoing, updated daily",
+      "New GHCN-Daily observations continue to be added"
+    ]
+  },
+  "versions": [
+    {
+      "version": "v1.0.0",
+      "status": "current",
+      "doi": "10.25921/c4gt-r169",
+      "start": "1951-01-01"
+    }
+  ],
+  "related_products": null,
+  "references": [
+    {
+      "title": "Durre et al. (2022), NOAA nClimGrid-Daily Version 1",
+      "url": "https://doi.org/10.25921/c4gt-r169",
+      "doi": "10.25921/c4gt-r169",
+      "type": "doi"
+    },
+    {
+      "title": "Daily High-Resolution Temperature and Precipitation Fields for the Contiguous United States from 1951 to Present",
+      "url": "https://doi.org/10.1175/JTECH-D-22-0024.1",
+      "doi": "10.1175/JTECH-D-22-0024.1",
+      "type": "paper"
+    },
+    {
+      "title": "NOAA NCEI – nClimGrid-Daily dataset metadata",
+      "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C01589/html",
+      "type": "metadata"
+    },
+    {
+      "title": "NOAA NCEI – nClimGrid-Daily product information",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/nclimgrid-daily",
+      "type": "landing-page"
+    },
+    {
+      "title": "NCEI, nClimGrid-Daily v1.0.0 User Guide (2022)",
+      "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/doc/nclimgrid-daily_v1-0-0_user-guide.pdf",
+      "type": "documentation"
+    }
+  ]
+}

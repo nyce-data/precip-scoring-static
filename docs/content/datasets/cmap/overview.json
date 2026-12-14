@@ -1,0 +1,357 @@
+{
+  "schema_version": "0.1",
+  "id": "cmap",
+  "identification": {
+    "full_name": "CPC Merged Analysis of Precipitation",
+    "abbreviations": [
+      "CMAP"
+    ],
+    "version": "Monthly v2611 (November 2026; the monthly series is reissued under a new version name each month)",
+    "doi": "10.5065/4QKP-PF57",
+    "doi_url": "https://doi.org/10.5065/4QKP-PF57",
+    "doi_note": "The DOI is NSF NCAR GDEX's, for its archived CMAP collection (dataset d728001), January 1979 to June 2006. It doesn't identify the files NOAA has updated since, and GDEX's files are \"not currently publicly accessible\" (the page shows 0.0 MB since at least November 2025). NOAA's own copies have no DOI: the UCAR Climate Data Guide lists none, and DataCite holds no other CMAP DOI.",
+    "project": "NOAA Climate Prediction Center global precipitation analyses",
+    "data_provider": "NOAA Climate Prediction Center (CPC), National Centers for Environmental Prediction (NCEP), which makes it and serves the original files; NOAA Physical Sciences Laboratory (PSL) serves a netCDF copy",
+    "dataset_type": "Gridded merged gauge and satellite precipitation analysis",
+    "description": "A global precipitation analysis on a 2.5° grid from January 1979, made by merging a rain-gauge analysis with several satellite estimates; an enhanced version also uses model (reanalysis) precipitation. It comes as monthly values (still extended), pentad (5-day) values to 2017, a real-time pentad from 2000 and monthly climatologies.",
+    "citation": "Xie, P., and P. A. Arkin (1997). Global Precipitation: A 17-Year Monthly Analysis Based on Gauge Observations, Satellite Estimates, and Numerical Model Outputs. Bulletin of the American Meteorological Society, 78, 2539–2558."
+  },
+  "archives": [
+    {
+      "name": "NOAA Physical Sciences Laboratory (PSL)",
+      "role": "primary",
+      "description": "Main public distribution and documentation: netCDF-4 copies converted from CPC's files, over HTTPS, THREDDS/OPeNDAP and FTP. Monthly standard and enhanced files match CPC's (V2611, to October 2026); its real-time pentad copy lags CPC's by about a month. PSL calls itself a distributor, not an operational center; its THREDDS server was down server-wide on 5 December 2026"
+    },
+    {
+      "name": "NOAA CPC FTP server",
+      "role": "project",
+      "description": "The producer's own files, served over HTTPS at ftp.cpc.ncep.noaa.gov from NCEP's College Park data center: gzipped text (monthly v2611, pentad v1708, with relative-error fields) and binary (real-time pentad). No source names it, or anyone, the archive of record"
+    },
+    {
+      "name": "NSF NCAR Geoscience Data Exchange (GDEX)",
+      "role": "secondary",
+      "description": "Historical entry with the DOI (dataset d728001), January 1979 to June 2006; its files are \"not currently publicly accessible\" (0.0 MB)"
+    },
+    {
+      "name": "NOAA ERDDAP",
+      "role": "access-service",
+      "description": "Re-serves PSL's THREDDS files (9 CMAP datasets) for extraction and subsetting; not a separate copy"
+    },
+    {
+      "name": "IRI Data Library",
+      "role": "mirror",
+      "description": "A third-party copy, now behind a sign-in; its latest month couldn't be seen, and IRI planned to shut the library for lack of funds"
+    },
+    {
+      "name": "Data.gov and NOAA NCEI catalog",
+      "role": "secondary",
+      "description": "Catalog records only, harvested from PSL's metadata (period and last update end 2023-05-01); NCEI holds no copy"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "CMAP dataset page (NOAA PSL)",
+      "url": "https://psl.noaa.gov/data/gridded/data.cmap.html",
+      "role": "primary",
+      "type": "landing-page"
+    },
+    {
+      "name": "CMAP THREDDS catalog (NOAA PSL)",
+      "url": "https://psl.noaa.gov/thredds/catalog/Datasets/cmap/catalog.html",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Direct file access and OPeNDAP"
+    },
+    {
+      "name": "CMAP downloads (NOAA PSL)",
+      "url": "https://downloads.psl.noaa.gov/Datasets/cmap/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "HTTPS folders enh/, std/ and rt/"
+    },
+    {
+      "name": "Standard CMAP pentad file (OPeNDAP)",
+      "url": "https://www.psl.noaa.gov/thredds/dodsC/Datasets/cmap/std/precip.pentad.mean.nc.html",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "OPeNDAP access page for precip.pentad.mean.nc"
+    },
+    {
+      "name": "CMAP FTP archive (NOAA PSL)",
+      "url": "ftp://ftp2.psl.noaa.gov/Datasets/cmap/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "FTP (browsers no longer open FTP addresses; use an FTP client)"
+    },
+    {
+      "name": "CMAP files on CPC's server (NOAA CPC)",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/cmap/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "The original files: monthly/, pentad/ and pentad_rt/, with documentation and announcements"
+    },
+    {
+      "name": "NSF NCAR GDEX: CMAP (d728001)",
+      "url": "https://gdex.ucar.edu/datasets/d728001/",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "Historical entry with the DOI, 1979 to June 2006; files not publicly accessible"
+    },
+    {
+      "name": "CMAP product description (NOAA CPC)",
+      "url": "https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.cmap.html",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "CMAP monthly documentation v2611 (NOAA CPC)",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/cmap/monthly/cmap_mon_v2611.doc",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Plain text, despite the .doc name"
+    },
+    {
+      "name": "NCEI metadata record",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.psl.dataset.CPC_Merged_Analysis_of_Precipitation",
+      "role": "documentation",
+      "type": "metadata"
+    }
+  ],
+  "access_note": "No login is needed. PSL serves netCDF files over HTTPS, THREDDS/OPeNDAP and FTP; CPC serves its original text and binary files over HTTPS at ftp.cpc.ncep.noaa.gov. CPC's release note still points to ftpprd.ncep.noaa.gov, whose public FTP NCEP ended on 23 February 2026, so use CPC's own server. PSL's real-time pentad copy lags CPC's by about a month. GDEX's d728001 files (to June 2006) are not publicly accessible, and IRI's copy needs a sign-in. The hosts state the licence differently: PSL \"Usage Restrictions None\", data.gov CC0, GDEX CC BY 4.0; CPC states none.",
+  "people": {
+    "curator": {
+      "name": "NOAA Climate Prediction Center (CPC)",
+      "organization": "NOAA NWS NCEP",
+      "role": "Producer; makes and serves the original files"
+    },
+    "leads": [
+      {
+        "name": "Pingping Xie",
+        "organization": "NOAA NWS NCEP Climate Prediction Center (CPC)",
+        "role": "Principal developer and the only named contact: in every current CMAP document and on PSL's page, and the sole signer of the November 2026 release"
+      },
+      {
+        "name": "Phillip A. Arkin",
+        "organization": "University of Maryland ESSIC (emeritus; at NOAA CPC when CMAP was developed)",
+        "role": "Scientific co-developer; no current CMAP role"
+      }
+    ],
+    "contributors": [
+      "John E. Janowiak (CPC; co-developer in the 1990s and 2003 methods author; left CPC around 2008)",
+      "Yelena Yarosh (CPC contractor; 2003 methods author, satellite inputs; no sign since 2020)",
+      "Mingyue Chen (CPC; 2003 methods author; now listed for forecast verification, no current CMAP role)",
+      "Robert J. Joyce (CPC contractor; listed for CPC's precipitation products, CMAP among them, in 2015)",
+      "Wei Shi and Shaorong Wu (CPC; listed for Precipitation Analyses, no CMAP role stated)"
+    ],
+    "note": "From the Part 3 run (2026-12-07). No source names who runs the monthly and real-time pentad jobs. In 2009 the real-time CMAP ran on CPC's Compute Farm while the standard version was processed by hand \"for QC\". CPC is being merged into the Weather Prediction Center (announced in February 2026). PSL names only the role \"PSL/NOAA Data Curator\"."
+  },
+  "instruments": {
+    "summary": "A rain-gauge analysis and satellite estimates from infrared and microwave instruments; the enhanced version adds model (reanalysis) precipitation. CPC's November 2026 documentation lists the same inputs as in 1997; no source says which still enter recent months.",
+    "categories": [
+      {
+        "name": "Surface rain gauges",
+        "type": "in-situ gauge",
+        "role": "Precipitation over land, as a gauge analysis (GPCC's in CPC's 2003 paper, CPC's own CAMS-based analysis in Chen et al. 2008; the current one isn't stated), plus Pacific atoll gauges over the tropical oceans"
+      },
+      {
+        "name": "SSM/I (Special Sensor Microwave/Imager)",
+        "type": "satellite microwave",
+        "role": "Scattering- and emission-based estimates, from July 1987"
+      },
+      {
+        "name": "MSU (Microwave Sounding Unit)",
+        "type": "satellite microwave",
+        "role": "Earlier microwave estimates, mainly over the oceans"
+      },
+      {
+        "name": "Geostationary infrared sensors",
+        "type": "satellite infrared",
+        "role": "Cloud-top observations for the GOES Precipitation Index (GPI)"
+      },
+      {
+        "name": "Polar-orbiting satellites' outgoing longwave radiation (OLR)",
+        "type": "satellite infrared",
+        "role": "Input to the OLR Precipitation Index (OPI); NESDIS ended the AVHRR OLR feeding CPC's gridded OLR in 2023 and no source says what OPI uses now"
+      }
+    ],
+    "input_products": [
+      "Gauge analysis over land (GPCC or CPC's CAMS-based analysis; disputed) and Pacific atoll gauges",
+      "GPI: GOES Precipitation Index (geostationary infrared)",
+      "OPI: OLR Precipitation Index",
+      "SSM/I scattering estimates (Ferraro)",
+      "SSM/I emission estimates (Wilheit)",
+      "MSU estimates (Spencer)",
+      "NCEP/NCAR Reanalysis precipitation (enhanced version only; NCEP retired CDAS in March 2026, and the replacement isn't stated)"
+    ],
+    "note": "A merged analysis, not a measurement from one instrument. The satellite inputs change over the record: OPI before 1986, SSM/I from July 1987, MSU before that. The real-time pentad uses the gauges with GPI, SSM/I and OPI only, and no model field."
+  },
+  "temporal": {
+    "start": "1979-01",
+    "end": "present",
+    "frequency": "Monthly; pentad (5-day)",
+    "update_frequency": "Monthly (a new version posted about the 6th to 10th of each month); the real-time pentad every five days",
+    "latency": "About 10 days for the monthly analysis (v2611, to October 2026, posted 10 November 2026)",
+    "end_note": "Monthly to October 2026 (v2611, at CPC and PSL); real-time pentad to the pentad ending 6 December 2026 at CPC, about a month less at PSL; standard and enhanced pentads to pentad 36 of 2017 (CPC's v1708; PSL's enhanced copy is labelled V1701). GDEX's copy ends in June 2006, and NOAA's catalog record still ends at May 2023.",
+    "note": "PSL also makes long-term monthly means (1991–2020 and 1981–2010) from the monthly files. No hourly or daily values.",
+    "other_frequencies": [
+      {
+        "frequency": "Pentad (5-day), standard and enhanced",
+        "availability": "1979 to mid-2017 (v1708); not extended since"
+      },
+      {
+        "frequency": "Real-time pentad (standard only)",
+        "availability": "2000 to the present (v0011); called experimental"
+      },
+      {
+        "frequency": "Monthly climatology",
+        "availability": "Long-term monthly means, 1991–2020 and 1981–2010 (PSL)"
+      }
+    ]
+  },
+  "spatial": {
+    "coverage": "Global",
+    "extent": {
+      "lat_min": -90,
+      "lat_max": 90,
+      "lon_min": 0,
+      "lon_max": 360
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "2.5° × 2.5°",
+    "grid": {
+      "spacing_deg": 2.5,
+      "dimensions": "144 longitude × 72 latitude (10,368 cells)",
+      "type": "Regular latitude-longitude"
+    },
+    "note": "Grid-cell centers run from 88.75°S to 88.75°N and from 1.25°E to 358.75°E."
+  },
+  "data_format": {
+    "format": "NetCDF-4 (NOAA PSL); gzipped fixed-format text and binary (NOAA CPC)",
+    "units": "mm/day",
+    "formats": [
+      {
+        "format": "NetCDF-4",
+        "extension": ".nc",
+        "description": "PSL's distribution format: precipitation only, COARDS attributes (PSL's page says CF), no standard_name; over HTTPS, THREDDS, OPeNDAP and FTP"
+      },
+      {
+        "format": "Text (fixed format, gzipped)",
+        "extension": null,
+        "description": "CPC's monthly (v2611) and pentad (v1708) files, with a relative-error field (%) for each version; needs custom read code (CPC gives a Fortran example)"
+      },
+      {
+        "format": "Binary (GrADS)",
+        "extension": null,
+        "description": "CPC's real-time pentad, 4-byte little-endian binary described by a GrADS .ctl file"
+      }
+    ],
+    "note": "Open formats that need no proprietary software. CPC's .doc documentation files are plain text, not Word. OPeNDAP, through PSL's THREDDS server, is a way to read the files remotely, not a file format."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / monthly and real-time pentad still extended",
+    "evidence": [
+      "CPC posted a new monthly version every month of 2026; v2611 (to October 2026) was posted on 10 November 2026",
+      "CPC's real-time pentad file was rewritten on 7 December 2026",
+      "PSL's monthly files match CPC's (V2611)",
+      "The standard and enhanced pentads stopped at v1708 (2017), for no stated reason",
+      "The producer, CPC, is being merged into the Weather Prediction Center; no source ties this to CMAP"
+    ]
+  },
+  "versions": [
+    {
+      "version": "Monthly v2611",
+      "status": "current",
+      "doi": null,
+      "resolution": "2.5° × 2.5°",
+      "start": "1979-01",
+      "note": "Standard and enhanced; reissued whole under a new version name each month (v2611: January 1979 to October 2026)"
+    },
+    {
+      "version": "Real-time pentad v0011",
+      "status": "current",
+      "doi": null,
+      "resolution": "2.5° × 2.5°",
+      "start": "2000-01",
+      "note": "Standard only; gauges with GPI, SSM/I and OPI; called experimental"
+    },
+    {
+      "version": "Pentad v1708",
+      "status": "ended",
+      "doi": null,
+      "resolution": "2.5° × 2.5°",
+      "start": "1979-01",
+      "note": "Standard and enhanced; ends at pentad 36 of 2017 and not extended since"
+    },
+    {
+      "version": "GDEX d728001",
+      "status": "historical",
+      "doi": "10.5065/4QKP-PF57",
+      "resolution": "2.5° × 2.5°",
+      "start": "1979-01",
+      "note": "GDEX's archived copy to June 2006; files not publicly accessible"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "Enhanced CMAP",
+      "difference": "Adds model (reanalysis) precipitation where gauges and satellites leave gaps, so it has no missing values; the standard version (std) uses gauges and satellites only"
+    },
+    {
+      "name": "CAMS_OPI",
+      "difference": "CPC's streamlined real-time product from gauges and OPI only; CMAP uses both infrared and microwave estimates"
+    },
+    {
+      "name": "GPCP monthly",
+      "difference": "A similar gauge-satellite analysis from 1979 with the same input family; it inter-adjusts the satellite estimates before merging, while CMAP combines them linearly"
+    }
+  ],
+  "references": [
+    {
+      "title": "NOAA CPC – CMAP methodology and observational inputs",
+      "url": "https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.cmap.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA PSL – CMAP dataset page",
+      "url": "https://psl.noaa.gov/data/gridded/data.cmap.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NCEI – CMAP metadata record",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.psl.dataset.CPC_Merged_Analysis_of_Precipitation",
+      "type": "metadata"
+    },
+    {
+      "title": "NSF NCAR GDEX – CMAP (d728001), DOI and historical collection",
+      "url": "https://gdex.ucar.edu/datasets/d728001/",
+      "type": "overview"
+    },
+    {
+      "title": "UCAR Climate Data Guide – CMAP: CPC Merged Analysis of Precipitation",
+      "url": "https://climatedataguide.ucar.edu/climate-data/cmap-cpc-merged-analysis-precipitation",
+      "type": "overview"
+    },
+    {
+      "title": "NOAA CPC – CMAP monthly documentation v2611 (plain text)",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/cmap/monthly/cmap_mon_v2611.doc",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA CPC – CMAP monthly v2611 release announcement",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/cmap/monthly/cmap_mon_v2611_announcement",
+      "type": "documentation"
+    },
+    {
+      "title": "Xie et al. (2003), Techniques used to create CMAP and their potential improvements, ECMWF workshop",
+      "url": "https://www.ecmwf.int/sites/default/files/elibrary/2003/14053-techniques-used-create-cmap-and-their-potential-improvements-abstract.pdf",
+      "type": "paper",
+      "overview": false
+    },
+    {
+      "title": "Xie and Arkin (1997), Global Precipitation: A 17-Year Monthly Analysis Based on Gauge Observations, Satellite Estimates, and Numerical Model Outputs, Bulletin of the American Meteorological Society",
+      "url": null,
+      "type": "paper"
+    }
+  ]
+}

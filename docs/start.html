@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <link rel="stylesheet" href="static/static-mode.css">
-  <script src="static/static-mode.js"></script>
+  <link rel="stylesheet" href="static/static-mode.css?v=8711112890">
+  <script src="static/static-mode.js?v=8711112890"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Precipitation Dataset Scoring Forms</title>
-  <link rel="stylesheet" href="assets/dashboard/dashboard.css">
-  <link rel="stylesheet" href="assets/styles.css">
-  <link rel="stylesheet" href="assets/topnav.css">
+  <title>How this copy works — Precipitation Dataset Scoring</title>
+  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=8711112890">
+  <link rel="stylesheet" href="assets/styles.css?v=8711112890">
+  <link rel="stylesheet" href="assets/topnav.css?v=8711112890">
   <style>
     .start-panel { max-width: 46rem; padding: 32px; }
     @media (max-width: 600px) { .start-panel { padding: 24px 18px; } }
@@ -34,7 +34,8 @@
 <div class="dashboard">
   <nav class="top-nav" id="topNav" aria-label="Site sections">
     <ul>
-      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="index.html">Datasets</a></li>
+      <li><a href="start.html" aria-current="page">How this copy works</a></li>
     </ul>
   </nav>
   <header class="dashboard-header">
@@ -42,7 +43,7 @@
       <span class="header-label">Precipitation workshop / Dataset scoring</span>
       <span class="header-label">2026</span>
     </div>
-    <h1 class="dashboard-title">Precipitation Dataset Scoring Forms</h1>
+    <h1 class="dashboard-title">How this copy works</h1>
     <p class="dashboard-description">
       Score a precipitation dataset with R*, which asks how likely we are to lose it, or with the UReDI Calculator,
       which asks what it is worth keeping and how hard it would be to get back.
@@ -53,8 +54,9 @@
   <main id="main" class="content-panel">
     <div class="start-panel">
       <p class="static-note">
-        This is a copy of the workshop's scoring site for computers that can't open the main site. It has no server:
-        your scores aren't sent anywhere until you download them and email the file.
+        This is a copy of the workshop's site for computers that can't open the main site. It has no server:
+        your scores aren't sent anywhere until you download them and email the file. The
+        <a href="index.html">Datasets</a> page and each dataset's Metadata are here too.
       </p>
 
       <h2>How it works</h2>
@@ -106,7 +108,7 @@
 </div>
 <script>
   /* The dataset list from data/datasets.json, grouped by data source as on the main site's dashboard. A dataset in
-     the address (?dataset=, or #dataset-<id> from a form's "Home" link) is chosen already. */
+     the address (?dataset=, or #dataset-<id>) is chosen already. */
   (function () {
     "use strict";
     const form = document.getElementById("start-form");

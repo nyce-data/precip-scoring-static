@@ -1,0 +1,1093 @@
+{
+ "dataset_id": "imerg-late-run",
+ "has_graph": true,
+ "focus": "imerg-late-run",
+ "samples": [
+  "chirps-v3-daily",
+  "gpcp-daily",
+  "imerg-late-run",
+  "persiann-cdr-daily"
+ ],
+ "owners": {
+  "imerg-late-run": "imerg-late-run"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Level 1C intercalibration",
+   "entities": [
+    "imerg-l1c-xcal"
+   ]
+  },
+  {
+   "label": "GPROF retrievals",
+   "entities": [
+    "gprof"
+   ]
+  },
+  {
+   "label": "Input screening",
+   "entities": [
+    "imerg-input-qc"
+   ]
+  },
+  {
+   "label": "Microwave intercalibration",
+   "entities": [
+    "imerg-pmw-intercalibration"
+   ]
+  },
+  {
+   "label": "Microwave-calibrated IR",
+   "entities": [
+    "imerg-pdir"
+   ]
+  },
+  {
+   "label": "Kalman filter time interpolation",
+   "entities": [
+    "imerg-kalman-filter"
+   ]
+  },
+  {
+   "label": "Post-processing",
+   "entities": [
+    "imerg-climatological-calibration"
+   ]
+  },
+  {
+   "label": "Precipitation phase",
+   "entities": [
+    "imerg-plp"
+   ]
+  },
+  {
+   "label": "Daily product",
+   "entities": [
+    "imerg-late-daily"
+   ]
+  }
+ ],
+ "nodes": {
+  "chirps-v3-daily": {
+   "label": "CHIRPS v3 Daily",
+   "name": "CHIRPS v3 Daily (RNL and SAT)",
+   "kind": "dataset",
+   "organization": "UCSB Climate Hazards Center",
+   "dataset_id": "chirps-v3-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Built from it",
+     "note": "CHIRPS v3's SAT daily product is split from each pentad by the days of IMERG Late V07.",
+     "source": "chirps-v3-daily:pt1"
+    }
+   ]
+  },
+  "cmorph": {
+   "label": "CMORPH",
+   "name": "CMORPH (CPC MORPHing technique) satellite precipitation estimates",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Related, not an input",
+     "note": "NOAA CPC's morphing product: IMERG's Kalman-filter time interpolation was \"originally developed in CMORPH\". Its method, not its data, is in IMERG.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "corra": {
+   "label": "CORRA",
+   "name": "GPM Combined Radar–Radiometer Algorithm product (CORRA; CORRA-T in the TRMM era)",
+   "kind": "dataset",
+   "organization": "NASA GPM team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Direct input",
+     "note": "The combined radar–radiometer product the gridded microwave estimates are matched to by probability matching. The Late Run uses the research CORRA over a trailing 45-day window; since 1 March 2026 the calibration is set to seasonal climatological values.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "cpc-merged-ir": {
+   "label": "CPC merged IR",
+   "name": "NOAA CPC merged geostationary infrared (half-hourly, 4 km, 2000–)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Direct input",
+     "note": "NOAA CPC assembles the zenith-angle-corrected, intercalibrated merged geostationary infrared and forwards it to PPS for the PDIR computation. It is no longer used for motion vectors.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "geos-fp": {
+   "label": "GEOS FP",
+   "name": "GEOS Forward Processing (GEOS FP) model fields",
+   "kind": "dataset",
+   "organization": "NASA GMAO",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Supporting input",
+     "note": "NASA GMAO's hourly model precipitation, liquid water and water vapour fields give the motion vectors for the Early and Late Runs (the Final uses MERRA-2).",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "geostationary-ir-satellites": {
+   "label": "Geostationary IR satellites",
+   "name": "Geostationary weather satellites' thermal infrared imagers (GOES, Meteosat, Himawari and others)",
+   "kind": "observing-system",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Observing system",
+     "note": "GOES-East and -West, the Meteosat prime and Indian Ocean satellites, the GMS, MTSAT and Himawari series, and EWS-G1 (the old GOES-13).",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpcc": {
+   "label": "GPCC",
+   "name": "GPCC (Global Precipitation Climatology Centre) gauge analysis",
+   "kind": "dataset",
+   "organization": "Deutscher Wetterdienst",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Indirect input",
+     "note": "GPCC's V2022 Full Data (1998–2020) and Monitoring (from 2020) analyses adjust the Final Run's monthly totals, and are the gauge part of GPCP's monthly analysis; they reach the Late Run only through those.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpcp-daily": {
+   "label": "GPCP Daily V3.3",
+   "name": "GPCP Daily V3.3 (Global Precipitation Climatology Project, 0.5° daily)",
+   "kind": "dataset",
+   "organization": "NASA GSFC and the GPCP team",
+   "dataset_id": "gpcp-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Built from it",
+     "note": "GPCP Daily V3.3 used IMERG V07 Late in place of Final for October–December 2025.",
+     "source": [
+      {
+       "label": "GPCP V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      },
+      "gpcp-daily:pt1"
+     ]
+    }
+   ]
+  },
+  "gpcp-monthly-v32": {
+   "label": "GPCP V3.2 Monthly",
+   "name": "GPCP V3.2 Monthly satellite–gauge analysis",
+   "kind": "dataset",
+   "organization": "NASA GSFC and the GPCP team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Direct input",
+     "note": "All GPM sensor estimates are biased low over the high-latitude oceans, so a simple ratio from GPCP's monthly satellite–gauge analysis (\"currently at V3.2\") adjusts them outside about 30°N–S.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      {
+       "label": "GPCP V3.3 Daily ATBD",
+       "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "gpm-core-observatory": {
+   "label": "GPM Core Observatory",
+   "name": "GPM Core Observatory (GMI radiometer and DPR radar)",
+   "kind": "observing-system",
+   "organization": "NASA and JAXA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Observing system",
+     "note": "GMI is the reference every microwave sensor is intercalibrated to; GMI with JAXA's Dual-frequency Precipitation Radar makes CORRA, the calibration standard. The DPR doesn't enter IMERG directly.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gprof": {
+   "label": "GPROF",
+   "name": "GPROF (Goddard Profiling Algorithm) passive-microwave retrieval",
+   "kind": "algorithm",
+   "organization": "GPROF team (Colorado State University)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Processing method",
+     "note": "The Bayesian profiling retrieval (Colorado State University's code, run at PPS) turns each sensor's Level 1C data into Level 2 precipitation: GPROF2021 in V07, the near-real-time product for the Late Run, and GPROF V08 inputs since the 2026 hybrid mode.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "imerg-climatological-calibration": {
+   "label": "Calibration to the Final",
+   "name": "Climatological calibration to the Final Run (\"Final Climatological\")",
+   "kind": "algorithm",
+   "organization": "NASA GSFC IMERG team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Processing method",
+     "note": "The post-processing step: the multi-satellite field (kept as precipitationUncal) is multiplied by climatological coefficients, by month and location, that calibrate it to the Final Run, following the TMPA's approach for near-real-time products.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "imerg-early-run": {
+   "label": "IMERG Early V07",
+   "name": "IMERG Early Run V07 (NASA GPM)",
+   "kind": "dataset",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Companion dataset",
+     "note": "The same code run about 4 hours after observation, propagating forward only and waiting for 95% of the sensors.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "imerg-input-qc": {
+   "label": "Input screening",
+   "name": "IMERG input screening (SPEEDe, IR artifact masks, near-real-time screening) and quality index",
+   "kind": "algorithm",
+   "organization": "NASA GSFC IMERG team and PPS",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Quality control",
+     "note": "Automated screening: SPEEDe finds GPROF orbits with anomalously high values, cold stripes and arcs in the infrared are masked, and PPS screens faulty near-real-time granules. Each half hour gets a quality index (lowered over snow). The Late Run has no manual inspection; the Final does.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "imerg-kalman-filter": {
+   "label": "Morphing and Kalman filter",
+   "name": "Morphing and Kalman-filter time interpolation (with SHARPEN)",
+   "kind": "algorithm",
+   "organization": "NASA GSFC IMERG team (from NOAA CPC's CMORPH-KF)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Processing method",
+     "note": "The microwave fields are moved forward and backward in time (the Late Run can use the next overpass) along the GEOS FP motion vectors, and a Kalman filter blends in the infrared where no microwave estimate is close in time; SHARPEN then restores the rain-rate histogram the averaging flattens. The scheme comes from NOAA CPC's CMORPH-KF.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "imerg-l1c-xcal": {
+   "label": "Level 1C intercalibration",
+   "name": "Level 1C intercalibration of microwave brightness temperatures to GMI",
+   "kind": "algorithm",
+   "organization": "NASA PPS",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Processing method",
+     "note": "Level 1B microwave brightness temperatures from each provider are converted at PPS to Level 1C, intercalibrated to GMI with the X-CAL group's offset tables.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "imerg-late-daily": {
+   "label": "Daily product",
+   "name": "Daily product: mean of the day's valid half-hours × 24",
+   "kind": "algorithm",
+   "organization": "NASA GES DISC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Processing method",
+     "note": "GES DISC derives the daily file (GPM_3IMERGDL) as the mean of the day's valid half-hours times 24, no earlier than 14 hours after the UTC day closes.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "imerg-late-run": {
+   "label": "IMERG Late V07",
+   "name": "IMERG Late Run V07 (NASA GPM)",
+   "kind": "dataset",
+   "organization": "NASA",
+   "dataset_id": "imerg-late-run",
+   "archive_id": null,
+   "claims": []
+  },
+  "imerg-pdir": {
+   "label": "PDIR-Now IR estimates",
+   "name": "PDIR-Now microwave-calibrated infrared estimates",
+   "kind": "algorithm",
+   "organization": "UC Irvine CHRS; run in IMERG",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Processing method",
+     "note": "UC Irvine's PDIR-Now turns the merged infrared into precipitation, re-calibrated to the microwave fields on an asynchronous cycle. It replaced PERSIANN-CCS in V07.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "imerg-plp": {
+   "label": "Liquid-phase probability",
+   "name": "Probability of liquid precipitation (Sims and Liu 2015 diagnostic)",
+   "kind": "algorithm",
+   "organization": "NASA GSFC IMERG team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Processing method",
+     "note": "A diagnostic probability that the precipitation is liquid, from surface type, temperature, humidity and pressure (Sims and Liu 2015), computed in the microwave merging step.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "imerg-pmw-intercalibration": {
+   "label": "Microwave calibration to CORRA",
+   "name": "Microwave intercalibration to CORRA, with the GPCP high-latitude ocean ratio",
+   "kind": "algorithm",
+   "organization": "NASA GSFC IMERG team",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Processing method",
+     "note": "The gridded microwave estimates are matched to CORRA by probability matching on a trailing 45-day window and ratio-adjusted to GPCP over the high-latitude oceans, then merged into half-hourly microwave fields.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "imerg-v07-final": {
+   "label": "IMERG V07 Final",
+   "name": "IMERG V07 Final Run (NASA GPM)",
+   "kind": "dataset",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Direct input",
+     "note": "The gauge-adjusted Final Run: new in V07, the Late Run is calibrated to it with coefficients that vary by month and location, computed after the Final was reprocessed. This is the Late Run's only gauge information.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "jma-forecast": {
+   "label": "JMA forecast fields",
+   "name": "JMA global forecast fields (FCST)",
+   "kind": "dataset",
+   "organization": "Japan Meteorological Agency",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Supporting input",
+     "note": "Surface temperature, humidity and pressure for the liquid-phase probability in the Early and Late Runs (the Final uses ERA5).",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "nasa-ges-disc": {
+   "label": "NASA GES DISC",
+   "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+   "kind": "organization",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Maintained and distributed by",
+     "note": "The long-term archive with the DOIs (GPM_3IMERGHHL and GPM_3IMERGDL, V07), its Earthdata Cloud copy on AWS (us-west-2) included.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "nasa-pps": {
+   "label": "NASA PPS",
+   "name": "NASA Precipitation Processing System (PPS), Goddard",
+   "kind": "organization",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Maintained and distributed by",
+     "note": "PPS's near-real-time servers serve the Late Run in HDF5 and GeoTIFF (registration required).",
+     "source": "pt1"
+    }
+   ]
+  },
+  "noaa-autosnow": {
+   "label": "NOAA Autosnow",
+   "name": "NOAA Autosnow daily snow and ice cover",
+   "kind": "dataset",
+   "organization": "NOAA NESDIS",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Supporting input",
+     "note": "Daily snow and ice cover, used to screen microwave estimates over frozen surfaces and lower their quality index.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "passive-microwave-constellation": {
+   "label": "GPM microwave constellation",
+   "name": "GPM constellation of passive-microwave imagers and sounders",
+   "kind": "observing-system",
+   "organization": "NASA, JAXA, NOAA, EUMETSAT and others",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Observing system",
+     "note": "The constellation's conical imagers (GMI, TMI, AMSR-E, AMSR2, the DMSP SSM/I and SSMIS, and WSF-M1's MWI in the near-real-time runs since August 2026) and cross-track sounders (AMSU-B, MHS, ATMS), each with its own dates; imagers are preferred where both exist. SAPHIR is not used in V07. The Late Run waits for 100% of the sensors (Early, 95%).",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "persiann-cdr-daily": {
+   "label": "PERSIANN-CDR",
+   "name": "PERSIANN-CDR (Precipitation Estimation from Remotely Sensed Information using Artificial Neural Networks, Climate Data Record)",
+   "kind": "dataset",
+   "organization": "UC Irvine CHRS",
+   "dataset_id": "persiann-cdr-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Secondary input",
+     "note": "PDIR uses PERSIANN-CDR, with WorldClim v2, to build its dynamic brightness temperature–rain rate curves; the PERSIANN family is PDIR's framework.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "tmpa": {
+   "label": "TMPA",
+   "name": "TRMM Multi-satellite Precipitation Analysis (TMPA; 3B42, 3B43)",
+   "kind": "dataset",
+   "organization": "NASA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Predecessor",
+     "note": "The TRMM-era multi-satellite analysis. IMERG follows its approach in the Final Run's gauge adjustment and in giving near-real-time products both an uncalibrated and a climatologically calibrated field, and improves on its TRMM-era calibration (TMPA smooth-filled beyond the radar's coverage).",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "trmm": {
+   "label": "TRMM (TMI and PR)",
+   "name": "TRMM satellite (TMI radiometer and PR radar), 1997–2015",
+   "kind": "observing-system",
+   "organization": "NASA and JAXA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Observing system",
+     "note": "In the TRMM era (1998 to 2014) the TRMM radar–radiometer product CORRA-T is the calibration standard, extended beyond 35° with the GPM-era curves.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      },
+      "gpcp-daily:pt6"
+     ]
+    }
+   ]
+  },
+  "worldclim-v2": {
+   "label": "WorldClim v2",
+   "name": "WorldClim version 2 climatology (Fick and Hijmans 2017)",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "imerg-late-run",
+     "relation": "Secondary input",
+     "note": "Gridded climatology PDIR uses, with PERSIANN-CDR, to slide its brightness temperature–rain rate curves by region.",
+     "source": [
+      {
+       "label": "IMERG V07 ATBD",
+       "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "passive-microwave-constellation",
+   "to": "imerg-l1c-xcal",
+   "owner": "imerg-late-run",
+   "entity": "passive-microwave-constellation",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpm-core-observatory",
+   "to": "corra",
+   "owner": "imerg-late-run",
+   "entity": "gpm-core-observatory",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "trmm",
+   "to": "corra",
+   "owner": "imerg-late-run",
+   "entity": "trmm",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "corra",
+   "to": "imerg-pmw-intercalibration",
+   "owner": "imerg-late-run",
+   "entity": "corra",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcp-monthly-v32",
+   "to": "imerg-pmw-intercalibration",
+   "owner": "imerg-late-run",
+   "entity": "gpcp-monthly-v32",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-merged-ir",
+   "to": "imerg-pdir",
+   "owner": "imerg-late-run",
+   "entity": "cpc-merged-ir",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "geostationary-ir-satellites",
+   "to": "cpc-merged-ir",
+   "owner": "imerg-late-run",
+   "entity": "geostationary-ir-satellites",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "persiann-cdr-daily",
+   "to": "imerg-pdir",
+   "owner": "imerg-late-run",
+   "entity": "persiann-cdr-daily",
+   "type": "secondary-input",
+   "relation": "Secondary input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "worldclim-v2",
+   "to": "imerg-pdir",
+   "owner": "imerg-late-run",
+   "entity": "worldclim-v2",
+   "type": "secondary-input",
+   "relation": "Secondary input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "geos-fp",
+   "to": "imerg-kalman-filter",
+   "owner": "imerg-late-run",
+   "entity": "geos-fp",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "noaa-autosnow",
+   "to": "imerg-kalman-filter",
+   "owner": "imerg-late-run",
+   "entity": "noaa-autosnow",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "jma-forecast",
+   "to": "imerg-plp",
+   "owner": "imerg-late-run",
+   "entity": "jma-forecast",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-v07-final",
+   "to": "imerg-climatological-calibration",
+   "owner": "imerg-late-run",
+   "entity": "imerg-v07-final",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcc",
+   "to": "imerg-v07-final",
+   "owner": "imerg-late-run",
+   "entity": "gpcc",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcc",
+   "to": "gpcp-monthly-v32",
+   "owner": "imerg-late-run",
+   "entity": "gpcc",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-l1c-xcal",
+   "to": "gprof",
+   "owner": "imerg-late-run",
+   "entity": "imerg-l1c-xcal",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gprof",
+   "to": "imerg-input-qc",
+   "owner": "imerg-late-run",
+   "entity": "gprof",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-input-qc",
+   "to": "imerg-pmw-intercalibration",
+   "owner": "imerg-late-run",
+   "entity": "imerg-input-qc",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-pmw-intercalibration",
+   "to": "imerg-pdir",
+   "owner": "imerg-late-run",
+   "entity": "imerg-pmw-intercalibration",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-pmw-intercalibration",
+   "to": "imerg-kalman-filter",
+   "owner": "imerg-late-run",
+   "entity": "imerg-pmw-intercalibration",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-pdir",
+   "to": "imerg-kalman-filter",
+   "owner": "imerg-late-run",
+   "entity": "imerg-pdir",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-kalman-filter",
+   "to": "imerg-climatological-calibration",
+   "owner": "imerg-late-run",
+   "entity": "imerg-kalman-filter",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-climatological-calibration",
+   "to": "imerg-late-daily",
+   "owner": "imerg-late-run",
+   "entity": "imerg-climatological-calibration",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-plp",
+   "to": "imerg-late-daily",
+   "owner": "imerg-late-run",
+   "entity": "imerg-plp",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-late-daily",
+   "to": "imerg-late-run",
+   "owner": "imerg-late-run",
+   "entity": "imerg-late-daily",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "tmpa",
+   "to": "imerg-late-run",
+   "owner": "imerg-late-run",
+   "entity": "tmpa",
+   "type": "predecessor",
+   "relation": "Predecessor",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "cmorph",
+   "to": "imerg-late-run",
+   "owner": "imerg-late-run",
+   "entity": "cmorph",
+   "type": "related",
+   "relation": "Related, not an input",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "imerg-early-run",
+   "to": "imerg-late-run",
+   "owner": "imerg-late-run",
+   "entity": "imerg-early-run",
+   "type": "companion-dataset",
+   "relation": "Companion dataset",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "imerg-late-run",
+   "to": "chirps-v3-daily",
+   "owner": "imerg-late-run",
+   "entity": "chirps-v3-daily",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-late-run",
+   "to": "gpcp-daily",
+   "owner": "imerg-late-run",
+   "entity": "gpcp-daily",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-late-run",
+   "to": "nasa-ges-disc",
+   "owner": "imerg-late-run",
+   "entity": "nasa-ges-disc",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "imerg-late-run",
+   "to": "nasa-pps",
+   "owner": "imerg-late-run",
+   "entity": "nasa-pps",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

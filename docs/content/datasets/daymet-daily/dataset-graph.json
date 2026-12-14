@@ -1,0 +1,685 @@
+{
+ "dataset_id": "daymet-daily",
+ "has_graph": true,
+ "hub": {
+  "id": "daymet-daily",
+  "label": "Daymet V4 R1",
+  "name": "Daymet V4 R1 (Daily Surface Weather Data on a 1-km Grid for North America)",
+  "organization": "ORNL DAAC"
+ },
+ "branches": [
+  {
+   "id": "organizations",
+   "label": "Organizations and funders",
+   "nodes": [
+    {
+     "id": "ornl-esd",
+     "label": "ORNL ESD",
+     "name": "ORNL Environmental Sciences Division",
+     "kind": "organization",
+     "organization": "Oak Ridge National Laboratory",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Oak Ridge National Laboratory's Environmental Sciences Division: Daymet is \"a research product\" of it; it develops the algorithm and runs the processing.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "nasa-esdis",
+     "label": "NASA ESDIS",
+     "name": "NASA Earth Science Data and Information System (ESDIS)",
+     "kind": "organization",
+     "organization": "NASA",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "NASA's Earth Science Data and Information System pays for Daymet's curation and distribution at the ORNL DAAC, and for current development.",
+     "source": [
+      {
+       "label": "Daymet overview",
+       "url": "https://daymet.ornl.gov/overview"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "doe-ber",
+     "label": "DOE BER",
+     "name": "DOE Office of Biological and Environmental Research (BER)",
+     "kind": "organization",
+     "organization": "U.S. Department of Energy",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The Department of Energy's Office of Biological and Environmental Research pays for algorithm and processing development, through the E3SM and NGEE Tropics projects.",
+     "source": [
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "nasa-te-program",
+     "label": "NASA Terrestrial Ecology",
+     "name": "NASA Terrestrial Ecology Program",
+     "kind": "organization",
+     "organization": "NASA",
+     "relation": "Smaller funding route",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "NASA's Daymet page names it as a funder, with DOE's BER; with ESDIS it pays for curation and distribution, and it paid for Version 3's development (2013–2015).",
+     "source": [
+      "pt1",
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "ut-battelle",
+     "label": "UT-Battelle",
+     "name": "UT-Battelle, LLC (manages Oak Ridge National Laboratory for DOE)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Contractor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Runs Oak Ridge National Laboratory for DOE (contract DE-AC05-00OR22725, now to March 2030). All of Daymet's named people are UT-Battelle employees, not federal staff; no other contractor was found.",
+     "source": [
+      "pt1",
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "groups": [
+    {
+     "id": "ornl-daac",
+     "label": "ORNL DAAC",
+     "nodes": [
+      {
+       "id": "michele-thornton",
+       "label": "Michele M. Thornton",
+       "name": "Michele M. Thornton",
+       "kind": "person",
+       "organization": "ORNL DAAC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Daymet Workflow and Production Lead (since 2008/2009); NASA lists her as principal investigator for data production; co-author of the V4 paper (Thornton et al. 2021)",
+       "status": "ORNL DAAC Manager and Daymet Lead (NASA's ORNL DAAC people page, December 2026); every Daymet schedule update in 2025–2026 came from her",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "rupesh-shrestha",
+       "label": "Rupesh Shrestha",
+       "name": "Rupesh Shrestha",
+       "kind": "person",
+       "organization": "ORNL DAAC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Wrote parts of the V4 processing code; co-author of the V4 paper (Thornton et al. 2021)",
+       "status": "ORNL DAAC Deputy of Operations; no dated Daymet work found since 2021",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "yaxing-wei",
+       "label": "Yaxing Wei",
+       "name": "Yaxing Wei",
+       "kind": "person",
+       "organization": "ORNL DAAC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Version 3 and V4 algorithm and processing improvements; co-author of the V4 paper (Thornton et al. 2021)",
+       "status": "ORNL DAAC Lead Scientist; his current Daymet role is unclear",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "bruce-wilson",
+       "label": "Bruce E. Wilson",
+       "name": "Bruce E. Wilson",
+       "kind": "person",
+       "organization": "ORNL DAAC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "V4 temperature and precipitation corrections; co-author of the V4 paper (Thornton et al. 2021); ORNL DAAC Manager (2018 to at least 2023)",
+       "status": "No longer on NASA's ORNL DAAC people page, and his ORNL profile is gone (last seen September 2025); no reason published",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "ornl-esd",
+     "label": "ORNL ESD",
+     "nodes": [
+      {
+       "id": "peter-thornton",
+       "label": "Peter E. Thornton",
+       "name": "Peter E. Thornton",
+       "kind": "person",
+       "organization": "ORNL ESD",
+       "relation": "Oversees the team",
+       "strength": "solid",
+       "title": "Originator of the Daymet method (1997); NASA names him principal investigator for algorithm development; V4's overall scientific direction; co-author of the V4 paper (Thornton et al. 2021)",
+       "status": "Director of ORNL's Environmental Sciences Division, which makes Daymet; his current biography doesn't mention Daymet",
+       "note": "",
+       "source": [
+        "pt1",
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "shih-chieh-kao",
+       "label": "Shih-Chieh Kao",
+       "name": "Shih-Chieh Kao",
+       "kind": "person",
+       "organization": "ORNL ESD",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "V4 precipitation corrections; co-author of the V4 paper (Thornton et al. 2021)",
+       "status": "ORNL Environmental Sciences Division, Water Power Program Manager; his current biography doesn't mention Daymet (co-author of a May 2026 Daymet-ERA5 dataset)",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "label": "Archives",
+   "nodes": [
+    {
+     "id": "ornl-daac",
+     "label": "ORNL DAAC",
+     "name": "ORNL DAAC (Oak Ridge National Laboratory Distributed Active Archive Center)",
+     "kind": "organization",
+     "organization": "NASA",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "One of NASA's data centers: converts the output to netCDF, mosaics the tiles, publishes the DOI, and archives and distributes Daymet and its companion datasets.",
+     "source": [
+      "pt1",
+      {
+       "label": "ORNL DAAC version history",
+       "url": "https://daac.ornl.gov/cgi-bin/dsviewer.pl?ds_id=1219"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": "ornl-daac",
+     "link_tab": null
+    },
+    {
+     "id": "nasa-earthdata",
+     "label": "NASA Earthdata",
+     "name": "NASA Earthdata (Earthdata Search, Hyrax OPeNDAP and AppEEARS)",
+     "kind": "organization",
+     "organization": "NASA",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The archive of record is the ORNL DAAC's collection in NASA's Earthdata Cloud (provider ORNL_CLOUD, AWS us-west-2); Earthdata Search, Hyrax OPeNDAP and AppEEARS serve it, with an Earthdata Login. AppEEARS lost Daymet from 4 August to 26 September 2025, and the DAAC's own THREDDS server was shut down in August 2025.",
+     "source": [
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "daymet-single-pixel",
+     "label": "Daymet Single Pixel tool",
+     "name": "Daymet Single Pixel Extraction Tool and API (daymet.ornl.gov)",
+     "kind": "organization",
+     "organization": "ORNL DAAC",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The project site's own point-extraction tool and REST API, with its own data store and no login: V4 R1 through December 2025. In March 2025 a package maintainer reported that the Daymet API would be decommissioned; it still worked on 3 December 2026.",
+     "source": [
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "google-earth-engine",
+     "label": "Google Earth Engine",
+     "name": "Google Earth Engine data catalog",
+     "kind": "organization",
+     "organization": "Google",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "NASA/ORNL/DAYMET_V4, 1980–2025: labelled V4, with the years from 2020 ingested from V4 R1 files. An Earth Engine account is needed.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "planetary-computer",
+     "label": "Planetary Computer",
+     "name": "Microsoft Planetary Computer",
+     "kind": "organization",
+     "organization": "Microsoft",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "A Zarr copy of the earlier V4 (DOI 10.3334/ORNLDAAC/1840), 1980 to 30 December 2020, in Azure West Europe; not updated.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "derived",
+   "label": "Derived datasets",
+   "nodes": [
+    {
+     "id": "daymet-monthly",
+     "label": "Daymet monthly summaries",
+     "name": "Daymet V4 R1 monthly climate summaries",
+     "kind": "dataset",
+     "organization": "ORNL DAAC",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Monthly summaries computed from the daily data: precipitation totals, means of the other variables (DOI 10.3334/ORNLDAAC/2131).",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "daymet-annual",
+     "label": "Daymet annual summaries",
+     "name": "Daymet V4 R1 annual climate summaries",
+     "kind": "dataset",
+     "organization": "ORNL DAAC",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Annual summaries from the daily data (DOI 10.3334/ORNLDAAC/2130).",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "predecessors",
+   "label": "Predecessors and versions",
+   "nodes": [
+    {
+     "id": "daymet-v4",
+     "label": "Daymet V4 (before R1)",
+     "name": "Daymet V4 (before R1)",
+     "kind": "dataset",
+     "organization": "ORNL DAAC",
+     "relation": "Predecessor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Version 4, published 15 December 2020. R1 regenerated only its 2020 and 2021 grids; the algorithm is unchanged.",
+     "source": [
+      {
+       "label": "ORNL DAAC version history",
+       "url": "https://daac.ornl.gov/cgi-bin/dsviewer.pl?ds_id=1219"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "daymet-v3",
+     "label": "Daymet V3",
+     "name": "Daymet V3",
+     "kind": "dataset",
+     "organization": null,
+     "relation": "Predecessor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Version 3, published 15 July 2016; now deprecated.",
+     "source": [
+      {
+       "label": "ORNL DAAC version history",
+       "url": "https://daac.ornl.gov/cgi-bin/dsviewer.pl?ds_id=1219"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "daymet-v2",
+     "label": "Daymet V2",
+     "name": "Daymet V2",
+     "kind": "dataset",
+     "organization": null,
+     "relation": "Predecessor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Version 2, published 15 May 2014, the first in ORNL DAAC's version history; now deprecated.",
+     "source": [
+      {
+       "label": "ORNL DAAC version history",
+       "url": "https://daac.ornl.gov/cgi-bin/dsviewer.pl?ds_id=1219"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "inputs",
+   "label": "Input datasets",
+   "nodes": [
+    {
+     "id": "ghcn-daily",
+     "label": "GHCN-Daily",
+     "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The main input: daily precipitation and temperature from ground stations, in fixed snapshots: v3.27 for 1980–2019, v3.29 for 2020–2022, v3.31 for 2023, v3.32 for 2024 and v3.34 for 2025.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": "ghcn-daily",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    },
+    {
+     "id": "cccs-stations",
+     "label": "Canadian Centre for Climate Services station data",
+     "name": "Canadian Centre for Climate Services station data",
+     "kind": "dataset",
+     "organization": "Canadian Centre for Climate Services",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "For 2024 and 2025, Canadian station files came straight from Environment and Climate Change Canada's Canadian Centre for Climate Services, because of problems with Environment Canada's feed to GHCN-Daily; GHCN-Daily's Canadian (CA0) stations were dropped for 2024.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "eccc-stations",
+     "label": "Environment and Climate Change Canada station data",
+     "name": "Environment and Climate Change Canada station data",
+     "kind": "dataset",
+     "organization": "Government of Canada",
+     "relation": "Indirect input",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Most Canadian stations reach Daymet through GHCN-Daily's Environment Canada feed. Missing January observations in that feed led to the R1 revision of 2020 and 2021.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "platforms",
+   "label": "Observing platforms",
+   "nodes": [
+    {
+     "id": "coop",
+     "label": "COOP",
+     "name": "U.S. Cooperative Observer Program (COOP)",
+     "kind": "network",
+     "organization": null,
+     "relation": "Contributing network",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The NWS Cooperative Observer Program, in the contiguous U.S., Hawaii and Puerto Rico, through GHCN-Daily.",
+     "source": [
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cocorahs",
+     "label": "CoCoRaHS",
+     "name": "CoCoRaHS (Community Collaborative Rain, Hail and Snow Network)",
+     "kind": "network",
+     "organization": "CoCoRaHS",
+     "relation": "Contributing network",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Volunteer observers, through GHCN-Daily, since 2000; all CoCoRaHS totals are moved back a day, since they are read in the morning.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": "cocorahs",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    },
+    {
+     "id": "snotel",
+     "label": "SNOTEL",
+     "name": "SNOTEL",
+     "kind": "network",
+     "organization": "USDA Natural Resources Conservation Service",
+     "relation": "Contributing network",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The NRCS's snow-monitoring sites in the western U.S., through GHCN-Daily.",
+     "source": "pt5",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "mexico-smn-stations",
+     "label": "Mexico's SMN stations",
+     "name": "Mexico's National Meteorological Service (SMN, CONAGUA) stations",
+     "kind": "network",
+     "organization": "CONAGUA",
+     "relation": "Contributing network",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Mexico's national weather service (SMN, part of CONAGUA) stations, through GHCN-Daily; their records there have dropped sharply in recent years.",
+     "source": [
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "instruments",
+   "label": "Instruments",
+   "nodes": [
+    {
+     "id": "manual-rain-gauge",
+     "label": "Manual rain gauges",
+     "name": "Manual rain gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The NWS's 8-inch and 4-inch gauges at cooperative stations, and CoCoRaHS's 4-inch gauge.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      },
+      "cocorahs:pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "weighing-gauge",
+     "label": "Weighing precipitation gauges",
+     "name": "Weighing precipitation gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The Fischer-Porter weighing gauges at some cooperative stations.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "tipping-bucket-gauge",
+     "label": "Tipping-bucket rain gauges",
+     "name": "Tipping-bucket rain gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "At some SNOTEL sites, for rain only.",
+     "source": [
+      {
+       "label": "NRCS NEH 622, Chapter 8",
+       "url": "https://directives.nrcs.usda.gov/sites/default/files2/1712930525/22448.pdf"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "snow-swe-instruments",
+     "label": "Snow gauges and snow-water-equivalent instruments",
+     "name": "Snow gauges and snow-water-equivalent instruments",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "SNOTEL's storage precipitation gauge (rain and snow), snow pillow (snow water equivalent) and snow-depth sensor.",
+     "source": [
+      {
+       "label": "NRCS NEH 622, Chapter 8",
+       "url": "https://directives.nrcs.usda.gov/sites/default/files2/1712930525/22448.pdf"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  }
+ ]
+}

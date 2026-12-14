@@ -1,0 +1,595 @@
+{
+ "dataset_id": "precl",
+ "has_graph": true,
+ "focus": "precl",
+ "samples": [
+  "cpc-unified",
+  "prec",
+  "precl"
+ ],
+ "owners": {
+  "precl": "precl"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Station matching and quality control",
+   "entities": [
+    "precl-station-merge-qc"
+   ]
+  },
+  {
+   "label": "Climatology (first guess)",
+   "entities": [
+    "precl-climatology"
+   ]
+  },
+  {
+   "label": "Optimal interpolation of anomalies",
+   "entities": [
+    "precl-oi"
+   ]
+  },
+  {
+   "label": "Averaging to grid boxes",
+   "entities": [
+    "precl-box-averaging"
+   ]
+  }
+ ],
+ "nodes": {
+  "cams": {
+   "label": "CAMS",
+   "name": "CAMS (Climate Anomaly Monitoring System) monthly station reports",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Direct input",
+     "note": "CPC's own monthly station reports, denser than GHCN over Europe and central and East Asia: 1,976 of its 5,652 stations were found independent of GHCN v2 and added. The only station source since 2009, now taken from CPC's station database (CADB) each month.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      {
+       "label": "CPC PREC/L README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "climat-reports": {
+   "label": "CLIMAT reports",
+   "name": "CLIMAT monthly climate reports (WMO)",
+   "kind": "observing-system",
+   "organization": "WMO",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Observing system",
+     "note": "CAMS gets \"only an automatic screen check and gross quality control\" but relies heavily on the WMO's CLIMAT monthly reports, which are of high quality.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "cpc-unified": {
+   "label": "CPC Unified",
+   "name": "CPC Unified Gauge-Based Analysis of Global Daily Precipitation",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": "cpc-unified",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Related, not an input",
+     "note": "CPC's daily gauge analysis, from different station sets; not an input and not built from PREC/L.",
+     "source": "cpc-unified:pt1"
+    }
+   ]
+  },
+  "cru-new-2000": {
+   "label": "CRU (New et al. 2000)",
+   "name": "CRU gauge-based precipitation analysis (New et al. 2000)",
+   "kind": "dataset",
+   "organization": "Climatic Research Unit, University of East Anglia",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Validated against",
+     "note": "One of the four published gauge analyses PREC/L was compared with: close agreement in the mean annual cycle (both add interpolated anomalies to a climatology).",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "dai-1997": {
+   "label": "Dai et al. (1997)",
+   "name": "Global land precipitation analysis of Dai et al. (1997)",
+   "kind": "dataset",
+   "organization": "NCAR",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Validated against",
+     "note": "Compared with PREC/L: close agreement in the mean annual cycle.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "ghcn-v2": {
+   "label": "GHCN v2 (monthly)",
+   "name": "GHCN version 2 monthly precipitation (NOAA NCDC, now NCEI)",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Direct input",
+     "note": "NOAA NCDC's quality-controlled monthly precipitation at over 23,000 stations (about 11,000 reporting in 1948, 17,000 in 1970, 3,000 in 1996). Used until 2009: after that, \"the station reports are only from the CAMS\".",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      {
+       "label": "CPC PREC/L README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "gpcc": {
+   "label": "GPCC",
+   "name": "GPCC (Global Precipitation Climatology Centre) gauge analysis",
+   "kind": "dataset",
+   "organization": "Deutscher Wetterdienst",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Validated against",
+     "note": "Compared with PREC/L: PREC/L gives larger amounts, since GPCC interpolates totals directly.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "ncar-historical-records": {
+   "label": "NCAR historical records",
+   "name": "NCAR's historical station records (before 1981)",
+   "kind": "dataset",
+   "organization": "NCAR",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Historical source",
+     "note": "Before 1981 CAMS's monthly data are historical station records collected and edited by NCAR (about 1,900 stations, against about 3,500 from the GTS later).",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "noaa-cpc": {
+   "label": "NOAA CPC",
+   "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+   "kind": "organization",
+   "organization": "NOAA NWS",
+   "dataset_id": null,
+   "archive_id": "noaa-cpc",
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Maintained and distributed by",
+     "note": "CPC's server holds the full record, 1948 to the present, as yearly binary files at 0.5°, 1.0° and 2.5°.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "prec": {
+   "label": "PREC",
+   "name": "PREC (NOAA Precipitation Reconstruction, land and ocean)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": "prec",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Built from it",
+     "note": "PREC/L is the land part of CPC's global Precipitation Reconstruction, which adds an ocean reconstruction (PREC/O).",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      {
+       "label": "CPC PREC/L README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "precl": {
+   "label": "PREC/L",
+   "name": "PREC/L (CPC Precipitation Reconstruction over Land)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": "precl",
+   "archive_id": null,
+   "claims": []
+  },
+  "precl-box-averaging": {
+   "label": "Averaging to grid boxes",
+   "name": "Averaging 0.5° points to 0.5°, 1.0° and 2.5° boxes",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Processing method",
+     "note": "The analysis is defined at 0.5° grid points, averaged to 0.5° boxes from the four corners, then to 1.0° and 2.5° boxes; each 0.5° box also holds the number of gauges.",
+     "source": [
+      {
+       "label": "CPC PREC/L README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "precl-climatology": {
+   "label": "Climatology (Shepard)",
+   "name": "1951–1990 climatology by Shepard interpolation (the first guess)",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Processing method",
+     "note": "Monthly means for 1951–1990 at the 17,493 stations with 10 or more years, interpolated to the grid by Shepard's method, are the first guess.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "precl-oi": {
+   "label": "Optimal interpolation (Gandin)",
+   "name": "Gandin optimal interpolation of anomalies",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Processing method",
+     "note": "Each month's anomalies from the climatology are interpolated by the optimal interpolation of Gandin (1965), within 300 km, and added back to it. Chen et al. chose OI after testing it against the Cressman, Barnes and Shepard methods: it gave a correlation of about 0.8 and almost no bias against withheld stations.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "precl-station-merge-qc": {
+   "label": "Station matching and QC",
+   "name": "Station matching and quality control (GHCN v2 and CAMS)",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Quality control",
+     "note": "The GHCN v2 and CAMS stations are matched by identifier, location and monthly series to remove duplicates, and the observations checked \"to remove erroneous and questionable values and to remove redundancy\". Each month now, the CAMS reports are merged into CPC's table of stations. No correction is made for gauge undercatch.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      {
+       "label": "CPC PREC/L README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "synop-gts": {
+   "label": "SYNOP reports (WMO GTS)",
+   "name": "SYNOP reports over the WMO Global Telecommunication System",
+   "kind": "observing-system",
+   "organization": "WMO",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Observing system",
+     "note": "Since 1981 CAMS's reports have been gathered in real time from the GTS; CPC's station database takes hourly GTS reports for about 12,000 stations.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "xie-1996": {
+   "label": "Xie et al. (1996)",
+   "name": "CPC gauge-based monthly analysis of Xie et al. (1996)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "precl",
+     "relation": "Validated against",
+     "note": "CPC's earlier gauge analysis (from GHCN version 1 and CAMS), compared with PREC/L: PREC/L gives larger amounts.",
+     "source": [
+      {
+       "label": "Chen et al. (2002)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "ghcn-v2",
+   "to": "precl-station-merge-qc",
+   "owner": "precl",
+   "entity": "ghcn-v2",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cams",
+   "to": "precl-station-merge-qc",
+   "owner": "precl",
+   "entity": "cams",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "climat-reports",
+   "to": "cams",
+   "owner": "precl",
+   "entity": "climat-reports",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "synop-gts",
+   "to": "cams",
+   "owner": "precl",
+   "entity": "synop-gts",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ncar-historical-records",
+   "to": "cams",
+   "owner": "precl",
+   "entity": "ncar-historical-records",
+   "type": "historical-source",
+   "relation": "Historical source",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "precl-station-merge-qc",
+   "to": "precl-climatology",
+   "owner": "precl",
+   "entity": "precl-station-merge-qc",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "precl-climatology",
+   "to": "precl-oi",
+   "owner": "precl",
+   "entity": "precl-climatology",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "precl-oi",
+   "to": "precl-box-averaging",
+   "owner": "precl",
+   "entity": "precl-oi",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "precl-box-averaging",
+   "to": "precl",
+   "owner": "precl",
+   "entity": "precl-box-averaging",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "precl",
+   "to": "prec",
+   "owner": "precl",
+   "entity": "prec",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cru-new-2000",
+   "to": "precl",
+   "owner": "precl",
+   "entity": "cru-new-2000",
+   "type": "validated-against",
+   "relation": "Validated against",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "dai-1997",
+   "to": "precl",
+   "owner": "precl",
+   "entity": "dai-1997",
+   "type": "validated-against",
+   "relation": "Validated against",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "gpcc",
+   "to": "precl",
+   "owner": "precl",
+   "entity": "gpcc",
+   "type": "validated-against",
+   "relation": "Validated against",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "xie-1996",
+   "to": "precl",
+   "owner": "precl",
+   "entity": "xie-1996",
+   "type": "validated-against",
+   "relation": "Validated against",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "cpc-unified",
+   "to": "precl",
+   "owner": "precl",
+   "entity": "cpc-unified",
+   "type": "related",
+   "relation": "Related, not an input",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "precl",
+   "to": "noaa-cpc",
+   "owner": "precl",
+   "entity": "noaa-cpc",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

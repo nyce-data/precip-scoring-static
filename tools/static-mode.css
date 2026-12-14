@@ -26,3 +26,10 @@
 
 /* "Open a score file": its error under the buttons. #A32020 on white is 7.1:1. */
 .static-open-error { color: #A32020; font-weight: 600; margin: 8px 0 0; }
+
+/* The dashboard's note about the copy (build_static.py DASHBOARD_NOTE), above its filters. */
+.static-dashboard-note { margin: 0 0 24px; }
+.static-dashboard-note p { margin: 0; line-height: 1.55; }
+.static-dashboard-note a,
+.static-footer a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.static-dashboard-note .static-open-here { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }

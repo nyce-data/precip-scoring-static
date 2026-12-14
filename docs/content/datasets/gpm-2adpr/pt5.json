@@ -1,0 +1,8 @@
+{
+  "question": "Which of GPM 2A-DPR's inputs faced funding cuts, termination, end of life, operational disruptions or news about these between January 2024 and December 2026, and what could replace the DPR?",
+  "searched_on": [
+    "What happened to the DPR (its Ku and Ka radars) and the GPM Core Observatory from January 2024 to December 2026: radar anomalies, lost data, scan or sensitivity changes, DPR data lost in the logged spacecraft anomalies, and new fuel, orbit and end-of-life estimates? Does 2A-DPR's own record (PPS tables, granule counts, JAXA notices) show each event?",
+    "What happened from January 2024 to December 2026 to its calibration and ancillary inputs: JAXA's Active Radar Calibrators and calibration changes, JMA's analysis and forecast data, NOAA's autosnow and the DEM, JAXA's November 2026 system intrusion, the TDRS relay and ground stations, and NASA's GPM ground validation program?",
+    "Could any other radar substitute for the DPR (TRMM PR, CloudSat CPR, EarthCARE CPR, FY-3G PMR, Tomorrow.io's Ka-band radars, JAXA's planned PMM radar): is each operating, are its data open, what does it cover, and is it independent of GPM?"
+  ]
+}

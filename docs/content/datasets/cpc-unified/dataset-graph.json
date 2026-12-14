@@ -1,0 +1,588 @@
+{
+ "dataset_id": "cpc-unified",
+ "has_graph": true,
+ "hub": {
+  "id": "cpc-unified",
+  "label": "CPC Unified",
+  "name": "CPC Unified Gauge-Based Analysis of Global Daily Precipitation",
+  "organization": "NOAA CPC"
+ },
+ "branches": [
+  {
+   "id": "organizations",
+   "label": "Organizations and funders",
+   "nodes": [
+    {
+     "id": "noaa-cpc",
+     "label": "NOAA CPC",
+     "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+     "kind": "organization",
+     "organization": "NOAA NWS",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Makes the analysis in-house: Mingyue Chen developed the analysis system and its GTS quality control; Pingping Xie leads CPC's working group for the unified precipitation products.",
+     "source": [
+      {
+       "label": "CPC global README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/PRCP_CU_GAUGE_V1.0GLB_0.50deg_README.txt"
+      },
+      "pt1",
+      "pt3"
+     ],
+     "dataset_id": null,
+     "archive_id": "noaa-cpc",
+     "link_tab": null
+    },
+    {
+     "id": "noaa-nws",
+     "label": "NOAA NWS",
+     "name": "NOAA National Weather Service (NWS)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "NWS's \"Analyze, Forecast and Support\" line ($589.5 million enacted in FY2023 and FY2024) supports seven NCEP centers, CPC among them; CPC's share and the dataset's aren't published. CPC is being merged into the Weather Prediction Center (announced to staff in February 2026).",
+     "source": [
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-oar",
+     "label": "NOAA OAR",
+     "name": "NOAA Office of Oceanic and Atmospheric Research (OAR)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Smaller funding route",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "OAR's \"Climate Laboratories & Cooperative Institutes\" line pays for PSL, which serves the netCDF copy; the FY2026 and FY2027 budget requests proposed closing PSL, which Congress hasn't adopted.",
+     "source": [
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "groups": [
+    {
+     "id": "noaa-cpc",
+     "label": "NOAA CPC",
+     "nodes": [
+      {
+       "id": "pingping-xie",
+       "label": "Pingping Xie",
+       "name": "Pingping Xie",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Coordinates CPC's working group on unified global and regional precipitation products; Meteorologist, Precipitation Analyses; the first contact in the global README",
+       "status": "Listed for Precipitation Analyses in CPC's directory (November 2024) and in its newer directory; presented CPC precipitation work in September 2026",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4",
+        {
+         "label": "CPC global README",
+         "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/PRCP_CU_GAUGE_V1.0GLB_0.50deg_README.txt"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "mingyue-chen",
+       "label": "Mingyue Chen",
+       "name": "Mingyue Chen",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Developed the gauge analysis system and its GTS quality control as an on-site contractor; lead author of the method paper (Chen et al. 2008)",
+       "status": "A CPC Meteorologist; CPC's bio still lists monitoring the global monthly and daily precipitation analyses, though the 2024 directory lists forecast verification",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4",
+        {
+         "label": "Chen et al. (2008)",
+         "url": "https://doi.org/10.1029/2007JD009132"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "wei-shi",
+       "label": "Wei Shi",
+       "name": "Wei Shi",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Develops precipitation and temperature analysis products; a README contact; listed for Precipitation Analyses (2024)",
+       "status": "At CPC since 1997; also Chief Editor of the Climate Diagnostics Bulletin (September 2025)",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "CPC global README",
+         "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/PRCP_CU_GAUGE_V1.0GLB_0.50deg_README.txt"
+        },
+        {
+         "label": "Chen et al. (2008)",
+         "url": "https://doi.org/10.1029/2007JD009132"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "shaorong-wu",
+       "label": "Shaorong Wu",
+       "name": "Shaorong Wu",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Listed for Precipitation Analyses (CPC's directory, November 2024); works on CMORPH production",
+       "status": "Also in CPC's newer directory; an Innovim contractor in 2017, federal or contractor status now not confirmed",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "adam-hartman",
+       "label": "Adam Hartman",
+       "name": "Adam Hartman",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Daily Gridded Precipitation Analysis Contact (CPC's GIS page)",
+       "status": "A CPC meteorologist (ORCID record); no source states a production role",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "viviane-silva",
+       "label": "Viviane B. S. Silva",
+       "name": "Viviane B. S. Silva",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the method paper (Chen et al. 2008)",
+       "status": "No longer in CPC's staff directory; nothing later in the research",
+       "note": "",
+       "source": [
+        {
+         "label": "Chen et al. (2008)",
+         "url": "https://doi.org/10.1029/2007JD009132"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "vernon-kousky",
+       "label": "Vernon E. Kousky",
+       "name": "Vernon E. Kousky",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the method paper (Chen et al. 2008)",
+       "status": "No longer in CPC's staff directory; nothing later in the research",
+       "note": "",
+       "source": [
+        {
+         "label": "Chen et al. (2008)",
+         "url": "https://doi.org/10.1029/2007JD009132"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "wayne-higgins",
+       "label": "R. Wayne Higgins",
+       "name": "R. Wayne Higgins",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the method paper (Chen et al. 2008)",
+       "status": "No longer in CPC's staff directory; nothing later in the research",
+       "note": "",
+       "source": [
+        {
+         "label": "Chen et al. (2008)",
+         "url": "https://doi.org/10.1029/2007JD009132"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "john-janowiak",
+       "label": "John E. Janowiak",
+       "name": "John E. Janowiak",
+       "kind": "person",
+       "organization": "NOAA CPC",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Author of the method paper (Chen et al. 2008)",
+       "status": "No longer in CPC's staff directory; nothing later in the research",
+       "note": "",
+       "source": [
+        {
+         "label": "Chen et al. (2008)",
+         "url": "https://doi.org/10.1029/2007JD009132"
+        },
+        "pt3"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "label": "Archives",
+   "nodes": [
+    {
+     "id": "noaa-cpc",
+     "label": "NOAA CPC",
+     "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+     "kind": "organization",
+     "organization": "NOAA NWS",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CPC's own server holds the only full record with the gauge counts: 1979–2005 (the retrospective version) and 2006 to the present (real time), both V1.0.",
+     "source": [
+      {
+       "label": "CPC global README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/PRCP_CU_GAUGE_V1.0GLB_0.50deg_README.txt"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": "noaa-cpc",
+     "link_tab": null
+    },
+    {
+     "id": "noaa-psl",
+     "label": "NOAA PSL",
+     "name": "NOAA Physical Sciences Laboratory (PSL)",
+     "kind": "organization",
+     "organization": "NOAA OAR",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "PSL converts CPC's files to netCDF (precipitation only, no gauge counts) and serves them; its page says they come \"from CPC's FTP directories\".",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": "noaa-psl",
+     "link_tab": null
+    },
+    {
+     "id": "google-earth-engine",
+     "label": "Google Earth Engine",
+     "name": "Google Earth Engine data catalog",
+     "kind": "organization",
+     "organization": "Google",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "A copy from 2006 only.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "climate-engine",
+     "label": "Climate Engine",
+     "name": "Climate Engine (a data service built on Google Earth Engine)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "A separate, private Earth Engine copy listed as 1979 to the present (its page last updated June 2024); reported, not opened, and its latest date wasn't found. The University of Hawaii's APDRC copy no longer serves data, and the IRI Data Library, whose catalog listed a copy, expected to shut down by the end of October 2026; neither is a row.",
+     "source": [
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "derived",
+   "label": "Derived datasets",
+   "nodes": [
+    {
+     "id": "cmorph-cdr",
+     "label": "CMORPH-CDR",
+     "name": "CMORPH-CDR (bias-corrected CMORPH climate data record)",
+     "kind": "dataset",
+     "organization": "NOAA CPC; NOAA NCEI archives it",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Over land, CMORPH's bias-corrected record is corrected against CPC's daily gauge analysis.",
+     "source": "pt1",
+     "dataset_id": "cmorph-cdr",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    },
+    {
+     "id": "frogs",
+     "label": "FROGS",
+     "name": "FROGS (Frequent Rainfall Observations on GridS) database",
+     "kind": "dataset",
+     "organization": null,
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The FROGS database holds a copy averaged to 1°.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "merra-2",
+     "label": "MERRA-2",
+     "name": "MERRA-2 (Modern-Era Retrospective analysis for Research and Applications, Version 2)",
+     "kind": "dataset",
+     "organization": "NASA GMAO",
+     "relation": "Uses it: Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CPC's daily 0.5° gauge analysis (CPCU: V1.0 for 1979–2005, real time from 2006) is the correction over land outside Africa, from CPC's server. GMAO has found spurious jumps after the 2006 switch and isolated bad values.",
+     "source": "relationships:merra-2",
+     "dataset_id": "merra-2",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    }
+   ]
+  },
+  {
+   "id": "inputs",
+   "label": "Input datasets",
+   "nodes": [
+    {
+     "id": "cpc-gts-database",
+     "label": "CPC GTS gauge database",
+     "name": "CPC's GTS daily gauge database (since October 1977)",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CPC receives the daily precipitation reports WMO members exchange over the GTS into its own database, updated in real time since October 1977: about 6,000 stations a day, the only source outside the United States, Mexico, South America and Australia.",
+     "source": [
+      {
+       "label": "Chen et al. (2008), GTS QC",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/CPC%20GTS%20QC%20AMS2008MingyueChen.pdf"
+      },
+      {
+       "label": "Chen and Xie (2008) slides",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/Chen_et_al_2008_Daily_Gauge_Anal.pdf"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cpc-special-collections",
+     "label": "CPC gauge collections",
+     "name": "CPC's own daily gauge collections (United States, Mexico, South America, Australia)",
+     "kind": "dataset",
+     "organization": "NOAA CPC",
+     "relation": "Direct input",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "\"Special CPC collections\" give the dense networks over the United States (8,000–9,000 stations a day over CONUS), Mexico, South America and Australia; the agencies behind the South American and Australian data aren't named.",
+     "source": [
+      {
+       "label": "Chen and Xie (2008) slides",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/Chen_et_al_2008_Daily_Gauge_Anal.pdf"
+      },
+      {
+       "label": "CPC gauge analysis procedure (2021)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/UPDATED/DOCU/CPC_Gauge_Ananalysis_Procedure_final_20210316.pdf"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "platforms",
+   "label": "Observing platforms",
+   "nodes": [
+    {
+     "id": "synop-gts",
+     "label": "SYNOP reports (WMO GTS)",
+     "name": "SYNOP reports over the WMO Global Telecommunication System",
+     "kind": "observing-system",
+     "organization": "WMO",
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The reports come over the WMO Global Telecommunication System; when France stopped sending its reports in the old text format in January 2025, about 80 of the analysis's 0.5° boxes over France lost all their gauges.",
+     "source": [
+      {
+       "label": "Chen et al. (2008), GTS QC",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/CPC%20GTS%20QC%20AMS2008MingyueChen.pdf"
+      },
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "coop",
+     "label": "COOP",
+     "name": "U.S. Cooperative Observer Program (COOP)",
+     "kind": "network",
+     "organization": null,
+     "relation": "Contributing network",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Named, with the GTS and \"other national and international agencies\", as a source of the gauge reports.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "mexico-smn-stations",
+     "label": "Mexico's SMN stations",
+     "name": "Mexico's National Meteorological Service (SMN, CONAGUA) stations",
+     "kind": "network",
+     "organization": "CONAGUA",
+     "relation": "Contributing network",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Mexico's weather service supplied the test data of the 2008 paper; CPC's files hold about 1,000 gauge entries over Mexico and Central America in 2025–26, up from about 550 in 2023.",
+     "source": [
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "instruments",
+   "label": "Instruments",
+   "nodes": [
+    {
+     "id": "manual-rain-gauge",
+     "label": "Manual rain gauges",
+     "name": "Manual rain gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "COOP's standard 8-inch gauge, read by volunteers once a day. CPC doesn't document the instruments of its other sources.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "weighing-gauge",
+     "label": "Weighing precipitation gauges",
+     "name": "Weighing precipitation gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "COOP's Fischer-Porter and other recording gauges.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  }
+ ]
+}

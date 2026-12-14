@@ -1,0 +1,9 @@
+{
+  "question": "What is NCEP Stage IV, the national multi-sensor precipitation analysis that EMC mosaics from the NWS River Forecast Centers' analyses, where is it stored and served, what goes into it, and which organizations make it? It covers hourly, 6-hourly and 24-hourly analyses from 2002 on the ~4 km HRAP grid over CONUS, with Alaska and Puerto Rico since 2017. Does each finding support or contradict RRS-1, D-2, DIRS-3 and DIRS-4?",
+  "searched_on": [
+    "Which places hold or serve Stage IV, with their URLs, dates, completeness, currency and kind? Which is the archive of record, who sends the files to NCAR, does EOL keep its own files, and does any host besides GDEX hold the full record?",
+    "What kind of dataset is it, and what has gone into it since 2002: WSR-88D radars, gauge networks and feeds, each RFC's method (MPE, Mountain Mapper with PRISM, P1), and any MRMS or satellite fields?",
+    "How is it made: each RFC's analysis and manual check, EMC's mosaic and the 24-hour totals? Which values are measured and which computed, and what are the update cycle and latency?",
+    "What do the 13 RFCs, EMC, NCO, OWP, NSF NCAR, USGS and any contractors each do?"
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "schema_version": "0.1",
+  "id": "narr-daily",
+  "identification": {
+    "full_name": "North American Regional Reanalysis (NARR)",
+    "abbreviations": [
+      "NARR",
+      "NARR Daily"
+    ],
+    "version": null,
+    "doi": null,
+    "doi_note": "No dataset DOI is assigned. NCAR GDEX's dataset number d608000 is an identifier, not a DOI. 10.1175/BAMS-87-3-343 is the paper (Mesinger et al. 2006), not the dataset.",
+    "data_provider": "NOAA National Centers for Environmental Prediction (NCEP): EMC built NARR and made the 1979-2002 run; CPC runs its continuation (R-CDAS). NOAA PSL makes and serves the daily files",
+    "dataset_type": "Atmospheric regional reanalysis",
+    "description": "A regional reanalysis that combines a numerical weather model with past observations to make a consistent gridded record of weather and climate across North America."
+  },
+  "archives": [
+    {
+      "name": "NOAA Physical Sciences Laboratory (PSL)",
+      "role": "primary",
+      "description": "Makes the daily files from NCEP's 3-hourly output and is their only host (netCDF, HTTPS, THREDDS/OPeNDAP). PSL calls itself a distributor, not an operational center, and no off-site copy of the daily files is published"
+    },
+    {
+      "name": "NSF NCAR Geoscience Data Exchange (GDEX)",
+      "role": "secondary",
+      "description": "d608000: NCEP's original 3-hourly and monthly GRIB1 files, 1979 to the present (16.5 TB), updated monthly; the only complete long-term archive of them, though no source calls it the archive of record. No daily files"
+    },
+    {
+      "name": "NOAA NCEI",
+      "role": "secondary",
+      "description": "NCEP's 3-hourly files, 1979 to October 2, 2014; NCEI stopped taking in NARR (note dated April 29, 2016) and points later users to GDEX"
+    },
+    {
+      "name": "NCEP CPC FTP server",
+      "role": "secondary",
+      "description": "R-CDAS 3-hourly files (rcdas.*) for a rolling window of about the past year, about 4 days behind; older files rotate off"
+    },
+    {
+      "name": "NOAA Air Resources Laboratory (ARL) READY",
+      "role": "mirror",
+      "description": "Reformatted copy in ARL's own format for HYSPLIT, 1979-2019, no longer updated; also on AWS"
+    },
+    {
+      "name": "IRI/LDEO Data Library",
+      "role": "mirror",
+      "description": "NCEI's 3-hourly copy served through IRI, ending October 2014"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "NOAA PSL NARR data page",
+      "url": "https://psl.noaa.gov/data/gridded/data.narr.html",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "Description, specifications, variables and data access"
+    },
+    {
+      "name": "NARR daily files (PSL THREDDS)",
+      "url": "https://psl.noaa.gov/thredds/catalog/Datasets/NARR/Dailies/monolevel/catalog.html",
+      "role": "alternative",
+      "type": "catalog",
+      "purpose": "Daily netCDF files, with OPeNDAP"
+    },
+    {
+      "name": "NARR daily files (PSL downloads)",
+      "url": "https://downloads.psl.noaa.gov/Datasets/NARR/Dailies/monolevel/",
+      "role": "alternative",
+      "type": "download"
+    },
+    {
+      "name": "NCAR GDEX NARR dataset d608000",
+      "url": "https://gdex.ucar.edu/datasets/d608000/",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "3-hourly and monthly GRIB1 products"
+    },
+    {
+      "name": "NCEI NARR product page",
+      "url": "https://www.ncei.noaa.gov/products/weather-climate-models/north-american-regional",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "Historical 3-hourly files, to October 2, 2014"
+    },
+    {
+      "name": "NCEI NARR THREDDS catalog",
+      "url": "https://www.ncei.noaa.gov/thredds/catalog/model/narr.html",
+      "role": "alternative",
+      "type": "catalog"
+    },
+    {
+      "name": "NCEP CPC R-CDAS rolling 3-hourly files",
+      "url": "https://ftp.cpc.ncep.noaa.gov/NARR/archive/rotating_3hour/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "About the past year only"
+    },
+    {
+      "name": "NOAA ARL NARR archive (ARL format)",
+      "url": "https://www.ready.noaa.gov/data/archives/narr/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "1979-2019, no longer updated"
+    }
+  ],
+  "access_note": null,
+  "people": {
+    "curator": {
+      "name": "NOAA Physical Sciences Laboratory (PSL)",
+      "organization": "NOAA OAR PSL",
+      "role": "Makes and serves the daily files; contact is the psl.data@noaa.gov mailbox"
+    },
+    "leads": [
+      {
+        "name": "Wesley Ebisuzaki",
+        "organization": "NOAA NWS NCEP Climate Prediction Center (CPC)",
+        "role": "The only person named for R-CDAS: he signed CPC's 2015 update note (rerun 4). No current page names him, or anyone, as its operator"
+      }
+    ],
+    "contributors": [
+      "Fedor Mesinger (lead author of the 2006 NARR paper; no current role)",
+      "Geoff DiMego, Eugenia Kalnay, Kenneth Mitchell, Perry Shafran, Eric Rogers, Ying Lin and others (NCEP EMC team, 1997-2006)"
+    ],
+    "note": "From the Part 3 run (2026-12-02). PSL names no NARR curator; its Data, Instrumentation and Field Campaigns Division (9 staff in November 2026) holds its gridded data. NCAR's GDEX names only datahelp@ucar.edu since 2023. NOAA's Office of Global Programs paid for NARR's development; no current funding line names it."
+  },
+  "instruments": {
+    "summary": "No single instrument: gauge analyses, satellite precipitation products, and the usual reanalysis observations (radiosondes, aircraft, surface reports, satellite radiances).",
+    "categories": [
+      {
+        "name": "Rain gauges",
+        "type": "in-situ gauge",
+        "role": "Daily gauge analyses split into hours: 1/8° for the contiguous U.S. (using PRISM), 1° for Mexico, and 1° for Canada until 2002 (no Canadian precipitation is assimilated since 2003)"
+      },
+      {
+        "name": "Weather radar (WSR-88D, Stage IV)",
+        "type": "radar",
+        "role": "Hourly weights over the contiguous U.S. since 2003"
+      },
+      {
+        "name": "Satellite precipitation products",
+        "type": "merged satellite and gauge product",
+        "role": "CMAP pentads over oceans and land south of Mexico, 1979-2002; CMORPH since 2003"
+      }
+    ],
+    "input_products": [
+      "CPC's contiguous U.S. gauge analysis (1/8°, with PRISM)",
+      "Mexican gauge analysis (its source was replaced in April 2009 and is not named)",
+      "Canadian gauge analysis (1979-2002 only)",
+      "CPC CMAP (1979-2002) and CMORPH (from 2003)",
+      "NCEP-DOE Reanalysis 2 (CDAS2) for the lateral boundaries"
+    ],
+    "note": "A reanalysis, not a direct precipitation measurement: every precipitation value is model output from a frozen 2003 version of NCEP's Eta model (32 km, 45 layers) and its 3D-Var assimilation (EDAS), constrained by the analyses where they are assimilated. Canada since 2003, the northern oceans, Alaska and the Arctic are model-only."
+  },
+  "temporal": {
+    "start": "1979-01-01",
+    "end": "present",
+    "end_note": "When checked on 2-3 December 2026, PSL's daily files ended on 30 September 2026 (last written 7 October), although PSL's page says data run to 31 October 2026. NCEP's 3-hourly files ran to 1 November 2026 at GDEX and 28 November 2026 on CPC's server. NCEI's copy ends on October 2, 2014. Until 2024 each year's daily file was finished in early January of the next year.",
+    "frequency": "Daily",
+    "input_frequency": "3-hourly",
+    "update_frequency": "Monthly (PSL's stated schedule); R-CDAS itself runs daily",
+    "other_frequencies": [
+      {
+        "frequency": "3-hourly",
+        "availability": "8 times a day"
+      },
+      {
+        "frequency": "Monthly",
+        "availability": "Monthly products"
+      },
+      {
+        "frequency": "Long-term averages",
+        "availability": "Daily and monthly, 1981–2010"
+      }
+    ],
+    "note": "1979 to November 2002 is NCEP EMC's retrospective run; from December 2002 (2003 for most variables) the record is continued by R-CDAS, run by CPC."
+  },
+  "spatial": {
+    "coverage": "North America and surrounding regions, including Central America and parts of the Caribbean, Pacific and Atlantic",
+    "land_ocean": "Land and ocean",
+    "resolution": "About 32 km (about 0.3° at the lowest latitude)",
+    "grid": {
+      "dimensions": "349 × 277",
+      "type": "Northern Lambert Conformal Conic",
+      "approx_km": 32
+    },
+    "note": "The latitudes 46.63°N and 0.90°N and longitudes 145.5°W and 2.57°W are grid corner points; the grid spans about 0.9°N to 85.3°N (GDEX). Precipitation is constrained by observations only over the contiguous U.S., Mexico, land south of Mexico and oceans south of about 42.5°N (and Canada before 2003); elsewhere it is model-only. No extent is given."
+  },
+  "data_format": {
+    "format": "netCDF-4 (CF) from NOAA PSL; GRIB1 (.grb), the original NCEP format, from NCAR GDEX and NCEI",
+    "variable": "apcp (accumulated total precipitation); also acpcp (accumulated convective precipitation) and prate (precipitation rate)",
+    "units": "kg/m² (the same as mm) per day",
+    "formats": [
+      {
+        "format": "netCDF-4 (CF-1.2)",
+        "extension": ".nc",
+        "description": "NOAA PSL's daily, 3-hourly and monthly files, one per variable and year (for example apcp.2020.nc). PSL converted its files to netCDF-4 on July 11, 2016"
+      },
+      {
+        "format": "GRIB1 (WMO GRIB Edition 1, NCEP table 131)",
+        "extension": ".grb",
+        "description": "The original 3-hourly NARR files (narr-a and narr-b), each holding many variables, from NCAR GDEX and NCEI"
+      }
+    ],
+    "note": "Each daily apcp value is the sum of the eight 3-hourly accumulations (00Z-21Z): the Part 2 run checked one day at one point. The 2000 and 2020 files say \"NARR Daily Sums\", but the 2025 file's attributes say \"Individual Obs\" and PSL's plot page says \"average\", so check a file before use."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Legacy reanalysis; still extended by R-CDAS, daily files lagging",
+    "evidence": [
+      "NCEP has announced no end date, freeze or successor for NARR or R-CDAS",
+      "GDEX holds NCEP's 3-hourly files to 1 November 2026, updated monthly",
+      "PSL's daily files ended on 30 September 2026 when checked in early December 2026",
+      "NCEI's copy ends on October 2, 2014; ARL's copy ends in 2019"
+    ]
+  },
+  "versions": null,
+  "related_products": null,
+  "references": [
+    {
+      "title": "NOAA PSL – NARR dataset information",
+      "url": "https://psl.noaa.gov/data/gridded/data.narr.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA PSL – NARR dataset issues and file replacements",
+      "url": "https://psl.noaa.gov/data/narr/warning.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NCEI – NARR documentation",
+      "url": "https://www.ncei.noaa.gov/products/weather-climate-models/north-american-regional",
+      "type": "documentation"
+    },
+    {
+      "title": "NCAR GDEX – NARR dataset d608000",
+      "url": "https://gdex.ucar.edu/datasets/d608000/",
+      "type": "catalog"
+    },
+    {
+      "title": "Ebisuzaki (CPC), NARR update April 2009 – January 2015 (rerun 4), 2015",
+      "url": "https://osdata.gdex.ucar.edu/web/datasets/d608000/docs/rr4.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "Mesinger et al. (2006), North American Regional Reanalysis, Bulletin of the American Meteorological Society",
+      "url": "https://doi.org/10.1175/BAMS-87-3-343",
+      "doi": "10.1175/BAMS-87-3-343",
+      "type": "paper"
+    },
+    {
+      "title": "Mesinger et al., accepted manuscript (EMC copy, removed in 2025; Wayback copy)",
+      "url": "https://web.archive.org/web/20201016155909/https://www.emc.ncep.noaa.gov/mmb/rreanl/narr_bams.pdf",
+      "type": "paper"
+    }
+  ]
+}

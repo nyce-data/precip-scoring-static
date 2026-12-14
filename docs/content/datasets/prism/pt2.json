@@ -1,0 +1,10 @@
+{
+  "question": "How is PRISM's daily and monthly precipitation processed, quality-controlled and calibrated, what software produces it, and how open are its formats and access routes (FAIR, terms of use)? Is each finding about the daily grids, the monthly grids or both, and how does it score against D-4, P-3, DIRS-1 and DIRS-4?",
+  "searched_on": [
+    "How are station data collected and screened, how is radar used, and how are the normals used as a predictor? How do the early, provisional and stable grids and their revisions work, which checks are automated and which are manual, what flags are used, who does each step, and what QC do the providers do themselves?",
+    "How are gauges calibrated and undercatch handled, which WMO intercomparisons or RICs apply, how are radar estimates corrected with gauges, and what reference climatology is used?",
+    "What software and facilities are used (the PRISM model, QC system, radar processing, download service and computers), who owns them, is the code published, and has it been run outside the group?",
+    "Would the datasets description (Feb 2026), the papers, the web service guide and the release notes let a newcomer run the processing?",
+    "How does each format and access route (OSU website, bulk directory, services.nacse.org, GDEX, GEE) rate on FAIR, and what are the terms of use at each resolution?"
+  ]
+}

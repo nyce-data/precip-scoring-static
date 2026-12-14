@@ -1,0 +1,10 @@
+{
+  "question": "Is there an imminent or emerging threat, between 1 January 2025 and December 2026, to the continued operation, funding, staffing or independence of the University of Idaho's Research Computing and Data Services (RCDS, formerly NKN, within IIDS; TerraClimate's THREDDS host) or the UI Library's VERSO repository (NKN's former repository, which holds TerraClimate's DOI record) (RRS-4, D-1, D-3, D-5)?",
+  "searched_on": [
+    "Who pays for RCDS and VERSO now, and was any of it cut, ended, frozen or terminated in 2025–2026 (D-1, RRS-4)?",
+    "Were RCDS, IIDS or VERSO reorganized, merged or moved, did they lose staff, and does VERSO depend on a consortium or vendor?",
+    "Why did data.nkn.uidaho.edu go down, why did TerraClimate v1.0 move to FTP, was access cut, and is there funding to replace THREDDS (D-3)?",
+    "Were any of RCDS's or VERSO's holdings removed, altered or limited in access (D-5)?",
+    "Which university-wide, state and federal actions in 2025–2026 bear on them, counted as context unless tied to these units?"
+  ]
+}

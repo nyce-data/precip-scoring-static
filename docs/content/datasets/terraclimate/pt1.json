@@ -1,0 +1,10 @@
+{
+  "question": "What is TerraClimate, where is it stored and served, what goes into it, and which organizations make it, for monthly precipitation in v1.1 and v1.0?",
+  "searched_on": [
+    "Which places hold or serve a copy of TerraClimate, and for each: what kind of host is it, which version and dates does it hold, and is it current? Which is the archive of record, and do NKN's pages still work?",
+    "What kind of dataset is TerraClimate, and what are its inputs in v1.1 and in v1.0?",
+    "How is it made: how do v1.0 and v1.1 differ, where does reanalysis fill in for stations, which values are measured and which computed, how often is it updated, and are the reported grid and the 1950 start right?",
+    "Which organizations take part, and what does each do?",
+    "Which DOIs cover TerraClimate, and which version and host do the catalog records that end in December 2024 describe?"
+  ]
+}

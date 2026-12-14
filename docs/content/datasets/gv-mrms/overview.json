@@ -1,0 +1,268 @@
+{
+  "schema_version": "0.1",
+  "id": "gv-mrms",
+  "identification": {
+    "full_name": "GPM Ground Validation Multi-Radar/Multi-Sensor (MRMS) Precipitation Reanalysis for Satellite Validation Product V1",
+    "abbreviations": [
+      "GV-MRMS",
+      "gpmmrms",
+      "GPM GV MRMS"
+    ],
+    "version": "V1",
+    "doi": "10.5067/GPMGV/MRMS/DATA101",
+    "doi_url": "https://doi.org/10.5067/GPMGV/MRMS/DATA101",
+    "doi_note": "DataCite's record names Pierre Kirstetter and Jonathan Gourley as creators (Walter Petersen is in its XML) and NASA GHRC DAAC as publisher, with publication year 2025; GHRC's own citation in CMR gives 2018. The DOI resolves to NASA's Earthdata catalog page for the collection (short name gpmmrms, version 1, CMR id C1980955793-GHRC_DAAC).",
+    "project": "NASA Global Precipitation Measurement (GPM) Ground Validation",
+    "data_provider": "NASA Global Hydrometeorology Resource Center DAAC (GHRC, Marshall Space Flight Center) archives and publishes it; made from NOAA's MRMS system by Pierre-Emmanuel Kirstetter and colleagues (University of Oklahoma, NOAA NSSL, NASA)",
+    "dataset_type": "Gridded merged radar and gauge precipitation reanalysis for satellite validation (Level 2 overpass snapshots and Level 3 30-minute products)",
+    "description": "Precipitation rate and type estimates, a radar quality index and hourly radar-gauge correction factors on a 0.01° grid over the contiguous United States (20–55°N, 130–60°W), from 2 March 2014 to 30 October 2018. They come from NOAA's MRMS system (WSR-88D radars, RAP model analyses and gauges), with extra processing for satellite validation; GHRC says they are \"not standard MRMS\". Level 2 files are 2-minute gauge-corrected rates at the times of satellite overpasses, named with the satellite's orbit number; Level 3 files are 30-minute gauge-corrected totals and precipitation-type proportions. The rates are gauge-corrected for rain and radar-only for snow.",
+    "citation": "Kirstetter, P., W. A. Petersen, and J. J. Gourley. 2018. GPM Ground Validation Multi-Radar/Multi-Sensor (MRMS) Precipitation Reanalysis for Satellite Validation Product [indicate subset used]. Dataset available online from the NASA Global Hydrometeorology Resource Center DAAC, Huntsville, Alabama, U.S.A. https://doi.org/10.5067/GPMGV/MRMS/DATA101"
+  },
+  "archives": [
+    {
+      "name": "NASA Global Hydrometeorology Resource Center DAAC (GHRC), Earthdata Cloud",
+      "role": "primary",
+      "description": "Holds Version 1 (collection gpmmrms, about 608,000 files), served over HTTPS and from the S3 bucket ghrcw-protected; download needs a free Earthdata login. CMR lists the collection as complete"
+    },
+    {
+      "name": "NASA Wallops Precipitation Research Facility (PRF)",
+      "role": "project",
+      "description": "GV-MRMS data inventory: Level 2 overpass files for 12 satellites (to October 2024 for some), Level 3 hourly and half-hourly files, Tile-8 and monthly rain maps. Open only to PMM science team members on request; processing paused since 21 April 2026. Not the DOI collection"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "GV-MRMS V1 at NASA GHRC DAAC (DOI landing page)",
+      "url": "https://doi.org/10.5067/GPMGV/MRMS/DATA101",
+      "role": "primary",
+      "type": "doi",
+      "purpose": "Resolves to NASA's Earthdata catalog page: description, citation and data links"
+    },
+    {
+      "name": "GV-MRMS V1 granules (NASA Earthdata Search)",
+      "url": "https://search.earthdata.nasa.gov/search/granules?p=C1980955793-GHRC_DAAC",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Search and download files by date and product; Earthdata login needed"
+    },
+    {
+      "name": "GHRC HTTPS data folder gpmmrms__1",
+      "url": "https://data.ghrc.earthdata.nasa.gov/ghrcw-protected/gpmmrms__1/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Direct file download (for example mrms_30MGCP_20171130_123000.asc.gz); Earthdata login needed"
+    },
+    {
+      "name": "NASA CMR collection record (C1980955793-GHRC_DAAC)",
+      "url": "https://cmr.earthdata.nasa.gov/search/concepts/C1980955793-GHRC_DAAC.html",
+      "role": "documentation",
+      "type": "metadata",
+      "purpose": "The collection's metadata: abstract, extent, citation, links"
+    },
+    {
+      "name": "GV-MRMS user guide (GHRC)",
+      "url": "https://ghrc.earthdata.nasa.gov/browseui/#pub/gpmmrms__1/docs/gpmmrms_dataset.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "GHRC's data user guide, as linked from CMR (not read in the check: the PDF behind it asks for an Earthdata login)"
+    },
+    {
+      "name": "GV-MRMS product descriptions (Kirstetter, Wallops PRF)",
+      "url": "https://wallops-prf.gsfc.nasa.gov/NMQ/Docs/DailyProducts.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "File names, product types, type codes, ranges and processing for Level 2 and Level 3"
+    },
+    {
+      "name": "NASA Wallops PRF GV-MRMS data inventory",
+      "url": "https://wallops-prf.gsfc.nasa.gov/NMQ/index.php",
+      "role": "documentation",
+      "type": "landing-page",
+      "purpose": "The extended GV-MRMS products and their periods; data open only to PMM science team members on request"
+    }
+  ],
+  "access_note": "Free, with a NASA Earthdata login. The user guide link ChatGPT gave (ghrc.nsstc.nasa.gov/pub/fieldCampaigns/gpmValidation/relatedProjects/mrms/doc/gpmmrms_dataset.pdf) refused connections on 2026-12-11; CMR now links the guide through ghrc.earthdata.nasa.gov. The extended GV-MRMS products at NASA Wallops are not public.",
+  "people": {
+    "curator": {
+      "name": "Pierre-Emmanuel Kirstetter",
+      "organization": "University of Oklahoma / NOAA National Severe Storms Laboratory",
+      "role": "Principal investigator"
+    },
+    "leads": [
+      {
+        "name": "Walter A. Petersen",
+        "organization": "NASA Marshall Space Flight Center",
+        "role": "Investigator"
+      },
+      {
+        "name": "Jonathan J. Gourley",
+        "organization": "NOAA National Severe Storms Laboratory",
+        "role": "Investigator"
+      }
+    ],
+    "contributors": [
+      "Jianxin Wang (NASA GSFC; NASA data contact, and contact for the Wallops GV-MRMS inventory)",
+      "David B. Wolff (NASA; contact for the Wallops GV-MRMS inventory)"
+    ],
+    "note": "From ChatGPT's answer (which cites the GHRC user guide), not checked. DataCite and CMR's citation name Kirstetter, Petersen and Gourley; the Wallops page names Wang and Wolff as contacts."
+  },
+  "instruments": {
+    "summary": "NOAA MRMS inputs: WSR-88D and Canadian weather radars, rain gauges and RAP model analyses.",
+    "categories": [
+      {
+        "name": "WSR-88D Doppler weather radars (NEXRAD), S-band",
+        "type": "ground radar",
+        "role": "Primary radar reflectivity and precipitation observations (about 146 radars)"
+      },
+      {
+        "name": "Canadian C-band weather radars",
+        "type": "ground radar",
+        "role": "Additional radar observations across southern Canada (about 30 radars)"
+      },
+      {
+        "name": "Rain gauges, including the HADS network",
+        "type": "in-situ gauge",
+        "role": "Surface precipitation measurements and radar bias adjustment"
+      },
+      {
+        "name": "RAP atmospheric model",
+        "type": "model",
+        "role": "Temperature and freezing-level information used in processing"
+      }
+    ],
+    "input_products": [
+      "NOAA MRMS (formerly NMQ) system"
+    ],
+    "processing_chain": [
+      "NOAA MRMS / NMQ processing",
+      "Gauge bias adjustment",
+      "Radar quality control",
+      "Precipitation classification"
+    ],
+    "note": "From ChatGPT's answer, not checked. GV-MRMS is a derived precipitation reference product, not the raw NEXRAD data or the standard operational MRMS product."
+  },
+  "temporal": {
+    "start": "2014-03-02",
+    "end": "2018-10-30",
+    "frequency": "2-minute rates at satellite overpass times (Level 2); 30-minute totals and type proportions (Level 3); hourly radar-gauge correction factors",
+    "update_frequency": "None (complete)",
+    "latency": null,
+    "note": "At GHRC the Level 2 overpass files run from 2 March 2014 to 30 October 2018, but the 30-minute Level 3 files only from 30 November 2017 to 26 October 2018 (14,395 files in CMR). The Level 2 files come in short runs around each overpass, so they are not a continuous record. NASA Wallops holds a longer, restricted record (Level 2 to October 2024, half-hourly Level 3 from June 2014 with gaps, monthly maps 2014–2024; its August 2017 to February 2018 half-hourly data are flagged as bad quality)."
+  },
+  "spatial": {
+    "coverage": "The contiguous United States (CONUS) and nearby parts of Canada, Mexico and the oceans",
+    "extent": {
+      "lat_min": 20,
+      "lat_max": 55,
+      "lon_min": -130,
+      "lon_max": -60
+    },
+    "land_ocean": "Land and nearby ocean within radar range",
+    "resolution": "0.01° × 0.01° (about 1 km)",
+    "grid": {
+      "spacing_deg": 0.01,
+      "dimensions": "7000 longitude × 3500 latitude",
+      "type": "Regular latitude-longitude"
+    },
+    "note": "The product description calls the domain \"CONUS: Lon [130W - 60W] Lat [20N - 55N]\". Values exist only where radars see; the box includes ocean and Canada and Mexico. The grid size is worked out from the extent and spacing, not read from a source."
+  },
+  "data_format": {
+    "format": "Gzip-compressed grids: ASCII (.asc.gz) for most products; the Level 2 precipitation-rate files are .dat.gz",
+    "units": "Precipitation rate (unit not stated in the sources read; MRMS rates are usually mm/h); radar quality index 0–1 (Level 2) or 0–100 (30-minute); correction factors are ratios from 0.1 to 10; precipitation type as codes or percent of time",
+    "file_size": "About 0.3–3.2 MB a file (gzip, from CMR's granule sizes): Level 2 rate files about 1.3–1.5 MB, MASK about 0.6 MB, RQI about 1.1 MB, hourly correction factors about 1–1.1 MB; 30-minute gauge-corrected totals about 1.5–3.2 MB. About 608,000 files in all",
+    "formats": [
+      {
+        "format": "ASCII grid, gzip-compressed",
+        "extension": ".asc.gz",
+        "description": "MASK (precipitation type), RQI, 1HCF (hourly correction factors) and the Level 3 30MGCP, 30MRQI and 30MTYPE## files"
+      },
+      {
+        "format": "Gzip-compressed data file",
+        "extension": ".dat.gz",
+        "description": "PRECIPRATE_GC, the Level 2 gauge-corrected precipitation rate (for example mrms_PRECIPRATE_GC_20140302_001400_36.dat.gz; the last number is the satellite orbit)"
+      }
+    ],
+    "note": "CMR lists the collection's format as ASCII. Whether the .dat.gz rate files are text or binary was not confirmed (the user guide wasn't read)."
+  },
+  "status": {
+    "state": "Legacy",
+    "label": "Legacy / complete (Version 1)",
+    "evidence": [
+      "CMR lists the collection's progress as COMPLETE, with an end date of 30 October 2018",
+      "The newest file in CMR is mrms_1HCF_20181030_000000 (checked 2026-12-11)",
+      "NASA Wallops' page: \"Latest GV-MRMS data processing has been paused since 21 Apr 2026\" (its extended products are restricted)"
+    ]
+  },
+  "versions": [
+    {
+      "version": "V1",
+      "status": "legacy",
+      "doi": "10.5067/GPMGV/MRMS/DATA101",
+      "resolution": "0.01°",
+      "start": "2014-03-02",
+      "note": "The only version at GHRC; ends 30 October 2018"
+    },
+    {
+      "version": "Wallops extended GV-MRMS processing",
+      "status": "paused",
+      "doi": null,
+      "resolution": "0.01°",
+      "start": "2010-12-10",
+      "note": "Not public (PMM science team members on request). Tile-8 from 10 December 2010, Level 2 overpasses to October 2024, monthly maps to 2024; paused since 21 April 2026"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "MRMS MultiSensor QPE (operational, NOAA)",
+      "difference": "NOAA's standard operational MRMS precipitation product; GV-MRMS is a derived product reprocessed for satellite validation"
+    },
+    {
+      "name": "Wallops GV-MRMS data inventory (extended products)",
+      "difference": "Level 2, Level 3, Tile-8 and monthly products beyond the GHRC Version 1 collection, with longer records and restricted access"
+    },
+    {
+      "name": "NEXRAD WSR-88D radar data",
+      "difference": "The raw radar observations behind MRMS; GV-MRMS is not the raw radar dataset"
+    }
+  ],
+  "references": [
+    {
+      "title": "NASA CMR – GPM Ground Validation MRMS Precipitation Reanalysis for Satellite Validation Product V1 (collection record)",
+      "url": "https://cmr.earthdata.nasa.gov/search/concepts/C1980955793-GHRC_DAAC.html",
+      "type": "metadata"
+    },
+    {
+      "title": "DataCite – 10.5067/GPMGV/MRMS/DATA101",
+      "url": "https://api.datacite.org/dois/10.5067/GPMGV/MRMS/DATA101",
+      "type": "metadata",
+      "doi": "10.5067/GPMGV/MRMS/DATA101"
+    },
+    {
+      "title": "GHRC – GV-MRMS data user guide",
+      "url": "https://ghrc.earthdata.nasa.gov/browseui/#pub/gpmmrms__1/docs/gpmmrms_dataset.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "Kirstetter – GV-MRMS precipitation products for Level II and Level III (Wallops PRF, 2017)",
+      "url": "https://wallops-prf.gsfc.nasa.gov/NMQ/Docs/DailyProducts.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NASA Wallops PRF – GV-MRMS data inventory",
+      "url": "https://wallops-prf.gsfc.nasa.gov/NMQ/index.php",
+      "type": "documentation"
+    },
+    {
+      "title": "Kirstetter and others (2012), Toward a Framework for Systematic Error Modeling of Spaceborne Precipitation Radar with NOAA/NSSL Ground Radar–Based National Mosaic QPE, Journal of Hydrometeorology",
+      "url": "https://doi.org/10.1175/JHM-D-11-0139.1",
+      "type": "paper",
+      "doi": "10.1175/JHM-D-11-0139.1"
+    },
+    {
+      "title": "Zhang and others (2016), Multi-Radar Multi-Sensor (MRMS) Quantitative Precipitation Estimation: Initial Operating Capabilities, Bulletin of the American Meteorological Society",
+      "url": "https://doi.org/10.1175/BAMS-D-14-00174.1",
+      "type": "paper",
+      "doi": "10.1175/BAMS-D-14-00174.1"
+    }
+  ]
+}

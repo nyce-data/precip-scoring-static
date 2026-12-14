@@ -1,0 +1,78 @@
+CPC makes both datasets in-house with methods that are published only as papers and a short README. PREC/L is optimal interpolation of gauge reports that GHCN v2 and CAMS have already checked. PREC/O is an EOF reconstruction on modes fixed from 1979–1998 OPI. No production code, QC tests, flags or computers are documented. No outside calibration service is named. The formats are open (PSL netCDF4 with CF metadata, and CPC binary described by GrADS .ctl files), but they are only partly FAIR: there is no DOI, metadata is thin, and CPC's files carry no license. **Overall confidence: moderate.** The method is well sourced; the "not documented" findings rest on what CPC and PSL publish, and CPC's internal practice may hold more.
+
+## Processing and quality control
+
+- **PREC/L, checks before the data arrive (input providers):** GHCN v2 supplies "quality controlled" monthly data. CAMS gets "only an automatic screen check and gross quality control" but "relies heavily on ''CLIMAT'' station reports" ([Chen et al., 2002](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf)). High confidence.
+- **PREC/L, CPC's own QC:** described only as a step "to remove erroneous and questionable values and to remove redundancy" ([Chen et al., 2002](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf)). Its tests, thresholds, automated or manual split and flag fields are in no source read. The only per-cell indicator is a gauge-count field (`gnum`) in CPC's 0.5° binary ([CPC .ctl](https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/precl_mon_v1.0.lnx.1948-curr.gri0.5m.ctl)). PSL's netCDF files have no flags. High confidence that none are published.
+- **PREC/L gridding:** Gandin optimal interpolation of station values, with a first guess of 1951–90 station means (stations with at least 10 years; 17,493 of over 23,000). Values are defined at 0.5° points, averaged to 0.5° boxes from the four corners, and area-weighted to 2.5° ([Chen et al., 2002](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf); [CPC README](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/myfile.tar)). The OI search radius and error settings are not given. High confidence.
+- **PREC/L, new months:** since 2009 only CAMS reports are used. CPC's README lists six one-line steps: copy CAMS reports from `/cpc/data/operations/…`, "merge CAMS stations to the pre-defined table of supper stations", interpolate, average, and copy to internal storage and to the ftp site ([CPC aboutProduct.txt](https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt)). No QC step is listed, and the station table isn't published. High confidence.
+- **PREC/O:** uses the EOF technique of Smith et al. (1996) on 2.5°, 60°S–75°N. The EOFs come from OPI over the 1979–1998 base period. Gauges over islands and land with 10 or more years in that period, and correlating with local OPI above 50%, are projected onto the first 8 global modes for each season (61, 57, 47 and 51% of variance), plus residual modes over the Atlantic ([AMS 2003 preprint](https://ams.confex.com/ams/pdfpapers/54461.pdf); [AMS 2004](https://ams.confex.com/ams/84Annual/techprogram/paper_70083.htm); [CPC README](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/myfile.tar)). An AMS 2002 abstract snippet says 20 modes. It is unread, so the difference is unresolved. High confidence on the method.
+- **PREC (joining the two, and new months):** no source read says how PREC/L and PREC/O are combined, or whether PREC/O is recomputed each month. CPC's ocean page is stale: "As of August 2000, the construction of the oceanic monthly precipitation analysis is still in process" ([CPC 50-year page](https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.50yrrec.html)). Yet CPC's combined 2026 anomaly file was rewritten on 02-Dec-2026 ([CPC folder](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/)). PSL's PREC page showed no description text in the browser. Moderate confidence.
+- **Who does what:** GHCN (NCDC, now NCEI) and the CAMS/GTS chain check their inputs, and CPC does the analysis and README steps. PSL converts the files to netCDF and hosts them (Part 1 run). No source names individual QC roles.
+
+## Calibration
+
+- **No correction for gauge errors (PREC/L):** "No modification is applied … to correct the bias in the station observations caused by the gauge undercatchments" or for instrument changes ([Chen et al., 2002](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf)). High confidence.
+- **Gauge calibration (PREC/L):** it rests with the services that run the networks behind GHCN v2 and CAMS/CLIMAT. No PREC source mentions calibration abroad, WMO gauge intercomparisons or Regional Instrument Centres. For US gauges, see the [GHCN-Daily infrastructure run](dataset.html?id=ghcn-daily&part=8); for example, NOAA ATDD teams "calibrate and clean out rain gauges" at USCRN visits ([NOAA ARL](https://www.arl.noaa.gov/news-pubs/arl-news-stories/uscrn-at-arl/)). No source says USCRN feeds PREC/L directly. **There is no outside calibration service that PREC calls on.** Moderate confidence (absence across the sources).
+- **Base climatologies:** 1951–1990 over land and 1979–1998 over oceans ([CPC README](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/myfile.tar)). No source says either has been recomputed.
+- **PREC/O and satellites:** the EOF modes are fixed on historical OPI. OPI was built from NOAA polar-orbiter OLR regressed on the Xie–Arkin merged analysis for July 1987–June 1995 ([Xie & Arkin, 1998](https://journals.ametsoc.org/view/journals/clim/11/2/1520-0442_1998_011_0137_gmpefs_2.0.co_2.xml), abstract snippet only). CPC's OLR comes from AVHRR on NOAA polar orbiters ([CPC OLR page](https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.olr.shtml)), as context. GPCP's own OPI is calibrated to GPCP V2.3 for 1988–2007 ([GPCP ATBD](https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation_GPCP-Monthly/AlgorithmDescription_01B-34.pdf)), a different use. **No source shows PREC/O depending on a satellite calibration that is still running.** If PREC/O is updated monthly, it needs current island and land gauges, not new OPI. Moderate confidence.
+
+## Software and facilities
+
+- **Code:** none is published. CPC's folders offer only readers: `f77_read.f`, a Fortran read example in the README, and GrADS `.ctl`/`.gs` files ([PREC/L folder](https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/)). The 28 MB `myfile.tar` holds the papers, data, GrADS files and the README, and none of its 83 members is source code (listed this run). GitHub and Zenodo searches, on two engines, found nothing. So the OI gridding and the EOF reconstruction are **described only in papers** (Chen et al. 2002; AMS 2003/2004), with no license because nothing is released. Moderate confidence (code may exist unpublished at CPC).
+- **Computers:** none are named. The README places the steps on CPC's own file systems (`/cpc/data/…`, the cpcrzdm ftp server). No source puts PREC on WCOSS, RDHPCS, a cloud platform or another organization's center, and NCO's WCOSS2 transition page doesn't list it. Third-party software appears only for reading and plotting (GrADS descriptors). Moderate confidence.
+
+## Documentation
+
+The papers explain the method, and the README gives formats and a six-line process outline. Together they **describe the method but would not let a newcomer run it**. Missing are the code, the OI parameters, the super-station table, the land–ocean join, the PREC/O update procedure and the QC tests. CPC's 50-year page was "last modified: September 21, 2006" and still describes the ocean analysis as in progress. Its station count ("over 15,000") differs from the README's "over 17,000" and the paper's 17,493 because of scope and date: 17,493 is the stations meeting the 1951–90 climatology rule. This answer uses the paper's figure.
+
+## FAIR, by format and access route
+
+| Format and route | Dataset / resolution | Rating | Tests failed |
+|---|---|---|---|
+| PSL netCDF4 over HTTPS | PREC/L 0.5°, 1.0°, 2.5°; PREC 2.5° | partly FAIR | F: no DOI (DataCite: 0); I: CF-1.2 with no `standard_name` on precip (checked for PREC/L 0.5° and PREC; not for 1.0° and 2.5°); R: no license in the file |
+| PSL THREDDS / OPeNDAP | same files | partly FAIR | as above; A: open protocol with no login, but THREDDS gave HTTP 503 for the 1.0° and 2.5° files on 2026-12-05 |
+| ERDDAP (upwell) | PREC/L 0.5°, 2.5° | partly FAIR | F: no DOI; I: precip `units` reads "seconds since 1970-01-01T00:00:00Z", and the 0.5° title says 1948–2012 though data run to 2026-10 |
+| CPC binary over HTTPS | PREC/L 0.5° (little-endian), PREC 2.5° (big-endian) | partly FAIR (weakest) | F: no DOI and no catalog record for CPC's files; I: not self-describing, no standard names; R: no license statement |
+
+Sources by row: [PSL THREDDS PREC/L 0.5° attributes](https://psl.noaa.gov/thredds/dodsC/Datasets/precl/0.5deg/precip.mon.mean.0.5x0.5.nc.das), [PREC anomaly attributes](https://psl.noaa.gov/thredds/dodsC/Datasets/prec/precip.mon.anom.nc.das), [ERDDAP PREC/L 0.5°](https://upwell.pfeg.noaa.gov/erddap/info/noaa_psl_2c99_8fee_49a3/index.csv), [ERDDAP PREC/L 2.5°](https://upwell.pfeg.noaa.gov/erddap/info/noaa_psl_33a3_a932_cca1/index.csv), [CPC PREC .ctl](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/prec_monthly_anom_v1.0.sgi.ctl), [DataCite lookup](https://api.datacite.org/dois?query=%22precipitation%20reconstruction%20over%20land%22).
+
+- **What passes:** every route uses HTTPS with no login. PREC/L has catalog records in [data.gov](https://catalog.data.gov/dataset/precipitation-reconstruction-over-land-prec-l) (CC0 license field), the [NCEI Geoportal](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.psl.dataset.Precipitation_Reconstruction_over_Land_PRECL) (ISO record dated 2023-04-01) and [NOAA OneStop](https://data.noaa.gov/onestop/collections/details/910c5416-b529-4b3c-8487-13b63b15b450) (snippet). PSL calls its server content public domain unless annotated ([PSL disclaimer](https://psl.noaa.gov/disclaimer/)) and asks users to acknowledge PSL ([PSL PREC/L page](https://psl.noaa.gov/data/gridded/data.precl.html)). PSL files carry `citation` and `history` attributes, and ERDDAP adds a free-use license. The provenance metadata lags, though: the PREC/L 0.5° file says `data_modified "2019-02-25"` although monthly data run to 2026, and the data.gov record was "Last Updated April 01, 2023".
+- **Proprietary software:** none is needed. PSL's files are netCDF, which many open tools read ([PSL](https://psl.noaa.gov/data/help/read-our-files.html)), and CPC's are plain binary with .ctl descriptors and a Fortran example.
+
+## Criteria
+
+| Criterion | Verdict | Main evidence |
+|---|---|---|
+| D-4 formats obsolete or proprietary | **contradicted** | netCDF4/CF and documented plain binary. Minor support: CPC's big-endian "sgi" binary is a legacy, non-self-describing layout, and ERDDAP has the units error |
+| P-3 critical knowledge undocumented | **supported** (partly) | no code, QC tests, OI parameters, station table, land–ocean join or PREC/O update procedure. The method papers and README contradict it for the method itself |
+| DIRS-1 external calibration service | **contradicted** | no service named; no undercatch correction; PREC/O modes fixed on historical OPI. Gauge calibration sits with input networks (input providers, not a service) |
+| DIRS-4 outside processing infrastructure | **not supported** | README steps run on CPC systems; no third-party center, cloud or software named for processing. The computers aren't documented (gap). PSL's netCDF copies are a NOAA hosting step, and CPC's files exist without it. The ftp server CPC copies to is run by NCEP's NCO ([CPC server run](archive.html?id=noaa-cpc&page=resilience)), which is distribution, not processing |
+
+## Gaps
+
+- **How the join and the update work:** how PREC/L and PREC/O are joined, and whether PREC/O is re-run monthly. CPC holds this (Mingyue Chen is named as contact in the README); ask CPC.
+- **The OPI paper:** Xie and Arkin (1998) was read only as an abstract snippet, so OPI's exact calibration for PREC/O is unconfirmed.
+- **PSL THREDDS attributes:** not read for PREC/L 1.0° and 2.5° (HTTP 503); retry later.
+- **QC and flags:** neither CPC nor GHCN v2's own QC was read (Peterson and Vose 1997, not read).
+- **Not checked:** the PREC 2.5° ERDDAP attributes, and catalog records for PREC (as against PREC/L).
+
+## Sources
+
+- [Chen, Xie, Janowiak and Arkin, "Global Land Precipitation: A 50-yr Monthly Analysis Based on Gauge Observations", J. Hydrometeor. 2002 (CPC copy)](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/2002-JHM.pdf)
+- [Chen et al., AMS 2003 preprint on the PREC/O reconstruction](https://ams.confex.com/ams/pdfpapers/54461.pdf)
+- [Chen et al., AMS 2004, 56-year reconstructed precipitation](https://ams.confex.com/ams/84Annual/techprogram/paper_70083.htm)
+- [Xie and Arkin, J. Climate 1998, OPI paper](https://journals.ametsoc.org/view/journals/clim/11/2/1520-0442_1998_011_0137_gmpefs_2.0.co_2.xml) (abstract snippet only)
+- [NOAA CPC, PREC README.txt in myfile.tar, 2019](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/myfile.tar)
+- [NOAA CPC, PREC/L aboutProduct.txt](https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/aboutProduct.txt)
+- [NOAA CPC, PREC/L 0.5° folder](https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/) and [.ctl](https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/0.5deg/format_bin_lnx/precl_mon_v1.0.lnx.1948-curr.gri0.5m.ctl)
+- [NOAA CPC, PREC land_ocean folder](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/) and [.ctl](https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/format_bin/prec_monthly_anom_v1.0.sgi.ctl)
+- [NOAA CPC, 50-Year Reconstruction page](https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.50yrrec.html)
+- [NOAA CPC, OLR page](https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.olr.shtml)
+- [NOAA NCEI, GPCP Monthly CDR ATBD](https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation_GPCP-Monthly/AlgorithmDescription_01B-34.pdf)
+- [NOAA ARL, USCRN at ARL](https://www.arl.noaa.gov/news-pubs/arl-news-stories/uscrn-at-arl/)
+- [NOAA PSL, THREDDS attributes, PREC/L 0.5°](https://psl.noaa.gov/thredds/dodsC/Datasets/precl/0.5deg/precip.mon.mean.0.5x0.5.nc.das) and [PREC anomalies](https://psl.noaa.gov/thredds/dodsC/Datasets/prec/precip.mon.anom.nc.das)
+- [NOAA PSL, PREC/L page](https://psl.noaa.gov/data/gridded/data.precl.html), [Disclaimer](https://psl.noaa.gov/disclaimer/), [How to read PSL netCDF files](https://psl.noaa.gov/data/help/read-our-files.html)
+- [NOAA ERDDAP (upwell), PREC/L 0.5°](https://upwell.pfeg.noaa.gov/erddap/info/noaa_psl_2c99_8fee_49a3/index.csv) and [2.5°](https://upwell.pfeg.noaa.gov/erddap/info/noaa_psl_33a3_a932_cca1/index.csv)
+- [data.gov, PREC/L record](https://catalog.data.gov/dataset/precipitation-reconstruction-over-land-prec-l); [NCEI Geoportal, PREC/L ISO record](https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.psl.dataset.Precipitation_Reconstruction_over_Land_PRECL); [NOAA OneStop, PREC/L](https://data.noaa.gov/onestop/collections/details/910c5416-b529-4b3c-8487-13b63b15b450) (snippet only)
+- [DataCite API lookup, "precipitation reconstruction over land"](https://api.datacite.org/dois?query=%22precipitation%20reconstruction%20over%20land%22)

@@ -1,0 +1,10 @@
+{
+  "question": "How is Daymet Daily (V4 R1 precipitation) processed, quality-controlled and calibrated, what software produces it, and how open are its formats and access routes (D-4, P-3, DIRS-1, DIRS-4)?",
+  "searched_on": [
+    "What processing and QC does Daymet add to GHCN-Daily?",
+    "What does calibration depend on, and who runs it?",
+    "What software and facilities produce it?",
+    "Would the V4 R1 user guide, daymet.ornl.gov's overview pages and the Daymet papers let a newcomer run the processing, or do they only describe it (P-3)?",
+    "How FAIR are its formats and access routes?"
+  ]
+}

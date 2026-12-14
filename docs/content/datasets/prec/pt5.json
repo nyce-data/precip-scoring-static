@@ -1,0 +1,11 @@
+{
+  "question": "Which inputs to PREC and PREC/L (NOAA CPC's monthly precipitation reconstructions) faced funding cuts, termination, end of life, operational disruptions or news about these between January 2024 and December 2026, and what could replace them or the datasets? For each finding, does it apply to PREC/L, PREC/O, PREC or all, is it an imminent threat, an emerging threat or no current threat, and how does it bear on DIRS-1, DIRS-2, DIRS-3 and DIRS-5?",
+  "searched_on": [
+    "Is the version of GHCN-Monthly that PREC/L uses still updated, and has PREC/L moved to GHCNm v4 (Applequist et al. 2024) (PREC/L)?",
+    "What feeds the CAMS station reports, how many arrive, what problems did they have in 2024–2026, and how many gauges does the dataset use each month (PREC/L)?",
+    "How does the move from the GTS to WIS2 affect NCEP and CPC, and how were SYNOP and CLIMAT reports received at NCEP in 2024–2026 (all)?",
+    "Are the satellite estimates behind PREC/O still needed, and what was the status of OPI, OLR and POES in 2024–2026 (PREC/O, PREC)?",
+    "What could replace PREC/L over land, including before 1979: GPCC, CRU TS, gridded GHCNm or UDel, and which stations do they share (PREC/L)?",
+    "What could replace PREC over land and ocean, including before 1979: GPCP, CMAP or ocean reconstructions, and which inputs do they share (PREC)?"
+  ]
+}

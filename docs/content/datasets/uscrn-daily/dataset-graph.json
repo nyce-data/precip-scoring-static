@@ -1,0 +1,694 @@
+{
+ "dataset_id": "uscrn-daily",
+ "has_graph": true,
+ "hub": {
+  "id": "uscrn",
+  "label": "USCRN",
+  "name": "USCRN (U.S. Climate Reference Network)",
+  "organization": "NOAA"
+ },
+ "branches": [
+  {
+   "id": "organizations",
+   "label": "Organizations and funders",
+   "nodes": [
+    {
+     "id": "noaa-ncei",
+     "label": "NOAA NCEI",
+     "name": "NOAA National Centers for Environmental Information (NCEI)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Ingests, quality-controls and processes the data, makes daily01 and the other products, and archives and serves them.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": "noaa-ncei",
+     "link_tab": null
+    },
+    {
+     "id": "noaa-arl-atdd",
+     "label": "NOAA ARL ATDD",
+     "name": "NOAA Air Resources Laboratory, Atmospheric Turbulence and Diffusion Division (ATDD)",
+     "kind": "organization",
+     "organization": "NOAA OAR",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Designed, built and maintains the stations, calibrates the sensors and makes the yearly site visits, in Oak Ridge, Tennessee.",
+     "source": [
+      "pt1",
+      "pt3"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "orau",
+     "label": "ORAU",
+     "name": "Oak Ridge Associated Universities (ORAU)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Contractor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Staffed ATDD's field team (eight technicians and engineers) until 2025, when the team was relisted as cooperative-institute staff; ORAU says it is still involved.",
+     "source": [
+      "pt1",
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cisess",
+     "label": "CISESS",
+     "name": "CISESS (Cooperative Institute for Satellite Earth System Studies)",
+     "kind": "organization",
+     "organization": "NC State NCICS and the University of Maryland",
+     "relation": "Cooperative institute",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Its NC State scientists run USCRN's quality-assurance and soil-moisture tasks; Ronald Leeper, who developed the weighted-average precipitation algorithm with NCEI, is one of them. Since 2025 the field team is listed under it too.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-oar",
+     "label": "NOAA OAR",
+     "name": "NOAA Office of Oceanic and Atmospheric Research (OAR)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Pays for station operations at ARL/ATDD and the field team, from its climate data line; no USCRN-specific amount is published.",
+     "source": "pt3",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-nesdis",
+     "label": "NOAA NESDIS",
+     "name": "NOAA NESDIS (National Environmental Satellite, Data, and Information Service)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Pays for ingest, QC, archive and daily01 through NCEI's line; USCRN isn't broken out.",
+     "source": "pt3",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "groups": [
+    {
+     "id": "noaa-arl",
+     "label": "NOAA ARL",
+     "nodes": [
+      {
+       "id": "howard-diamond",
+       "label": "Howard J. Diamond",
+       "name": "Howard J. Diamond",
+       "kind": "person",
+       "organization": "NOAA ARL",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "USCRN Program Manager (since at least FY2010); NCEI's contacts page names him alone; Director of ARL's Atmospheric Sciences and Modeling Division since 2017",
+       "status": "Still named Program Manager by both ARL and NCEI (2026), with 2026 USCRN papers; no deputy is named",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "mark-hall",
+       "label": "Mark Hall",
+       "name": "Mark Hall",
+       "kind": "person",
+       "organization": "NOAA ARL",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "On the FY2010 and FY2019 USCRN team lists",
+       "status": "Not in ARL's staff directory in December 2024 or now; no source says why",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "ed-dumas",
+       "label": "Ed Dumas",
+       "name": "Ed Dumas",
+       "kind": "person",
+       "organization": "NOAA ARL",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "On the FY2010 or FY2019 USCRN team list",
+       "status": "Not in ARL's staff directory in December 2024 or now; no source says why",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "michael-buban",
+       "label": "Michael Buban",
+       "name": "Michael Buban",
+       "kind": "person",
+       "organization": "NOAA ARL",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "On the FY2010 or FY2019 USCRN team list; first author of the USCRN–PRISM comparison (Buban, Lee and Baker 2020)",
+       "status": "Not in ARL's staff directory in December 2024 or now; no source says why",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "Buban et al. (2020)",
+         "url": "https://repository.library.noaa.gov/view/noaa/29193"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "noaa-ncei",
+     "label": "NOAA NCEI",
+     "nodes": [
+      {
+       "id": "michael-palecki",
+       "label": "Michael A. Palecki",
+       "name": "Michael A. Palecki",
+       "kind": "person",
+       "organization": "NOAA NCEI",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "USCRN Science Project Manager (the FY2019 annual report): the federal science lead for processing and quality control, at NCEI's USCRN since 2008; co-author of the OAP 2.0 paper (Leeper, Palecki and Davis 2015)",
+       "status": "Last author of an August 2026 USCRN paper",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "Leeper et al. (2015)",
+         "url": "https://doi.org/10.1175/JTECH-D-14-00185.1"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "jared-rennie",
+       "label": "Jared R. Rennie",
+       "name": "Jared R. Rennie",
+       "kind": "person",
+       "organization": "NOAA NCEI",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "On USCRN's Climate Science Team (the FY2019 annual report, as a cooperative-institute affiliate); co-author of Leeper, Rennie and Palecki (2015)",
+       "status": "2026 works carry an NCEI affiliation (not verified); no USCRN role documented after 2019",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "Leeper, Rennie and Palecki (2015)",
+         "url": "https://doi.org/10.1175/JTECH-D-14-00172.1"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "jay-lawrimore",
+       "label": "Jay Lawrimore",
+       "name": "Jay Lawrimore",
+       "kind": "person",
+       "organization": "NOAA NCEI",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Chief of NCEI's Dataset Section; one of the four leads in the FY2019 annual report",
+       "status": "Not checked after FY2019",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "scott-embler",
+       "label": "Scott Embler",
+       "name": "Scott Embler",
+       "kind": "person",
+       "organization": "NOAA NCEI",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "On the FY2010 and FY2019 USCRN team lists, at NCEI",
+       "status": "Current status not checked by the research",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "cisess",
+     "label": "CISESS",
+     "nodes": [
+      {
+       "id": "ronald-leeper",
+       "label": "Ronald D. Leeper",
+       "name": "Ronald D. Leeper",
+       "kind": "person",
+       "organization": "CISESS",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Leads CISESS's USCRN quality-assurance and soil-moisture tasks; on the FY2019 Climate Science Team; lead author of the OAP 2.0 paper (Leeper et al. 2015), the weighted-average precipitation algorithm",
+       "status": "Research Scholar at NC State (CISESS) since 2025, not federal; a September 2026 paper",
+       "note": "",
+       "source": [
+        "pt3",
+        {
+         "label": "Leeper et al. (2015)",
+         "url": "https://doi.org/10.1175/JTECH-D-14-00185.1"
+        }
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "noaa-arl-atdd",
+     "label": "NOAA ARL ATDD",
+     "nodes": [
+      {
+       "id": "john-kochendorfer",
+       "label": "John Kochendorfer",
+       "name": "John Kochendorfer",
+       "kind": "person",
+       "organization": "NOAA ARL ATDD",
+       "relation": "Oversees the team",
+       "strength": "solid",
+       "title": "Head of ATDD, which builds, maintains and calibrates the stations: Division Director from December 2024 to September 2026",
+       "status": "Division Deputy of the SORD-ATD office since ARL folded ATDD into its Special Research and Operations Division (after September 2026); a November 2026 preprint",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "tilden-meyers",
+       "label": "Tilden P. Meyers",
+       "name": "Tilden P. Meyers",
+       "kind": "person",
+       "organization": "NOAA ARL ATDD",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "ATDD scientist on the FY2010 and FY2019 USCRN teams; four USCRN papers, 2020–2026",
+       "status": "In ARL's live staff directory (November 2026)",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "temple-lee",
+       "label": "Temple R. Lee",
+       "name": "Temple R. Lee",
+       "kind": "person",
+       "organization": "NOAA ARL ATDD",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "ATDD physical scientist; first author of the 2026 papers on USCRN's Alaska stations",
+       "status": "In ARL's live staff directory (November 2026)",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "c-bruce-baker",
+       "label": "C. Bruce Baker",
+       "name": "C. Bruce Baker",
+       "kind": "person",
+       "organization": "NOAA ARL ATDD",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "ATDD Director in FY2019; on the FY2010 and FY2019 USCRN teams",
+       "status": "No longer in ARL's staff directory by December 2024, with no source saying when or why; last works 2024",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "orau",
+     "label": "ORAU",
+     "nodes": [
+      {
+       "id": "brent-french",
+       "label": "Brent French",
+       "name": "Brent French",
+       "kind": "person",
+       "organization": "ORAU",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "\"Climate Reference Network Lead\", heading ATDD's field team of eight technicians and engineers, which visits every station each year",
+       "status": "In ARL's live directory; listed as ORAU staff in December 2024 and as \"Cooperative Institute\" staff from October 2025, which the research reads as the CISESS renewal, with ORAU still involved; no deputy named",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "tim-wilson",
+       "label": "Tim Wilson",
+       "name": "Tim Wilson",
+       "kind": "person",
+       "organization": "ORAU",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "ATDD field and engineering staff; co-author of two USCRN papers",
+       "status": "In ARL's live directory, as non-federal field staff (ORAU, then \"Cooperative Institute\")",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "tony-hamby",
+       "label": "Tony Hamby",
+       "name": "Tony Hamby",
+       "kind": "person",
+       "organization": "ORAU",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "On ATDD's USCRN field team (named by ARL's \"USCRN at ARL\" story, about 2023)",
+       "status": "Listed as ORAU staff in December 2024 and as \"Cooperative Institute\" staff from October 2025",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "josh-blackwell",
+       "label": "Josh Blackwell",
+       "name": "Josh Blackwell",
+       "kind": "person",
+       "organization": "ORAU",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "On ATDD's USCRN field team (named by ARL's \"USCRN at ARL\" story, about 2023)",
+       "status": "Listed as ORAU staff in December 2024 and as \"Cooperative Institute\" staff from October 2025",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "label": "Archives",
+   "nodes": [
+    {
+     "id": "noaa-ncei",
+     "label": "NOAA NCEI",
+     "name": "NOAA National Centers for Environmental Information (NCEI)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The archive of record: the daily01 files on NCEI's server, with weekly snapshots of the whole set, under DOI 10.7289/V5H13007 (all USCRN products).",
+     "source": [
+      "pt1",
+      {
+       "label": "NCEI metadata record C00546",
+       "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00546/html"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": "noaa-ncei",
+     "link_tab": null
+    },
+    {
+     "id": "copernicus-cds",
+     "label": "Copernicus CDS",
+     "name": "Copernicus Climate Data Store (C3S, ECMWF)",
+     "kind": "organization",
+     "organization": "ECMWF",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The only independent copy found: reprocessed, with uncertainties added, from 2006, updated once a year.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "madis",
+     "label": "MADIS",
+     "name": "MADIS (Meteorological Assimilation Data Ingest System)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Receives a preliminary feed of the station data.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "uscrn-portal",
+     "label": "NCEI USCRN portal",
+     "name": "NCEI USCRN portal (ncei.noaa.gov/access/crn)",
+     "kind": "organization",
+     "organization": "NOAA NCEI",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "NCEI's USCRN pages: the front end to the daily01 files, with the products, documentation, station lists and contacts. It kept serving its normal page during the October–November 2025 shutdown, when NCEI's home page said it would not be updated.",
+     "source": [
+      "pt1",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "derived",
+   "label": "Derived datasets",
+   "nodes": [
+    {
+     "id": "ghcn-daily",
+     "label": "GHCN-Daily",
+     "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "GHCN-Daily takes in USCRN's daily precipitation and temperature from the NCEI Reference Network Database (source flag `R`), second in its priority order; not daily01's other fields.",
+     "source": [
+      "pt1",
+      {
+       "label": "GHCN-Daily readme",
+       "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+      }
+     ],
+     "dataset_id": "ghcn-daily",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    }
+   ]
+  },
+  {
+   "id": "platforms",
+   "label": "Observing platforms",
+   "nodes": [
+    {
+     "id": "goes-dcs",
+     "label": "GOES Data Collection System",
+     "name": "GOES Data Collection System (satellite relay to NOAA)",
+     "kind": "observing-system",
+     "organization": "NOAA NESDIS",
+     "relation": "Observing system",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Every hour each station sends its data through a GOES transmitter (the TX320, replaced by new transmitters by April 2026) and NESDIS's GOES Data Collection System to NOAA's Wallops facility, and on to NCEI. A communications path, not a source of satellite precipitation estimates.",
+     "source": [
+      {
+       "label": "NCEI USCRN instruments",
+       "url": "https://www.ncei.noaa.gov/access/crn/instruments.html"
+      },
+      "pt1",
+      "pt5"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "instruments",
+   "label": "Instruments",
+   "nodes": [
+    {
+     "id": "weighing-gauge",
+     "label": "Weighing precipitation gauges",
+     "name": "Weighing precipitation gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "A Geonor T-200B weighing gauge, its bucket hung from three vibrating wires that give three independent depths every five minutes; inlet-heated against ice, inside an Alter shield and a small double fence (SDFIR) at the contiguous-U.S. sites. Calibrated in the field by ATDD with weights.",
+     "source": [
+      {
+       "label": "NCEI USCRN measurements",
+       "url": "https://www.ncei.noaa.gov/access/crn/measurements.html"
+      },
+      {
+       "label": "NCEI USCRN instruments",
+       "url": "https://www.ncei.noaa.gov/access/crn/instruments.html"
+      },
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "vaisala-drd11a",
+     "label": "Vaisala DRD11A wetness sensor",
+     "name": "Vaisala DRD11A rain detector (wetness sensor)",
+     "kind": "instrument",
+     "organization": "Vaisala",
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Reports at least twice every five minutes whether precipitation is falling; the algorithm uses it to decide whether small changes in the gauge's depth are real precipitation.",
+     "source": [
+      {
+       "label": "NCEI USCRN measurements",
+       "url": "https://www.ncei.noaa.gov/access/crn/measurements.html"
+      },
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "campbell-cr3000",
+     "label": "CR3000 datalogger",
+     "name": "Campbell Scientific CR3000 datalogger",
+     "kind": "instrument",
+     "organization": "Campbell Scientific",
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Records the sensors and converts each wire's frequency to a depth every five minutes. The files collected at the yearly site visits are the definitive record and fill gaps in the transmitted data.",
+     "source": [
+      {
+       "label": "NCEI USCRN measurements",
+       "url": "https://www.ncei.noaa.gov/access/crn/measurements.html"
+      },
+      {
+       "label": "NCEI USCRN instruments",
+       "url": "https://www.ncei.noaa.gov/access/crn/instruments.html"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  }
+ ]
+}

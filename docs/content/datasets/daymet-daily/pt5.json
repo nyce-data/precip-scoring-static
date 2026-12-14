@@ -1,0 +1,9 @@
+{
+  "question": "Which of Daymet Daily's inputs (GHCN-Daily, the station networks behind it, elevation data and any other confirmed input), or the organizations that run them, faced funding cuts, termination, end of life, operational disruption or news about these between January 2024 and December 2026, and what could replace them or the dataset? How does each input rate (imminent, emerging or no current threat found), and how do the findings map to DIRS-1, DIRS-2, DIRS-3 and DIRS-5?",
+  "searched_on": [
+    "What happened to the US inputs (GHCN-Daily at NCEI, COOP, SNOTEL, CoCoRaHS, and Hawaii and Puerto Rico stations) from Jan 2024 to Dec 2026?",
+    "What happened to the Canadian and Mexican stations, the elevation data and the calibration sources?",
+    "Does Daymet's own record (station-level and cross-validation files, update timing, version notes) show the input losses?",
+    "What substitutes for Daymet exist by area (CONUS, Alaska/Hawaii/Puerto Rico, Canada, Mexico), and what are their status and dependence on GHCN-Daily?"
+  ]
+}

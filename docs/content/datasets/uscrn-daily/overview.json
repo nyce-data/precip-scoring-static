@@ -1,0 +1,254 @@
+{
+  "schema_version": "0.1",
+  "id": "uscrn-daily",
+  "identification": {
+    "full_name": "U.S. Climate Reference Network (USCRN) Daily Products (Daily01)",
+    "abbreviations": [
+      "USCRN Daily",
+      "USCRN Daily01",
+      "CRN"
+    ],
+    "version": "Data version 2.1.1 (file format 03)",
+    "doi": "10.7289/V5H13007",
+    "doi_note": "This DOI belongs to NCEI's record for all the USCRN quality-controlled datasets (gov.noaa.ncdc:C00546), which includes the daily product; Daily01 has no DOI of its own. The DOI 10.1175/BAMS-D-12-00170.1 is a paper about the network (Diamond et al. 2013), not the dataset.",
+    "doi_source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00546/html",
+    "project": "U.S. Climate Reference Network (USCRN)",
+    "data_provider": "NOAA National Centers for Environmental Information (NCEI)",
+    "dataset_type": "Station observations (point data, not gridded)",
+    "description": "Daily values from NOAA's U.S. Climate Reference Network, stations built to give long-term, consistent observations of temperature and precipitation for monitoring climate change. Each station has one text file a year, computed from its 5-minute and hourly data over the local standard-time day. NOAA's Atmospheric Turbulence and Diffusion Division (ATDD) runs the stations; NOAA NCEI processes, archives and serves the data.",
+    "citation": "Palecki, M.A., J.H. Lawrimore, R.D. Leeper, J.E. Bell, S. Embler, and N. Casey (2013): U.S. Climate Reference Network Products [indicate subset used]. NOAA National Centers for Environmental Information. doi:10.7289/V5H13007 [indicate access date].",
+    "citation_source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00546/html"
+  },
+  "archives": [
+    {
+      "name": "NOAA NCEI public HTTPS/FTP archive",
+      "role": "primary",
+      "description": "Archive of record: one NCEI server holds the yearly station files, the daily updates and weekly snapshots of the whole archive"
+    },
+    {
+      "name": "NOAA NCEI USCRN Data Portal",
+      "role": "access-service",
+      "description": "Front end to the same files, with documentation and visualizations"
+    },
+    {
+      "name": "Copernicus Climate Data Store (CDS)",
+      "role": "secondary",
+      "description": "Reprocessed copy from 2006 in NetCDF and CSV, updated once a year; needs a login"
+    },
+    {
+      "name": "Data.gov",
+      "role": "catalog",
+      "description": "Federal dataset catalog and metadata record; not a data archive"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "USCRN Daily01 data archive",
+      "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/",
+      "role": "primary",
+      "type": "download",
+      "purpose": "Year folders from 2000, an updates folder and a snapshots folder of weekly zips of the whole archive"
+    },
+    {
+      "name": "USCRN Daily01 archive (FTP)",
+      "url": "ftp://ftp.ncei.noaa.gov/pub/data/uscrn/products/daily01/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "The same files as the HTTPS folder"
+    },
+    {
+      "name": "USCRN Data Portal",
+      "url": "https://www.ncei.noaa.gov/access/crn/",
+      "role": "alternative",
+      "type": "landing-page"
+    },
+    {
+      "name": "USCRN daily, hourly, monthly and sub-hourly products",
+      "url": "https://www.ncei.noaa.gov/access/crn/products.html",
+      "role": "alternative",
+      "type": "landing-page"
+    },
+    {
+      "name": "NOAA NCEI dataset record (USCRN Quality Controlled Datasets)",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00546",
+      "role": "alternative",
+      "type": "metadata"
+    },
+    {
+      "name": "Copernicus CDS: USCRN in situ observations",
+      "url": "https://cds.climate.copernicus.eu/datasets/insitu-observations-near-surface-temperature-us-climate-reference-network?tab=overview",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Reprocessed copy from 2006, NetCDF and CSV; login and licence acceptance needed"
+    },
+    {
+      "name": "Data.gov dataset catalog: USCRN Quality Controlled Datasets",
+      "url": "https://catalog.data.gov/dataset/united-states-climate-reference-network-uscrn-quality-controlled-datasets",
+      "role": "alternative",
+      "type": "metadata"
+    },
+    {
+      "name": "USCRN measurements and variables",
+      "url": "https://www.ncei.noaa.gov/access/crn/measurements.html",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "USCRN instruments",
+      "url": "https://www.ncei.noaa.gov/access/crn/instruments.html",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "USCRN daily01 README (file format)",
+      "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/README.txt",
+      "role": "documentation",
+      "type": "documentation"
+    }
+  ],
+  "access_note": "Open over HTTPS and FTP with no login. NCEI states no licence, only a citation request. NOAA's cloud program (NODD) has no copy; the Copernicus copy is reprocessed, starts in 2006 and was closed for downloads on 2026-11-26.",
+  "people": {
+    "curator": {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "organization": "NOAA NCEI",
+      "role": "Data archive, curation and distribution"
+    },
+    "leads": [
+      {
+        "name": "Howard Diamond",
+        "organization": "NOAA Air Resources Laboratory (ARL)",
+        "role": "USCRN Program Manager"
+      }
+    ],
+    "contributors": [
+      "NOAA Atmospheric Turbulence and Diffusion Division (ATDD), Air Resources Laboratory"
+    ],
+    "note": "Howard Diamond is the named USCRN Program Manager. ATDD manages and maintains the stations; NCEI archives and curates the data."
+  },
+  "instruments": {
+    "summary": "Automated weighing precipitation gauges, with a rain detector and a comparison tipping-bucket gauge.",
+    "categories": [
+      {
+        "name": "Geonor T-200B weighing precipitation gauge",
+        "type": "in-situ gauge (weighing)",
+        "role": "Primary instrument for the official precipitation values: three vibrating-wire load-cell sensors give independent depth readings every 5 minutes; wind/snow shield and heater"
+      },
+      {
+        "name": "Vaisala DRD11A rain detector",
+        "type": "precipitation detector",
+        "role": "Detects precipitation and its intensity, to tell real precipitation from other changes in gauge depth"
+      },
+      {
+        "name": "Hydrological Services TB-3 tipping-bucket rain gauge",
+        "type": "in-situ gauge (tipping bucket)",
+        "role": "Auxiliary, for comparison at most stations; not quality-controlled and not used for the official values"
+      }
+    ],
+    "note": "The Geonor T-200B gives the official precipitation measurements; the rain detector and tipping-bucket gauge are supporting or comparison instruments."
+  },
+  "temporal": {
+    "start": "2000-11-15",
+    "start_note": "Start of the record in NCEI's metadata. The 2000 folder holds only two test stations at Asheville, NC; NOAA commissioned the network in January 2004, and the contiguous-U.S. network was completed in 2008. Each station's period of record differs.",
+    "end": "present",
+    "frequency": "Daily",
+    "input_frequency": "5-minute and hourly station data, summed over the local standard-time day",
+    "update_frequency": "Daily (the yearly files; NCEI's metadata record says weekly)",
+    "note": "Besides precipitation, the daily files hold maximum, minimum and mean air temperature, solar radiation, surface temperature, relative humidity, and soil moisture and temperature; there is no wind field. Values built from flagged raw data are reported as missing.",
+    "other_frequencies": [
+      {
+        "frequency": "5-minute",
+        "availability": "Separate sub-hourly product (subhourly01), from 2006, updated hourly"
+      },
+      {
+        "frequency": "Hourly",
+        "availability": "Separate hourly product"
+      },
+      {
+        "frequency": "Monthly",
+        "availability": "Separate monthly product"
+      }
+    ]
+  },
+  "spatial": {
+    "coverage": "United States: contiguous U.S., Alaska and Hawaii",
+    "extent": {
+      "lat_min": 18,
+      "lat_max": 72,
+      "lon_min": -172,
+      "lon_max": -66
+    },
+    "land_ocean": "Land only",
+    "resolution": "Station points; spacing varies geographically",
+    "grid": null,
+    "station_count": "141 (114 contiguous U.S., 25 Alaska, 2 Hawaii)",
+    "note": "Stations are placed across representative climate regions. The extent is NCEI's metadata bounding box (its west edge is printed as 172.0), not a claim that observations fill it."
+  },
+  "data_format": {
+    "format": "Fixed-width ASCII text, one file per station per year, one day per line (28 fields)",
+    "variable": "P_DAILY_CALC (daily precipitation total)",
+    "units": "Millimetres"
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / actively updated",
+    "evidence": [
+      "141 stations in operation, maintained by NOAA ATDD with yearly site visits",
+      "Stations send data hourly through NOAA's GOES satellite relay",
+      "The yearly daily01 files are typically updated daily (2026 files modified 2026-11-25)",
+      "Weekly snapshots of the whole daily01 archive, 2020-10-12 to 2026-11-16"
+    ],
+    "purpose": "\"USCRN's primary goal is to provide future long-term homogeneous observations of temperature and precipitation\" (NCEI's metadata record)."
+  },
+  "versions": [
+    {
+      "version": "2.1.1",
+      "status": "current",
+      "note": "Precipitation recalculated with algorithm OAP 2.1.1, June 2017; file format 03 since 7 January 2013"
+    },
+    {
+      "version": "2.1",
+      "status": "superseded",
+      "note": "May 2016"
+    },
+    {
+      "version": "2.0",
+      "status": "superseded",
+      "note": "2015: a new precipitation algorithm for all data"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "USCRN sub-hourly, hourly and monthly products",
+      "difference": "The same stations at other time steps, published as separate products"
+    }
+  ],
+  "references": [
+    {
+      "title": "NOAA NCEI – USCRN daily, hourly, monthly and sub-hourly data access",
+      "url": "https://www.ncei.noaa.gov/access/crn/products.html",
+      "type": "data-access"
+    },
+    {
+      "title": "NOAA NCEI – USCRN Quality Controlled Datasets metadata",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00546",
+      "type": "metadata"
+    },
+    {
+      "title": "NOAA NCEI – USCRN measurement methods and precipitation instruments",
+      "url": "https://www.ncei.noaa.gov/access/crn/measurements.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NCEI – USCRN instrument specifications",
+      "url": "https://www.ncei.noaa.gov/access/crn/instruments.html",
+      "type": "documentation",
+      "overview": false
+    },
+    {
+      "title": "Diamond et al. (2013), U.S. Climate Reference Network after One Decade of Operations: Status and Assessment, Bulletin of the American Meteorological Society",
+      "url": "https://doi.org/10.1175/BAMS-D-12-00170.1",
+      "doi": "10.1175/BAMS-D-12-00170.1",
+      "type": "paper"
+    }
+  ]
+}

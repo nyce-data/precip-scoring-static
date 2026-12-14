@@ -1,0 +1,1031 @@
+{
+  "dataset_id": "imerg-late-run",
+  "has_relationships": true,
+  "summary": "The IMERG Late Run is NASA's near-real-time multi-satellite precipitation estimate for the GPM mission (with JAXA): a 0.1° grid every half hour from 1998 on, ready about 12–14 hours after observation, with a daily product derived from it. NASA Goddard's IMERG team writes the algorithm and the Precipitation Processing System (PPS) runs it; GES DISC archives it. The current version is V07 (V07B), running since March 2026 in a \"hybrid\" mode that ingests GPROF V08 microwave estimates.\n\nIts precipitation comes from the passive-microwave constellation: each sensor's brightness temperatures are intercalibrated to GPM's GMI, turned into rain by GPROF, and calibrated to the GPM Core Observatory's combined radar–radiometer product (CORRA), with GPCP's monthly analysis correcting the high-latitude oceans. Between overpasses, PDIR-Now estimates from NOAA CPC's merged geostationary infrared fill in, and a Kalman filter morphs the microwave fields forward and backward in time along GEOS FP motion vectors. The Late Run never reads gauges: since V07 it is calibrated to a climatology of the gauge-adjusted Final Run, which is where GPCC's gauges come in.",
+  "groups": [
+    {
+      "id": "inputs",
+      "heading": "Input datasets and data streams",
+      "rows": [
+        {
+          "entity": "corra",
+          "name": "GPM Combined Radar–Radiometer Algorithm product (CORRA; CORRA-T in the TRMM era)",
+          "kind": "dataset",
+          "organization": "NASA GPM team",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "The combined radar–radiometer product the gridded microwave estimates are matched to by probability matching. The Late Run uses the research CORRA over a trailing 45-day window; since 1 March 2026 the calibration is set to seasonal climatological values.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "gpcp-monthly-v32",
+          "name": "GPCP V3.2 Monthly satellite–gauge analysis",
+          "kind": "dataset",
+          "organization": "NASA GSFC and the GPCP team",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "All GPM sensor estimates are biased low over the high-latitude oceans, so a simple ratio from GPCP's monthly satellite–gauge analysis (\"currently at V3.2\") adjusts them outside about 30°N–S.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            {
+              "label": "GPCP V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "cpc-merged-ir",
+          "name": "NOAA CPC merged geostationary infrared (half-hourly, 4 km, 2000–)",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "NOAA CPC assembles the zenith-angle-corrected, intercalibrated merged geostationary infrared and forwards it to PPS for the PDIR computation. It is no longer used for motion vectors.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "persiann-cdr-daily",
+          "name": "PERSIANN-CDR (Precipitation Estimation from Remotely Sensed Information using Artificial Neural Networks, Climate Data Record)",
+          "kind": "dataset",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": "persiann-cdr-daily",
+          "archive_id": null,
+          "relation": "Secondary input",
+          "note": "PDIR uses PERSIANN-CDR, with WorldClim v2, to build its dynamic brightness temperature–rain rate curves; the PERSIANN family is PDIR's framework.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "worldclim-v2",
+          "name": "WorldClim version 2 climatology (Fick and Hijmans 2017)",
+          "kind": "dataset",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Secondary input",
+          "note": "Gridded climatology PDIR uses, with PERSIANN-CDR, to slide its brightness temperature–rain rate curves by region.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "imerg-v07-final",
+          "name": "IMERG V07 Final Run (NASA GPM)",
+          "kind": "dataset",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Direct input",
+          "note": "The gauge-adjusted Final Run: new in V07, the Late Run is calibrated to it with coefficients that vary by month and location, computed after the Final was reprocessed. This is the Late Run's only gauge information.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "gpcc",
+          "name": "GPCC (Global Precipitation Climatology Centre) gauge analysis",
+          "kind": "dataset",
+          "organization": "Deutscher Wetterdienst",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Indirect input",
+          "note": "GPCC's V2022 Full Data (1998–2020) and Monitoring (from 2020) analyses adjust the Final Run's monthly totals, and are the gauge part of GPCP's monthly analysis; they reach the Late Run only through those.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predecessors",
+      "heading": "Predecessors and history",
+      "rows": [
+        {
+          "entity": "tmpa",
+          "name": "TRMM Multi-satellite Precipitation Analysis (TMPA; 3B42, 3B43)",
+          "kind": "dataset",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Predecessor",
+          "note": "The TRMM-era multi-satellite analysis. IMERG follows its approach in the Final Run's gauge adjustment and in giving near-real-time products both an uncalibrated and a climatologically calibrated field, and improves on its TRMM-era calibration (TMPA smooth-filled beyond the radar's coverage).",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instruments",
+      "heading": "Instruments and observing systems",
+      "rows": [
+        {
+          "entity": "passive-microwave-constellation",
+          "name": "GPM constellation of passive-microwave imagers and sounders",
+          "kind": "observing-system",
+          "organization": "NASA, JAXA, NOAA, EUMETSAT and others",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "The constellation's conical imagers (GMI, TMI, AMSR-E, AMSR2, the DMSP SSM/I and SSMIS, and WSF-M1's MWI in the near-real-time runs since August 2026) and cross-track sounders (AMSU-B, MHS, ATMS), each with its own dates; imagers are preferred where both exist. SAPHIR is not used in V07. The Late Run waits for 100% of the sensors (Early, 95%).",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "gpm-core-observatory",
+          "name": "GPM Core Observatory (GMI radiometer and DPR radar)",
+          "kind": "observing-system",
+          "organization": "NASA and JAXA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "GMI is the reference every microwave sensor is intercalibrated to; GMI with JAXA's Dual-frequency Precipitation Radar makes CORRA, the calibration standard. The DPR doesn't enter IMERG directly.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "trmm",
+          "name": "TRMM satellite (TMI radiometer and PR radar), 1997–2015",
+          "kind": "observing-system",
+          "organization": "NASA and JAXA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "In the TRMM era (1998 to 2014) the TRMM radar–radiometer product CORRA-T is the calibration standard, extended beyond 35° with the GPM-era curves.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "gpcp-daily:pt6"
+          ]
+        },
+        {
+          "entity": "geostationary-ir-satellites",
+          "name": "Geostationary weather satellites' thermal infrared imagers (GOES, Meteosat, Himawari and others)",
+          "kind": "observing-system",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Observing system",
+          "note": "GOES-East and -West, the Meteosat prime and Indian Ocean satellites, the GMS, MTSAT and Himawari series, and EWS-G1 (the old GOES-13).",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supporting",
+      "heading": "Supporting (non-precipitation) inputs",
+      "rows": [
+        {
+          "entity": "geos-fp",
+          "name": "GEOS Forward Processing (GEOS FP) model fields",
+          "kind": "dataset",
+          "organization": "NASA GMAO",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Supporting input",
+          "note": "NASA GMAO's hourly model precipitation, liquid water and water vapour fields give the motion vectors for the Early and Late Runs (the Final uses MERRA-2).",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "noaa-autosnow",
+          "name": "NOAA Autosnow daily snow and ice cover",
+          "kind": "dataset",
+          "organization": "NOAA NESDIS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Supporting input",
+          "note": "Daily snow and ice cover, used to screen microwave estimates over frozen surfaces and lower their quality index.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "jma-forecast",
+          "name": "JMA global forecast fields (FCST)",
+          "kind": "dataset",
+          "organization": "Japan Meteorological Agency",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Supporting input",
+          "note": "Surface temperature, humidity and pressure for the liquid-phase probability in the Early and Late Runs (the Final uses ERA5).",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "heading": "Algorithms and methods",
+      "rows": [
+        {
+          "entity": "imerg-l1c-xcal",
+          "name": "Level 1C intercalibration of microwave brightness temperatures to GMI",
+          "kind": "algorithm",
+          "organization": "NASA PPS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "Level 1B microwave brightness temperatures from each provider are converted at PPS to Level 1C, intercalibrated to GMI with the X-CAL group's offset tables.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "gprof",
+          "name": "GPROF (Goddard Profiling Algorithm) passive-microwave retrieval",
+          "kind": "algorithm",
+          "organization": "GPROF team (Colorado State University)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The Bayesian profiling retrieval (Colorado State University's code, run at PPS) turns each sensor's Level 1C data into Level 2 precipitation: GPROF2021 in V07, the near-real-time product for the Late Run, and GPROF V08 inputs since the 2026 hybrid mode.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "imerg-input-qc",
+          "name": "IMERG input screening (SPEEDe, IR artifact masks, near-real-time screening) and quality index",
+          "kind": "algorithm",
+          "organization": "NASA GSFC IMERG team and PPS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Quality control",
+          "note": "Automated screening: SPEEDe finds GPROF orbits with anomalously high values, cold stripes and arcs in the infrared are masked, and PPS screens faulty near-real-time granules. Each half hour gets a quality index (lowered over snow). The Late Run has no manual inspection; the Final does.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "imerg-pmw-intercalibration",
+          "name": "Microwave intercalibration to CORRA, with the GPCP high-latitude ocean ratio",
+          "kind": "algorithm",
+          "organization": "NASA GSFC IMERG team",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The gridded microwave estimates are matched to CORRA by probability matching on a trailing 45-day window and ratio-adjusted to GPCP over the high-latitude oceans, then merged into half-hourly microwave fields.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "imerg-pdir",
+          "name": "PDIR-Now microwave-calibrated infrared estimates",
+          "kind": "algorithm",
+          "organization": "UC Irvine CHRS; run in IMERG",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "UC Irvine's PDIR-Now turns the merged infrared into precipitation, re-calibrated to the microwave fields on an asynchronous cycle. It replaced PERSIANN-CCS in V07.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "imerg-kalman-filter",
+          "name": "Morphing and Kalman-filter time interpolation (with SHARPEN)",
+          "kind": "algorithm",
+          "organization": "NASA GSFC IMERG team (from NOAA CPC's CMORPH-KF)",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The microwave fields are moved forward and backward in time (the Late Run can use the next overpass) along the GEOS FP motion vectors, and a Kalman filter blends in the infrared where no microwave estimate is close in time; SHARPEN then restores the rain-rate histogram the averaging flattens. The scheme comes from NOAA CPC's CMORPH-KF.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "imerg-climatological-calibration",
+          "name": "Climatological calibration to the Final Run (\"Final Climatological\")",
+          "kind": "algorithm",
+          "organization": "NASA GSFC IMERG team",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "The post-processing step: the multi-satellite field (kept as precipitationUncal) is multiplied by climatological coefficients, by month and location, that calibrate it to the Final Run, following the TMPA's approach for near-real-time products.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "imerg-plp",
+          "name": "Probability of liquid precipitation (Sims and Liu 2015 diagnostic)",
+          "kind": "algorithm",
+          "organization": "NASA GSFC IMERG team",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "A diagnostic probability that the precipitation is liquid, from surface type, temperature, humidity and pressure (Sims and Liu 2015), computed in the microwave merging step.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "imerg-late-daily",
+          "name": "Daily product: mean of the day's valid half-hours × 24",
+          "kind": "algorithm",
+          "organization": "NASA GES DISC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "GES DISC derives the daily file (GPM_3IMERGDL) as the mean of the day's valid half-hours times 24, no earlier than 14 hours after the UTC day closes.",
+          "source": "pt1"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "heading": "Related datasets (not inputs)",
+      "rows": [
+        {
+          "entity": "cmorph",
+          "name": "CMORPH (CPC MORPHing technique) satellite precipitation estimates",
+          "kind": "dataset",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Related, not an input",
+          "note": "NOAA CPC's morphing product: IMERG's Kalman-filter time interpolation was \"originally developed in CMORPH\". Its method, not its data, is in IMERG.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "imerg-early-run",
+          "name": "IMERG Early Run V07 (NASA GPM)",
+          "kind": "dataset",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Companion dataset",
+          "note": "The same code run about 4 hours after observation, propagating forward only and waiting for 95% of the sensors.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "downstream",
+      "heading": "Datasets built from it",
+      "rows": [
+        {
+          "entity": "chirps-v3-daily",
+          "name": "CHIRPS v3 Daily (RNL and SAT)",
+          "kind": "dataset",
+          "organization": "UCSB Climate Hazards Center",
+          "dataset_id": "chirps-v3-daily",
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "CHIRPS v3's SAT daily product is split from each pentad by the days of IMERG Late V07.",
+          "source": "chirps-v3-daily:pt1"
+        },
+        {
+          "entity": "gpcp-daily",
+          "name": "GPCP Daily V3.3 (Global Precipitation Climatology Project, 0.5° daily)",
+          "kind": "dataset",
+          "organization": "NASA GSFC and the GPCP team",
+          "dataset_id": "gpcp-daily",
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "GPCP Daily V3.3 used IMERG V07 Late in place of Final for October–December 2025.",
+          "source": [
+            {
+              "label": "GPCP V3.3 Daily ATBD",
+              "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf"
+            },
+            "gpcp-daily:pt1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distribution",
+      "heading": "Archives and distribution",
+      "rows": [
+        {
+          "entity": "nasa-ges-disc",
+          "name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC)",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Maintained and distributed by",
+          "note": "The long-term archive with the DOIs (GPM_3IMERGHHL and GPM_3IMERGDL, V07), its Earthdata Cloud copy on AWS (us-west-2) included.",
+          "source": "pt1"
+        },
+        {
+          "entity": "nasa-pps",
+          "name": "NASA Precipitation Processing System (PPS), Goddard",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Maintained and distributed by",
+          "note": "PPS's near-real-time servers serve the Late Run in HDF5 and GeoTIFF (registration required).",
+          "source": "pt1"
+        },
+        {
+          "entity": "google-earth-engine",
+          "name": "Google Earth Engine data catalog",
+          "kind": "organization",
+          "organization": "Google",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "NASA/GPM_L3/IMERG_V07: half-hourly from 1998 to a day before it was read, the Late Run (\"provisional\") mixed with the Final Run.",
+          "source": [
+            "pt1",
+            "pt3"
+          ]
+        },
+        {
+          "entity": "dynamical-org",
+          "name": "dynamical.org (on AWS Open Data)",
+          "kind": "organization",
+          "organization": "dynamical.org",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "An open Icechunk Zarr copy on AWS Open Data (s3://dynamical-nasa-imerg), CC BY 4.0, with no DOI.",
+          "source": "pt3"
+        },
+        {
+          "entity": "ges-disc-services",
+          "name": "GES DISC's data services: OPeNDAP, Harmony subsetters and Giovanni",
+          "kind": "organization",
+          "organization": "NASA GES DISC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "GES DISC's OPeNDAP, its Harmony subsetters (netCDF-4 or GeoTIFF on request) and Giovanni, the only route to text output; Earthdata Login required.",
+          "source": [
+            "pt1",
+            "pt3"
+          ]
+        },
+        {
+          "entity": "pmm-publisher-api",
+          "name": "NASA PMM Publisher API (the last 60 days)",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "Keeps the last 60 days.",
+          "source": "pt1"
+        }
+      ]
+    },
+    {
+      "id": "organizations",
+      "heading": "Organizations and funders",
+      "rows": [
+        {
+          "entity": "nasa-pps",
+          "name": "NASA Precipitation Processing System (PPS), Goddard",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Produces it",
+          "note": "Runs the IMERG code: Early and Late in its Real Time system, the retrospective record in its Production system.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "nasa-gsfc",
+          "name": "NASA Goddard Space Flight Center (GSFC)",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Produces it",
+          "note": "The IMERG team (George Huffman, Code 612) writes the algorithm and the ATBD.",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "nasa-earth-science",
+          "name": "NASA Earth Science Division (GPM mission, PMM science team, Earth Science Data Systems)",
+          "kind": "organization",
+          "organization": "NASA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "No budget line names IMERG: it is paid for inside NASA's Earth Science budget, through GPM's extended-mission operations, the PMM science team and the Earth Science Data Systems that run GES DISC.",
+          "source": "pt4"
+        },
+        {
+          "entity": "jaxa",
+          "name": "Japan Aerospace Exploration Agency (JAXA)",
+          "kind": "organization",
+          "organization": "Government of Japan",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Smaller funding route",
+          "note": "JAXA's share of GPM: the DPR's operations and about ¥100 million a year for GPM and PMM research.",
+          "source": "pt4"
+        },
+        {
+          "entity": "stc-gsfc",
+          "name": "Science and Technology Corporation (STC), at NASA Goddard Space Flight Center",
+          "kind": "organization",
+          "organization": "Science and Technology Corporation",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contractor",
+          "note": "Employs the IMERG team's three algorithm staff, Bolvin, Joyce and Nelkin, by their GSFC staff pages (SSAI in 2023, until Goddard's atmosphere support contract moved to STC). That the ATMOS contract (80GSFC26D0002, to 2030) pays them is Part 7's inference; no record names them on it.",
+          "source": [
+            "pt7",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "gmu-ceosr",
+          "name": "Center for Earth Observing and Space Research (CEOSR), George Mason University",
+          "kind": "organization",
+          "organization": "George Mason University",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contractor",
+          "note": "Its Microwave Remote Sensing group \"develops job-control, archiving, and distribution software\" for PPS and tests new IMERG versions, funded by NASA Goddard; Owen Kelley works on site at PPS. Its likely vehicle, cooperative agreement 80NSSC22M0109, ends 31 August 2027 (Part 7's reading; the award record doesn't name PPS).",
+          "source": [
+            "pt3",
+            "pt7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "heading": "People",
+      "rows": [
+        {
+          "entity": "george-j-huffman",
+          "name": "George J. Huffman",
+          "kind": "person",
+          "organization": "NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "IMERG lead; prepares the V07 ATBD",
+          "status": "Active (the 2026 GPROF-IR preprint, V08 work): GPM Project Scientist, PMM Science Team Lead and Chief of the Code 612 lab at NASA GSFC",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "david-t-bolvin",
+          "name": "David T. Bolvin",
+          "kind": "person",
+          "organization": "STC at NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Co-author of the V07 ATBD (August 2026)",
+          "status": "Active (a March 2026 V08 calibration paper): Sr. Research Meteorologist with Science and Technology Corp. at GSFC (SSAI in 2023)",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "robert-j-joyce",
+          "name": "Robert J. Joyce",
+          "kind": "person",
+          "organization": "STC at NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "Originator of CMORPH, whose morphing IMERG's time interpolation grew from.",
+          "title": "Co-author of the V07 ATBD (August 2026)",
+          "status": "Active (contact for the 2026 V08 calibration paper): Lead Research Scientist with Science and Technology Corp. at GSFC, by his staff page (SSAI in 2023; an August 2026 paper still gives SSAI)",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "eric-j-nelkin",
+          "name": "Eric J. Nelkin",
+          "kind": "person",
+          "organization": "STC at NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Co-author of the V07 ATBD (August 2026)",
+          "status": "Active (a 2026 EGU co-author): Scientist/Engineer with Science and Technology Corp. at GSFC (SSAI in 2023)",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "jackson-tan",
+          "name": "Jackson Tan",
+          "kind": "person",
+          "organization": "UMBC at NASA GSFC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Co-author of the V07 ATBD (August 2026)",
+          "status": "Active (the 2026 GPROF-IR preprint, a 2026 EGU talk): UMBC Associate Research Scientist, at GSFC since 2014",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "owen-a-kelley",
+          "name": "Owen A. Kelley",
+          "kind": "person",
+          "organization": "GMU CEOSR",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "Wrote PPS's README for the IMERG GeoTIFF files (2023).",
+          "title": "Co-author of the V07 ATBD (August 2026); runs algorithm checks before and after PPS's production runs",
+          "status": "Active (2025–2026 storm analyses): George Mason University (CEOSR), on site at PPS since 1997",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "erich-f-stocker",
+          "name": "Erich F. Stocker",
+          "kind": "person",
+          "organization": "NASA PPS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Oversees the team",
+          "note": "PPS runs the Early and Late Runs in its Real Time system; no PPS operations lead is named anywhere.",
+          "title": "PPS Project Manager and GPM Deputy Project Scientist for Data; PPS's \"NASA Official\"",
+          "status": "In the October 2026 PMM Science Team table; no 2025–2026 paper found",
+          "source": [
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "b-jason-west",
+          "name": "B. Jason West",
+          "kind": "person",
+          "organization": "KBR",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the V07 ATBD (August 2026)",
+          "status": "KBR; curates PPS's web pages. His IMERG role isn't stated",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3",
+            "pt7"
+          ]
+        },
+        {
+          "entity": "daniel-c-watters",
+          "name": "Daniel C. Watters",
+          "kind": "person",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the V07 ATBD (August 2026)",
+          "status": "His employer and IMERG role aren't given in the research",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3"
+          ]
+        },
+        {
+          "entity": "dan-braithwaite",
+          "name": "Dan Braithwaite",
+          "kind": "person",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the V07 ATBD (August 2026), for PDIR-Now, the infrared step's method from UC Irvine CHRS",
+          "status": "UC Irvine CHRS; PDIR is computed at PPS, not at CHRS (Part 7)",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3"
+          ]
+        },
+        {
+          "entity": "kuolin-hsu",
+          "name": "Kuolin Hsu",
+          "kind": "person",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the V07 ATBD (August 2026), for PDIR-Now, the infrared step's method from UC Irvine CHRS",
+          "status": "UC Irvine CHRS; PDIR is computed at PPS, not at CHRS (Part 7)",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3"
+          ]
+        },
+        {
+          "entity": "phu-nguyen",
+          "name": "Phu Nguyen",
+          "kind": "person",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "Lead author of the PDIR-Now paper (Nguyen et al. 2020).",
+          "title": "Co-author of the V07 ATBD (August 2026), for PDIR-Now, the infrared step's method from UC Irvine CHRS",
+          "status": "UC Irvine CHRS; PDIR is computed at PPS, not at CHRS (Part 7)",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3"
+          ]
+        },
+        {
+          "entity": "soroosh-sorooshian",
+          "name": "Soroosh Sorooshian",
+          "kind": "person",
+          "organization": "UC Irvine CHRS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the V07 ATBD (August 2026), for PDIR-Now, the infrared step's method from UC Irvine CHRS",
+          "status": "UC Irvine CHRS; PDIR is computed at PPS, not at CHRS (Part 7)",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3"
+          ]
+        },
+        {
+          "entity": "pingping-xie",
+          "name": "Pingping Xie",
+          "kind": "person",
+          "organization": "NOAA CPC",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Co-author of the V07 ATBD (August 2026); NOAA CPC's merged 4-km infrared, an input, is made under his direction",
+          "status": "NOAA CPC",
+          "source": [
+            {
+              "label": "IMERG V07 ATBD",
+              "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf"
+            },
+            "pt3"
+          ]
+        }
+      ]
+    }
+  ],
+  "used_by": [
+    {
+      "dataset_id": "chirps-v3-daily",
+      "relation": "Direct input"
+    },
+    {
+      "dataset_id": "gpcp-daily",
+      "relation": "Secondary input"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Microwave, infrared and a borrowed gauge calibration",
+      "group": "inputs",
+      "markdown": "The Late Run's precipitation is the microwave constellation's, calibrated to CORRA (and to GPCP over the high-latitude oceans); CPC's merged infrared fills the gaps between overpasses through PDIR-Now. It reads no gauges: its only gauge information is the climatological calibration to the Final Run, whose monthly totals are adjusted to GPCC.\n\nTwo of ChatGPT's inputs belong to the Final Run, not the Late: MERRA-2 (the Final's motion vectors; the Late uses GEOS FP) and the GPCC analysis read directly."
+    },
+    {
+      "heading": "From brightness temperatures to half-hourly rain",
+      "group": "algorithms",
+      "markdown": "In the order of the V07 ATBD:\n\n1. **Level 1C intercalibration** to GMI.\n2. **GPROF** retrievals for each sensor.\n3. **Input screening** (SPEEDe, infrared masks).\n4. **Microwave intercalibration** to CORRA, with the GPCP ocean ratio.\n5. **PDIR-Now** infrared estimates, calibrated to the microwave.\n6. **Morphing and Kalman filter**, forward and backward, then SHARPEN.\n7. **Climatological calibration to the Final Run.**\n8. **Probability of liquid phase.**\n9. **Daily product** at GES DISC."
+    },
+    {
+      "heading": "Where it comes from and what uses it",
+      "group": "predecessors",
+      "markdown": "IMERG follows the TMPA's approach in its calibration steps and takes its Kalman-filter morphing from CMORPH; PDIR-Now comes from the PERSIANN family. The Early Run is the same code at 4 hours. CHIRPS v3's SAT product splits its pentads with the Late Run, and GPCP Daily V3.3 used it for its last three months."
+    }
+  ],
+  "differences": [],
+  "sources": [
+    {
+      "id": "atbd",
+      "title": "Huffman, G. J., et al. (2026), NASA Global Precipitation Measurement (GPM) Integrated Multi-satellitE Retrievals for GPM (IMERG), Algorithm Theoretical Basis Document, Version 07 (August 2026)",
+      "short": "IMERG V07 ATBD",
+      "url": "https://gpm.nasa.gov/sites/default/files/2026-08/IMERG_V07_ATBD_final_260813.pdf",
+      "note": "The inputs (Table 1), the processing outline (3.2), Table 3 (the Early, Late and Final Runs), the ancillary products (3.3), the calibrations (3.4–3.9), the phase (3.10) and the quality index. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "id": "gpcp-atbd-daily",
+      "title": "Huffman, G. J., et al. (2026), ATBD for GPCP Version 3.3 Daily Precipitation Data, NASA GES DISC",
+      "short": "GPCP V3.3 Daily ATBD",
+      "url": "https://docserver.gesdisc.eosdis.nasa.gov/public/project/MEaSUREs/GPCP/GPCP_ATBD_V3.3_Daily.pdf",
+      "note": "Its account of IMERG V07 (the GPCP V3.2 calibration) and its use of IMERG Late for October–December 2025. Read for the relationships check, 2026-12-07."
+    },
+    {
+      "title": "NASA PPS (2023), IMERG V07 Technical Documentation",
+      "url": "https://gpm.nasa.gov/sites/default/files/2023-07/IMERG_TechnicalDocumentation_final_230713.pdf",
+      "note": null
+    },
+    {
+      "title": "NASA GPM (2024), IMERG V07 Release Notes",
+      "url": "https://gpm.nasa.gov/sites/default/files/2024-12/IMERG_V07_ReleaseNotes_241126.pdf",
+      "note": null
+    },
+    {
+      "title": "NASA GES DISC, GPM IMERG Late Precipitation L3 Half Hourly 0.1° V07 (GPM_3IMERGHHL)",
+      "url": "https://disc.gsfc.nasa.gov/datasets/GPM_3IMERGHHL_07/summary",
+      "note": null
+    },
+    {
+      "title": "NASA GPM, IMERG overview",
+      "url": "https://gpm.nasa.gov/data/imerg",
+      "note": null
+    }
+  ],
+  "checked_on": "2026-12-07"
+}

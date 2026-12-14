@@ -1,0 +1,498 @@
+{
+ "dataset_id": "cocorahs",
+ "has_graph": true,
+ "focus": "cocorahs",
+ "samples": [
+  "cocorahs",
+  "ghcn-daily"
+ ],
+ "owners": {
+  "cocorahs": "cocorahs"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Standardized observation protocols",
+   "entities": [
+    "cocorahs-observing-procedures"
+   ]
+  },
+  {
+   "label": "Volunteer data submission and automated data-entry checks",
+   "entities": [
+    "cocorahs-entry-checks"
+   ]
+  },
+  {
+   "label": "Daily map and consistency review",
+   "entities": [
+    "cocorahs-daily-review"
+   ]
+  },
+  {
+   "label": "Observer verification",
+   "entities": [
+    "cocorahs-qc-tickets"
+   ]
+  }
+ ],
+ "nodes": {
+  "cocorahs": {
+   "label": "CoCoRaHS",
+   "name": "CoCoRaHS (Community Collaborative Rain, Hail and Snow Network)",
+   "kind": "network",
+   "organization": "CoCoRaHS",
+   "dataset_id": "cocorahs",
+   "archive_id": null,
+   "claims": []
+  },
+  "cocorahs-1997-hail-project": {
+   "label": "1997 hail-pad project",
+   "name": "Colorado Climate Center volunteer hail-pad project (1997)",
+   "kind": "network",
+   "organization": "Colorado Climate Center",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Predecessor",
+     "note": "In 1997 the Colorado Climate Center tested whether volunteers could record hail with foil-covered Styrofoam pads; in spring 1998 the project took the name Colorado Collaborative Rain and Hail Study (CoCoRaHS).",
+     "source": [
+      {
+       "label": "CoCoRaHS history (20 years)",
+       "url": "https://www.cocorahs.org/Content.aspx?page=20years"
+      }
+     ]
+    }
+   ]
+  },
+  "cocorahs-daily-review": {
+   "label": "Daily manual review",
+   "name": "CoCoRaHS daily manual review (maps, neighbouring reports, MPE and radar)",
+   "kind": "algorithm",
+   "organization": "CoCoRaHS",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Quality control",
+     "note": "Headquarters staff and some volunteer coordinators review the reports each day, looking back a week or more for late ones: the national precipitation and snow maps, a web tool that compares each report with the surrounding ones, and the NWS's MPE and radar maps. A questionable report may be set to NA, with a comment.",
+     "source": [
+      {
+       "label": "CoCoRaHS QA/QC document",
+       "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "cocorahs-entry-checks": {
+   "label": "Data-entry checks",
+   "name": "CoCoRaHS automated checks on the data-entry forms",
+   "kind": "algorithm",
+   "organization": "CoCoRaHS",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Quality control",
+     "note": "Rules built into the web and app forms catch the obvious errors on entry: no future dates, precipitation to the hundredth (T or NA, at most 30.00 inches), snow water equivalent at most 90% of the snow depth, one daily report per station and date, and multi-day reports of at most 60 days that don't overlap daily reports.",
+     "source": [
+      {
+       "label": "CoCoRaHS QA/QC document",
+       "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "cocorahs-observing-procedures": {
+   "label": "CoCoRaHS observing procedures",
+   "name": "CoCoRaHS observing procedures (the morning reading, snow and hail methods)",
+   "kind": "algorithm",
+   "organization": "CoCoRaHS",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Processing method",
+     "note": "Observers read the gauge each morning at about 7 a.m. and report the 24-hour total, measure snowfall, snow depth and water equivalent by CoCoRaHS's snow methods, and report hail on a separate form; training is by CoCoRaHS's slide shows, pages and webinars.",
+     "source": [
+      "pt1",
+      "pt2",
+      {
+       "label": "CoCoRaHS snow page",
+       "url": "https://www.cocorahs.org/Content.aspx?page=Snow"
+      }
+     ]
+    }
+   ]
+  },
+  "cocorahs-qc-tickets": {
+   "label": "QC tickets and observer follow-up",
+   "name": "CoCoRaHS QC tickets and follow-up with the observer",
+   "kind": "algorithm",
+   "organization": "CoCoRaHS",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Quality control",
+     "note": "Each questionable value is logged as a QC ticket and sent to the station's regional and state coordinators, who follow up with the observer to resolve it; an overflowing gauge's 11 or 12 inches without a comment stays NA until the observer is reached. Repeated errors are followed up through a monthly report and a Data Correction Form.",
+     "source": [
+      {
+       "label": "CoCoRaHS QA/QC document",
+       "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "colorado-climate-center": {
+   "label": "Colorado Climate Center",
+   "name": "Colorado Climate Center, Colorado State University",
+   "kind": "organization",
+   "organization": "Colorado State University",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Maintained and distributed by",
+     "note": "CoCoRaHS headquarters, on CSU's Foothills Campus in Fort Collins, keeps the database of all reports (the archive of record) and serves it through cocorahs.org, the Export Manager, the Data Explorer and the maps.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "ghcn-daily": {
+   "label": "GHCN-Daily",
+   "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": "ghcn-daily",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Built from it",
+     "note": "All CoCoRaHS reports since 1998 are streamed to NCEI; stations with at least 100 values of an element enter GHCN-Daily (source flag `N`), updated daily, with new stations added about once a month. There the values go through GHCN-Daily's own automated quality checks and are flagged, not deleted.",
+     "source": [
+      {
+       "label": "CoCoRaHS QA/QC document",
+       "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+      },
+      {
+       "label": "CoCoRaHS, other ways to view your data",
+       "url": "https://www.cocorahs.org/Content.aspx?page=Resources_viewingdata"
+      },
+      "pt1",
+      "ghcn-daily:pt1"
+     ]
+    }
+   ]
+  },
+  "hail-pad": {
+   "label": "Hail pad",
+   "name": "Hail pad (foil-covered Styrofoam)",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Instrument",
+     "note": "A 12-inch square of Styrofoam covered in heavy-duty aluminium foil. After a hailstorm the dented pads are collected, and the dents are counted and measured at the CoCoRaHS office; the pads, not the hail reports, are the final record.",
+     "source": [
+      {
+       "label": "CoCoRaHS hail page",
+       "url": "https://www.cocorahs.org/Content.aspx?page=hailcoco"
+      },
+      {
+       "label": "CoCoRaHS, making hail pads",
+       "url": "https://www.cocorahs.org/Content.aspx?page=MakingHailPads"
+      }
+     ]
+    }
+   ]
+  },
+  "manual-rain-gauge": {
+   "label": "Manual rain gauges",
+   "name": "Manual rain gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Instrument",
+     "note": "Every observer uses a 4-inch-diameter, high-capacity manual gauge (the Stratus or the TROPO, or the NWS 8-inch gauge); digital and electronic gauges are not accepted. Its outer cylinder also catches snow, which is melted and measured for the water equivalent.",
+     "source": [
+      "pt1",
+      "pt2",
+      {
+       "label": "CoCoRaHS snow page",
+       "url": "https://www.cocorahs.org/Content.aspx?page=Snow"
+      }
+     ]
+    }
+   ]
+  },
+  "neighboring-stations": {
+   "label": "Neighboring station observations",
+   "name": "Neighboring station observations",
+   "kind": "reference",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Used in quality control",
+     "note": "The surrounding CoCoRaHS reports, compared with each report by a web tool to find high values and false zeros.",
+     "source": [
+      {
+       "label": "CoCoRaHS QA/QC document",
+       "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "nws-mpe": {
+   "label": "NWS MPE maps",
+   "name": "NWS Multi-sensor Precipitation Estimate (MPE) maps",
+   "kind": "reference",
+   "organization": "NOAA National Weather Service",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Used in quality control",
+     "note": "The Multi-sensor Precipitation Estimate maps made by the NWS's Advanced Hydrologic Prediction Service, used to judge whether a questionable report is plausible.",
+     "source": [
+      {
+       "label": "CoCoRaHS QA/QC document",
+       "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "radar-maps": {
+   "label": "Weather radar maps",
+   "name": "Weather radar maps",
+   "kind": "reference",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Used in quality control",
+     "note": "Used with the MPE maps in the daily review.",
+     "source": [
+      {
+       "label": "CoCoRaHS QA/QC document",
+       "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "snowboard-ruler": {
+   "label": "Snowboard and ruler",
+   "name": "Snowboard and ruler",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cocorahs",
+     "relation": "Instrument",
+     "note": "New snowfall is measured with a ruler (a yardstick is suggested) on a white snowboard about 16 inches square; a core taken with the gauge's outer cylinder pressed into the snow on the board gives its water content.",
+     "source": [
+      {
+       "label": "CoCoRaHS snow page",
+       "url": "https://www.cocorahs.org/Content.aspx?page=Snow"
+      },
+      {
+       "label": "CoCoRaHS QA/QC document",
+       "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "cocorahs-1997-hail-project",
+   "to": "cocorahs",
+   "owner": "cocorahs",
+   "entity": "cocorahs-1997-hail-project",
+   "type": "predecessor",
+   "relation": "Predecessor",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "manual-rain-gauge",
+   "to": "cocorahs-observing-procedures",
+   "owner": "cocorahs",
+   "entity": "manual-rain-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "snowboard-ruler",
+   "to": "cocorahs-observing-procedures",
+   "owner": "cocorahs",
+   "entity": "snowboard-ruler",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "hail-pad",
+   "to": "cocorahs-observing-procedures",
+   "owner": "cocorahs",
+   "entity": "hail-pad",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cocorahs-observing-procedures",
+   "to": "cocorahs-entry-checks",
+   "owner": "cocorahs",
+   "entity": "cocorahs-observing-procedures",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cocorahs-entry-checks",
+   "to": "cocorahs-daily-review",
+   "owner": "cocorahs",
+   "entity": "cocorahs-entry-checks",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cocorahs-daily-review",
+   "to": "cocorahs-qc-tickets",
+   "owner": "cocorahs",
+   "entity": "cocorahs-daily-review",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cocorahs-qc-tickets",
+   "to": "cocorahs",
+   "owner": "cocorahs",
+   "entity": "cocorahs-qc-tickets",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "neighboring-stations",
+   "to": "cocorahs-daily-review",
+   "owner": "cocorahs",
+   "entity": "neighboring-stations",
+   "type": "qc-reference",
+   "relation": "Used in quality control",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "nws-mpe",
+   "to": "cocorahs-daily-review",
+   "owner": "cocorahs",
+   "entity": "nws-mpe",
+   "type": "qc-reference",
+   "relation": "Used in quality control",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "radar-maps",
+   "to": "cocorahs-daily-review",
+   "owner": "cocorahs",
+   "entity": "radar-maps",
+   "type": "qc-reference",
+   "relation": "Used in quality control",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "cocorahs",
+   "to": "ghcn-daily",
+   "owner": "cocorahs",
+   "entity": "ghcn-daily",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cocorahs",
+   "to": "colorado-climate-center",
+   "owner": "cocorahs",
+   "entity": "colorado-climate-center",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

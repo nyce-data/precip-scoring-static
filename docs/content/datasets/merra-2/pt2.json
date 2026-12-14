@@ -1,0 +1,10 @@
+{
+  "question": "How is MERRA-2 processed, quality-controlled and calibrated, what software and computers produce it, and how open are its formats and access routes?",
+  "searched_on": [
+    "How is MERRA-2 processed and quality-controlled: how are observations received and screened in GSI, how are biases corrected, how is precipitation corrected, how does the monthly stream run, and how are files reprocessed (the 401 reissues)?",
+    "How is it calibrated: which agency calibrates each type of instrument, how does GMAO correct radiance biases and radiosondes, and does it rely on an outside calibration service?",
+    "What software and computers produce it (GEOS, GSI, the precipitation-correction code, NCCS Discover), under which licences, and could GEOS-5.12.4 be rebuilt?",
+    "Do the papers, the file specification and the READMEs let a newcomer run the system?",
+    "How FAIR is each route: GES DISC's HTTPS, OPeNDAP, subsetting and Giovanni, Earthdata Cloud S3, the AWS Registry and Google Earth Engine?"
+  ]
+}

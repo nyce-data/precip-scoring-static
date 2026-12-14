@@ -1,0 +1,359 @@
+{
+  "archives": [
+    {
+      "id": "noaa-ncei",
+      "kind": "archive",
+      "name": "NOAA NCEI",
+      "full_name": "NOAA National Centers for Environmental Information",
+      "data_archive_names": [
+        "NOAA NCEI",
+        "NOAA NCEI (copy in GHCN-Daily)",
+        "NOAA NCEI (to October 2, 2014)"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-11-23_A2_Rstar_query-noaa_ncei",
+          "as_of": "2026-11-23",
+          "file": "content/archives/noaa-ncei/resilience-2026-11-23.md",
+          "record": "content/archives/noaa-ncei/resilience-2026-11-23.json"
+        },
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "run": "2026-11-17_noaa-ncei-threats",
+          "as_of": "2026-11-17",
+          "file": "content/archives/noaa-ncei/threats-2026-11-17.md",
+          "record": "content/archives/noaa-ncei/threats-2026-11-17.json",
+          "query": "content/archives/noaa-ncei/threats-2026-11-17.query.md"
+        }
+      ]
+    },
+    {
+      "id": "noaa-psl",
+      "kind": "archive",
+      "name": "NOAA PSL",
+      "full_name": "NOAA Physical Sciences Laboratory",
+      "data_archive_names": [
+        "NOAA PSL"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-12-03_noaa-psl-resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/noaa-psl/resilience-2026-12-03.md",
+          "record": "content/archives/noaa-psl/resilience-2026-12-03.json"
+        },
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "run": "2026-12-03_noaa-psl-threats",
+          "as_of": "2026-12-03",
+          "file": "content/archives/noaa-psl/threats-2026-12-03.md",
+          "record": "content/archives/noaa-psl/threats-2026-12-03.json"
+        }
+      ]
+    },
+    {
+      "id": "ornl-daac",
+      "kind": "archive",
+      "name": "ORNL DAAC",
+      "full_name": "Oak Ridge National Laboratory Distributed Active Archive Center",
+      "data_archive_names": [
+        "NASA ORNL DAAC"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-12-03_ornl-daac-resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/ornl-daac/resilience-2026-12-03.md",
+          "record": "content/archives/ornl-daac/resilience-2026-12-03.json"
+        },
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "run": "2026-12-03_ornl-daac-threats",
+          "as_of": "2026-12-03",
+          "file": "content/archives/ornl-daac/threats-2026-12-03.md",
+          "record": "content/archives/ornl-daac/threats-2026-12-03.json"
+        }
+      ]
+    },
+    {
+      "id": "prism",
+      "kind": "archive",
+      "name": "PRISM Climate Group",
+      "full_name": "PRISM Climate Group, Oregon State University",
+      "data_archive_names": [
+        "PRISM Climate Group, Oregon State University"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-12-03_prism-site-resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/prism/resilience-2026-12-03.md",
+          "record": "content/archives/prism/resilience-2026-12-03.json"
+        }
+      ]
+    },
+    {
+      "id": "ucsb-chc",
+      "kind": "archive",
+      "name": "UCSB CHC",
+      "full_name": "Climate Hazards Center, UC Santa Barbara",
+      "data_archive_names": [
+        "UC Santa Barbara Climate Hazards Center (CHC)"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-12-03_ucsb-chc-resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/ucsb-chc/resilience-2026-12-03.md",
+          "record": "content/archives/ucsb-chc/resilience-2026-12-03.json"
+        }
+      ]
+    },
+    {
+      "id": "ncar-gdex",
+      "kind": "archive",
+      "name": "NCAR GDEX",
+      "full_name": "NSF NCAR Geoscience Data Exchange (formerly the Research Data Archive)",
+      "data_archive_names": [
+        "NSF NCAR GDEX",
+        "NSF NCAR GDEX (copy)"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-12-03_ncar-gdex-resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/ncar-gdex/resilience-2026-12-03.md",
+          "record": "content/archives/ncar-gdex/resilience-2026-12-03.json"
+        },
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "run": "2026-12-03_ncar-gdex-threats",
+          "as_of": "2026-12-03",
+          "file": "content/archives/ncar-gdex/threats-2026-12-03.md",
+          "record": "content/archives/ncar-gdex/threats-2026-12-03.json"
+        }
+      ]
+    },
+    {
+      "id": "noaa-cpc",
+      "kind": "archive",
+      "name": "NOAA CPC",
+      "full_name": "NOAA Climate Prediction Center data server (ftp.cpc.ncep.noaa.gov)",
+      "data_archive_names": [
+        "NOAA CPC"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-12-03_noaa-cpc-resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/noaa-cpc/resilience-2026-12-03.md",
+          "record": "content/archives/noaa-cpc/resilience-2026-12-03.json"
+        }
+      ]
+    },
+    {
+      "id": "uidaho-nkn",
+      "kind": "archive",
+      "name": "UIdaho NKN",
+      "full_name": "University of Idaho Northwest Knowledge Network (now Research Computing and Data Services)",
+      "data_archive_names": [
+        "Northwest Knowledge Network (University of Idaho)"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-12-03_uidaho-nkn-resilience",
+          "as_of": "2026-12-03",
+          "file": "content/archives/uidaho-nkn/resilience-2026-12-03.md",
+          "record": "content/archives/uidaho-nkn/resilience-2026-12-03.json"
+        },
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "run": "2026-12-03_uidaho-nkn-threats",
+          "as_of": "2026-12-03",
+          "file": "content/archives/uidaho-nkn/threats-2026-12-03.md",
+          "record": "content/archives/uidaho-nkn/threats-2026-12-03.json"
+        }
+      ]
+    },
+    {
+      "id": "terraclimate",
+      "kind": "archive",
+      "name": "Climatology Lab",
+      "full_name": "Climatology Lab, UC Merced: TerraClimate's own data routes",
+      "data_archive_names": [
+        "Climatology Lab (UC Merced)"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-12-05_terraclimate-site-resilience",
+          "as_of": "2026-12-05",
+          "file": "content/archives/terraclimate/resilience-2026-12-05.md",
+          "record": "content/archives/terraclimate/resilience-2026-12-05.json"
+        }
+      ]
+    },
+    {
+      "id": "jaxa-gportal",
+      "kind": "archive",
+      "name": "JAXA G-Portal",
+      "full_name": "G-Portal (Globe Portal System), Japan Aerospace Exploration Agency",
+      "data_archive_names": [
+        "JAXA G-Portal"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-12-05_jaxa-gportal-resilience",
+          "as_of": "2026-12-05",
+          "file": "content/archives/jaxa-gportal/resilience-2026-12-05.md",
+          "record": "content/archives/jaxa-gportal/resilience-2026-12-05.json"
+        }
+      ]
+    },
+    {
+      "id": "nasa-gesdisc-pps",
+      "kind": "archive",
+      "name": "NASA GES DISC and PPS",
+      "full_name": "NASA Goddard Earth Sciences Data and Information Services Center (GES DISC) and the Precipitation Processing System (PPS), researched together",
+      "data_archive_names": [
+        "NASA GES DISC",
+        "NASA PPS"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-11-27_gesdisc-pps-resilience",
+          "as_of": "2026-11-27",
+          "file": "content/archives/nasa-gesdisc-pps/resilience-2026-11-27.md",
+          "record": "content/archives/nasa-gesdisc-pps/resilience-2026-11-27.json"
+        }
+      ]
+    },
+    {
+      "id": "cocorahs",
+      "kind": "archive",
+      "name": "CoCoRaHS data site",
+      "full_name": "CoCoRaHS's own data site (cocorahs.org), run from the Colorado Climate Center at Colorado State University",
+      "data_archive_names": [
+        "CoCoRaHS (Colorado State University)"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-11-26_cocorahs-site-resilience-pt6",
+          "as_of": "2026-11-26",
+          "file": "content/archives/cocorahs/resilience-2026-11-26.md",
+          "record": "content/archives/cocorahs/resilience-2026-11-26.json"
+        }
+      ]
+    },
+    {
+      "id": "noaa-nodd",
+      "kind": "archive",
+      "name": "NOAA NODD",
+      "full_name": "NOAA Open Data Dissemination program (cloud copies on AWS, Google Cloud and Microsoft Azure)",
+      "data_archive_names": [
+        "NOAA NODD on AWS",
+        "NOAA NODD on AWS (copy)"
+      ],
+      "pages": [
+        {
+          "id": "resilience",
+          "title": "Repository resilience",
+          "run": "2026-12-11_noaa-nodd-resilience",
+          "as_of": "2026-12-11",
+          "file": "content/archives/noaa-nodd/resilience-2026-12-11.md",
+          "record": "content/archives/noaa-nodd/resilience-2026-12-11.json"
+        },
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "run": "2026-12-11_noaa-nodd-threats",
+          "as_of": "2026-12-11",
+          "file": "content/archives/noaa-nodd/threats-2026-12-11.md",
+          "record": "content/archives/noaa-nodd/threats-2026-12-11.json"
+        }
+      ]
+    },
+    {
+      "id": "noaa-satellites",
+      "kind": "instrument",
+      "name": "NOAA Satellites",
+      "full_name": "National Oceanic and Atmospheric Administration satellites",
+      "data_archive_names": [],
+      "pages": [
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "run": "2026-11-18_noaa-satellite-precip-threats",
+          "as_of": "2026-11-18",
+          "file": "content/instruments/noaa-satellites/threats-2026-11-18.md",
+          "record": "content/instruments/noaa-satellites/threats-2026-11-18.json",
+          "query": "content/instruments/noaa-satellites/threats-2026-11-18.query.md"
+        }
+      ]
+    },
+    {
+      "id": "nasa-satellites",
+      "kind": "instrument",
+      "name": "NASA Satellites",
+      "full_name": "National Aeronautics and Space Administration satellites",
+      "data_archive_names": [],
+      "pages": [
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "run": "2026-11-18_nasa-satellite-precip-threats",
+          "as_of": "2026-11-18",
+          "file": "content/instruments/nasa-satellites/threats-2026-11-18.md",
+          "record": "content/instruments/nasa-satellites/threats-2026-11-18.json",
+          "query": "content/instruments/nasa-satellites/threats-2026-11-18.query.md"
+        }
+      ]
+    },
+    {
+      "id": "noaa-rain-gauges",
+      "kind": "instrument",
+      "name": "NOAA Rain Gauges",
+      "full_name": "National Oceanic and Atmospheric Administration rain gauges",
+      "data_archive_names": [],
+      "pages": [
+        {
+          "id": "threats",
+          "title": "Threat assessment",
+          "run": "2026-11-18_noaa-rain-gauge-threats",
+          "as_of": "2026-11-18",
+          "file": "content/instruments/noaa-rain-gauges/threats-2026-11-18.md",
+          "record": "content/instruments/noaa-rain-gauges/threats-2026-11-18.json",
+          "query": "content/instruments/noaa-rain-gauges/threats-2026-11-18.query.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "question": "How resilient is the CoCoRaHS data site (cocorahs.org, ViewData, data/dex/wys/media.cocorahs.org, data entry) as a home for the network's data, judged against RRS-1, RRS-2, RRS-3, RRS-5, D-2 and D-3?",
+  "searched_on": [
+    "Who runs the site, how many people, does it depend on one developer, and how are they paid (D-3)?",
+    "Where is the site hosted, how is it backed up, are there copies at NCEI and NWS, and are the copies reconciled (D-2, RRS-1)?",
+    "Are there checksums or integrity checks, what is CSU's backup and disaster recovery policy, and does CoCoRaHS have its own disaster recovery plan, and has it been tested (RRS-2, RRS-3)?",
+    "Have there been outages, award endings, shutdowns or lost reports (RRS-5)?"
+  ]
+}

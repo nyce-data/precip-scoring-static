@@ -1,0 +1,324 @@
+{
+  "schema_version": "0.1",
+  "id": "stage4-qpe",
+  "identification": {
+    "full_name": "NCEP Stage IV Quantitative Precipitation Estimate",
+    "abbreviations": [
+      "Stage IV",
+      "ST4",
+      "NCEP Stage IV"
+    ],
+    "version": "pcpanl v4.1.4 (NCEP's production code)",
+    "doi": "10.5065/D6PG1QDD",
+    "doi_url": "https://doi.org/10.5065/D6PG1QDD",
+    "doi_note": "The DOI of NSF NCAR EOL's \"NCEP/EMC 4KM Gridded Data (GRIB) Stage IV Data\", Version 1.0 (dataset 21.093; creator Jun Du, NOAA EMC; 2011), 31 December 2001 to the present. EOL says ordering from it is unavailable for now and points to GDEX's d507005, whose own DOI is 10.5065/D69Z93M3.",
+    "other_dois": [
+      {
+        "doi": "10.5065/D69Z93M3",
+        "issuer": "NSF NCAR (GDEX)",
+        "note": "\"NCEP/CPC Four Kilometer Precipitation Set, Gauge and Radar\" (d507005), 1995 to 2025, updated quarterly: the pre-2002 national 4 km gauge-radar analysis, Stage II (2002 to July 2020) and Stage IV (from 2002)"
+      },
+      {
+        "doi": "10.26023/V0KW-KG0V-9J0W",
+        "issuer": "NSF NCAR Earth Observing Laboratory",
+        "note": "\"NCEP/EMC U.S. Stage IV imagery\" (EOL dataset 21.087): GIF images, with Stage II's"
+      }
+    ],
+    "project": "NCEP Stage II/IV hourly precipitation analyses, NOAA",
+    "data_provider": "NOAA National Weather Service: the NCEP Environmental Modeling Center (EMC) mosaics the River Forecast Centers' analyses; archived by NSF NCAR (EOL and GDEX)",
+    "dataset_type": "Gridded merged radar and gauge precipitation analysis",
+    "description": "A national mosaic of the hourly and 6-hourly precipitation analyses made by the National Weather Service's River Forecast Centers from NEXRAD radar and rain gauges, with manual quality control. NCEP's EMC has made it since late 2001 and it is archived from 1 January 2002, on the roughly 4 km HRAP grid over the contiguous United States, with Alaska and Puerto Rico since 2017.",
+    "citation": "Lin, Y., and K. E. Mitchell (2005). The NCEP Stage II/IV hourly precipitation analyses: development and applications. 19th Conference on Hydrology, American Meteorological Society, San Diego, CA, Paper 1.2."
+  },
+  "archives": [
+    {
+      "name": "NSF NCAR Geoscience Data Exchange (GDEX)",
+      "role": "primary",
+      "description": "Dataset d507005 (DOI 10.5065/D69Z93M3), 185 GB in all: Stage IV GRIB from 2002 (GRIB2 from 20 July 2020), the original NCEP Stage IV tar files, Stage II and the pre-2002 analysis; HTTPS, Globus and NCAR's HPC. The archive of record and the only public host of the full record. Its file list has monthly tars through October 2026 (stage4.202610.tar, archived 19 November 2026), though its description page still says \"1995-01 to 2025-12\" and quarterly updates. EOL sends users here"
+    },
+    {
+      "name": "NSF NCAR Earth Observing Laboratory (EOL)",
+      "role": "secondary",
+      "description": "Dataset 21.093 (DOI 10.5065/D6PG1QDD), Stage IV GRIB from 31 December 2001, and its GIF imagery (21.087). EOL receives each month from EMC around the second week of the next month, loads it by hand and passes it to GDEX; ordering from 21.093 is \"not currently available\", and whether EOL keeps its own files isn't stated. Its page gives an end date of 31 May 2026, its DASH record 31 August 2023"
+    },
+    {
+      "name": "NOAA National Centers for Environmental Prediction (NCEP), NOMADS",
+      "role": "project",
+      "description": "The producer's real-time files (pcpanl): a rolling 14 days of st4_conus, st4_ak and st4_pr GRIB2 and GIF files, over HTTPS (NCEP's FTP server and NOMADS OpenDAP ended on 23 February 2026). NCEP also keeps daily tars on its HPSS tape, for NCEP users only"
+    },
+    {
+      "name": "NOAA National Water Prediction Service (NWPS), water.noaa.gov",
+      "role": "access-service",
+      "description": "Daily tar files of the day's 24-hour GRIB2 analyses only (no 1-hour or 6-hour files), for CONUS from 2016, Alaska from March 2017 and Puerto Rico from April 2017, and NWPS's derived NetCDF and GeoTIFF sums, normals and departures (\"NCEP Stage IV Daily Accumulations\"). NWPS calls its files \"not certified\"; it rewrote its 2025 to April 2026 files on 23 April 2026, with no notice found"
+    },
+    {
+      "name": "USGS Water Mission Area",
+      "role": "secondary",
+      "description": "\"United States Stage IV Quantitative Precipitation Archive\": CONUS 1-hour totals only, from 2002, appended every 4 hours (last time step 2026-12-11T07 when read), as Zarr through the USGS WMA STAC (collection stageiv_combined), on an Open Storage Network pod at MGHPCC set up for USGS's HyTEST project; no DOI"
+    },
+    {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "role": "secondary",
+      "description": "Not a current archive: an older catalog record (gov.noaa.ncdc:C00714) covers only 5 May 2008 to 25 July 2013, offline and \"non-public\". The 2026-12-10 check found an archive project for \"River Forecast Center Multi-sensor QPE Stage IV data\" (ATRAC 12489, started 2019) with ingestion pending; the Part 1 run found no pending project, and Part 4 found no step since an NWS notice of about 2017"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "NSF NCAR GDEX: NCEP/CPC Four Kilometer Precipitation Set, Gauge and Radar (d507005)",
+      "url": "https://gdex.ucar.edu/datasets/d507005/",
+      "role": "primary",
+      "type": "landing-page"
+    },
+    {
+      "name": "NSF NCAR GDEX d507005 data access",
+      "url": "https://gdex.ucar.edu/datasets/d507005/dataaccess/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "HTTPS, Globus and NCAR HPC access"
+    },
+    {
+      "name": "NSF NCAR EOL: NCEP/EMC 4KM Gridded Data (GRIB) Stage IV Data (21.093)",
+      "url": "https://data.eol.ucar.edu/dataset/21.093",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "The DOI's landing page; ordering unavailable for now"
+    },
+    {
+      "name": "NCEP NOMADS: precipitation analyses (pcpanl)",
+      "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/pcpanl/prod/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Real-time GRIB2 and GIF files, about two weeks"
+    },
+    {
+      "name": "NOAA NWPS: Stage IV daily files",
+      "url": "https://water.noaa.gov/resources/downloads/precip/stageIV/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "A daily tar of the day's GRIB2 (12Z–12Z, complete by 18Z), and NWPS's derived NetCDF and GeoTIFF, from 2016"
+    },
+    {
+      "name": "NOAA NWPS: hourly updated Stage IV files",
+      "url": "https://water.noaa.gov/resources/downloads/precip/stageIV/current/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "The latest 1 to 24-hour sums as NetCDF and GeoTIFF, for CONUS, Alaska and Puerto Rico"
+    },
+    {
+      "name": "USGS United States Stage IV Quantitative Precipitation Archive",
+      "url": "https://water.usgs.gov/catalog/datasets/8e72f0f7-f97c-4b39-8bcf-3a7ff1d772a8/",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "CONUS 1-hour totals as Zarr, from 2002"
+    },
+    {
+      "name": "NOAA precipitation data access (NWPS)",
+      "url": "https://api.water.noaa.gov/about/precipitation-data-access",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "File names, formats, dates and the HRAP grid"
+    },
+    {
+      "name": "DOI landing page",
+      "url": "https://doi.org/10.5065/D6PG1QDD",
+      "role": "alternative",
+      "type": "doi",
+      "purpose": "DOI link"
+    }
+  ],
+  "access_note": "Free, with no registration. NCEP's NOMADS keeps only a rolling 14 days; the full record is at NSF NCAR GDEX (CC BY 4.0), current to October 2026. NWPS's daily tars on water.noaa.gov hold the 24-hour GRIB2 analyses only, and its NetCDF and GeoTIFF files are NWPS's own sums of Stage IV from June 2016, not NCEP's GRIB files; files of the same names before mid-2017 are the older Stage III product. USGS's Zarr copy holds CONUS 1-hour totals only.",
+  "people": {
+    "curator": {
+      "name": "NOAA NCEP Environmental Modeling Center (EMC)",
+      "organization": "NOAA National Weather Service",
+      "role": "Makes the national mosaic from the River Forecast Centers' analyses"
+    },
+    "leads": [
+      {
+        "name": "Ying Lin",
+        "organization": "NOAA NCEP Environmental Modeling Center",
+        "role": "Developer of the Stage II/IV analyses and the contact on EMC's Stage IV Q&A page"
+      }
+    ],
+    "contributors": [
+      "Kenneth E. Mitchell (NOAA NCEP EMC; co-author of Lin and Mitchell 2005)",
+      "Jun Du (NOAA EMC; creator in the DOI record of EOL's Stage IV dataset)",
+      "The 12 CONUS NWS River Forecast Centers (the regional analyses)",
+      "Paul A. Lemieux III (NOAA NCEI; archive contact for the pending NCEI archive project)",
+      "Brian Nelson (NOAA NCEI; IPT lead of that project)"
+    ],
+    "note": "The River Forecast Centers make the analyses and NCEP's EMC mosaics them; NSF NCAR archives the record. The NCEI names are archive roles, not the scientific leads."
+  },
+  "instruments": {
+    "summary": "NEXRAD WSR-88D weather radars and surface rain gauges, analysed by the River Forecast Centers.",
+    "categories": [
+      {
+        "name": "NEXRAD WSR-88D weather radars",
+        "type": "ground radar",
+        "role": "Spatial precipitation estimates"
+      },
+      {
+        "name": "Surface rain gauges",
+        "type": "in-situ gauge",
+        "role": "Adjust the radar estimates; in the West, Mountain Mapper works from gauges"
+      }
+    ],
+    "processing_chain": [
+      "River Forecast Centers: hourly and 6-hourly radar-gauge analyses (MPE at most RFCs, Mountain Mapper at the western RFCs, P1 at ABRFC; once called Stage III), with manual quality control",
+      "NCEP EMC: mosaics the 12 CONUS RFCs' analyses into the national Stage IV grid; Alaska and Puerto Rico separately since 2017",
+      "24-hour totals: the sum of four 6-hour analyses, 12Z to 12Z"
+    ],
+    "note": "A derived analysis, not a measurement from one instrument. Processing differs between RFCs, so the analyses can jump at RFC borders (Nelson and others 2016); some RFCs' hourly analyses get no manual check; gauges read low in snow (EOL's readme)."
+  },
+  "temporal": {
+    "start": "2002-01-01",
+    "end": "present",
+    "frequency": "Hourly, 6-hourly and 24-hourly (12Z–12Z)",
+    "update_frequency": "Hourly: the mosaic runs at about 55 minutes past each hour (since July 2020); NWPS's daily file of the day's 24-hour GRIB2 is complete by 18Z; GDEX adds a month at a time",
+    "latency": "The RFCs' hourly analyses reach NCEP 20 minutes to 12 hours late and are remade for 23 hours, then at 1, 3, 5 and 7 days; the hand-checked 6-hourlies arrive by about 21Z (the automated ones by 15Z). GDEX gets each month through EOL, which receives it around the second week of the next month",
+    "note": "NCEP has made Stage IV since late 2001; the archive starts on 1 January 2002 (EOL's record from 31 December 2001 12Z). The 24-hour analysis is the sum of the four 6-hour ones. Alaska has 6-hourly and 24-hourly analyses only. From 1 January 2002 to 10 May 2004 the analyses sat on a slightly shifted grid (EMC). Since 6 January 2016 a late or missing RFC is no longer filled from its neighbours, and the hourly analyses for CNRFC and NWRFC have been split from their 6-hourlies with MRMS since 13 December 2017."
+  },
+  "spatial": {
+    "coverage": "Contiguous United States (CONUS); Alaska and Puerto Rico since spring 2017",
+    "extent": null,
+    "land_ocean": "Land and nearby ocean within radar range",
+    "resolution": "About 4 km (HRAP grid: 4.7625 km at 60°N)",
+    "grid": {
+      "type": "HRAP (Hydrologic Rainfall Analysis Project), polar stereographic, true at 60°N, oriented 105°W",
+      "spacing": "4.7625 km at 60°N, about 4 km over CONUS",
+      "dimensions": "1121 × 881 (CONUS, EMC); GDEX lists 1160 × 880, which appears to be the older pre-2002 grid"
+    },
+    "note": "Alaska and Puerto Rico entered on 2 May 2017 (EMC's date, used by the Part 1 run; EOL says April, NWPS March for Alaska and April for Puerto Rico); EMC calls Alaska's analysis qualitative. Points outside the RFCs' areas are missing, except over the Gulf and the Atlantic."
+  },
+  "data_format": {
+    "format": "GRIB2 (GRIB1 until 20 July 2020); NetCDF and GeoTIFF (NWPS's derived files); Zarr (USGS)",
+    "units": "mm",
+    "file_size": "About 240–310 KB for a CONUS 1-hour GRIB2 file, 410–490 KB for 6 hours and 790 KB for 24 hours (NOMADS, 5 December 2026); NWPS's CONUS 1-day NetCDF or GeoTIFF about 3.6 MB; larger when more of the grid has rain",
+    "formats": [
+      {
+        "format": "GRIB2",
+        "extension": ".grb2",
+        "description": "NCEP's files since 20 July 2020 (GDEX, EOL, NOMADS and NWPS's daily tar)"
+      },
+      {
+        "format": "GRIB1",
+        "extension": null,
+        "description": "The CONUS files from 2002 to July 2020 (compressed .Z until 24 July 2013, .gz after); Alaska and Puerto Rico moved to GRIB2 on 12 July 2019"
+      },
+      {
+        "format": "NetCDF",
+        "extension": ".nc",
+        "description": "NWPS's derived sums, normals and departures, from June 2016"
+      },
+      {
+        "format": "GeoTIFF",
+        "extension": ".tif",
+        "description": "The same NWPS files as GeoTIFF"
+      },
+      {
+        "format": "TAR",
+        "extension": ".tar",
+        "description": "NWPS's daily files, and GDEX's original NCEP tar files"
+      },
+      {
+        "format": "XMRG",
+        "extension": null,
+        "description": "NWPS's legacy binary format, \"used within the National Weather Service\", for its files before 22 March 2017; OWP gives C converters but no byte layout was found"
+      },
+      {
+        "format": "GIF",
+        "extension": ".gif",
+        "description": "Images (EOL dataset 21.087, NOMADS and GDEX)"
+      },
+      {
+        "format": "Zarr",
+        "extension": null,
+        "description": "The USGS copy, through its STAC catalog"
+      }
+    ],
+    "note": "Open formats read by free tools. The HRAP grid is NCEP's GRIB grid 240 (1121 × 881, polar stereographic on a 6371.2 km sphere); older documents give the pre-2002 1160 × 880 grid, whose pole point differs, so hand-built grids from them would misplace the data. Units mm (EOL's readme)."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / operational",
+    "evidence": [
+      "NCEP's NOMADS held pcpanl.20261211 and the 14 days before it (11 December 2026)",
+      "NSF NCAR GDEX's file list has monthly tars through October 2026, archived 19 November 2026",
+      "The USGS copy is appended every 4 hours (last time step 2026-12-11T07 when read)",
+      "No retirement or replacement proposed in 2025-2026; a 2020 plan to move Stage IV to an MRMS-based system did not happen"
+    ]
+  },
+  "versions": null,
+  "related_products": [
+    {
+      "name": "NCEP Stage II",
+      "difference": "NCEP's own hourly radar-gauge analysis without the RFCs' manual quality control, made alongside Stage IV from 2002 to July 2020; in the same GDEX collection"
+    },
+    {
+      "name": "RFC multi-sensor analyses (MPE, Mountain Mapper, P1; once called Stage III)",
+      "difference": "The regional analyses Stage IV is mosaicked from"
+    },
+    {
+      "name": "NWPS precipitation analysis",
+      "difference": "NWPS's sums, normals and departures of Stage IV on water.noaa.gov (from June 2016); before mid-2017 the same file names held the Stage III product"
+    },
+    {
+      "name": "MRMS MultiSensor QPE",
+      "difference": "NOAA's automated radar-gauge analysis at about 1 km, from October 2020, with no manual quality control"
+    }
+  ],
+  "references": [
+    {
+      "title": "NSF NCAR GDEX – NCEP/CPC Four Kilometer Precipitation Set, Gauge and Radar (d507005)",
+      "url": "https://gdex.ucar.edu/datasets/d507005/",
+      "type": "documentation"
+    },
+    {
+      "title": "NSF NCAR EOL – NCEP/EMC 4KM Gridded Data (GRIB) Stage IV Data, Version 1.0",
+      "url": "https://doi.org/10.5065/D6PG1QDD",
+      "type": "metadata",
+      "doi": "10.5065/D6PG1QDD"
+    },
+    {
+      "title": "NSF NCAR EOL – Stage IV readme",
+      "url": "https://data.eol.ucar.edu/zinc/file/download/4219669E/katz_stageIV_readme.txt",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NCEP EMC – Stage II/IV Q&A",
+      "url": "https://www.emc.ncep.noaa.gov/mmb/SREF/pcpanl/QandA/",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NWPS – Precipitation data access",
+      "url": "https://api.water.noaa.gov/about/precipitation-data-access",
+      "type": "documentation"
+    },
+    {
+      "title": "USGS – United States Stage IV Quantitative Precipitation Archive",
+      "url": "https://water.usgs.gov/catalog/datasets/8e72f0f7-f97c-4b39-8bcf-3a7ff1d772a8/",
+      "type": "metadata"
+    },
+    {
+      "title": "NOAA NCEI – Archive project: River Forecast Center Multi-sensor QPE Stage IV data",
+      "url": "https://www.ncei.noaa.gov/archive/atrac/projectdetails.html?id=12489",
+      "type": "metadata"
+    },
+    {
+      "title": "NOAA NWPS – Products and Users Guide",
+      "url": "https://www.weather.gov/media/owp/operations/nwps_user_guide.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "Lin and Mitchell (2005), The NCEP Stage II/IV hourly precipitation analyses: development and applications, 19th Conference on Hydrology, American Meteorological Society",
+      "url": "https://ams.confex.com/ams/pdfpapers/83847.pdf",
+      "type": "paper"
+    },
+    {
+      "title": "Nelson and others (2016), Assessment and implications of NCEP Stage IV quantitative precipitation estimates for product intercomparisons, Weather and Forecasting",
+      "url": "https://doi.org/10.1175/WAF-D-14-00112.1",
+      "type": "paper",
+      "doi": "10.1175/WAF-D-14-00112.1"
+    }
+  ]
+}

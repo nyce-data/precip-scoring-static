@@ -1,0 +1,10 @@
+{
+  "question": "How resilient are NASA's GES DISC and the Precipitation Processing System (PPS) as homes for data (integrity, recovery, copies, storage and access, track record), judged against RRS-1, RRS-2, RRS-3, RRS-5, D-2 and D-3?",
+  "searched_on": [
+    "What fixity or checksum checks do ESDIS, GES DISC and PPS run (algorithm, frequency), do they hold CoreTrustSeal, ISO 16363 or WDS status, what does NASA's data policy require, and does Earthdata Cloud verify stored copies (RRS-2)?",
+    "What continuity or disaster recovery plans and tests exist, what did IG-26-005 and GAO-26-108556 find on data systems, and does PPS have a near-real-time backup site (RRS-3)?",
+    "Is there any copy besides Earthdata Cloud (AWS us-west-2) or in a second region, what does PPS keep and for how long, and are the two checked against each other (RRS-1)?",
+    "How is storage designed, which contracts and staff run it (EED-3, ESDIS Next), and how much does access depend on Earthdata Login (D-2, D-3)?",
+    "How did they fare in the 2025 shutdown, the 2026 cloud migration, the October 28-30, 2026 ingest pause and PPS's January 20, 2026 outage, and was any data lost (RRS-5)?"
+  ]
+}

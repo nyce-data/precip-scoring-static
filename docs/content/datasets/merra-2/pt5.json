@@ -1,0 +1,11 @@
+{
+  "question": "Which inputs to MERRA-2 faced funding cuts, termination, end of life, operational disruptions or news about these between January 2024 and December 2026, and what could replace them or its precipitation?",
+  "searched_on": [
+    "Which products correct its precipitation (CPC Unified, CMAP, GPCP v2.1), how does GMAO get CPC's files, what threatened them in 2024–2026, and does the record show the effects (observations used, jumps, missing or late months)?",
+    "How do radiosondes and other conventional data reach GMAO, and what threatened them in 2024–2026?",
+    "What happened to the satellite radiances it uses (NOAA, EUMETSAT, DMSP, NASA), and does MERRA-2's observing system take in newer instruments?",
+    "What threatened its aerosol observations (MODIS on Terra and Aqua, AVHRR, MISR, AERONET)?",
+    "What threatened its sea-surface temperature and sea-ice input (OSTIA) and the outside calibration it relies on?",
+    "What could substitute for MERRA-2's precipitation, does MERRA-2 have an end date, and when will MERRA-21C arrive?"
+  ]
+}

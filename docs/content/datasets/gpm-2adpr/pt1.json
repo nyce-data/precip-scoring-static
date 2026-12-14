@@ -1,0 +1,9 @@
+{
+  "question": "What is GPM 2A-DPR V08, where is it stored and served, what goes into it, and which organizations make it (RRS-1, D-2, DIRS-3, DIRS-4)?",
+  "searched_on": [
+    "Which NASA hosts hold V08 2A-DPR, and for each: what is its URL, what kind of host is it, does it hold the full record, and is it current? Which is the archive of record, and what is its place in Earthdata Cloud?",
+    "Does JAXA's G-Portal or any other site hold a copy, does JAXA process its own copy, and do the copies match?",
+    "What kind of dataset is it, how does it relate to 2A-Ku and 2A-Ka, what are its inputs, which values are measured and which computed, how many files are there a day, what is its latency, and is there a near-real-time version?",
+    "What do NASA Goddard, PPS, GES DISC, JAXA and its EORC, NICT, the universities and the contractors each do?"
+  ]
+}

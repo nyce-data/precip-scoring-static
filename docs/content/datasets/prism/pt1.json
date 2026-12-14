@@ -1,0 +1,9 @@
+{
+  "question": "What is PRISM's gridded precipitation (AN ppt time series, CONUS, daily from 1981 and monthly from 1895, 800 m and 4 km)? Where is it stored and served, what goes into it, how is it made, and which organizations make it? How does each finding weigh against RRS-1, D-2, DIRS-3 and DIRS-4?",
+  "searched_on": [
+    "Which places hold a copy of the data, and what is each one's role, storage, operator and currency? Which is the archive of record, what does the GDEX DOI cover, and is access free at each resolution, and since when?",
+    "What kind of dataset is it, and which station network groups, radar products, normals and elevation data go into it, with their dates and shares?",
+    "How is the data combined in the east versus the west, how well do the daily and monthly grids agree, and how do the six-month revisions work? What is the PRISM day, which values are measured and which are computed, and what is the update schedule?",
+    "What are the roles of the PRISM Group, OSU, NACSE, USDA and other sponsors, and of the station and radar providers, and how is the work divided between PRISM and NACSE?"
+  ]
+}

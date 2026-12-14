@@ -1,0 +1,424 @@
+{
+ "dataset_id": "terraclimate",
+ "has_graph": true,
+ "focus": "terraclimate",
+ "samples": [
+  "terraclimate"
+ ],
+ "owners": {
+  "terraclimate": "terraclimate"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Monthly anomalies",
+   "entities": [
+    "tc-ratio-anomalies"
+   ]
+  },
+  {
+   "label": "Climatologically aided interpolation",
+   "entities": [
+    "tc-cai"
+   ]
+  }
+ ],
+ "nodes": {
+  "chelsa-v21": {
+   "label": "CHELSA v2.1 normals",
+   "name": "CHELSA v2.1 monthly climate normals (1981–2010)",
+   "kind": "dataset",
+   "organization": "WSL (Swiss Federal Institute for Forest, Snow and Landscape Research)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Direct input",
+     "note": "The high-resolution 1981–2010 normals that set v1.1's precipitation level and pattern: a fixed layer, downloaded once. The 14 November 2026 files and the code name CHELSA; earlier v1.1 texts (and the lab page's first Methods sentence) still say WorldClim.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "cru-ts": {
+   "label": "CRU TS",
+   "name": "CRU TS (Climatic Research Unit gridded time series)",
+   "kind": "dataset",
+   "organization": "Climatic Research Unit, University of East Anglia",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Related, not an input",
+     "note": "In v1.1, CRU TS 4.09 climatologies correct vapor pressure only, not precipitation. CRU TS4.0 was v1.0's main source of precipitation anomalies.",
+     "source": [
+      {
+       "label": "Abatzoglou et al. (2018)",
+       "url": "https://doi.org/10.1038/sdata.2017.191"
+      },
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "era5": {
+   "label": "ERA5",
+   "name": "ERA5 (ECMWF Reanalysis v5)",
+   "kind": "dataset",
+   "organization": "ECMWF",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Direct input",
+     "note": "The only time-varying source in v1.1, everywhere and for every primary variable, 1950–2025. The lab downloads it year by year through the Copernicus Climate Data Store. ERA5's precipitation is a model forecast field.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "ghcn-v2": {
+   "label": "GHCN v2 (monthly)",
+   "name": "GHCN version 2 monthly precipitation (NOAA NCDC, now NCEI)",
+   "kind": "dataset",
+   "organization": "NOAA NCEI",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Validated against",
+     "note": "v1.0's precipitation was validated against 6,102 GHCN v2 monthly stations with 30 or more complete years in 1958–2015; many of them were used in WorldClim and CRU too, so the test wasn't fully independent. No v1.1 validation is published yet.",
+     "source": [
+      {
+       "label": "Abatzoglou et al. (2018)",
+       "url": "https://doi.org/10.1038/sdata.2017.191"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "gpcc": {
+   "label": "GPCC",
+   "name": "GPCC (Global Precipitation Climatology Centre) gauge analysis",
+   "kind": "dataset",
+   "organization": "Deutscher Wetterdienst",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Indirect input",
+     "note": "WSL bias-corrects CHELSA v2.1's precipitation (and only its precipitation) as a ratio to GPCC's gauge data at station cells, with an undercatch surface (Beck et al. 2020) in snow areas.",
+     "source": [
+      "pt2",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "rain-gauges": {
+   "label": "Rain gauges",
+   "name": "Rain gauges (types not named)",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Instrument",
+     "note": "The gauges behind GPCC's data, through which they reach CHELSA's normals; their types aren't given.",
+     "source": "pt2"
+    }
+   ]
+  },
+  "snotel": {
+   "label": "SNOTEL",
+   "name": "SNOTEL",
+   "kind": "network",
+   "organization": "USDA Natural Resources Conservation Service",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Validated against",
+     "note": "v1.0's precipitation was also checked against 503 quality-controlled SNOTEL stations in the western US mountains: median correlation 0.79, with a dry bias of about −30% across interior mountains.",
+     "source": [
+      {
+       "label": "Abatzoglou et al. (2018)",
+       "url": "https://doi.org/10.1038/sdata.2017.191"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "tc-cai": {
+   "label": "Climatologically aided interpolation",
+   "name": "Climatologically aided interpolation (ratios interpolated and multiplied onto the CHELSA normals)",
+   "kind": "algorithm",
+   "organization": "Climatology Lab, UC Merced",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Processing method",
+     "note": "Climatologically aided interpolation: the ratios are interpolated (MATLAB interp2) to the 1/30° grid and multiplied onto the CHELSA normals. v1.0 used bilinear interpolation of the anomalies onto WorldClim. The water-balance variables are then computed from the result.",
+     "source": [
+      "pt1",
+      "pt2",
+      {
+       "label": "Abatzoglou et al. (2018)",
+       "url": "https://doi.org/10.1038/sdata.2017.191"
+      }
+     ]
+    }
+   ]
+  },
+  "tc-ratio-anomalies": {
+   "label": "Ratio anomalies",
+   "name": "ERA5 monthly precipitation ratios to the 1981–2010 normal (capped at 10)",
+   "kind": "algorithm",
+   "organization": "Climatology Lab, UC Merced",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Processing method",
+     "note": "Each month's ERA5 precipitation divided by its 1981–2010 normal (floored at 0.1 mm): infinite or missing ratios set to 1, ratios above 10 capped at 10 (1,000% of normal), negatives set to 0. These clamps are the only checks: there are no QC flags and no documented manual review.",
+     "source": [
+      "pt1",
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "terraclimate": {
+   "label": "TerraClimate",
+   "name": "TerraClimate v1.1",
+   "kind": "dataset",
+   "organization": "Climatology Lab, UC Merced",
+   "dataset_id": "terraclimate",
+   "archive_id": null,
+   "claims": []
+  },
+  "terraclimate-scenarios": {
+   "label": "TerraClimate +2/+3 °C scenarios",
+   "name": "TerraClimate v1.1 warming scenarios (+2 °C and +3 °C, from CMIP6)",
+   "kind": "dataset",
+   "organization": "Climatology Lab, UC Merced",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Built from it",
+     "note": "Counterfactual and warmer-world files derived from the v1.1 observed record with changes from 19 CMIP6 models (+2 °C and +3 °C in the files and THREDDS folders; parts of the lab's page still say +4 °C).",
+     "source": "pt1"
+    }
+   ]
+  },
+  "terraclimate-v10": {
+   "label": "TerraClimate v1.0",
+   "name": "TerraClimate v1.0 (1958–2024, 1/24°)",
+   "kind": "dataset",
+   "organization": "Climatology Lab (University of Idaho, later UC Merced)",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Predecessor",
+     "note": "v1.0 (Abatzoglou et al. 2018; 1/24°, 1958 on) laid CRU TS4.0 precipitation anomalies, with JRA-55 where CRU had no station within its decorrelation distance, on islands and over Antarctica, onto WorldClim v2's 1970–2000 normals (multiplicative, capped at 2,000%). v1.1 was made because JRA-55 stopped in January 2024 and CRU TS was delayed; the copies on Earth Engine and Planetary Computer are still v1.0.",
+     "source": [
+      {
+       "label": "Abatzoglou et al. (2018)",
+       "url": "https://doi.org/10.1038/sdata.2017.191"
+      },
+      "pt1",
+      "pt2",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "uidaho-nkn": {
+   "label": "U. Idaho NKN",
+   "name": "University of Idaho Northwest Knowledge Network (NKN, now RCDS) THREDDS server",
+   "kind": "organization",
+   "organization": "University of Idaho",
+   "dataset_id": null,
+   "archive_id": "uidaho-nkn",
+   "claims": [
+    {
+     "owner": "terraclimate",
+     "relation": "Maintained and distributed by",
+     "note": "The University of Idaho's shared THREDDS server holds the only copy of v1.1 found (the files rewritten 14–15 November 2026), and the v1.0 DOI record 10.7923/G43J3B0R.",
+     "source": "pt1"
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "era5",
+   "to": "tc-ratio-anomalies",
+   "owner": "terraclimate",
+   "entity": "era5",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "chelsa-v21",
+   "to": "tc-cai",
+   "owner": "terraclimate",
+   "entity": "chelsa-v21",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "gpcc",
+   "to": "chelsa-v21",
+   "owner": "terraclimate",
+   "entity": "gpcc",
+   "type": "indirect-input",
+   "relation": "Indirect input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "rain-gauges",
+   "to": "gpcc",
+   "owner": "terraclimate",
+   "entity": "rain-gauges",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "tc-ratio-anomalies",
+   "to": "tc-cai",
+   "owner": "terraclimate",
+   "entity": "tc-ratio-anomalies",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "tc-cai",
+   "to": "terraclimate",
+   "owner": "terraclimate",
+   "entity": "tc-cai",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "terraclimate-v10",
+   "to": "terraclimate",
+   "owner": "terraclimate",
+   "entity": "terraclimate-v10",
+   "type": "predecessor",
+   "relation": "Predecessor",
+   "group": "predecessors",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "cru-ts",
+   "to": "terraclimate",
+   "owner": "terraclimate",
+   "entity": "cru-ts",
+   "type": "related",
+   "relation": "Related, not an input",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "terraclimate",
+   "to": "terraclimate-scenarios",
+   "owner": "terraclimate",
+   "entity": "terraclimate-scenarios",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "ghcn-v2",
+   "to": "terraclimate",
+   "owner": "terraclimate",
+   "entity": "ghcn-v2",
+   "type": "validated-against",
+   "relation": "Validated against",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "snotel",
+   "to": "terraclimate",
+   "owner": "terraclimate",
+   "entity": "snotel",
+   "type": "validated-against",
+   "relation": "Validated against",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "terraclimate",
+   "to": "uidaho-nkn",
+   "owner": "terraclimate",
+   "entity": "uidaho-nkn",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

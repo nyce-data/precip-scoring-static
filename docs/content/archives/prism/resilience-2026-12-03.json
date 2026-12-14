@@ -1,0 +1,11 @@
+{
+  "question": "How resilient is OSU's PRISM data site as the home of PRISM's daily and monthly precipitation grids in 2026?",
+  "searched_on": [
+    "Who owns and operates OSU's own storage, where is it, is it shared storage, and is there a backup or off-site copy?",
+    "Who makes the GDEX copy and how is it refreshed, is it checked against OSU, and could files be restored from the copies?",
+    "Are there fixity checks, and is the site certified?",
+    "Is there a disaster recovery plan covering these servers, and when was it last tested?",
+    "What is the track record on outages, moves, address changes, reruns replacing files and data loss?",
+    "Who runs the data site, and does it depend on one person?"
+  ]
+}

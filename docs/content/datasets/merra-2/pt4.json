@@ -1,0 +1,10 @@
+{
+  "question": "What happened between 1 January 2025 and December 2026 to the funding, staff and access of MERRA-2, its producer (NASA GMAO, with its contractor staff and the NCCS computers it runs on) and the systems that serve it (GES DISC, Earthdata Cloud, Earthdata Login)? How does each development rate (imminent, emerging or no current threat found), how do the findings relate to D-1, D-3, D-5, P-2, P-4 and RRS-4, and which news items from January 2024 to December 2026 name them?",
+  "searched_on": [
+    "How were GMAO (through MAP) and ESDS funded as they bear on MERRA-2, was there any proposal to end MERRA-2, and what followed the continuing resolution to 11 December 2026?",
+    "Is there any plan to end MERRA-2 or replace it with MERRA-21C, were the monthly updates on time in 2025–2026, including the October–November 2025 shutdown, and what does GMAO's status page show?",
+    "Were there layoffs, buyouts, reorganizations, building closures or contract changes affecting GMAO, its contractors, NCCS or GES DISC, and what about GLOMAS and the successor to the ESDIS contract?",
+    "Were there outages, access limits, removals, alterations or political pressure on MERRA-2's data services, and what does the data-center consolidation mean for its collections?",
+    "Which news items from January 2024 to December 2026 name MERRA-2, GMAO or its people?"
+  ]
+}

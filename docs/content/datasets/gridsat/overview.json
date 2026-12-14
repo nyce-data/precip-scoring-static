@@ -1,0 +1,320 @@
+{
+  "schema_version": "0.1",
+  "id": "gridsat",
+  "identification": {
+    "full_name": "NOAA Climate Data Record (CDR) of Gridded Satellite Data from ISCCP B1 (GridSat-B1) Infrared Channel Brightness Temperature, Version 2",
+    "abbreviations": [
+      "GridSat-B1",
+      "GridSat",
+      "Geostationary IR Channel Brightness Temperature - GridSat-B1"
+    ],
+    "version": "v02r01 (Version 2; \"v2.1\" in the 2026 user guide)",
+    "doi": "10.7289/V59P2ZKR",
+    "doi_url": "https://doi.org/10.7289/V59P2ZKR",
+    "doi_note": "NCEI's CDR record for Version 2 (DataCite: issued 2014, creators Kenneth R. Knapp and the NOAA CDR Program). 10.1175/2011BAMS3039.1 is the 2011 paper (Knapp et al.) that NCEI asks users to cite, not the dataset.",
+    "other_dois": [
+      {
+        "doi": "10.25923/958m-1553",
+        "issuer": "NOAA NCEI",
+        "note": "Data Stewardship Maturity Report for GridSat-B1 Version 2 (2021, NESDIS DSMR-00291), a report, not data"
+      }
+    ],
+    "project": "NOAA Climate Data Record (CDR) Program (CDR 01B-02)",
+    "data_provider": "NOAA National Centers for Environmental Information (NCEI); principal investigator Ken Knapp",
+    "dataset_type": "Gridded satellite brightness temperatures (a Fundamental Climate Data Record); not a precipitation product",
+    "description": "Geostationary weather-satellite observations from the ISCCP B1 archive, merged onto one equal-angle 0.07° grid (about 8 km) from 70°S to 70°N every 3 hours from 1 January 1980. At each grid point the satellite with the most direct (nadir-most) view is used. The files hold infrared window (about 11 µm), infrared water vapor (about 6.7 µm) and visible (about 0.6 µm) channels. Only the infrared window channel is inter-calibrated (against HIRS, and against VIIRS VGAC since 1 October 2024) and meets CDR standards; the visible data are for display only. Each 3-hourly file is a snapshot nearest the nominal time, not an average.",
+    "citation": "Knapp, K. R., and others (2011). Globally gridded satellite (GridSat) observations for climate studies. Bulletin of the American Meteorological Society, 92, 893–907. https://doi.org/10.1175/2011BAMS3039.1"
+  },
+  "archives": [
+    {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "role": "primary",
+      "description": "Archive of record and distributor: netCDF-4 files by year from 1980 over HTTPS, a THREDDS catalog, and the CDR documents (user guide, C-ATBD, maturity matrix, source code). About 3 TB in all"
+    },
+    {
+      "name": "NOAA Open Data Dissemination (NODD) on Amazon Web Services",
+      "role": "mirror",
+      "description": "Public S3 bucket noaa-cdr-gridsat-b1-pds (us-east-1), listed under NOAA Fundamental CDRs; the same files (the November 2026 files arrived on 5 December 2026, a day after NCEI's)"
+    },
+    {
+      "name": "Google Earth Engine",
+      "role": "secondary",
+      "description": "Image collection NOAA/CDR/GRIDSAT-B1/V2, 1980-01-01 to 2024-09-30; Google says it has not been updated since then"
+    },
+    {
+      "name": "NOAA NCEI Global ISCCP B1 Browse System (GIBBS)",
+      "role": "access-service",
+      "description": "Browse images of the ISCCP B1 geostationary data (not the GridSat files)"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "NOAA NCEI GridSat-B1 CDR page",
+      "url": "https://www.ncei.noaa.gov/products/climate-data-records/geostationary-IR-channel-brightness-temperature",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "The CDR's page: description, access links and documents"
+    },
+    {
+      "name": "NOAA NCEI dataset record (DOI)",
+      "url": "https://doi.org/10.7289/V59P2ZKR",
+      "role": "alternative",
+      "type": "doi",
+      "purpose": "Resolves to NCEI's metadata record (gov.noaa.ncdc:C00829)"
+    },
+    {
+      "name": "NOAA NCEI GridSat-B1 files",
+      "url": "https://www.ncei.noaa.gov/data/geostationary-ir-channel-brightness-temperature-gridsat-b1/access/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "One folder per year, 1980 to 2026; files GRIDSAT-B1.YYYY.MM.DD.HH.v02r01.nc"
+    },
+    {
+      "name": "NOAA NCEI THREDDS catalog",
+      "url": "https://www.ncei.noaa.gov/thredds/catalog/cdr/gridsat/catalog.html",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Subsetting and OPeNDAP access (did not answer during the check)"
+    },
+    {
+      "name": "NOAA GridSat-B1 AWS S3 bucket",
+      "url": "https://noaa-cdr-gridsat-b1-pds.s3.amazonaws.com/index.html",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "The files under data/<year>/, and documentation/"
+    },
+    {
+      "name": "NOAA CDRs on AWS (Registry of Open Data)",
+      "url": "https://registry.opendata.aws/noaa-cdr-fundamental/",
+      "role": "alternative",
+      "type": "landing-page",
+      "purpose": "The AWS registry entry for NOAA's Fundamental CDRs, including GridSat-B1"
+    },
+    {
+      "name": "Google Earth Engine: NOAA/CDR/GRIDSAT-B1/V2",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_CDR_GRIDSAT-B1_V2",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "Image collection, 1980 to September 2024"
+    },
+    {
+      "name": "NOAA NCEI GridSat-B1 project page",
+      "url": "https://www.ncei.noaa.gov/products/gridded-geostationary-brightness-temperature",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Variables, file format, version changes and known issues"
+    },
+    {
+      "name": "GridSat-B1 CDR User Guide (Rev 0, 2 March 2026)",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Geostationary_IR_Channel_Brightness_Temperature/UserGuide_01B-02.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "File naming, coverage, calibration (HIRS, VGAC) and caveats"
+    },
+    {
+      "name": "GridSat-B1 C-ATBD (algorithm description)",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Geostationary_IR_Channel_Brightness_Temperature/AlgorithmDescription_01B-02.pdf",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "The processing in detail"
+    },
+    {
+      "name": "GIBBS: Global ISCCP B1 Browse System",
+      "url": "https://www.ncei.noaa.gov/gibbs/",
+      "role": "documentation",
+      "type": "viewer",
+      "purpose": "Browse images of the ISCCP B1 data"
+    }
+  ],
+  "access_note": "Free, with no login; NCEI's registration form is optional. NCEI warns that while it moves its data to the cloud some portals and folders may be unavailable; the THREDDS catalog did not answer during the check, and the AWS bucket holds the same files. Only the infrared window variable (irwin_cdr) is CDR quality; the water vapor and visible variables are not inter-calibrated.",
+  "people": {
+    "curator": {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "organization": "NOAA NCEI",
+      "role": "Archive and CDR stewardship (ChatGPT: \"NOAA NCEI / NOAA Climate Data Record Program\")"
+    },
+    "leads": [
+      {
+        "name": "Kenneth R. Knapp",
+        "organization": "NOAA NCEI (ChatGPT's answer); NCEI's CDR page now lists \"Ken Knapp, Knapp WeatherSat Services LLC\"",
+        "role": "Developer of GridSat and principal investigator of the CDR"
+      }
+    ],
+    "contributors": [
+      "NOAA CDR team"
+    ],
+    "note": "From ChatGPT's answer; not checked, apart from the principal investigator's affiliation on NCEI's CDR page. Contact: gridsat_b1_contacts@noaa.gov."
+  },
+  "instruments": {
+    "summary": "Geostationary weather-satellite imagers (visible and infrared); no precipitation instruments.",
+    "categories": [
+      {
+        "name": "Infrared window channel (IRWIN), about 11 µm",
+        "type": "satellite imager channel",
+        "role": "Infrared brightness temperature; the channel designated as the CDR"
+      },
+      {
+        "name": "Visible channel, about 0.6 µm",
+        "type": "satellite imager channel",
+        "role": "Visible radiance"
+      },
+      {
+        "name": "Infrared water vapor channel (IRWVP), about 6.7 µm",
+        "type": "satellite imager channel",
+        "role": "Water vapor channel radiance"
+      }
+    ],
+    "platforms": [
+      "GOES (United States)",
+      "Meteosat (Europe)",
+      "GMS / MTSAT / Himawari (Japan)",
+      "GOMS / Elektro (Russia)",
+      "INSAT (India)"
+    ],
+    "input_products": [
+      "ISCCP B1 observations (the primary input)",
+      "HIRS calibration reference",
+      "VGAC calibration reference (2024 onward)"
+    ],
+    "note": "From ChatGPT's answer; not checked. ChatGPT: \"Precipitation instruments: None directly.\" HIRS and VGAC are calibration references, not precipitation inputs."
+  },
+  "temporal": {
+    "start": "1980-01-01",
+    "end": "present",
+    "frequency": "3-hourly (8 images a day, at 00, 03, ..., 21 UTC)",
+    "update_frequency": "Monthly in practice in 2026 (NCEI's metadata says \"quarterly, as possible\")",
+    "latency": "About one month: August to November 2026 were each posted 3-5 days after the month ended (November 2026 on 4 December 2026)",
+    "note": "Each file is the instantaneous image nearest the nominal time, not a 3-hour average; the image can be up to about 30 minutes off, and rarely up to 90 minutes when a later scan fills a gap. The record starts on 1 January 1980, but fuller global coverage begins around 1982 (mostly GOES before then). Updates paused after March 2024: April 2024 onward was posted from April 2025, after VGAC replaced the HIRS All-Sky data (which ended) as the calibration reference from 1 October 2024."
+  },
+  "spatial": {
+    "coverage": "70°S–70°N, all longitudes",
+    "extent": {
+      "lat_min": -70,
+      "lat_max": 70,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "0.07° × 0.07° (about 8 km at the equator)",
+    "grid": {
+      "spacing_deg": 0.07,
+      "dimensions": "5143 longitude × 2000 latitude",
+      "type": "Equal-angle latitude-longitude (plate carrée)"
+    },
+    "note": "The actual coverage on a day depends on which geostationary satellites were working; there were gaps after the GOES-5 and GOES-6 failures, and over the Indian Ocean until Meteosat-5 moved there in 1998. The satellites' footprint grows away from the point below each satellite."
+  },
+  "data_format": {
+    "format": "NetCDF-4 (.nc), CF and ACDD conventions",
+    "variable": "Brightness temperature: irwin_cdr (infrared window, the CDR variable), irwvp (water vapor) and vschn (visible), with second and third views as sparse arrays",
+    "units": "K (brightness temperatures); the visible channel is a reflectance with no unit",
+    "file_size": "About 40–43 MB for a 2026 file, about 55 MB for the 03 UTC files; about 20–29 MB for 1985 files, when fewer satellites were in view (NCEI listings, 11 December 2026). About 3 TB for the whole record",
+    "formats": [
+      {
+        "format": "NetCDF-4",
+        "extension": ".nc",
+        "description": "GRIDSAT-B1.YYYY.MM.DD.HH.v02r01.nc, one file per 3-hourly time; values stored as scaled integers. Served by NCEI, THREDDS and the AWS bucket"
+      }
+    ],
+    "note": "Open format read by free tools. ChatGPT says monthly averages in an Obs4MIPs-compatible form also exist (the user guide lists Obs4MIPs as an access route; not checked)."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / NOAA CDR (not real time)",
+    "evidence": [
+      "NCEI's 2026 folder had data to 30 November 2026, posted on 4 December 2026; the AWS bucket had the same files on 5 December 2026",
+      "In 2026 each month was posted a few days after it ended (August on 3 September, September on 5 October, October on 4 November)",
+      "Production paused after March 2024; April 2024 onward was posted from April 2025, with VGAC as the new calibration reference",
+      "The user guide was revised on 2 March 2026 to add VGAC as an input to v02r01"
+    ]
+  },
+  "versions": [
+    {
+      "version": "v02r01",
+      "status": "current",
+      "doi": "10.7289/V59P2ZKR",
+      "resolution": "0.07°",
+      "start": "1980-01-01",
+      "note": "First released 2013, the first version of the CDR (DOI issued 2014). Called v2.1 in the 2026 user guide. VGAC replaced HIRS as the calibration reference from 1 October 2024"
+    },
+    {
+      "version": "v01r01",
+      "status": "superseded",
+      "doi": null,
+      "start": "1980-01-01",
+      "note": "Development version (2009), January 1980 to November 2010, never updated; NCEI metadata record gov.noaa.ncdc:C00830"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "ISCCP B1",
+      "difference": "The source: geostationary satellite data subsampled to about 10 km and 3-hourly by the International Satellite Cloud Climatology Project; GridSat-B1 grids and calibrates it"
+    },
+    {
+      "name": "GridSat-GOES and GridSat-CONUS",
+      "difference": "Separate NCEI products from GOES alone: about 0.04° (4 km), hourly (GOES domain) or every 15 minutes (CONUS), October 1994 to December 2017, version v01, not a CDR (Knapp and Wilkins 2018, doi:10.5194/essd-10-1417-2018)"
+    },
+    {
+      "name": "GridSat-B1 monthly averages (Obs4MIPs)",
+      "difference": "Monthly means in a form for climate-model comparison (from ChatGPT's answer and the user guide; not checked)"
+    },
+    {
+      "name": "PERSIANN-CDR",
+      "difference": "A precipitation CDR estimated from GridSat-B1 infrared data by a neural network (downstream use)"
+    }
+  ],
+  "references": [
+    {
+      "title": "NOAA NCEI – Geostationary IR Channel Brightness Temperature - GridSat-B1 CDR",
+      "url": "https://www.ncei.noaa.gov/products/climate-data-records/geostationary-IR-channel-brightness-temperature",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NCEI – GridSat-B1 project page (variables, versions, known issues)",
+      "url": "https://www.ncei.noaa.gov/products/gridded-geostationary-brightness-temperature",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NCEI – GridSat-B1 CDR User Guide, Rev 0 (2 March 2026)",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Geostationary_IR_Channel_Brightness_Temperature/UserGuide_01B-02.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA NCEI – GridSat-B1 Climate Algorithm Theoretical Basis Document",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Geostationary_IR_Channel_Brightness_Temperature/AlgorithmDescription_01B-02.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "DataCite – NOAA CDR of GridSat-B1 Infrared Channel Brightness Temperature, Version 2",
+      "url": "https://doi.org/10.7289/V59P2ZKR",
+      "type": "metadata",
+      "doi": "10.7289/V59P2ZKR"
+    },
+    {
+      "title": "Data.gov – GridSat-B1 metadata and distribution links",
+      "url": "https://catalog.data.gov/dataset/noaa-climate-data-record-cdr-of-gridded-satellite-data-from-isccp-b1-gridsat-b1-infrared-c",
+      "type": "metadata"
+    },
+    {
+      "title": "AWS Registry of Open Data – NOAA Fundamental Climate Data Records",
+      "url": "https://registry.opendata.aws/noaa-cdr-fundamental/",
+      "type": "documentation"
+    },
+    {
+      "title": "Google Earth Engine – NOAA CDR GRIDSAT-B1 V2",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_CDR_GRIDSAT-B1_V2",
+      "type": "metadata"
+    },
+    {
+      "title": "NOAA NCEI – Gridded Satellite GOES/CONUS",
+      "url": "https://www.ncei.noaa.gov/products/satellite/gridded-goes-conus",
+      "type": "documentation",
+      "overview": false
+    },
+    {
+      "title": "Knapp and others (2011), Globally gridded satellite (GridSat) observations for climate studies, Bulletin of the American Meteorological Society",
+      "url": "https://doi.org/10.1175/2011BAMS3039.1",
+      "type": "paper",
+      "doi": "10.1175/2011BAMS3039.1"
+    }
+  ]
+}

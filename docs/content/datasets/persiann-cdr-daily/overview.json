@@ -1,0 +1,335 @@
+{
+  "schema_version": "0.1",
+  "id": "persiann-cdr-daily",
+  "identification": {
+    "full_name": "NOAA Climate Data Record (CDR) of Precipitation Estimation from Remotely Sensed Information using Artificial Neural Networks (PERSIANN-CDR)",
+    "abbreviations": [
+      "PERSIANN-CDR",
+      "PERSIANN-CDR Daily"
+    ],
+    "version": "Version 1, Revision 1 (v01r01)",
+    "doi": "10.7289/V51V5BWQ",
+    "doi_url": "https://doi.org/10.7289/V51V5BWQ",
+    "data_provider": "UC Irvine CHRS (producer); NOAA NCEI (archive and distributor)",
+    "dataset_type": "Gridded satellite-derived precipitation estimates",
+    "description": "A NOAA climate data record of daily precipitation for 60°S–60°N from 1983 on. An artificial neural network estimates rain from geostationary infrared imagery (GridSat-B1), and the estimates are bias-adjusted to GPCP monthly totals. It is produced by the Center for Hydrometeorology and Remote Sensing (CHRS), University of California, Irvine, and archived and distributed by NOAA NCEI.",
+    "publisher": "NOAA National Centers for Environmental Information (NCEI)",
+    "publication_date": "2014-06-01",
+    "citation": "Sorooshian, Soroosh; Hsu, Kuolin; Braithwaite, Dan; Ashouri, Hamed; and NOAA CDR Program (2014). NOAA Climate Data Record (CDR) of Precipitation Estimation from Remotely Sensed Information using Artificial Neural Networks (PERSIANN-CDR), Version 1 Revision 1. NOAA National Centers for Environmental Information. doi:10.7289/V51V5BWQ. NCEI also asks users to cite Ashouri et al. (2015), BAMS, doi:10.1175/BAMS-D-13-00068.1.",
+    "citation_source": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00854/html"
+  },
+  "archives": [
+    {
+      "name": "NOAA NCEI",
+      "role": "primary",
+      "description": "Archive of record and official distributor of the NOAA Climate Data Record"
+    },
+    {
+      "name": "University of California, Irvine – CHRS",
+      "role": "project",
+      "description": "Producer; serves its own copy (daily, monthly and yearly) through the CHRS Data Portal and its HTTPS/FTP server"
+    },
+    {
+      "name": "NOAA THREDDS / ERDDAP",
+      "role": "access-service",
+      "description": "NCEI's online access, subsetting and gridded-data services"
+    },
+    {
+      "name": "Amazon Web Services (AWS)",
+      "role": "mirror",
+      "description": "NOAA Open Data Dissemination copy in S3 bucket noaa-cdr-precip-persiann-pds, fed from NCEI"
+    },
+    {
+      "name": "Microsoft Azure",
+      "role": "mirror",
+      "description": "Copy in container precip-persiann (noaacdr.blob.core.windows.net), NetCDF"
+    },
+    {
+      "name": "Google Cloud Storage",
+      "role": "mirror",
+      "description": "Bucket noaa-cdr-precip-persiann, linked from NCEI's product page"
+    },
+    {
+      "name": "Google Earth Engine",
+      "role": "mirror",
+      "description": "Image collection NOAA/PERSIANN-CDR, for cloud-based analysis"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "NOAA NCEI – PERSIANN-CDR dataset landing page",
+      "url": "https://doi.org/10.7289/V51V5BWQ",
+      "role": "primary",
+      "type": "doi"
+    },
+    {
+      "name": "NOAA NCEI – PERSIANN-CDR product page",
+      "url": "https://www.ncei.noaa.gov/products/climate-data-records/precipitation-persiann",
+      "role": "alternative",
+      "type": "landing-page"
+    },
+    {
+      "name": "NOAA NCEI – direct download (daily netCDF files)",
+      "url": "https://www.ncei.noaa.gov/data/precipitation-persiann/access/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Download the daily netCDF files, one folder per year"
+    },
+    {
+      "name": "NOAA NCEI – ERDDAP data access",
+      "url": "https://www.ncei.noaa.gov/erddap/griddap/cdr_persiann_by_time_lon_lat.html",
+      "role": "alternative",
+      "type": "subsetting-service",
+      "purpose": "Select particular dates and areas"
+    },
+    {
+      "name": "UC Irvine – CHRS Data Portal",
+      "url": "https://chrsdata.eng.uci.edu/",
+      "role": "alternative",
+      "type": "portal",
+      "purpose": "Visualization and spatial analysis"
+    },
+    {
+      "name": "UC Irvine – CHRS data server",
+      "url": "https://persiann.eng.uci.edu/CHRSdata/PERSIANN-CDR/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "CHRS's own copy: daily, monthly and yearly raw binary (.bin.gz) files"
+    },
+    {
+      "name": "Google Earth Engine – PERSIANN-CDR",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_PERSIANN-CDR",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "Cloud-based processing"
+    },
+    {
+      "name": "NOAA – PERSIANN-CDR User Guide (PDF)",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "NOAA – Algorithm Description (PDF)",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/AlgorithmDescription_01B-16.pdf",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "NOAA PERSIANN-CDR AWS bucket",
+      "url": "https://noaa-cdr-precip-persiann-pds.s3.amazonaws.com/index.html",
+      "role": "alternative",
+      "type": "cloud",
+      "details": {
+        "bucket": "s3://noaa-cdr-precip-persiann-pds/",
+        "region": "us-east-1"
+      }
+    },
+    {
+      "name": "AWS Open Data Registry – NOAA CDR atmospheric",
+      "url": "https://registry.opendata.aws/noaa-cdr-atmospheric/",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "Microsoft Azure – NOAA CDR datasets",
+      "url": "https://microsoft.github.io/AIforEarthDataSets/data/noaa-cdr.html",
+      "role": "alternative",
+      "type": "cloud",
+      "details": {
+        "storage_account": "noaacdr.blob.core.windows.net",
+        "container": "precip-persiann",
+        "region": "East US"
+      }
+    },
+    {
+      "name": "Google Cloud Storage – PERSIANN-CDR bucket",
+      "url": "https://console.cloud.google.com/storage/browser/noaa-cdr-precip-persiann",
+      "role": "alternative",
+      "type": "cloud",
+      "details": {
+        "bucket": "noaa-cdr-precip-persiann"
+      }
+    },
+    {
+      "name": "NOAA NCEI – THREDDS catalog (PERSIANN)",
+      "url": "https://www.ncei.noaa.gov/thredds/catalog/satellite/persiann.html",
+      "role": "alternative",
+      "type": "subsetting-service"
+    }
+  ],
+  "access_note": "NCEI is moving its archive to the cloud, and its product page warns that many access portals and data folders may be unavailable for a time, with slower updates. The CHRS Data Portal's info tab is out of date (\"Latest Update: September 2020\"); CHRS's server and NCEI hold the same newer files.",
+  "people": {
+    "curator": {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "organization": "NOAA NCEI",
+      "role": "Data curator and archive steward"
+    },
+    "leads": [
+      {
+        "name": "Soroosh Sorooshian",
+        "organization": "Center for Hydrometeorology and Remote Sensing (CHRS), University of California, Irvine",
+        "role": "Principal Investigator / project leader"
+      }
+    ],
+    "contributors": [
+      "Kuolin Hsu",
+      "Dan Braithwaite",
+      "Hamed Ashouri",
+      "NOAA CDR Program"
+    ],
+    "note": "UC Irvine/CHRS developed the scientific product; NOAA NCEI provides the official CDR archive and stewardship."
+  },
+  "instruments": {
+    "summary": "Infrared imagers on geostationary satellites (through GridSat-B1); not a direct rainfall measurement",
+    "categories": [
+      {
+        "name": "GridSat-B1 (Gridded Satellite Data from ISCCP B1)",
+        "type": "satellite infrared",
+        "role": "Principal satellite input dataset"
+      },
+      {
+        "name": "Infrared window (IRWIN) channel, about 10–12 µm (11 µm brightness temperature)",
+        "type": "satellite infrared",
+        "role": "Measurement the precipitation estimates are made from"
+      }
+    ],
+    "platforms": [
+      {
+        "platform": "Meteosat",
+        "instrument": "MVIRI / SEVIRI"
+      },
+      {
+        "platform": "GOES",
+        "instrument": "GOES Imager"
+      },
+      {
+        "platform": "Himawari",
+        "instrument": "AHI"
+      },
+      {
+        "platform": "GMS / MTSAT",
+        "instrument": "VISSR / JAMI"
+      },
+      {
+        "platform": "Fengyun (FY)",
+        "instrument": "VISSR / related IR imagers"
+      }
+    ],
+    "input_products": [
+      "NCEP Stage IV hourly precipitation estimates (trains the neural network)",
+      "GPCP monthly analysis, v2.2 then v2.3 from July 2015 (bias adjustment; includes satellite and rain-gauge data; the file headers' gpcp_m and gpcpv23_m inputs)"
+    ],
+    "processing_chain": [
+      "Geostationary satellite IR observations (GridSat-B1, about 3-hourly)",
+      "PERSIANN artificial neural network, trained on NCEP Stage IV hourly precipitation",
+      "GPCP bias adjustment (monthly, at 2.5°; v2.2, then v2.3 from July 2015, per the file headers)",
+      "PERSIANN-CDR daily precipitation (0.25° grid, mm/day)"
+    ],
+    "note": "The satellite measurement is infrared brightness temperature, not rainfall; precipitation is estimated by the neural-network algorithm."
+  },
+  "temporal": {
+    "start": "1983-01-01",
+    "start_note": "The files, ERDDAP and NCEI's metadata record start on 1983-01-01. NCEI's product page and the record's abstract say 1982.",
+    "end": "present",
+    "end_note": "Extended quarterly, about three months behind. An NCEI notice dated September 2025 still reports \"a pause in operations due to processing delays\", but new files arrived in July and October 2026.",
+    "frequency": "Daily",
+    "accumulation_period": "24 hours, 00:00–23:59 UTC",
+    "input_frequency": "3-hourly (GridSat-B1 infrared input)",
+    "update_frequency": "Quarterly, about three months behind",
+    "record_length": "More than 43 years (1983 to July 2026)",
+    "latest_data_check": {
+      "note": "Checked 2026-12-09: NCEI's 2026 folder and ERDDAP end at 31 July 2026; that file was created on 13 October 2026.",
+      "urls": [
+        "https://www.ncei.noaa.gov/data/precipitation-persiann/access/2026/",
+        "https://www.ncei.noaa.gov/erddap/info/cdr_persiann_by_time_lon_lat/index.html"
+      ]
+    }
+  },
+  "spatial": {
+    "coverage": "Quasi-global",
+    "extent": {
+      "lat_min": -60,
+      "lat_max": 60,
+      "lon_min": 0,
+      "lon_max": 360
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "0.25° × 0.25°",
+    "grid": {
+      "spacing_deg": 0.25,
+      "dimensions": "1,440 columns × 480 rows",
+      "approx_km_at_equator": 27.8
+    },
+    "note": "No coverage poleward of 60°N and 60°S. Ground size of a cell shrinks with latitude."
+  },
+  "data_format": {
+    "format": "netCDF-4 (CF conventions), one file per day",
+    "variable": "precipitation (daily total; CF standard name precipitation_amount)",
+    "units": "mm (daily total)",
+    "note": "The files mark missing data two ways: missing_value -9999 and _FillValue -1. There is no quality-flag variable. CHRS's own server also offers raw binary (.bin.gz) files, and its portal GeoTIFF, ArcGrid and NetCDF."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / operational CDR (not real time)",
+    "evidence": [
+      "The record begins on 1 January 1983",
+      "NCEI archives and distributes it as a NOAA Climate Data Record; CHRS at UC Irvine still produces the files",
+      "NCEI's metadata gives quarterly updates; the 2026 files arrived on 9 July and 13 October 2026",
+      "The user guide says it is extended as new GridSat-B1 infrared and GPCP monthly data become available",
+      "The latest data are for 31 July 2026",
+      "The current version is v01r01"
+    ],
+    "purpose": "A long, consistent daily precipitation record for hydrological and climate studies. It runs about three months behind, so it is not meant for real-time monitoring."
+  },
+  "versions": [
+    {
+      "version": "v01r01",
+      "status": "current",
+      "doi": "10.7289/V51V5BWQ",
+      "resolution": "0.25°",
+      "start": "1983-01-01",
+      "note": "Published 2014-06-01. Made on GridSat-B1 v02r01."
+    },
+    {
+      "version": "v01r00",
+      "status": "withdrawn",
+      "doi": null,
+      "note": "First release; withdrawn because of bad (noisy) GridSat-B1 input and reprocessed as v01r01."
+    }
+  ],
+  "related_products": null,
+  "references": [
+    {
+      "title": "NOAA NCEI – PERSIANN-CDR dataset landing page",
+      "url": "https://doi.org/10.7289/V51V5BWQ",
+      "type": "landing-page"
+    },
+    {
+      "title": "NOAA NCEI – PERSIANN-CDR ISO metadata record (gov.noaa.ncdc:C00854)",
+      "url": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C00854/html",
+      "type": "metadata"
+    },
+    {
+      "title": "Ashouri et al. (2015), PERSIANN-CDR: Daily Precipitation Climate Data Record from Multi-Satellite Observations for Hydrological and Climate Studies",
+      "url": "https://doi.org/10.1175/BAMS-D-13-00068.1",
+      "doi": "10.1175/BAMS-D-13-00068.1",
+      "type": "paper"
+    },
+    {
+      "title": "NOAA PERSIANN-CDR User Guide",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/UserGuide_01B-16.pdf",
+      "type": "documentation"
+    },
+    {
+      "title": "NSF NCAR Climate Data Guide – PERSIANN-CDR (Ashouri and Gehne)",
+      "url": "https://climatedataguide.ucar.edu/climate-data/persiann-cdr-precipitation-estimation-remotely-sensed-information-using-artificial",
+      "type": "assessment"
+    },
+    {
+      "title": "NOAA PERSIANN-CDR Algorithm Description",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/PERSIANN/AlgorithmDescription_01B-16.pdf",
+      "type": "documentation"
+    }
+  ]
+}

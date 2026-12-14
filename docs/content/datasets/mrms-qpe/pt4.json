@@ -1,0 +1,10 @@
+{
+  "question": "What has threatened MRMS QPE (NOAA's Multi-Radar Multi-Sensor MultiSensor QPE), the groups that develop and run it (NSSL/OAR, OU's CIWRO, NCEP Central Operations) and the systems that serve it (NODD's AWS, Google and Azure copies, NCEP, IEM, dynamical.org) between January 1, 2025 and December 2026, in funding (D-1), staff (P-2, P-4), access and hosts (D-3, RRS-4) and pressure (D-5), and what news named it from January 2024 to December 2026? How does each development rate (imminent, emerging or no current threat found), and what is the overall rating?",
+  "searched_on": [
+    "What happened to funding: the requests, enacted amounts, FY2026 and FY2027 elimination proposals and Congress's response for NSSL/OAR, CIWRO, NCO and NODD, the outcome of the continuing resolution, and cuts to research versus operations (D-1, RRS-4)?",
+    "Were there layoffs, buyouts, freezes, reorganizations or contract changes touching MRMS's developers or operators (P-2, P-4)?",
+    "Were there outages, access limits, retention cuts, AWS or NODD changes, or removal or alteration of the data (D-3, RRS-4)?",
+    "Was there political pressure, renaming, removal or alteration tied to MRMS or its hosts (D-5)?",
+    "What news from January 2024 to December 2026 named MRMS, its team or its people, and does it hold up against official documents?"
+  ]
+}

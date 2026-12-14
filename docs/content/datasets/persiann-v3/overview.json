@@ -1,0 +1,246 @@
+{
+  "schema_version": "0.1",
+  "id": "persiann-v3",
+  "identification": {
+    "full_name": "Precipitation Estimation from Remotely Sensed Information using Artificial Neural Networks, version 3 (PERSIANN V3)",
+    "abbreviations": [
+      "PERSIANN V3",
+      "PUnet",
+      "PERSIANN-U-Net"
+    ],
+    "version": "V3",
+    "doi": null,
+    "doi_url": null,
+    "doi_note": "No DOI identifies the PERSIANN V3 data (DataCite search, 11 December 2026). 10.1175/JHM-D-25-0162.1 is the methods paper. Two DOIs in ChatGPT's answer belong to other things: 10.1038/sdata.2018.296 is the paper on the CHRS Data Portal (2019), and 10.26023/G9HX-J9WW-7T0J is NSF NCAR EOL's \"NAME: UC-Irvine/PERSIANN Rain Rate Estimates\" (original PERSIANN, June 2003 to September 2004, for the North American Monsoon Experiment).",
+    "project": "PERSIANN family of satellite precipitation products, Center for Hydrometeorology and Remote Sensing (CHRS), University of California, Irvine",
+    "data_provider": "Center for Hydrometeorology and Remote Sensing (CHRS), University of California, Irvine (producer and distributor)",
+    "dataset_type": "Gridded satellite-derived precipitation estimates",
+    "description": "Quasi-global (60°S–60°N) precipitation estimates on a 0.04° grid from geostationary infrared imagery. A U-Net deep-learning model, trained on IMERG V07 Final for 2016–2021, works on one global image at a time, so there are no tiles to blend. The model estimates every 30 minutes; CHRS's server offers hourly, 3-hourly, 6-hourly, daily, monthly and yearly accumulations from 7 February 2000, as gzip-compressed binary grids.",
+    "citation": "Nguyen, P., V. Dao, T. Ung, C. Jimenez Arellano, K. Hsu, S. Sorooshian, A. AghaKouchak, G. J. Huffman, and F. M. Ralph (2026). PERSIANN-U-Net: A Global Deep Learning Framework for Near-Real-Time Precipitation Estimation Using Infrared Data. Journal of Hydrometeorology, 27(4), 597–615. https://doi.org/10.1175/JHM-D-25-0162.1"
+  },
+  "archives": [
+    {
+      "name": "University of California, Irvine – CHRS data server (persiann.eng.uci.edu)",
+      "role": "primary",
+      "description": "Producer and the only source found: folders of hourly (by year), 3-hourly, 6-hourly, daily, monthly and yearly files, with a README"
+    },
+    {
+      "name": "CHRS iRain",
+      "role": "access-service",
+      "description": "CHRS's web viewer, which shows PERSIANN V3 as a rain layer; a map viewer, not a download archive"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "CHRS PERSIANN V3 (PUnet) data directory",
+      "url": "https://persiann.eng.uci.edu/CHRSdata/PUnet/",
+      "role": "primary",
+      "type": "download",
+      "purpose": "The files, in folders PUnet1hourly/ (by year), PUnet3hourly/, PUnet6hourly/, PUnetdaily/, PUnetmonthly/ and PUnetyearly/"
+    },
+    {
+      "name": "CHRS PERSIANN V3 hourly files (by year)",
+      "url": "https://persiann.eng.uci.edu/CHRSdata/PUnet/PUnet1hourly/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Hourly files, one folder per year from 2000"
+    },
+    {
+      "name": "CHRS PERSIANN V3 daily files",
+      "url": "https://persiann.eng.uci.edu/CHRSdata/PUnet/PUnetdaily/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "Daily files (00:00–23:59 UTC) from 8 February 2000"
+    },
+    {
+      "name": "PERSIANN V3 README (CHRS)",
+      "url": "https://persiann.eng.uci.edu/CHRSdata/PUnet/PUnet_readme.txt",
+      "role": "documentation",
+      "type": "documentation",
+      "purpose": "Grid, data types, scaling, byte order and file names"
+    },
+    {
+      "name": "CHRS iRain",
+      "url": "https://irain.eng.uci.edu/",
+      "role": "documentation",
+      "type": "viewer",
+      "purpose": "Interactive maps with a PERSIANN V3 rain layer"
+    }
+  ],
+  "access_note": "Free, with no registration: plain HTTPS folders on CHRS's server. The CHRS Data Portal (chrsdata.eng.uci.edu) lists PERSIANN, PERSIANN-CCS, PERSIANN-CDR, PERSIANN-CCS-CDR V2.0 and PDIR-Now, but not PERSIANN V3 (checked 11 December 2026), so its GeoTIFF, ArcGrid and NetCDF downloads don't cover it.",
+  "people": {
+    "curator": {
+      "name": "Center for Hydrometeorology and Remote Sensing (CHRS)",
+      "organization": "University of California, Irvine",
+      "role": "Develops and maintains PERSIANN V3"
+    },
+    "leads": [
+      {
+        "name": "Phu Nguyen",
+        "organization": "UC Irvine / CHRS",
+        "role": "Key developer and corresponding researcher"
+      }
+    ],
+    "contributors": [
+      "Vu Dao (UC Irvine / CHRS)",
+      "Tu Ung (UC Irvine / CHRS)",
+      "Claudia Jimenez Arellano (UC Irvine / CHRS)",
+      "Kuolin Hsu (UC Irvine / CHRS; senior researcher in the PERSIANN program)",
+      "Soroosh Sorooshian (UC Irvine / CHRS; senior researcher in the PERSIANN program)",
+      "George J. Huffman (NASA Goddard Space Flight Center)",
+      "F. Martin Ralph (UC San Diego / Scripps Institution of Oceanography)"
+    ],
+    "note": "As in ChatGPT's answer (the PERSIANN V3 paper's authors), not checked. ChatGPT's answer recommends \"CHRS, University of California, Irvine\" as the curator."
+  },
+  "instruments": {
+    "summary": "Geostationary satellite infrared (IR) imagers: cloud-top brightness temperatures. No direct gauge or microwave input.",
+    "categories": [
+      {
+        "name": "Geostationary satellite infrared imagers",
+        "type": "satellite IR",
+        "role": "The main observations: cloud-top infrared brightness temperatures, frequent and near-continuous"
+      }
+    ],
+    "input_products": [
+      "Monthly precipitation climatology",
+      "IMERG Final Version 7 precipitation estimates, for training (2016–2021) and bias correction"
+    ],
+    "note": "As in ChatGPT's answer, not checked. IMERG itself uses passive microwave, infrared and gauge data, but these are not direct inputs to PERSIANN V3."
+  },
+  "temporal": {
+    "start": "2000-02-07",
+    "start_note": "The README says \"March 2000 to the present\", and the monthly files start with March 2000, but the first hourly file is for 20 UTC on 7 February 2000 and the first daily file for 8 February 2000.",
+    "end": "present",
+    "frequency": "Hourly files (the model estimates every 30 minutes); also 3-hourly, 6-hourly, daily, monthly and yearly accumulations",
+    "update_frequency": "Daily: each day's hourly files are posted together",
+    "latency": "About one day: in July 2026 each day's hourly files were posted at about 19:30 (server time) the next day",
+    "note": "The paper describes half-hourly estimates; the server's finest files are hourly. The file dates show the 2000–2025 files were written on 26–27 May 2026, and the 2019, 2021, 2022 and 2024 files again on 16 October 2026; no notes say what changed."
+  },
+  "spatial": {
+    "coverage": "Quasi-global: 60°S–60°N, all longitudes",
+    "extent": {
+      "lat_min": -60,
+      "lat_max": 60,
+      "lon_min": 0,
+      "lon_max": 360
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "0.04° × 0.04° (about 4.4 km at the equator)",
+    "grid": {
+      "spacing_deg": 0.04,
+      "dimensions": "9000 columns × 3000 rows",
+      "type": "Regular latitude-longitude"
+    },
+    "note": "From the README: rows run north to south, the first centred at 59.98°N and the last at 59.98°S; columns run east from 0.02° to 359.98°. No data poleward of 60°."
+  },
+  "data_format": {
+    "format": "Gzip-compressed flat binary grids (.bin.gz), little-endian: int16 for hourly files, float32 for the rest",
+    "units": "mm/hr for hourly files (stored × 100; divide by 100); mm accumulated over the period for the others",
+    "file_size": "About 4.3–4.9 MB for an hourly file, 27–33 MB for a daily file, 64–71 MB for a monthly file and 80–84 MB for a yearly file (gzip, from CHRS's listings, 11 December 2026)",
+    "formats": [
+      {
+        "format": "Flat binary, gzip-compressed",
+        "extension": ".bin.gz",
+        "description": "Named PUnet<period><YYMMDDhh>.bin.gz, where the period is 1h, 3h, 6h, 1d, 1m or 1y and hh is the starting hour (UTC); each a 3000 × 9000 grid"
+      }
+    ],
+    "note": "No NetCDF or GeoTIFF files of PERSIANN V3 were found; readers need the README's grid and data-type details."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing (near real time, about a day behind)",
+    "evidence": [
+      "The hourly 2026 and 3-hourly folders were updated on 11 December 2026; the monthly file for November 2026 was posted on 30 November 2026",
+      "Described in a peer-reviewed paper (Journal of Hydrometeorology, April 2026) as a near-real-time product",
+      "CHRS's iRain viewer shows PERSIANN V3 as a rain layer",
+      "CHRS is building PERSIANN V4 on it (Zenodo code release, October 2026)"
+    ]
+  },
+  "versions": [
+    {
+      "version": "V3 (PUnet)",
+      "status": "current",
+      "doi": null,
+      "resolution": "0.04°",
+      "start": "2000-02-07",
+      "note": "No release notes or file version numbers found; the files were rewritten in May 2026 and some years in October 2026"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "PERSIANN (original)",
+      "difference": "The first PERSIANN product: an artificial neural network on infrared imagery, 0.25°, hourly, from 1 March 2000, about two days behind"
+    },
+    {
+      "name": "PERSIANN-CDR",
+      "difference": "Daily, 0.25°, from 1983, bias-adjusted to GPCP monthly; a NOAA Climate Data Record archived at NCEI with a DOI"
+    },
+    {
+      "name": "PERSIANN-CCS and PERSIANN-CCS-CDR",
+      "difference": "Cloud-classification versions at 0.04°; CCS-CDR is a long record from 1983"
+    },
+    {
+      "name": "PDIR-Now",
+      "difference": "CHRS's earlier near-real-time IR product at 0.04°, hourly, with short latency"
+    },
+    {
+      "name": "PERSIANN V4",
+      "difference": "Combines PERSIANN V3's infrared estimates with passive microwave precipitation, half-hourly at 0.04°, in Early, Near-Real-Time and Reprocess runs (code and sample data on Zenodo, 10.5281/zenodo.23742193)"
+    },
+    {
+      "name": "IMERG Final V07",
+      "difference": "NASA's multi-satellite product with gauge adjustment; PERSIANN V3's training target"
+    }
+  ],
+  "references": [
+    {
+      "title": "CHRS – PERSIANN V3 (PUnet) README",
+      "url": "https://persiann.eng.uci.edu/CHRSdata/PUnet/PUnet_readme.txt",
+      "type": "documentation"
+    },
+    {
+      "title": "CHRS – PERSIANN V3 (PUnet) data directory",
+      "url": "https://persiann.eng.uci.edu/CHRSdata/PUnet/",
+      "type": "documentation"
+    },
+    {
+      "title": "Nguyen and others (2026), PERSIANN-U-Net: A Global Deep Learning Framework for Near-Real-Time Precipitation Estimation Using Infrared Data, Journal of Hydrometeorology 27(4)",
+      "url": "https://doi.org/10.1175/JHM-D-25-0162.1",
+      "type": "paper",
+      "doi": "10.1175/JHM-D-25-0162.1"
+    },
+    {
+      "title": "NASA NTRS – PERSIANN-Unet accepted manuscript record (abstract)",
+      "url": "https://ntrs.nasa.gov/citations/20260002308",
+      "type": "paper"
+    },
+    {
+      "title": "CHRS iRain viewer",
+      "url": "https://irain.eng.uci.edu/",
+      "type": "overview"
+    },
+    {
+      "title": "CHRS Data Portal (does not list PERSIANN V3)",
+      "url": "https://chrsdata.eng.uci.edu/",
+      "type": "overview"
+    },
+    {
+      "title": "UC Irvine – Center for Hydrometeorology and Remote Sensing",
+      "url": "https://chrs.web.uci.edu/",
+      "type": "overview"
+    },
+    {
+      "title": "CHRS Directory (staff and titles)",
+      "url": "https://chrs.web.uci.edu/chrs_directory.php",
+      "type": "documentation",
+      "overview": false
+    },
+    {
+      "title": "Zenodo – Code and sample data for PERSIANN V4",
+      "url": "https://doi.org/10.5281/zenodo.23742193",
+      "type": "metadata",
+      "doi": "10.5281/zenodo.23742193",
+      "overview": false
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "question": "What happened between 1 January 2025 and December 2026 to the funding, staff and access of PREC and PREC/L (NOAA's monthly precipitation reconstructions; PREC/O is the ocean part), their producer CPC (NWS/NCEP) and the systems that serve them (PSL's data services and CPC's server)? Which news items from January 2024 to December 2026 name them? Is each development, and each dataset, an imminent threat, an emerging threat or no current threat found (D-1, D-3, D-5, P-2, P-4, RRS-4)?",
+  "searched_on": [
+    "How were PREC and PREC/L, CPC, the NWS lines and PSL's services that serve them funded, were there proposals to end either dataset, and what followed the continuing resolution that ran to 11 December 2026?",
+    "What happened to the plan to merge CPC with WPC, and does any source tie it to PREC or PREC/L?",
+    "Which layoffs, buyouts, hiring freezes, reorganizations or contract changes affected the people and groups that produce or serve the datasets?",
+    "Were there outages, access limits, removals, alterations or political pressure on CPC's server and PSL's services for these datasets?",
+    "Which news items from January 2024 to December 2026 name PREC, PREC/L, CPC or its people?"
+  ]
+}

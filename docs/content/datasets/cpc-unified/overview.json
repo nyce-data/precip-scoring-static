@@ -1,0 +1,272 @@
+{
+  "schema_version": "0.1",
+  "id": "cpc-unified",
+  "identification": {
+    "full_name": "CPC Unified Gauge-Based Analysis of Global Daily Precipitation",
+    "abbreviations": [
+      "CPC Unified"
+    ],
+    "version": "V1.0",
+    "doi": null,
+    "doi_note": "No dataset DOI is assigned (NOAA PSL's page and the NCAR Climate Data Guide list none, and DataCite title searches found none). 10.1029/2007JD009132 is a paper (Chen et al. 2008), not the dataset.",
+    "project": "CPC Unified Precipitation Project",
+    "data_provider": "NOAA Climate Prediction Center (CPC)",
+    "dataset_type": "Gridded gauge analysis",
+    "description": "A daily analysis of precipitation over global land, made from rain-gauge reports by NOAA's Climate Prediction Center and distributed by NOAA's Physical Sciences Laboratory."
+  },
+  "archives": [
+    {
+      "name": "NOAA Physical Sciences Laboratory (PSL)",
+      "role": "primary",
+      "description": "Primary public distribution: a netCDF copy converted from CPC's files (\"From CPC's FTP directories\"), precipitation only (no gauge counts), 1979 to the present, updated daily, over HTTPS and THREDDS/OPeNDAP. PSL calls itself a distributor, not an operational center"
+    },
+    {
+      "name": "NOAA CPC FTP server",
+      "role": "project",
+      "description": "The producer's own files, served over HTTPS at ftp.cpc.ncep.noaa.gov from NCEP's College Park data center: V1.0 (1979-2005) and RT (2006 on), a file for every day, with the gauge count in each grid box. No source names it, or anyone, the archive of record"
+    },
+    {
+      "name": "Google Earth Engine",
+      "role": "mirror",
+      "description": "Google's collection (precipitation and gauge-count bands), 2006 onward only; needs a Google account and names PSL as provider"
+    },
+    {
+      "name": "Asia-Pacific Data-Research Center (APDRC)",
+      "role": "secondary",
+      "description": "Former copy that re-served PSL's files; its page and data paths returned HTTP 404 on 2026-12-01, and APDRC says it \"can no longer provide data via web services\""
+    },
+    {
+      "name": "IRI/LDEO Data Library",
+      "role": "mirror",
+      "description": "Its catalog lists a copy (needs a sign-in); IRI said the Data Library would most likely shut down by the end of October 2026"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "CPC Global Daily Precipitation (NOAA PSL)",
+      "url": "https://www.psl.noaa.gov/data/gridded/data.cpc.globalprecip.html",
+      "role": "primary",
+      "type": "landing-page",
+      "purpose": "Dataset information and downloads"
+    },
+    {
+      "name": "CPC Global Precipitation THREDDS catalog",
+      "url": "https://psl.noaa.gov/thredds/catalog/Datasets/cpc_global_precip/catalog.html",
+      "role": "alternative",
+      "type": "catalog"
+    },
+    {
+      "name": "CPC Unified global files (NOAA CPC server)",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "The producer's binary files: V1.0 (1979-2005) and RT (2006 on)"
+    },
+    {
+      "name": "PSL download directory",
+      "url": "https://downloads.psl.noaa.gov/Datasets/cpc_global_precip/",
+      "role": "alternative",
+      "type": "download"
+    },
+    {
+      "name": "PSL OPeNDAP access (2024 example)",
+      "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/cpc_global_precip/precip.2024.nc.html",
+      "role": "alternative",
+      "type": "subsetting-service"
+    },
+    {
+      "name": "PSL NetCDF Subset Service (2026 example)",
+      "url": "https://psl.noaa.gov/thredds/ncss/grid/Datasets/cpc_global_precip/precip.2026.nc/dataset.html",
+      "role": "alternative",
+      "type": "subsetting-service"
+    },
+    {
+      "name": "CPC Precipitation on Google Earth Engine",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_CPC_Precipitation",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "2006 onward"
+    },
+    {
+      "name": "CPC Unified global README (NOAA CPC)",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/PRCP_CU_GAUGE_V1.0GLB_0.50deg_README.txt",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "CPC Daily Precipitation Analysis page",
+      "url": "https://www.cpc.ncep.noaa.gov/products/precip/realtime/GIS/retro.shtml",
+      "role": "documentation",
+      "type": "landing-page",
+      "details": "Still gives ftp:// links; HTTPS works"
+    },
+    {
+      "name": "data.gov record (CPC GLOBAL PRCP V1.0)",
+      "url": "https://catalog.data.gov/dataset/cpc-global-prcp-v1-0",
+      "role": "documentation",
+      "type": "metadata"
+    },
+    {
+      "name": "CPC Global Daily Precipitation (APDRC)",
+      "url": "https://apdrc.soest.hawaii.edu/datadoc/cpc_precip.php",
+      "role": "documentation",
+      "type": "landing-page",
+      "details": "Returned HTTP 404 on 2026-12-01"
+    },
+    {
+      "name": "NOAA PSL gridded data catalog",
+      "url": "https://www.psl.noaa.gov/data/gridded/",
+      "role": "documentation",
+      "type": "catalog"
+    }
+  ],
+  "access_note": "PSL's and CPC's copies need no login. Earth Engine needs a Google account and charges commercial and government operational users. The APDRC copy no longer serves data (HTTP 404 on 2026-12-01). CPC's files carry no licence statement; PSL says \"Usage Restrictions: None\" and data.gov lists CC0.",
+  "people": {
+    "curator": {
+      "name": "NOAA Climate Prediction Center (CPC)",
+      "organization": "NOAA NWS NCEP",
+      "role": "Producer; makes and serves the original files"
+    },
+    "leads": [
+      {
+        "name": "Pingping Xie",
+        "organization": "NOAA NWS NCEP Climate Prediction Center (CPC)",
+        "role": "Coordinates CPC's working group on unified precipitation products; first contact in the global README"
+      }
+    ],
+    "contributors": [
+      "Mingyue Chen (CPC; developed the gauge analysis system and its GTS quality control as an on-site contractor, and still monitors the daily analyses)",
+      "Wei Shi (CPC; README contact, listed for Precipitation Analyses)",
+      "Shaorong Wu (CPC; listed for Precipitation Analyses in 2024)",
+      "Adam Hartman (CPC; listed as the Daily Gridded Precipitation Analysis contact, with no production role stated)"
+    ],
+    "note": "From the Part 3 run (2026-12-01). No page names who runs the daily job or the monthly manual check of the US gauges (since 2019). CPC is being merged into the Weather Prediction Center (announced to staff in February 2026). PSL names no contact for the dataset."
+  },
+  "instruments": {
+    "summary": "Rain gauges at ground stations, reported daily.",
+    "categories": [
+      {
+        "name": "Rain gauges",
+        "type": "in-situ gauge",
+        "role": "Daily reports over the WMO Global Telecommunication System (GTS) and in CPC's own collections"
+      }
+    ],
+    "input_products": [
+      "GTS daily reports (SYNOP), about 5,000 stations outside the special collections (CPC's 2008 slides)",
+      "CPC's special collections for the US (including the Cooperative Observer Program, COOP), Mexico, South America and Australia",
+      "Other national and international agencies' gauge reports",
+      "A daily gauge climatology, adjusted with PRISM (described for East Asia and the US)"
+    ],
+    "note": "Satellite (CMORPH), model (GFS) and radar fields are used only to check the gauge reports; since 2019 the US analysis also has a monthly manual check against MRMS radar. CPC's real-time files held about 19,000-20,000 gauge entries a day in 2023-2026 (Part 5 run's count from the files). CPC publishes no share by country."
+  },
+  "temporal": {
+    "start": "1979-01-01",
+    "end": "present",
+    "end_note": "When checked on 1-2 December 2026, CPC's files ran to 30 November 2026 (posted 1 December) and PSL listed 1979/01/01 to 2026/11/30.",
+    "frequency": "Daily",
+    "update_frequency": "Daily",
+    "latency": "About 1-2 days: CPC's file times suggest a first version the next day and a rewrite a day later. Real-time (RT) files are provisional, though no reprocessing of the global files is visible.",
+    "note": "Two parts: 1979–2005 (retrospective) and 2006 to the present (real time)."
+  },
+  "spatial": {
+    "coverage": "Global land",
+    "extent": {
+      "lat_min": -89.75,
+      "lat_max": 89.75,
+      "lon_min": 0.25,
+      "lon_max": 359.75
+    },
+    "land_ocean": "Land only",
+    "resolution": "0.5° × 0.5°",
+    "grid": {
+      "spacing_deg": 0.5,
+      "dimensions": "720 × 360",
+      "type": "Regular latitude-longitude",
+      "approx_km_at_equator": 55
+    },
+    "station_count": "More than 30,000 (CPC's README gives 1979-2005; its 2008 slides give 1992-2004) and about 17,000 (2006 to the present)",
+    "note": "The extent gives the centers of the outermost grid cells."
+  },
+  "data_format": {
+    "format": "netCDF4 (CF-1.0) from NOAA PSL; headerless binary with a GrADS control file from NOAA CPC",
+    "units": "mm (PSL); 0.1 mm/day (CPC's binary files)",
+    "variable": "precip (daily precipitation); CPC's files also hold gnum (gauges in each grid box)",
+    "formats": [
+      {
+        "format": "netCDF4",
+        "extension": ".nc",
+        "description": "PSL's yearly files, CF-1.0, precipitation only; over HTTPS, THREDDS, OPeNDAP and the NetCDF Subset Service"
+      },
+      {
+        "format": "Binary (GrADS)",
+        "extension": null,
+        "description": "CPC's daily files: little-endian 720 × 360 floats, precipitation in 0.1 mm/day and the gauge count, missing value -999.0; read with CPC's .ctl file, its Fortran sample, GrADS or Python. Real-time files are named …YYYYMMDD.RT"
+      }
+    ],
+    "note": "Both formats are open and need no login; only Earth Engine's copy needs a proprietary platform."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / updated daily",
+    "evidence": [
+      "Daily updates continue in the real-time part: CPC's files ran to 30 November 2026 on 1 December 2026",
+      "Recent values can be revised as more gauge reports arrive",
+      "The producer, CPC, is being merged into the Weather Prediction Center; no source ties this to the dataset"
+    ]
+  },
+  "versions": [
+    {
+      "version": "V1.0 retrospective",
+      "status": "current",
+      "doi": null,
+      "resolution": "0.5° × 0.5°",
+      "start": "1979-01-01",
+      "note": "1979-2005, from more than 30,000 gauges"
+    },
+    {
+      "version": "V1.0 real time (RT)",
+      "status": "current",
+      "doi": null,
+      "resolution": "0.5° × 0.5°",
+      "start": "2006-01-01",
+      "note": "2006 to the present, about 17,000 gauges; the README says RT files will be reprocessed, but none has visibly been"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "CPC Unified CONUS (0.25°)",
+      "difference": "US-only analysis; CPC calls it a subset of the global dataset, with a monthly manual check since 2019"
+    },
+    {
+      "name": "CMORPH (bias-corrected)",
+      "difference": "Satellite estimates corrected over land with CPC's daily gauge analysis, so not independent of it"
+    },
+    {
+      "name": "PREC/L",
+      "difference": "CPC's monthly land gauge analysis, from 1948"
+    }
+  ],
+  "references": [
+    {
+      "title": "Chen et al. (2008), Assessing objective techniques for gauge-based analyses of global daily precipitation, Journal of Geophysical Research",
+      "url": "https://doi.org/10.1029/2007JD009132",
+      "doi": "10.1029/2007JD009132",
+      "type": "paper"
+    },
+    {
+      "title": "NOAA PSL – CPC Global Daily Precipitation documentation (the Markdown also uses this link for Xie et al. 2007)",
+      "url": "https://www.psl.noaa.gov/data/gridded/data.cpc.globalprecip.html",
+      "type": "documentation"
+    },
+    {
+      "title": "NCAR Climate Data Guide – CPC Unified",
+      "url": "https://climatedataguide.ucar.edu/climate-data/cpc-unified-gauge-based-analysis-global-daily-precipitation",
+      "type": "overview"
+    },
+    {
+      "title": "Drought.gov – Global CPC Unified Daily Precipitation",
+      "url": "https://www.drought.gov/data-maps-tools/global-cpc-unified-daily-precipitation",
+      "type": "overview"
+    }
+  ]
+}

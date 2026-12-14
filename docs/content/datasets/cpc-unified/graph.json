@@ -1,0 +1,758 @@
+{
+ "dataset_id": "cpc-unified",
+ "has_graph": true,
+ "focus": "cpc-unified",
+ "samples": [
+  "cmorph-cdr",
+  "cpc-unified",
+  "precl"
+ ],
+ "owners": {
+  "cpc-unified": "cpc-unified"
+ },
+ "groups": [
+  "inputs",
+  "networks",
+  "predecessors",
+  "instruments",
+  "supporting",
+  "algorithms",
+  "validation",
+  "related",
+  "downstream",
+  "distribution",
+  "organizations",
+  "people"
+ ],
+ "step_levels": [
+  {
+   "label": "Quality control",
+   "entities": [
+    "cpc-gauge-qc"
+   ]
+  },
+  {
+   "label": "Step 1: daily climatology",
+   "entities": [
+    "cpc-prism-climatology"
+   ]
+  },
+  {
+   "label": "Steps 2 and 3: departures, optimal interpolation, climatology added back",
+   "entities": [
+    "cpc-oi"
+   ]
+  },
+  {
+   "label": "Averaging to grid boxes",
+   "entities": [
+    "cpc-box-averaging"
+   ]
+  }
+ ],
+ "nodes": {
+  "cmorph": {
+   "label": "CMORPH",
+   "name": "CMORPH (CPC MORPHing technique) satellite precipitation estimates",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Used in quality control",
+     "note": "CPC's satellite estimates, binned to 0.25° over the same 24 hours, are independent information for checking the GTS reports of zero and of large amounts, most reliable in the tropics and subtropics.",
+     "source": [
+      {
+       "label": "Chen et al. (2008), GTS QC",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/CPC%20GTS%20QC%20AMS2008MingyueChen.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "cmorph-cdr": {
+   "label": "CMORPH-CDR",
+   "name": "CMORPH-CDR (bias-corrected CMORPH climate data record)",
+   "kind": "dataset",
+   "organization": "NOAA CPC; NOAA NCEI archives it",
+   "dataset_id": "cmorph-cdr",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Built from it",
+     "note": "Over land, CMORPH's bias-corrected record is corrected against CPC's daily gauge analysis.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "coop": {
+   "label": "COOP",
+   "name": "U.S. Cooperative Observer Program (COOP)",
+   "kind": "network",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Contributing network",
+     "note": "Named, with the GTS and \"other national and international agencies\", as a source of the gauge reports.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "cpc-box-averaging": {
+   "label": "Averaging to 0.5° boxes",
+   "name": "Averaging the 0.125° analysis to 0.25° and 0.5° boxes",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Processing method",
+     "note": "The analysis is made on a 0.125° grid of points over global land; each 0.125° box is the mean of its corner points, and the boxes are averaged, weighted by area, into 0.25° and 0.5° boxes without smoothing. Each 0.5° box also gets the number of gauges in it.",
+     "source": [
+      {
+       "label": "CPC gauge analysis procedure (2021)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/UPDATED/DOCU/CPC_Gauge_Ananalysis_Procedure_final_20210316.pdf"
+      },
+      {
+       "label": "CPC global README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/PRCP_CU_GAUGE_V1.0GLB_0.50deg_README.txt"
+      }
+     ]
+    }
+   ]
+  },
+  "cpc-daily-climatology": {
+   "label": "CPC daily climatology",
+   "name": "Daily climatology from the historical CPC Unified analysis",
+   "kind": "reference",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Used in quality control",
+     "note": "The standard-deviation check compares each report with the nearest point of a daily climatology made from the historical CPC Unified analysis: it must be within 5 standard deviations (10 in hurricanes). The GTS checks also use each station's own 1979–2004 record.",
+     "source": [
+      {
+       "label": "CPC gauge analysis procedure (2021)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/UPDATED/DOCU/CPC_Gauge_Ananalysis_Procedure_final_20210316.pdf"
+      },
+      {
+       "label": "Chen et al. (2008), GTS QC",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/CPC%20GTS%20QC%20AMS2008MingyueChen.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "cpc-gauge-qc": {
+   "label": "Automated gauge QC",
+   "name": "Automated gauge QC: black list, duplicate check, buddy check, climatology check",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Quality control",
+     "note": "Run automatically on NCEP's Compute Farm: stations on a black list of known problems are removed, then a duplicate check, a buddy check and a standard-deviation check against the daily climatology. GTS reports of zero get a 0–10 risk index, and reports of 25 mm or more a ratio to a reference large amount, from the station's history, its neighbours, CMORPH and GFS.",
+     "source": [
+      {
+       "label": "CPC gauge analysis procedure (2021)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/UPDATED/DOCU/CPC_Gauge_Ananalysis_Procedure_final_20210316.pdf"
+      },
+      {
+       "label": "Chen et al. (2008), GTS QC",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/CPC%20GTS%20QC%20AMS2008MingyueChen.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "cpc-gts-database": {
+   "label": "CPC GTS gauge database",
+   "name": "CPC's GTS daily gauge database (since October 1977)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Direct input",
+     "note": "CPC receives the daily precipitation reports WMO members exchange over the GTS into its own database, updated in real time since October 1977: about 6,000 stations a day, the only source outside the United States, Mexico, South America and Australia.",
+     "source": [
+      {
+       "label": "Chen et al. (2008), GTS QC",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/CPC%20GTS%20QC%20AMS2008MingyueChen.pdf"
+      },
+      {
+       "label": "Chen and Xie (2008) slides",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/Chen_et_al_2008_Daily_Gauge_Anal.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "cpc-oi": {
+   "label": "Optimal interpolation (OI)",
+   "name": "Optimal interpolation of daily departures from climatology",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Processing method",
+     "note": "Step 2: for each grid point, 4 to 10 nearby stations are chosen (7 on average), each one's departure from the daily climatology is computed, and the departures are interpolated by optimal interpolation, a station's weight depending on its distance and its correlation with the others (Xie et al. 2007; CPC chose OI after testing several methods, Chen et al. 2008). Step 3: the climatology is added back.",
+     "source": [
+      {
+       "label": "CPC gauge analysis procedure (2021)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/UPDATED/DOCU/CPC_Gauge_Ananalysis_Procedure_final_20210316.pdf"
+      },
+      {
+       "label": "Chen and Xie (2008) slides",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/Chen_et_al_2008_Daily_Gauge_Anal.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "cpc-prism-climatology": {
+   "label": "Daily climatology (PRISM)",
+   "name": "Daily climatology from the PRISM monthly climatology (CONUS)",
+   "kind": "algorithm",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Processing method",
+     "note": "Step 1: the long-term daily climatology at each 0.125° grid point is defined first; over CONUS it comes from the PRISM monthly climatology, disaggregated to daily.",
+     "source": [
+      {
+       "label": "CPC gauge analysis procedure (2021)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/UPDATED/DOCU/CPC_Gauge_Ananalysis_Procedure_final_20210316.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "cpc-special-collections": {
+   "label": "CPC gauge collections",
+   "name": "CPC's own daily gauge collections (United States, Mexico, South America, Australia)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Direct input",
+     "note": "\"Special CPC collections\" give the dense networks over the United States (8,000–9,000 stations a day over CONUS), Mexico, South America and Australia; the agencies behind the South American and Australian data aren't named.",
+     "source": [
+      {
+       "label": "Chen and Xie (2008) slides",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/Chen_et_al_2008_Daily_Gauge_Anal.pdf"
+      },
+      {
+       "label": "CPC gauge analysis procedure (2021)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/UPDATED/DOCU/CPC_Gauge_Ananalysis_Procedure_final_20210316.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "cpc-unified": {
+   "label": "CPC Unified",
+   "name": "CPC Unified Gauge-Based Analysis of Global Daily Precipitation",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": "cpc-unified",
+   "archive_id": null,
+   "claims": []
+  },
+  "cpc-unified-conus": {
+   "label": "CPC Unified CONUS 0.25°",
+   "name": "CPC Unified Gauge-Based Analysis of Daily Precipitation over CONUS (0.25°)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Companion dataset",
+     "note": "The 0.25° CONUS product, averaged from the same 0.125° analysis (\"quantitatively consistent\" with the global one), with a fixed 12Z day; since January 2019 its UPDATED files have also been checked by hand each month against MRMS radar and NCEI's and Iowa State's archives. No source says the global files get that manual check.",
+     "source": [
+      {
+       "label": "CPC gauge analysis procedure (2021)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/UPDATED/DOCU/CPC_Gauge_Ananalysis_Procedure_final_20210316.pdf"
+      },
+      {
+       "label": "CPC CONUS README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/DOCU/PRCP_CU_GAUGE_V1.0CONUS_0.25deg.README"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "frogs": {
+   "label": "FROGS",
+   "name": "FROGS (Frequent Rainfall Observations on GridS) database",
+   "kind": "dataset",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Built from it",
+     "note": "The FROGS database holds a copy averaged to 1°.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "gfs": {
+   "label": "GFS forecasts",
+   "name": "NCEP Global Forecast System (GFS) precipitation forecasts",
+   "kind": "dataset",
+   "organization": "NOAA NCEP",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Used in quality control",
+     "note": "NCEP's six-hourly GFS forecasts, put on a 1° grid, are the other independent check of the GTS reports, most useful at high latitudes in the cold season.",
+     "source": [
+      {
+       "label": "Chen et al. (2008), GTS QC",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/CPC%20GTS%20QC%20AMS2008MingyueChen.pdf"
+      },
+      "pt2"
+     ]
+    }
+   ]
+  },
+  "manual-rain-gauge": {
+   "label": "Manual rain gauges",
+   "name": "Manual rain gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Instrument",
+     "note": "COOP's standard 8-inch gauge, read by volunteers once a day. CPC doesn't document the instruments of its other sources.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "mexico-smn-stations": {
+   "label": "Mexico's SMN stations",
+   "name": "Mexico's National Meteorological Service (SMN, CONAGUA) stations",
+   "kind": "network",
+   "organization": "CONAGUA",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Contributing network",
+     "note": "Mexico's weather service supplied the test data of the 2008 paper; CPC's files hold about 1,000 gauge entries over Mexico and Central America in 2025–26, up from about 550 in 2023.",
+     "source": [
+      "pt1",
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "neighboring-stations": {
+   "label": "Neighboring station observations",
+   "name": "Neighboring station observations",
+   "kind": "reference",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Used in quality control",
+     "note": "The buddy check: a report is dropped if its differences from more than half the stations in the same one-degree box exceed a threshold.",
+     "source": [
+      {
+       "label": "CPC gauge analysis procedure (2021)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/UPDATED/DOCU/CPC_Gauge_Ananalysis_Procedure_final_20210316.pdf"
+      },
+      {
+       "label": "Chen et al. (2008), GTS QC",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/CPC%20GTS%20QC%20AMS2008MingyueChen.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  "noaa-cpc": {
+   "label": "NOAA CPC",
+   "name": "NOAA Climate Prediction Center (CPC), NWS/NCEP",
+   "kind": "organization",
+   "organization": "NOAA NWS",
+   "dataset_id": null,
+   "archive_id": "noaa-cpc",
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Maintained and distributed by",
+     "note": "CPC's own server holds the only full record with the gauge counts: 1979–2005 (the retrospective version) and 2006 to the present (real time), both V1.0.",
+     "source": [
+      {
+       "label": "CPC global README",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/PRCP_CU_GAUGE_V1.0GLB_0.50deg_README.txt"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "precl": {
+   "label": "PREC/L",
+   "name": "PREC/L (CPC Precipitation Reconstruction over Land)",
+   "kind": "dataset",
+   "organization": "NOAA CPC",
+   "dataset_id": "precl",
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Related, not an input",
+     "note": "CPC's monthly gauge analysis over land, from different station sets; not an input.",
+     "source": "pt1"
+    }
+   ]
+  },
+  "prism-normals": {
+   "label": "PRISM normals",
+   "name": "PRISM 1991–2020 monthly normals (Norm91m; 1981–2010 normals for grids through 2020)",
+   "kind": "dataset",
+   "organization": "PRISM Group, Oregon State University",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Supporting input",
+     "note": "Over the contiguous United States, the analysis's daily climatology is PRISM's monthly climatology disaggregated to 365 days, which brings in the terrain (\"with orographic effects accounted for\"). The climatology used elsewhere isn't published.",
+     "source": [
+      {
+       "label": "CPC gauge analysis procedure (2021)",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_CONUS/UPDATED/DOCU/CPC_Gauge_Ananalysis_Procedure_final_20210316.pdf"
+      },
+      "pt1"
+     ]
+    }
+   ]
+  },
+  "synop-gts": {
+   "label": "SYNOP reports (WMO GTS)",
+   "name": "SYNOP reports over the WMO Global Telecommunication System",
+   "kind": "observing-system",
+   "organization": "WMO",
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Observing system",
+     "note": "The reports come over the WMO Global Telecommunication System; when France stopped sending its reports in the old text format in January 2025, about 80 of the analysis's 0.5° boxes over France lost all their gauges.",
+     "source": [
+      {
+       "label": "Chen et al. (2008), GTS QC",
+       "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/CPC%20GTS%20QC%20AMS2008MingyueChen.pdf"
+      },
+      "pt5"
+     ]
+    }
+   ]
+  },
+  "weighing-gauge": {
+   "label": "Weighing precipitation gauges",
+   "name": "Weighing precipitation gauges",
+   "kind": "instrument",
+   "organization": null,
+   "dataset_id": null,
+   "archive_id": null,
+   "claims": [
+    {
+     "owner": "cpc-unified",
+     "relation": "Instrument",
+     "note": "COOP's Fischer-Porter and other recording gauges.",
+     "source": [
+      {
+       "label": "NWS Manual 10-1315",
+       "url": "https://www.weather.gov/media/directives/010_pdfs/pd01013015curr.pdf"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "edges": [
+  {
+   "from": "cpc-gts-database",
+   "to": "cpc-gauge-qc",
+   "owner": "cpc-unified",
+   "entity": "cpc-gts-database",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "synop-gts",
+   "to": "cpc-gts-database",
+   "owner": "cpc-unified",
+   "entity": "synop-gts",
+   "type": "observing-system",
+   "relation": "Observing system",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-special-collections",
+   "to": "cpc-gauge-qc",
+   "owner": "cpc-unified",
+   "entity": "cpc-special-collections",
+   "type": "direct-input",
+   "relation": "Direct input",
+   "group": "inputs",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "coop",
+   "to": "cpc-special-collections",
+   "owner": "cpc-unified",
+   "entity": "coop",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "mexico-smn-stations",
+   "to": "cpc-special-collections",
+   "owner": "cpc-unified",
+   "entity": "mexico-smn-stations",
+   "type": "contributing-network",
+   "relation": "Contributing network",
+   "group": "networks",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "prism-normals",
+   "to": "cpc-prism-climatology",
+   "owner": "cpc-unified",
+   "entity": "prism-normals",
+   "type": "supporting-input",
+   "relation": "Supporting input",
+   "group": "supporting",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "manual-rain-gauge",
+   "to": "coop",
+   "owner": "cpc-unified",
+   "entity": "manual-rain-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "weighing-gauge",
+   "to": "coop",
+   "owner": "cpc-unified",
+   "entity": "weighing-gauge",
+   "type": "instrument",
+   "relation": "Instrument",
+   "group": "instruments",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-daily-climatology",
+   "to": "cpc-gauge-qc",
+   "owner": "cpc-unified",
+   "entity": "cpc-daily-climatology",
+   "type": "qc-reference",
+   "relation": "Used in quality control",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "neighboring-stations",
+   "to": "cpc-gauge-qc",
+   "owner": "cpc-unified",
+   "entity": "neighboring-stations",
+   "type": "qc-reference",
+   "relation": "Used in quality control",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "cmorph",
+   "to": "cpc-gauge-qc",
+   "owner": "cpc-unified",
+   "entity": "cmorph",
+   "type": "qc-reference",
+   "relation": "Used in quality control",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "gfs",
+   "to": "cpc-gauge-qc",
+   "owner": "cpc-unified",
+   "entity": "gfs",
+   "type": "qc-reference",
+   "relation": "Used in quality control",
+   "group": "validation",
+   "style": "dashed",
+   "directed": true
+  },
+  {
+   "from": "cpc-gauge-qc",
+   "to": "cpc-prism-climatology",
+   "owner": "cpc-unified",
+   "entity": "cpc-gauge-qc",
+   "type": "quality-control",
+   "relation": "Quality control",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-prism-climatology",
+   "to": "cpc-oi",
+   "owner": "cpc-unified",
+   "entity": "cpc-prism-climatology",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-oi",
+   "to": "cpc-box-averaging",
+   "owner": "cpc-unified",
+   "entity": "cpc-oi",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-box-averaging",
+   "to": "cpc-unified",
+   "owner": "cpc-unified",
+   "entity": "cpc-box-averaging",
+   "type": "processing-method",
+   "relation": "Processing method",
+   "group": "algorithms",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-unified",
+   "to": "cmorph-cdr",
+   "owner": "cpc-unified",
+   "entity": "cmorph-cdr",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-unified",
+   "to": "frogs",
+   "owner": "cpc-unified",
+   "entity": "frogs",
+   "type": "derived-product",
+   "relation": "Built from it",
+   "group": "downstream",
+   "style": "solid",
+   "directed": true
+  },
+  {
+   "from": "cpc-unified-conus",
+   "to": "cpc-unified",
+   "owner": "cpc-unified",
+   "entity": "cpc-unified-conus",
+   "type": "companion-dataset",
+   "relation": "Companion dataset",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "precl",
+   "to": "cpc-unified",
+   "owner": "cpc-unified",
+   "entity": "precl",
+   "type": "related",
+   "relation": "Related, not an input",
+   "group": "related",
+   "style": "dashed",
+   "directed": false
+  },
+  {
+   "from": "cpc-unified",
+   "to": "noaa-cpc",
+   "owner": "cpc-unified",
+   "entity": "noaa-cpc",
+   "type": "maintained-by",
+   "relation": "Maintained and distributed by",
+   "group": "distribution",
+   "style": "solid",
+   "directed": true
+  }
+ ]
+}

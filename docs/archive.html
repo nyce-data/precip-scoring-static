@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<link rel="stylesheet" href="static/static-mode.css?v=8711112890">
+<script src="static/static-mode.js?v=8711112890"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data archive — Precipitation Workshop Datasets</title>
+  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=8711112890">
+  <link rel="stylesheet" href="assets/topnav.css?v=8711112890">
+</head>
+
+<body>
+
+<main class="dashboard">
+
+  <!-- The top bar (the user, 2026-12-09): assets/topnav.js points its links at this dataset. -->
+  <nav class="top-nav" id="topNav" aria-label="Site sections">
+    <ul>
+      <li><a data-to="dashboard" href="index.html">Datasets</a></li>
+      <li><a data-to="metadata" href="metadata.html?id=asos&amp;tab=dataset-graph">Metadata</a></li>
+      <li><a data-to="rstar" href="scores.html?dataset=asos">R<sup>*</sup> Vulnerability Scoring</a></li>
+      <li><a data-to="uredi" href="uredi/index.html?dataset=asos">UReDI Scoring</a></li>
+    </ul>
+  </nav>
+  <script src="assets/topnav.js?v=8711112890"></script>
+
+  <!-- HEADER (filled in by archive.js) -->
+  <header class="dashboard-header archive-header">
+    <div class="header-top">
+      <span class="header-label" id="kindLabel">Precipitation workshop / Data archive</span>
+    </div>
+
+    <h1 class="dashboard-title" id="archiveTitle">Data archive</h1>
+
+    <p class="dashboard-description" id="archiveFullName"></p>
+
+    <div class="header-divider"></div>
+
+    <div class="header-meta">
+      <span id="archiveDatasetCount"></span>
+      <span id="archivePageCount"></span>
+    </div>
+  </header>
+
+  <div class="content-panel archive-panel">
+
+    <!-- Tabs, one per page about this archive (shown when there are two or more) -->
+    <div class="archive-tabs" id="archiveTabs" role="tablist" aria-label="Pages about this archive" hidden></div>
+
+    <div id="archiveContent">
+      <p class="status-message">Loading…</p>
+    </div>
+
+    <section class="archive-datasets" id="archiveDatasets" aria-labelledby="archiveDatasetsHeading" hidden>
+      <h2 id="archiveDatasetsHeading">Datasets in this archive</h2>
+      <ul class="archive-dataset-list" id="archiveDatasetList"></ul>
+    </section>
+
+  </div>
+
+  <footer class="dashboard-footer">
+    PRECIPITATION WORKSHOP — 2026
+  </footer>
+
+</main>
+
+<script src="assets/rstar-sup.js?v=8711112890"></script>
+<script src="assets/dashboard/shared.js?v=8711112890"></script>
+<script src="assets/dashboard/markdown.js?v=8711112890"></script>
+<script src="assets/dashboard/archive-view.js?v=8711112890"></script>
+<script src="assets/dashboard/archive.js?v=8711112890"></script>
+
+</body>
+</html>

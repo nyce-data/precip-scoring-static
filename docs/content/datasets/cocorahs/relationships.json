@@ -1,0 +1,742 @@
+{
+  "dataset_id": "cocorahs",
+  "has_relationships": true,
+  "summary": "CoCoRaHS (the Community Collaborative Rain, Hail and Snow Network) is a network of volunteers in the United States, Canada and the Bahamas who measure precipitation by hand each morning, about 7 a.m., with the same 4-inch manual rain gauge, and report it online or through the CoCoRaHS app. It is an observing network, not a product built from other data: no satellite, radar or model value goes into a report, and no gridded dataset feeds it.\n\nIt grew out of a small 1997 project of the Colorado Climate Center at Colorado State University, which gave volunteers foil-covered Styrofoam pads to record hail, and out of the Fort Collins flood of 27 July 1997, whose rainfall the official gauges missed. Founded by Nolan Doesken, it started in 1998 as the Colorado Collaborative Rain and Hail Study and added snow in its first winter. The Colorado Climate Center still runs it and holds its database, the archive of record. The reports get automated checks when they are entered, a daily manual review against maps, neighbouring reports and the NWS's precipitation estimates, and a follow-up with the observer through a QC ticket. NOAA NCEI's GHCN-Daily takes a daily stream of them and is the only independent archived copy.",
+  "groups": [
+    {
+      "id": "predecessors",
+      "heading": "Predecessors and history",
+      "rows": [
+        {
+          "entity": "cocorahs-1997-hail-project",
+          "name": "Colorado Climate Center volunteer hail-pad project (1997)",
+          "kind": "network",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Predecessor",
+          "note": "In 1997 the Colorado Climate Center tested whether volunteers could record hail with foil-covered Styrofoam pads; in spring 1998 the project took the name Colorado Collaborative Rain and Hail Study (CoCoRaHS).",
+          "source": [
+            {
+              "label": "CoCoRaHS history (20 years)",
+              "url": "https://www.cocorahs.org/Content.aspx?page=20years"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "instruments",
+      "heading": "Instruments and observing systems",
+      "rows": [
+        {
+          "entity": "manual-rain-gauge",
+          "name": "Manual rain gauges",
+          "kind": "instrument",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Instrument",
+          "note": "Every observer uses a 4-inch-diameter, high-capacity manual gauge (the Stratus or the TROPO, or the NWS 8-inch gauge); digital and electronic gauges are not accepted. Its outer cylinder also catches snow, which is melted and measured for the water equivalent.",
+          "source": [
+            "pt1",
+            "pt2",
+            {
+              "label": "CoCoRaHS snow page",
+              "url": "https://www.cocorahs.org/Content.aspx?page=Snow"
+            }
+          ]
+        },
+        {
+          "entity": "snowboard-ruler",
+          "name": "Snowboard and ruler",
+          "kind": "instrument",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Instrument",
+          "note": "New snowfall is measured with a ruler (a yardstick is suggested) on a white snowboard about 16 inches square; a core taken with the gauge's outer cylinder pressed into the snow on the board gives its water content.",
+          "source": [
+            {
+              "label": "CoCoRaHS snow page",
+              "url": "https://www.cocorahs.org/Content.aspx?page=Snow"
+            },
+            {
+              "label": "CoCoRaHS QA/QC document",
+              "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "hail-pad",
+          "name": "Hail pad (foil-covered Styrofoam)",
+          "kind": "instrument",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Instrument",
+          "note": "A 12-inch square of Styrofoam covered in heavy-duty aluminium foil. After a hailstorm the dented pads are collected, and the dents are counted and measured at the CoCoRaHS office; the pads, not the hail reports, are the final record.",
+          "source": [
+            {
+              "label": "CoCoRaHS hail page",
+              "url": "https://www.cocorahs.org/Content.aspx?page=hailcoco"
+            },
+            {
+              "label": "CoCoRaHS, making hail pads",
+              "url": "https://www.cocorahs.org/Content.aspx?page=MakingHailPads"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms",
+      "heading": "Algorithms and methods",
+      "rows": [
+        {
+          "entity": "cocorahs-observing-procedures",
+          "name": "CoCoRaHS observing procedures (the morning reading, snow and hail methods)",
+          "kind": "algorithm",
+          "organization": "CoCoRaHS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Processing method",
+          "note": "Observers read the gauge each morning at about 7 a.m. and report the 24-hour total, measure snowfall, snow depth and water equivalent by CoCoRaHS's snow methods, and report hail on a separate form; training is by CoCoRaHS's slide shows, pages and webinars.",
+          "source": [
+            "pt1",
+            "pt2",
+            {
+              "label": "CoCoRaHS snow page",
+              "url": "https://www.cocorahs.org/Content.aspx?page=Snow"
+            }
+          ]
+        },
+        {
+          "entity": "cocorahs-entry-checks",
+          "name": "CoCoRaHS automated checks on the data-entry forms",
+          "kind": "algorithm",
+          "organization": "CoCoRaHS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Quality control",
+          "note": "Rules built into the web and app forms catch the obvious errors on entry: no future dates, precipitation to the hundredth (T or NA, at most 30.00 inches), snow water equivalent at most 90% of the snow depth, one daily report per station and date, and multi-day reports of at most 60 days that don't overlap daily reports.",
+          "source": [
+            {
+              "label": "CoCoRaHS QA/QC document",
+              "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "cocorahs-daily-review",
+          "name": "CoCoRaHS daily manual review (maps, neighbouring reports, MPE and radar)",
+          "kind": "algorithm",
+          "organization": "CoCoRaHS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Quality control",
+          "note": "Headquarters staff and some volunteer coordinators review the reports each day, looking back a week or more for late ones: the national precipitation and snow maps, a web tool that compares each report with the surrounding ones, and the NWS's MPE and radar maps. A questionable report may be set to NA, with a comment.",
+          "source": [
+            {
+              "label": "CoCoRaHS QA/QC document",
+              "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "cocorahs-qc-tickets",
+          "name": "CoCoRaHS QC tickets and follow-up with the observer",
+          "kind": "algorithm",
+          "organization": "CoCoRaHS",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Quality control",
+          "note": "Each questionable value is logged as a QC ticket and sent to the station's regional and state coordinators, who follow up with the observer to resolve it; an overflowing gauge's 11 or 12 inches without a comment stays NA until the observer is reached. Repeated errors are followed up through a monthly report and a Data Correction Form.",
+          "source": [
+            {
+              "label": "CoCoRaHS QA/QC document",
+              "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+            },
+            "pt2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "heading": "Quality-control and validation references",
+      "rows": [
+        {
+          "entity": "neighboring-stations",
+          "name": "Neighboring station observations",
+          "kind": "reference",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Used in quality control",
+          "note": "The surrounding CoCoRaHS reports, compared with each report by a web tool to find high values and false zeros.",
+          "source": [
+            {
+              "label": "CoCoRaHS QA/QC document",
+              "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+            }
+          ]
+        },
+        {
+          "entity": "nws-mpe",
+          "name": "NWS Multi-sensor Precipitation Estimate (MPE) maps",
+          "kind": "reference",
+          "organization": "NOAA National Weather Service",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Used in quality control",
+          "note": "The Multi-sensor Precipitation Estimate maps made by the NWS's Advanced Hydrologic Prediction Service, used to judge whether a questionable report is plausible.",
+          "source": [
+            {
+              "label": "CoCoRaHS QA/QC document",
+              "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+            },
+            "pt2"
+          ]
+        },
+        {
+          "entity": "radar-maps",
+          "name": "Weather radar maps",
+          "kind": "reference",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Used in quality control",
+          "note": "Used with the MPE maps in the daily review.",
+          "source": [
+            {
+              "label": "CoCoRaHS QA/QC document",
+              "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "downstream",
+      "heading": "Datasets built from it",
+      "rows": [
+        {
+          "entity": "ghcn-daily",
+          "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+          "kind": "dataset",
+          "organization": "NOAA NCEI",
+          "dataset_id": "ghcn-daily",
+          "archive_id": null,
+          "relation": "Built from it",
+          "note": "All CoCoRaHS reports since 1998 are streamed to NCEI; stations with at least 100 values of an element enter GHCN-Daily (source flag `N`), updated daily, with new stations added about once a month. There the values go through GHCN-Daily's own automated quality checks and are flagged, not deleted.",
+          "source": [
+            {
+              "label": "CoCoRaHS QA/QC document",
+              "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+            },
+            {
+              "label": "CoCoRaHS, other ways to view your data",
+              "url": "https://www.cocorahs.org/Content.aspx?page=Resources_viewingdata"
+            },
+            "pt1",
+            "ghcn-daily:pt1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distribution",
+      "heading": "Archives and distribution",
+      "rows": [
+        {
+          "entity": "colorado-climate-center",
+          "name": "Colorado Climate Center, Colorado State University",
+          "kind": "organization",
+          "organization": "Colorado State University",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Maintained and distributed by",
+          "note": "CoCoRaHS headquarters, on CSU's Foothills Campus in Fort Collins, keeps the database of all reports (the archive of record) and serves it through cocorahs.org, the Export Manager, the Data Explorer and the maps.",
+          "source": "pt1"
+        },
+        {
+          "entity": "madis",
+          "name": "MADIS (Meteorological Assimilation Data Ingest System)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "NOAA's Meteorological Assimilation Data Ingest System was the first to export and use the reports routinely; it lists CoCoRaHS as a hydrological and a snow provider.",
+          "source": [
+            {
+              "label": "CoCoRaHS history (20 years)",
+              "url": "https://www.cocorahs.org/Content.aspx?page=20years"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "rcc-acis",
+          "name": "ACIS (Applied Climate Information System) of the Regional Climate Centers",
+          "kind": "organization",
+          "organization": "NOAA Regional Climate Centers",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "The Regional Climate Centers' ACIS gets CoCoRaHS's daily data from GHCN-Daily, so only stations with at least 100 observations; state climatologists serve them through it.",
+          "source": [
+            {
+              "label": "CoCoRaHS, other ways to view your data",
+              "url": "https://www.cocorahs.org/Content.aspx?page=Resources_viewingdata"
+            },
+            "pt1"
+          ]
+        },
+        {
+          "entity": "cocorahs-viewdata",
+          "name": "CoCoRaHS View Data (cocorahs.org/ViewData)",
+          "kind": "organization",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "CoCoRaHS's own searchable list of every daily report, with station lists and summaries; live on 25 November 2026.",
+          "source": "pt1"
+        },
+        {
+          "entity": "cocorahs-export-manager",
+          "name": "CoCoRaHS Export Manager (data.cocorahs.org)",
+          "kind": "organization",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "Bulk export of daily, multi-day, hail and significant-weather reports as XML, CSV or SHEF, by U.S. state and date, through a \"Create Export Link\" button; it has no Canada or Bahamas option and no API documentation. Public, under CC BY 4.0.",
+          "source": [
+            "pt1",
+            "pt2"
+          ]
+        },
+        {
+          "entity": "cocorahs-data-explorer",
+          "name": "CoCoRaHS Data Explorer (dex.cocorahs.org)",
+          "kind": "organization",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "Version 1.0: station histories with counts of each kind of report. Data export is still on its roadmap. NOAA's Office of Education paid for it.",
+          "source": [
+            "pt1",
+            "pt3"
+          ]
+        },
+        {
+          "entity": "cocorahs-maps",
+          "name": "CoCoRaHS maps (maps.cocorahs.org; MapHub from November 2026)",
+          "kind": "organization",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Access service",
+          "note": "The daily precipitation map (morning reports), drawn on OpenStreetMap and CARTO base tiles; in November 2026 HQ launched a new mapping system, MapHub. The archive's systems moved to Microsoft Azure by 2025.",
+          "source": [
+            "pt1",
+            "pt2",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "iowa-environmental-mesonet",
+          "name": "Iowa Environmental Mesonet (Iowa State University)",
+          "kind": "organization",
+          "organization": "Iowa State University",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Mirror (a copy)",
+          "note": "Iowa State University's mesonet site \"collects the daily reports from this network\" and serves them; live on 25 November 2026.",
+          "source": "pt1"
+        }
+      ]
+    },
+    {
+      "id": "organizations",
+      "heading": "Organizations and funders",
+      "rows": [
+        {
+          "entity": "colorado-climate-center",
+          "name": "Colorado Climate Center, Colorado State University",
+          "kind": "organization",
+          "organization": "Colorado State University",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Produces it",
+          "note": "The network began at the Colorado Climate Center in 1998 and is run from its headquarters there, by a paid staff of about five to seven with volunteer state, regional and county coordinators.",
+          "source": [
+            {
+              "label": "CoCoRaHS About Us",
+              "url": "https://www.cocorahs.org/Content.aspx?page=aboutus"
+            },
+            "pt1",
+            "pt3"
+          ]
+        },
+        {
+          "entity": "nsf",
+          "name": "U.S. National Science Foundation (NSF)",
+          "kind": "organization",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "Paid for its growth: an education grant tied to the 2000 STEPS thunderstorm study, then awards 0229723 (2003–2006) and 1010888 (2010–2017). No NSF award has paid for running the network since 2017.",
+          "source": [
+            {
+              "label": "CoCoRaHS history (20 years)",
+              "url": "https://www.cocorahs.org/Content.aspx?page=20years"
+            },
+            "pt3"
+          ]
+        },
+        {
+          "entity": "noaa-office-of-education",
+          "name": "NOAA Office of Education",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "Environmental Literacy grants from October 2006 to September 2015, and later money for the Data Explorer. Since 2017 the network has run mostly on payments from data users and donations.",
+          "source": [
+            "pt1",
+            "pt3"
+          ]
+        },
+        {
+          "entity": "cocorahs-donors",
+          "name": "CoCoRaHS donors (yearly giving drives through Colorado State University)",
+          "kind": "organization",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "Gifts through Colorado State University (since December 2007) were about a third of revenue in FY2020–FY2022. The 2024 drive raised $279,040 from 2,868 donors and the 2025 drive a record $351,517 from 3,081, \"to help sustain the network in 2026\"; HQ says gifts pay for data management and web development among other things.",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "cocorahs-data-users",
+          "name": "Data users who pay CoCoRaHS for its data (only the PRISM Group is named)",
+          "kind": "organization",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Main funder",
+          "note": "Payments from users of the data were the largest share of revenue: 52% in FY2020, 47% in FY2021 and $227,623 (38%) projected for FY2022. Only the PRISM Group is named among them; the others and the amounts since FY2022 are not published.",
+          "source": "pt3"
+        },
+        {
+          "entity": "national-mesonet-program",
+          "name": "NOAA National Mesonet Program (KBR prime contractor; Synoptic Data lead subcontractor)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Smaller funding route",
+          "note": "NOAA-funded: 15% of revenue in FY2020 and $74,394 (12%) projected for FY2022. The program's contract was recompeted in 2026 (KBR prime, Synoptic Data lead subcontractor, from 1 September 2026); no published record says whether CoCoRaHS is still paid under it.",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "noaa-nidis",
+          "name": "NOAA National Integrated Drought Information System (NIDIS)",
+          "kind": "organization",
+          "organization": "NOAA",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Smaller funding route",
+          "note": "Supported the network through the Intermountain West Drought Early Warning System in FY2020–FY2021 (\"primarily Henry Reges\"; the amount is not published), and supports its condition-monitoring reports, which Drought Monitor authors use.",
+          "source": [
+            "pt1",
+            "pt3"
+          ]
+        },
+        {
+          "entity": "colorado-aes",
+          "name": "Colorado Agricultural Experiment Station (Colorado State University)",
+          "kind": "organization",
+          "organization": "Colorado State University",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Smaller funding route",
+          "note": "The Colorado Climate Center works \"With the support of the Agricultural Experiment Station\", which CoCoRaHS's sponsors page lists from 1998 to the present; no amount is published.",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "solliance",
+          "name": "Solliance (IT vendor)",
+          "kind": "organization",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contractor",
+          "note": "An IT vendor that helps the single web developer run CoCoRaHS's systems, at $150 an hour (the 2021 IT roadmap, the only source that names it).",
+          "source": "pt3"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "heading": "People",
+      "rows": [
+        {
+          "entity": "nolan-doesken",
+          "name": "Nolan Doesken",
+          "kind": "person",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Former team member",
+          "note": "",
+          "title": "Founder of CoCoRaHS (1998); \"Founder/Emeritus\" on the April 2024 org chart; Colorado State Climatologist and the Climate Center's director, 2006–2017",
+          "status": "Retired from CSU in August 2017 and came back \"primarily to work on CoCoRaHS\"; died on 15 November 2026 (CoCoRaHS's memorial notice). No successor named.",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "russ-schumacher",
+          "name": "Russ Schumacher",
+          "kind": "person",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Oversees the team",
+          "note": "",
+          "title": "Professor and Director, Colorado Climate Center; Colorado State Climatologist since 6 October 2017",
+          "status": "CSU named him and Henry Reges as CoCoRaHS's current leaders in November 2026",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "henry-reges",
+          "name": "Henry Reges",
+          "kind": "person",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "National Coordinator (with CoCoRaHS since 2004); the Climate Center's contact for fundraising for CoCoRaHS",
+          "status": "Named a current leader by CSU (November 2026); no deputy or backup is named for him",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "steve-hilberg",
+          "name": "Steve Hilberg",
+          "kind": "person",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Project Coordinator (the April 2024 org chart); project manager and QA/QC; earlier director of the Midwestern Regional Climate Center",
+          "status": "On CoCoRaHS's contact page (November 2026) and the Climate Center's staff page (December 2025); leads the day-to-day quality control",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "julian-turner",
+          "name": "Julian Turner",
+          "kind": "person",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Web Developer (at CSU since 2003); CSU Senior Research Associate",
+          "status": "On the Climate Center's staff page (November 2026); the only web developer (the 2021 IT roadmap), and in October 2025 CoCoRaHS still wrote of \"our web developer\"",
+          "source": [
+            "pt3",
+            "pt4"
+          ]
+        },
+        {
+          "entity": "noah-newman",
+          "name": "Noah Newman",
+          "kind": "person",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Education and Outreach Coordinator (with CoCoRaHS since about 2004); CSU Research Associate III",
+          "status": "On CoCoRaHS's contact page and the Climate Center's staff page (November 2026)",
+          "source": "pt3"
+        },
+        {
+          "entity": "dani-talmadge",
+          "name": "Dani Talmadge",
+          "kind": "person",
+          "organization": "Colorado Climate Center",
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "QA/QC (the April 2024 org chart and the 2023 and 2024 WERA1012 agendas)",
+          "status": "On CoCoRaHS's staff lists since 2016; not on the contact page, and no source after 2024 found",
+          "source": "pt3"
+        },
+        {
+          "entity": "carol-stolz",
+          "name": "Carol Stolz",
+          "kind": "person",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Team member",
+          "note": "",
+          "title": "Help Desk (the April 2024 org chart)",
+          "status": "On CoCoRaHS's contact page (November 2026), listed since 2017; her employer and terms are not published",
+          "source": "pt3"
+        },
+        {
+          "entity": "linda-erikson",
+          "name": "Linda Erikson",
+          "kind": "person",
+          "organization": null,
+          "dataset_id": null,
+          "archive_id": null,
+          "relation": "Contributor",
+          "note": "",
+          "title": "Station Admin (the April 2024 org chart)",
+          "status": "Her station processing is counted as in-kind support in the FY2022 budget slides, so probably a volunteer (the research's inference)",
+          "source": "pt3"
+        }
+      ]
+    }
+  ],
+  "used_by": [
+    {
+      "dataset_id": "daymet-daily",
+      "relation": "Contributing network"
+    },
+    {
+      "dataset_id": "ghcn-daily",
+      "relation": "Direct input"
+    },
+    {
+      "dataset_id": "prism",
+      "relation": "Contributing network"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Where it started",
+      "group": "predecessors",
+      "markdown": "- **1997:** the Colorado Climate Center at Colorado State University tested whether volunteers could record hail with foil-covered Styrofoam pads.\n- **27 July 1997:** heavy rain on the west side of Fort Collins caused a flood that killed five people; the rainfall varied far more than the official gauges showed. Nolan Doesken founded CoCoRaHS to fill that gap.\n- **1998:** the name Colorado Collaborative Rain and Hail Study was coined in the spring, and the first website went live on 17 June. Snow was added in the first winter, and the name became the Rain, Hail and Snow network.\n\nThe flood is the reason for the network, not a source of its data, so it has no box on the Data flow tab."
+    },
+    {
+      "heading": "Instruments",
+      "group": "instruments",
+      "markdown": "- **The 4-inch manual rain gauge.** Every observer uses an approved 4-inch high-capacity gauge (or the NWS 8-inch gauge), read once a day at about 7 a.m. Automated gauges are not accepted. In winter its outer cylinder catches the snow, which is melted and measured.\n- **A snowboard and a ruler** for new snowfall; a core taken with the gauge's outer cylinder gives the snow's water content.\n- **A hail pad**, foil over Styrofoam; the dented pads are collected after a storm and their dents counted and measured at the CoCoRaHS office."
+    },
+    {
+      "heading": "From a volunteer's reading to the database",
+      "group": "algorithms",
+      "markdown": "There is no retrieval or interpolation algorithm: each value is a measurement. What happens to it is checking (the 2019 CoCoRaHS QA/QC document, still the current one):\n\n1. **Observing procedures.** The gauge is read about 7 a.m. and the 24-hour total reported; snow and hail have their own methods and forms.\n2. **Entry checks.** The web and app forms refuse future dates, amounts over 30 inches, snow water equivalent over 90% of the depth, a second daily report for the same date, and overlapping multi-day reports.\n3. **Daily review.** Headquarters staff and some coordinators look at the national maps, a tool comparing each report with its neighbours, and the NWS's MPE and radar maps. A questionable report may be set to NA.\n4. **Observer verification.** A QC ticket goes to the station's regional and state coordinators, who follow up with the observer.\n\nOnce the reports reach GHCN-Daily, NCEI runs its own automated checks on them; those belong to GHCN-Daily, not to CoCoRaHS's own record."
+    },
+    {
+      "heading": "Where the data go",
+      "group": "downstream",
+      "markdown": "The CoCoRaHS database at the Colorado Climate Center is the archive of record. NCEI's GHCN-Daily takes a daily stream of it and is the only independent archived copy, but only for stations with at least 100 values. MADIS receives the reports, and the Regional Climate Centers' ACIS serves them from GHCN-Daily. The NWS's offices and river forecast centers use the reports, but as users, not as datasets built from them."
+    }
+  ],
+  "differences": [],
+  "sources": [
+    {
+      "id": "about-us",
+      "title": "CoCoRaHS, About Us",
+      "short": "CoCoRaHS About Us",
+      "url": "https://www.cocorahs.org/Content.aspx?page=aboutus",
+      "note": "Its start at the Colorado Climate Center in 1998; NOAA and NSF as major sponsors. Read for the relationships check, 2026-12-06."
+    },
+    {
+      "id": "twenty-years",
+      "title": "CoCoRaHS, 20 years (the network's history)",
+      "short": "CoCoRaHS history (20 years)",
+      "url": "https://www.cocorahs.org/Content.aspx?page=20years",
+      "note": "The 1997 hail-pad project and flood, the 1998 name, snow added, NSF and STEPS, MADIS and GHCN-Daily. Read for the relationships check, 2026-12-06."
+    },
+    {
+      "title": "CoCoRaHS, Celebrating 25 years",
+      "url": "https://www.cocorahs.org/Content.aspx?page=25years",
+      "note": "The first website, 17 June 1998."
+    },
+    {
+      "id": "qa-qc-2019",
+      "title": "CoCoRaHS Data Quality Assurance and Quality Control (April 2019)",
+      "short": "CoCoRaHS QA/QC document",
+      "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf",
+      "note": "The entry checks, the daily manual review, QC tickets and NCEI's checks in GHCN-Daily. Read for the relationships check, 2026-12-06."
+    },
+    {
+      "id": "snow-page",
+      "title": "CoCoRaHS, Measuring snow",
+      "short": "CoCoRaHS snow page",
+      "url": "https://www.cocorahs.org/Content.aspx?page=Snow",
+      "note": "The snowboard, the ruler, cores and melting the gauge's catch. Read for the relationships check, 2026-12-06."
+    },
+    {
+      "id": "hail-page",
+      "title": "CoCoRaHS, Hail",
+      "short": "CoCoRaHS hail page",
+      "url": "https://www.cocorahs.org/Content.aspx?page=hailcoco",
+      "note": "Hail pads collected after storms and analysed at the CoCoRaHS office. Read for the relationships check, 2026-12-06."
+    },
+    {
+      "id": "hail-pads-page",
+      "title": "CoCoRaHS, Making hail pads",
+      "short": "CoCoRaHS, making hail pads",
+      "url": "https://www.cocorahs.org/Content.aspx?page=MakingHailPads",
+      "note": "What a hail pad is made of. Read for the relationships check, 2026-12-06."
+    },
+    {
+      "id": "viewing-data",
+      "title": "CoCoRaHS, Other ways to view your data",
+      "short": "CoCoRaHS, other ways to view your data",
+      "url": "https://www.cocorahs.org/Content.aspx?page=Resources_viewingdata",
+      "note": "GHCN-Daily's 100-observation rule; ACIS fed from GHCN-Daily. Read for the relationships check, 2026-12-06."
+    },
+    {
+      "title": "Cifelli et al. (2005), The Community Collaborative Rain, Hail, and Snow Network, Bull. Amer. Meteor. Soc. 86, 1069–1077",
+      "url": "https://doi.org/10.1175/BAMS-86-8-1069",
+      "note": "The network's first description."
+    },
+    {
+      "title": "Drought.gov, CoCoRaHS",
+      "url": "https://www.drought.gov/data-maps-tools/community-collaborative-rain-hail-and-snow-network-cocorahs-data",
+      "note": null
+    }
+  ],
+  "checked_on": "2026-12-06"
+}

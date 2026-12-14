@@ -1,0 +1,8 @@
+{
+  "question": "How is GPM 2A-DPR V08 processed, quality-controlled and calibrated, what code and facilities make it, and how open are its formats and access routes (D-4, P-3, DIRS-1, DIRS-4)?",
+  "searched_on": [
+    "What are the processing and quality-control steps and flags, who runs them and where, what changed from V07 to V08, how is it reprocessed, how is the near-real-time version made, and what did the Ka scan change do?",
+    "How is the radar calibrated, externally and internally, with what surface reference and which ground-radar and satellite checks; who owns and runs each, where and how often; and does NASA have an independent check of its own?",
+    "Which code and facilities make it, is the code published and under what licence, what documentation exists, and how FAIR are its formats on each access route?"
+  ]
+}

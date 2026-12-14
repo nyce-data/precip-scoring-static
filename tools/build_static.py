@@ -11,7 +11,8 @@ changes), with every script, stylesheet, font and data file they load, then:
   ask for the Dataset experience box before "Download score";
 - makes a few text changes in the copied files (PATCHES). Each must match exactly once, so if a page in app/ has
   changed, the build stops with an error instead of making a copy that is quietly wrong;
-- writes the landing page (tools/index.template.html) as docs/index.html;
+- writes "How this copy works" (tools/start.template.html) as docs/start.html. The Datasets dashboard is
+  docs/index.html, as on the main site;
 - adds ?v=<version> to every script and stylesheet the pages load, the version being a hash of everything built.
   GitHub Pages lets browsers keep a file for 10 minutes, so without it a page fetched just after an update could
   run new HTML with old scripts.
@@ -36,7 +37,15 @@ DEFAULT_SOURCE = REPO.parent / "precipitation_rstar_scoring" / "app"
 
 # The pages in the copy, relative to app/. Step 1: the two calculators. Step 3: the rest of the R* pages (the R*
 # Guide, the R* Scoring App page, its four category pages and the R* Score Graph), which all read rstar-data.js.
+# Step 4 (the user, 2026-12-14: "copy over all the static parts"): the Datasets dashboard, the Metadata page and its
+# archive pages, with all of app/content/; dataset.html and overview.html only forward to the Metadata page. Not in
+# the copy: View Scores, Download Scores and Manage Scores, which read the server's saves.
 PAGES = [
+    "index.html",
+    "metadata.html",
+    "archive.html",
+    "dataset.html",
+    "overview.html",
     "calculator.html",
     "uredi/index.html",
     "rstar-guide.html",
@@ -55,21 +64,39 @@ EXTRA = [
     "data/uredi-prefill.json",  # the UReDI pre-fill
 ]
 
-# Files in docs/ that aren't from app/: the landing page, the static layer and GitHub Pages' marker.
-OWN = ["index.html", ".nojekyll", "static/static-mode.js", "static/static-mode.css"]
+# Folders copied whole: the JSON and Markdown the dashboard, Metadata and archive pages fetch as they go.
+EXTRA_DIRS = ["data", "content"]
+
+# Files in docs/ that aren't from app/: "How this copy works" (the landing page until step 4), the static layer and
+# GitHub Pages' marker.
+START = "start.html"
+OWN = [START, ".nojekyll", "static/static-mode.js", "static/static-mode.css"]
+
+# The dashboard's note about the copy, under its header (step 4). static-mode.js adds Open a score file to
+# #static-open-here.
+DASHBOARD_NOTE = """
+  <div class="static-note static-dashboard-note" id="static-dashboard-note">
+    <p>
+      This is a copy of the workshop's site for computers that can't open the main site. It has no server: your
+      scores aren't sent anywhere. On a form, press <strong>Download score</strong> and email the file to the workshop
+      organizer. <a href="start.html">How this copy works</a>
+    </p>
+    <div class="static-open-here" id="static-open-here" role="group" aria-label="Carry on from a score file"></div>
+  </div>
+"""
 
 
-def patches(pages):
+def patches(pages, texts):
     """(file, old, new, regex?) text changes made in the copy. Each old must match exactly once."""
     out = []
     for page in pages:
-        # The top bar: no Metadata (its pages need app/content/) and no View Scores (it reads the server).
-        # "Datasets" leads to the landing page, so it reads "Home".
-        out += [
-            (page, r'\n\s*<li><a data-to="metadata"[^\n]*</li>', "", True),
-            (page, r'\n\s*<li><a data-to="scores"[^\n]*</li>', "", True),
-            (page, r'(<a data-to="dashboard"[^>]*>)Datasets(</a>)', r"\1Home\2", True),
-        ]
+        # The top bar: no View Scores (it reads the server). dataset.html and overview.html have no top bar.
+        if 'data-to="scores"' in texts[page]:
+            out.append((page, r'\n\s*<li><a data-to="scores"[^\n]*</li>', "", True))
+    if "index.html" in pages:
+        # The dashboard's note about the copy, at the top of its white panel.
+        out.append(("index.html", '<div class="content-panel">\n', '<div class="content-panel">\n' + DASHBOARD_NOTE,
+                    False))
     if "scores.html" not in pages:
         # The top bar's R* link opens the R* Scoring Calculator while the R* Scoring App page isn't in the copy.
         out.append((
@@ -96,7 +123,8 @@ def patches(pages):
              "Its Download score gives a file of its own.", True),
             (guide, r'\n\s*<tr>\s*<th scope="row"><a href="view-scores\.html">View Scores</a></th>\s*<td>[^<]*</td>'
                     r"\s*</tr>", "", True),
-            (guide, "on the Datasets page or with", "on the Home page or with", False),
+            *([] if "index.html" in pages else [(guide, "on the Datasets page or with", "on the Home page or with",
+                                                 False)]),
             (guide, r"press <strong>Save score</strong>\. Your name and email are optional\. If some statements are"
                     r"\s+still NA, the page asks before saving\.",
              "press <strong>Download score</strong>, then email the file to the workshop organizer. Your name and "
@@ -127,6 +155,9 @@ def local(ref):
 def collect(source):
     """Every file the pages need, relative to app/: the pages, what their tags load, what their CSS loads, EXTRA."""
     need, todo = set(), list(PAGES) + EXTRA
+    for folder in EXTRA_DIRS:
+        todo += sorted(p.relative_to(source).as_posix() for p in (source / folder).rglob("*")
+                       if p.is_file() and not p.name.startswith("."))
     while todo:
         rel = todo.pop()
         if rel in need:
@@ -194,7 +225,7 @@ def main():
         if rel.endswith((".html", ".js", ".css", ".json")):
             texts[rel] = (source / rel).read_text(encoding="utf-8")
 
-    for rel, old, new, is_re in patches(PAGES):
+    for rel, old, new, is_re in patches(PAGES, texts):
         if rel not in texts:
             sys.exit(f"Patch for {rel}, which isn't in the copy")
         found = len(re.findall(old, texts[rel])) if is_re else texts[rel].count(old)
@@ -210,7 +241,7 @@ def main():
 
     js_src = (TOOLS / "static-mode.js").read_text(encoding="utf-8")
     css_src = (TOOLS / "static-mode.css").read_text(encoding="utf-8")
-    landing = (TOOLS / "index.template.html").read_text(encoding="utf-8")
+    landing = (TOOLS / "start.template.html").read_text(encoding="utf-8")
 
     # The version: a hash of everything the copy is made of, so it changes only when a file does.
     digest = hashlib.sha1()
@@ -239,7 +270,8 @@ def main():
         "commit": source_commit(source),
         "framework": framework_version(source),
         "version": version,
-        "pages": PAGES + ["index.html"],
+        "pages": PAGES + [START],
+        "start": START,
     }
 
     written = set()
@@ -258,7 +290,7 @@ def main():
 
     write("static/static-mode.js", js_src.replace("/*BUILD_INFO*/null", json.dumps(info)))
     write("static/static-mode.css", css_src)
-    write("index.html", landing)
+    write(START, landing)
     write(".nojekyll", "")
 
     stale = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*")

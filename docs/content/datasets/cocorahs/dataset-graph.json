@@ -1,0 +1,662 @@
+{
+ "dataset_id": "cocorahs",
+ "has_graph": true,
+ "hub": {
+  "id": "cocorahs",
+  "label": "CoCoRaHS",
+  "name": "CoCoRaHS (Community Collaborative Rain, Hail and Snow Network)",
+  "organization": "CoCoRaHS"
+ },
+ "branches": [
+  {
+   "id": "organizations",
+   "label": "Organizations and funders",
+   "nodes": [
+    {
+     "id": "colorado-climate-center",
+     "label": "Colorado Climate Center",
+     "name": "Colorado Climate Center, Colorado State University",
+     "kind": "organization",
+     "organization": "Colorado State University",
+     "relation": "Produces it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "The network began at the Colorado Climate Center in 1998 and is run from its headquarters there, by a paid staff of about five to seven with volunteer state, regional and county coordinators.",
+     "source": [
+      {
+       "label": "CoCoRaHS About Us",
+       "url": "https://www.cocorahs.org/Content.aspx?page=aboutus"
+      },
+      "pt1",
+      "pt3"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "nsf",
+     "label": "NSF",
+     "name": "U.S. National Science Foundation (NSF)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Paid for its growth: an education grant tied to the 2000 STEPS thunderstorm study, then awards 0229723 (2003–2006) and 1010888 (2010–2017). No NSF award has paid for running the network since 2017.",
+     "source": [
+      {
+       "label": "CoCoRaHS history (20 years)",
+       "url": "https://www.cocorahs.org/Content.aspx?page=20years"
+      },
+      "pt3"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-office-of-education",
+     "label": "NOAA Office of Education",
+     "name": "NOAA Office of Education",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Environmental Literacy grants from October 2006 to September 2015, and later money for the Data Explorer. Since 2017 the network has run mostly on payments from data users and donations.",
+     "source": [
+      "pt1",
+      "pt3"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cocorahs-donors",
+     "label": "Donors (CSU giving drives)",
+     "name": "CoCoRaHS donors (yearly giving drives through Colorado State University)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Gifts through Colorado State University (since December 2007) were about a third of revenue in FY2020–FY2022. The 2024 drive raised $279,040 from 2,868 donors and the 2025 drive a record $351,517 from 3,081, \"to help sustain the network in 2026\"; HQ says gifts pay for data management and web development among other things.",
+     "source": [
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cocorahs-data-users",
+     "label": "Paying data users",
+     "name": "Data users who pay CoCoRaHS for its data (only the PRISM Group is named)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Main funder",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Payments from users of the data were the largest share of revenue: 52% in FY2020, 47% in FY2021 and $227,623 (38%) projected for FY2022. Only the PRISM Group is named among them; the others and the amounts since FY2022 are not published.",
+     "source": "pt3",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "national-mesonet-program",
+     "label": "National Mesonet Program",
+     "name": "NOAA National Mesonet Program (KBR prime contractor; Synoptic Data lead subcontractor)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Smaller funding route",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "NOAA-funded: 15% of revenue in FY2020 and $74,394 (12%) projected for FY2022. The program's contract was recompeted in 2026 (KBR prime, Synoptic Data lead subcontractor, from 1 September 2026); no published record says whether CoCoRaHS is still paid under it.",
+     "source": [
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "noaa-nidis",
+     "label": "NOAA NIDIS",
+     "name": "NOAA National Integrated Drought Information System (NIDIS)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Smaller funding route",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Supported the network through the Intermountain West Drought Early Warning System in FY2020–FY2021 (\"primarily Henry Reges\"; the amount is not published), and supports its condition-monitoring reports, which Drought Monitor authors use.",
+     "source": [
+      "pt1",
+      "pt3"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "colorado-aes",
+     "label": "Colorado Ag. Experiment Station",
+     "name": "Colorado Agricultural Experiment Station (Colorado State University)",
+     "kind": "organization",
+     "organization": "Colorado State University",
+     "relation": "Smaller funding route",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The Colorado Climate Center works \"With the support of the Agricultural Experiment Station\", which CoCoRaHS's sponsors page lists from 1998 to the present; no amount is published.",
+     "source": [
+      "pt3",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "solliance",
+     "label": "Solliance",
+     "name": "Solliance (IT vendor)",
+     "kind": "organization",
+     "organization": null,
+     "relation": "Contractor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "An IT vendor that helps the single web developer run CoCoRaHS's systems, at $150 an hour (the 2021 IT roadmap, the only source that names it).",
+     "source": "pt3",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "label": "People",
+   "groups": [
+    {
+     "id": "colorado-climate-center",
+     "label": "Colorado Climate Center",
+     "nodes": [
+      {
+       "id": "nolan-doesken",
+       "label": "Nolan Doesken",
+       "name": "Nolan Doesken",
+       "kind": "person",
+       "organization": "Colorado Climate Center",
+       "relation": "Former team member",
+       "strength": "dashed",
+       "title": "Founder of CoCoRaHS (1998); \"Founder/Emeritus\" on the April 2024 org chart; Colorado State Climatologist and the Climate Center's director, 2006–2017",
+       "status": "Retired from CSU in August 2017 and came back \"primarily to work on CoCoRaHS\"; died on 15 November 2026 (CoCoRaHS's memorial notice). No successor named.",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "russ-schumacher",
+       "label": "Russ Schumacher",
+       "name": "Russ Schumacher",
+       "kind": "person",
+       "organization": "Colorado Climate Center",
+       "relation": "Oversees the team",
+       "strength": "solid",
+       "title": "Professor and Director, Colorado Climate Center; Colorado State Climatologist since 6 October 2017",
+       "status": "CSU named him and Henry Reges as CoCoRaHS's current leaders in November 2026",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "henry-reges",
+       "label": "Henry Reges",
+       "name": "Henry Reges",
+       "kind": "person",
+       "organization": "Colorado Climate Center",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "National Coordinator (with CoCoRaHS since 2004); the Climate Center's contact for fundraising for CoCoRaHS",
+       "status": "Named a current leader by CSU (November 2026); no deputy or backup is named for him",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "steve-hilberg",
+       "label": "Steve Hilberg",
+       "name": "Steve Hilberg",
+       "kind": "person",
+       "organization": "Colorado Climate Center",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Project Coordinator (the April 2024 org chart); project manager and QA/QC; earlier director of the Midwestern Regional Climate Center",
+       "status": "On CoCoRaHS's contact page (November 2026) and the Climate Center's staff page (December 2025); leads the day-to-day quality control",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "julian-turner",
+       "label": "Julian Turner",
+       "name": "Julian Turner",
+       "kind": "person",
+       "organization": "Colorado Climate Center",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Web Developer (at CSU since 2003); CSU Senior Research Associate",
+       "status": "On the Climate Center's staff page (November 2026); the only web developer (the 2021 IT roadmap), and in October 2025 CoCoRaHS still wrote of \"our web developer\"",
+       "note": "",
+       "source": [
+        "pt3",
+        "pt4"
+       ],
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "noah-newman",
+       "label": "Noah Newman",
+       "name": "Noah Newman",
+       "kind": "person",
+       "organization": "Colorado Climate Center",
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Education and Outreach Coordinator (with CoCoRaHS since about 2004); CSU Research Associate III",
+       "status": "On CoCoRaHS's contact page and the Climate Center's staff page (November 2026)",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "dani-talmadge",
+       "label": "Dani Talmadge",
+       "name": "Dani Talmadge",
+       "kind": "person",
+       "organization": "Colorado Climate Center",
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "QA/QC (the April 2024 org chart and the 2023 and 2024 WERA1012 agendas)",
+       "status": "On CoCoRaHS's staff lists since 2016; not on the contact page, and no source after 2024 found",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    },
+    {
+     "id": "none",
+     "label": "Organization not given",
+     "nodes": [
+      {
+       "id": "carol-stolz",
+       "label": "Carol Stolz",
+       "name": "Carol Stolz",
+       "kind": "person",
+       "organization": null,
+       "relation": "Team member",
+       "strength": "solid",
+       "title": "Help Desk (the April 2024 org chart)",
+       "status": "On CoCoRaHS's contact page (November 2026), listed since 2017; her employer and terms are not published",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      },
+      {
+       "id": "linda-erikson",
+       "label": "Linda Erikson",
+       "name": "Linda Erikson",
+       "kind": "person",
+       "organization": null,
+       "relation": "Contributor",
+       "strength": "dashed",
+       "title": "Station Admin (the April 2024 org chart)",
+       "status": "Her station processing is counted as in-kind support in the FY2022 budget slides, so probably a volunteer (the research's inference)",
+       "note": "",
+       "source": "pt3",
+       "dataset_id": null,
+       "archive_id": null,
+       "link_tab": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "label": "Archives",
+   "nodes": [
+    {
+     "id": "colorado-climate-center",
+     "label": "Colorado Climate Center",
+     "name": "Colorado Climate Center, Colorado State University",
+     "kind": "organization",
+     "organization": "Colorado State University",
+     "relation": "Maintained and distributed by",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "CoCoRaHS headquarters, on CSU's Foothills Campus in Fort Collins, keeps the database of all reports (the archive of record) and serves it through cocorahs.org, the Export Manager, the Data Explorer and the maps.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "madis",
+     "label": "MADIS",
+     "name": "MADIS (Meteorological Assimilation Data Ingest System)",
+     "kind": "organization",
+     "organization": "NOAA",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "NOAA's Meteorological Assimilation Data Ingest System was the first to export and use the reports routinely; it lists CoCoRaHS as a hydrological and a snow provider.",
+     "source": [
+      {
+       "label": "CoCoRaHS history (20 years)",
+       "url": "https://www.cocorahs.org/Content.aspx?page=20years"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "rcc-acis",
+     "label": "RCC-ACIS",
+     "name": "ACIS (Applied Climate Information System) of the Regional Climate Centers",
+     "kind": "organization",
+     "organization": "NOAA Regional Climate Centers",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The Regional Climate Centers' ACIS gets CoCoRaHS's daily data from GHCN-Daily, so only stations with at least 100 observations; state climatologists serve them through it.",
+     "source": [
+      {
+       "label": "CoCoRaHS, other ways to view your data",
+       "url": "https://www.cocorahs.org/Content.aspx?page=Resources_viewingdata"
+      },
+      "pt1"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cocorahs-viewdata",
+     "label": "CoCoRaHS View Data",
+     "name": "CoCoRaHS View Data (cocorahs.org/ViewData)",
+     "kind": "organization",
+     "organization": "Colorado Climate Center",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "CoCoRaHS's own searchable list of every daily report, with station lists and summaries; live on 25 November 2026.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cocorahs-export-manager",
+     "label": "CoCoRaHS Export Manager",
+     "name": "CoCoRaHS Export Manager (data.cocorahs.org)",
+     "kind": "organization",
+     "organization": "Colorado Climate Center",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Bulk export of daily, multi-day, hail and significant-weather reports as XML, CSV or SHEF, by U.S. state and date, through a \"Create Export Link\" button; it has no Canada or Bahamas option and no API documentation. Public, under CC BY 4.0.",
+     "source": [
+      "pt1",
+      "pt2"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cocorahs-data-explorer",
+     "label": "CoCoRaHS Data Explorer",
+     "name": "CoCoRaHS Data Explorer (dex.cocorahs.org)",
+     "kind": "organization",
+     "organization": "Colorado Climate Center",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Version 1.0: station histories with counts of each kind of report. Data export is still on its roadmap. NOAA's Office of Education paid for it.",
+     "source": [
+      "pt1",
+      "pt3"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "cocorahs-maps",
+     "label": "CoCoRaHS maps",
+     "name": "CoCoRaHS maps (maps.cocorahs.org; MapHub from November 2026)",
+     "kind": "organization",
+     "organization": "Colorado Climate Center",
+     "relation": "Access service",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "The daily precipitation map (morning reports), drawn on OpenStreetMap and CARTO base tiles; in November 2026 HQ launched a new mapping system, MapHub. The archive's systems moved to Microsoft Azure by 2025.",
+     "source": [
+      "pt1",
+      "pt2",
+      "pt4"
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "iowa-environmental-mesonet",
+     "label": "Iowa Environmental Mesonet",
+     "name": "Iowa Environmental Mesonet (Iowa State University)",
+     "kind": "organization",
+     "organization": "Iowa State University",
+     "relation": "Mirror (a copy)",
+     "strength": "dashed",
+     "title": null,
+     "status": null,
+     "note": "Iowa State University's mesonet site \"collects the daily reports from this network\" and serves them; live on 25 November 2026.",
+     "source": "pt1",
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "derived",
+   "label": "Derived datasets",
+   "nodes": [
+    {
+     "id": "ghcn-daily",
+     "label": "GHCN-Daily",
+     "name": "GHCN-Daily (Global Historical Climatology Network Daily)",
+     "kind": "dataset",
+     "organization": "NOAA NCEI",
+     "relation": "Built from it",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "All CoCoRaHS reports since 1998 are streamed to NCEI; stations with at least 100 values of an element enter GHCN-Daily (source flag `N`), updated daily, with new stations added about once a month. There the values go through GHCN-Daily's own automated quality checks and are flagged, not deleted.",
+     "source": [
+      {
+       "label": "CoCoRaHS QA/QC document",
+       "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+      },
+      {
+       "label": "CoCoRaHS, other ways to view your data",
+       "url": "https://www.cocorahs.org/Content.aspx?page=Resources_viewingdata"
+      },
+      "pt1",
+      "ghcn-daily:pt1"
+     ],
+     "dataset_id": "ghcn-daily",
+     "archive_id": null,
+     "link_tab": "dataset-graph"
+    }
+   ]
+  },
+  {
+   "id": "predecessors",
+   "label": "Predecessors and versions",
+   "nodes": [
+    {
+     "id": "cocorahs-1997-hail-project",
+     "label": "1997 hail-pad project",
+     "name": "Colorado Climate Center volunteer hail-pad project (1997)",
+     "kind": "network",
+     "organization": "Colorado Climate Center",
+     "relation": "Predecessor",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "In 1997 the Colorado Climate Center tested whether volunteers could record hail with foil-covered Styrofoam pads; in spring 1998 the project took the name Colorado Collaborative Rain and Hail Study (CoCoRaHS).",
+     "source": [
+      {
+       "label": "CoCoRaHS history (20 years)",
+       "url": "https://www.cocorahs.org/Content.aspx?page=20years"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  },
+  {
+   "id": "instruments",
+   "label": "Instruments",
+   "nodes": [
+    {
+     "id": "manual-rain-gauge",
+     "label": "Manual rain gauges",
+     "name": "Manual rain gauges",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "Every observer uses a 4-inch-diameter, high-capacity manual gauge (the Stratus or the TROPO, or the NWS 8-inch gauge); digital and electronic gauges are not accepted. Its outer cylinder also catches snow, which is melted and measured for the water equivalent.",
+     "source": [
+      "pt1",
+      "pt2",
+      {
+       "label": "CoCoRaHS snow page",
+       "url": "https://www.cocorahs.org/Content.aspx?page=Snow"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "snowboard-ruler",
+     "label": "Snowboard and ruler",
+     "name": "Snowboard and ruler",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "New snowfall is measured with a ruler (a yardstick is suggested) on a white snowboard about 16 inches square; a core taken with the gauge's outer cylinder pressed into the snow on the board gives its water content.",
+     "source": [
+      {
+       "label": "CoCoRaHS snow page",
+       "url": "https://www.cocorahs.org/Content.aspx?page=Snow"
+      },
+      {
+       "label": "CoCoRaHS QA/QC document",
+       "url": "https://media.cocorahs.org/docs/CoCoRaHS_QA_QC_April_2019.pdf"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    },
+    {
+     "id": "hail-pad",
+     "label": "Hail pad",
+     "name": "Hail pad (foil-covered Styrofoam)",
+     "kind": "instrument",
+     "organization": null,
+     "relation": "Instrument",
+     "strength": "solid",
+     "title": null,
+     "status": null,
+     "note": "A 12-inch square of Styrofoam covered in heavy-duty aluminium foil. After a hailstorm the dented pads are collected, and the dents are counted and measured at the CoCoRaHS office; the pads, not the hail reports, are the final record.",
+     "source": [
+      {
+       "label": "CoCoRaHS hail page",
+       "url": "https://www.cocorahs.org/Content.aspx?page=hailcoco"
+      },
+      {
+       "label": "CoCoRaHS, making hail pads",
+       "url": "https://www.cocorahs.org/Content.aspx?page=MakingHailPads"
+      }
+     ],
+     "dataset_id": null,
+     "archive_id": null,
+     "link_tab": null
+    }
+   ]
+  }
+ ]
+}

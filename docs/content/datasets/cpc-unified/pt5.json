@@ -1,0 +1,10 @@
+{
+  "question": "Which inputs to CPC Unified (NOAA's global daily gauge analysis) faced funding cuts, termination, end of life, operational disruptions or news about these between January 2024 and December 2026, and what could replace them or the dataset? How do GTS/WIS2, COOP and other US networks, the leading non-US weather services, the satellite, radar and model QC fields, calibration, and the substitutes GPCC daily, GHCN-Daily, IMERG, MSWEP, CMORPH-CDR and ERA5 rate, and how do they bear on DIRS-1/2/3/5?",
+  "searched_on": [
+    "Have the GTS/WIS2 feed, the NWS gateway and the non-US weather services that supply the most gauges faced disruptions, cuts or end of life in 2024-2026?",
+    "Have the US inputs other than COOP/ASOS/USCRN/SNOTEL/CoCoRaHS, or the NOAA/NCEP systems that carry and process them, been disrupted in 2024-2026?",
+    "What was the 2024-2026 status of the satellite, radar and model fields used in QC, and of any calibration facility?",
+    "What does the dataset's own record show: how many gauges were used per day by region over time, and which days were missing or late in 2023-2026?",
+    "What are the coverage and status of the substitutes (GPCC daily, GHCN-Daily, IMERG, MSWEP, CMORPH-CDR, ERA5), and how independent is each from CPC's gauges?"
+  ]
+}

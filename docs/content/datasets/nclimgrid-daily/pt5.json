@@ -1,0 +1,11 @@
+{
+  "question": "Which inputs to precipitation in nClimGrid-Daily faced funding cuts, termination, end of life, operational disruptions or news about these between January 2024 and December 2026, and what could replace them or the dataset (DIRS-1, DIRS-2, DIRS-3, DIRS-5)?",
+  "searched_on": [
+    "What has happened to GHCN-Daily, COOP, ASOS and SNOTEL (with USCRN and CoCoRaHS as context), including anything new up to 2026-12-03?",
+    "What does nClimGrid-Daily's own record since January 2024 show: auxiliary observation counts by month, late or missing days, and version notes?",
+    "What producer-side disruptions hit the input path: the Helene outage, the 2025 shutdown, NCEI/NESDIS staffing, retirements and budgets?",
+    "What has happened to the other inputs: nClimGrid-Monthly, ANUSPLIN, the ancillary fields and the calibration facility?",
+    "What replacements or backups exist for any input that failed?",
+    "What substitutes exist (PRISM, Daymet, gridMET, CPC CONUS daily, AORC), and what are their period, resolution, status, latency and dependence on GHCN-Daily and COOP?"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "question": "How resilient is UC Santa Barbara's Climate Hazards Center (CHC) data site, data.chc.ucsb.edu, as the home of CHIRPS v3 Daily (RNL and SAT) in 2026? What are CHC's own storage, its copies, its fixity checks and certification, its disaster recovery and its track record, and who runs it? How does each product fare against RRS-1, RRS-2, RRS-3, RRS-5, D-2 and D-3?",
+  "searched_on": [
+    "Where do CHC's servers sit, and what backups and rsync mirrors are there?",
+    "Are the outside copies verified, how are they stored, and could data be restored from them?",
+    "Are there checksums or fixity checks, and is the site certified?",
+    "Is there a disaster recovery plan, and has it been tested?",
+    "What is the site's track record?",
+    "Who pays for and staffs the data site?"
+  ]
+}

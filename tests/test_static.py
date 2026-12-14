@@ -1,4 +1,5 @@
-"""The download-only copy in docs/: the landing page, the three forms and the other R* pages, with no server.
+"""The download-only copy in docs/: the dashboard, "How this copy works", the three forms, the other R* pages and
+the Metadata pages, with no server.
 
 Run with:  bash .work/run-e2e.sh   (from this repo's top folder; it uses the main project's venv)
 """
@@ -71,10 +72,10 @@ def open_form(page: Page, form: str, dataset: str) -> Watch:
     return watch
 
 
-# ------------------------------------------------------------------ landing page
+# ------------------------------------------------------------------ How this copy works (the landing page until step 4)
 
 def test_landing_lists_datasets_and_opens_both_forms(page: Page):
-    page.goto("index.html")
+    page.goto("start.html")
     expect(page.locator("html[data-ready='true']")).to_have_count(1)
     choose = page.get_by_label("Dataset", exact=True)
     assert choose.locator("option").count() > 30
@@ -88,18 +89,20 @@ def test_landing_lists_datasets_and_opens_both_forms(page: Page):
     page.get_by_role("button", name="Open the R* Scoring Calculator").click()
     expect(page).to_have_url(re.compile(r"/docs/calculator\.html\?dataset=ghcn-daily$"))
 
-    page.goto("index.html?dataset=aorc")
+    page.goto("start.html?dataset=aorc")
     expect(page.locator("html[data-ready='true']")).to_have_count(1)
     expect(choose).to_have_value("aorc")
     page.get_by_role("button", name="Open the UReDI Calculator").click()
     expect(page).to_have_url(re.compile(r"/docs/uredi/index\.html\?dataset=aorc$"))
 
 
-def test_home_link_brings_the_dataset_back(page: Page):
+def test_datasets_link_opens_the_dataset_card(page: Page):
+    """Step 4: the top bar's "Datasets" leads to the dashboard with the dataset's card open, as on the main site."""
     open_form(page, "rstar", "ghcn-daily")
-    page.locator("#topNav").get_by_role("link", name="Home").click()
-    expect(page.locator("html[data-ready='true']")).to_have_count(1)
-    expect(page.get_by_label("Dataset", exact=True)).to_have_value("ghcn-daily")
+    page.locator("#topNav").get_by_role("link", name="Datasets").click()
+    # WebKit's address may lose the #dataset-… once the dashboard has scrolled to the card.
+    expect(page).to_have_url(re.compile(r"/docs/index\.html\?open=ghcn-daily(#dataset-ghcn-daily)?$"))
+    expect(page.locator("#static-dashboard-note")).to_be_visible()
 
 
 # ------------------------------------------------------------------ both forms
@@ -117,7 +120,7 @@ def test_form_has_no_server_parts(page: Page, form, dataset):
     expect(page.locator(".save-last")).to_be_hidden()
     nav = page.locator("#topNav")
     expect(nav.get_by_role("link", name="View Scores")).to_have_count(0)
-    expect(nav.get_by_role("link", name="Metadata")).to_have_count(0)
+    expect(nav.get_by_role("link", name="Metadata")).to_be_visible()
     expect(page.locator("#static-footer")).to_contain_text("framework")
 
     assert not [u for u in watch.requests if "/api/" in u], "a request reached for the server"
@@ -340,7 +343,8 @@ def test_open_refuses_other_files(page: Page, tmp_path: Path, content, message):
 
 def test_scripts_and_styles_carry_the_build_version(page: Page):
     """GitHub Pages lets browsers keep files for 10 minutes: each page asks for this build's scripts and styles."""
-    paths = ["index.html", "uredi/index.html?dataset=ghcn-daily"]
+    paths = ["index.html", "start.html", "uredi/index.html?dataset=ghcn-daily", "metadata.html?id=ghcn-daily",
+             "archive.html?id=noaa-ncei"]
     paths += [f"{p}?dataset=ghcn-daily" for p in ["calculator.html", "scores.html", *OTHER_PAGES]]
     for path in paths:
         page.goto(path)
@@ -367,8 +371,8 @@ def test_other_rstar_pages_work_with_no_server(page: Page, path):
     expect(tabs).to_have_text(R_TABS)
     nav = page.locator("#topNav")
     expect(nav.get_by_role("link", name="View Scores")).to_have_count(0)
-    expect(nav.get_by_role("link", name="Metadata")).to_have_count(0)
-    expect(nav.get_by_role("link", name="Home")).to_be_visible()
+    expect(nav.get_by_role("link", name="Metadata")).to_be_visible()
+    expect(nav.get_by_role("link", name="Datasets")).to_be_visible()
     expect(page.locator("#static-footer")).to_contain_text("framework")
     assert missing_links(page) == []
 
@@ -391,7 +395,7 @@ def test_rstar_guide_speaks_of_downloads(page: Page):
     expect(main).to_contain_text("Open a score file")
     expect(main).not_to_contain_text("View Scores")
     expect(main).not_to_contain_text("Save score")
-    expect(main).not_to_contain_text("Datasets page")
+    expect(main).to_contain_text("Datasets page")
     # Its links to the other R* pages and the UReDI Guide are links in the copy.
     pages = main.locator(".guide-pages-table")
     expect(pages.get_by_role("link", name="R* Scoring App")).to_have_attribute("href", re.compile(r"^scores\.html"))
@@ -409,7 +413,7 @@ def test_uredi_guide_links_the_rstar_guide(page: Page):
 
 
 def test_landing_links_the_guides_and_the_scoring_app(page: Page):
-    page.goto("index.html")
+    page.goto("start.html")
     expect(page.locator("html[data-ready='true']")).to_have_count(1)
     expect(page.get_by_role("link", name="R* Guide")).to_have_attribute("href", "rstar-guide.html?dataset=asos")
     page.get_by_label("Dataset", exact=True).select_option("ghcn-daily")
@@ -449,3 +453,64 @@ def test_scoring_app_file_opens_in_a_fresh_browser(page: Page, browser, base_url
         expect(group.get_by_role("radio", name="0", exact=True)).to_be_checked()
     finally:
         other.close()
+
+
+# ------------------------------------------------------------------ step 4: the dashboard and Metadata pages
+
+METADATA_TABS = ["overview", "details", "graph", "dataset-graph", "research", "archives"]
+
+
+def check_page(page: Page, watch: Watch):
+    """No server parts, no request for the server, no failed response or error, every shown link in the copy."""
+    page.wait_for_load_state("networkidle")
+    nav = page.locator("#topNav")
+    expect(nav.get_by_role("link", name="View Scores")).to_have_count(0)
+    expect(page.locator("#static-footer")).to_contain_text("How this copy works")
+    assert missing_links(page) == []
+    assert not [u for u in watch.requests if "/api/" in u], "a request reached for the server"
+    assert watch.failed == []
+    assert watch.errors == []
+
+
+def test_dashboard_is_the_front_page(page: Page):
+    watch = Watch(page)
+    page.goto("")
+    expect(page.locator("#datasetList .dataset-card").first).to_be_visible()
+    note = page.locator("#static-dashboard-note")
+    expect(note).to_contain_text("can't open the main site")
+    expect(note.get_by_role("button", name="Open a score file")).to_be_visible()
+    expect(note.get_by_role("link", name="How this copy works")).to_have_attribute("href", "start.html")
+    expect(page.locator("#topNav").get_by_role("link", name="Datasets")).to_have_attribute("aria-current", "page")
+    check_page(page, watch)
+
+
+@pytest.mark.parametrize("dataset", DATASETS)
+@pytest.mark.parametrize("tab", METADATA_TABS)
+def test_metadata_tabs_work_with_no_server(page: Page, dataset, tab):
+    watch = Watch(page)
+    page.goto(f"metadata.html?id={dataset}&tab={tab}")
+    page.locator("main").first.wait_for()
+    expect(page.locator("#topNav").get_by_role("link", name="Metadata")).to_have_attribute("aria-current", "page")
+    check_page(page, watch)
+
+
+def test_archive_page_works_with_no_server(page: Page):
+    watch = Watch(page)
+    page.goto("archive.html?id=noaa-ncei")
+    page.locator("main").first.wait_for()
+    check_page(page, watch)
+
+
+def test_old_dataset_page_forwards_to_metadata(page: Page):
+    page.goto("dataset.html?id=ghcn-daily")
+    expect(page).to_have_url(re.compile(r"/docs/metadata\.html\?id=ghcn-daily"))
+
+
+def test_how_this_copy_works_links_back_to_the_datasets(page: Page):
+    watch = Watch(page)
+    page.goto("start.html")
+    nav = page.locator("#topNav")
+    expect(nav.get_by_role("link", name="How this copy works")).to_have_attribute("aria-current", "page")
+    nav.get_by_role("link", name="Datasets").click()
+    expect(page.locator("#static-dashboard-note")).to_be_visible()
+    assert watch.errors == []

@@ -1,0 +1,351 @@
+{
+  "schema_version": "0.1",
+  "id": "cmorph-cdr",
+  "identification": {
+    "full_name": "NOAA Climate Data Record (CDR) of CPC Morphing Technique (CMORPH) High Resolution Global Precipitation Estimates, Version 1",
+    "abbreviations": [
+      "CMORPH",
+      "CMORPH CDR",
+      "CMORPH-CDR"
+    ],
+    "version": "1",
+    "doi": "10.25921/w9va-q159",
+    "doi_url": "https://doi.org/10.25921/w9va-q159",
+    "doi_note": "10.1175/1525-7541(2004)005<0487:CAMTPG>2.0.CO;2 is the 2004 paper (Joyce et al.), not the dataset.",
+    "other_dois": [
+      {
+        "doi": "10.5065/0EFN-KZ90",
+        "issuer": "NSF NCAR GDEX",
+        "note": "GDEX dataset d502002: a copy of this CDR (\"obtained from the NOAA Climate Data Record\"), same three forms and end date"
+      },
+      {
+        "doi": "10.5065/B4B7-KB23",
+        "issuer": "NSF NCAR GDEX",
+        "note": "GDEX dataset d502003: CPC's own V1.0, 0.25° 3-hourly, ending 2017-07-31; GDEX marks it superseded by the CDR"
+      },
+      {
+        "doi": "10.5065/D6CZ356W",
+        "issuer": "UCAR",
+        "note": "Original CMORPH Version 0.x, now superseded (not checked by the research)"
+      }
+    ],
+    "project": "NOAA Climate Data Record (CDR) Program",
+    "data_provider": "NOAA National Centers for Environmental Information (NCEI); produced by NOAA's Climate Prediction Center (CPC)",
+    "dataset_type": "Gridded satellite-derived precipitation estimates",
+    "description": "A NOAA climate data record of precipitation estimated from satellite passive microwave observations, with geostationary infrared used to move the estimates between passes, then bias-corrected against CPC's daily gauge analysis over land and GPCP pentads over ocean. It was reprocessed with a fixed algorithm (CPC's operational code of 2009) to give a consistent record from 1998.",
+    "citation": "Xie, Pingping; Joyce, Robert; Wu, Shaorong; Yoo, S.-H.; Yarosh, Yelena; Sun, Fengying; Lin, Roger, NOAA CDR Program (2019): NOAA Climate Data Record (CDR) of CPC Morphing Technique (CMORPH) High Resolution Global Precipitation Estimates, Version 1. NOAA National Centers for Environmental Information. https://doi.org/10.25921/w9va-q159"
+  },
+  "archives": [
+    {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "role": "primary",
+      "description": "Archive of record and distributor of the CDR: 30-minute, hourly and daily netCDF-4 files; the NODD cloud copies are made from its files"
+    },
+    {
+      "name": "NOAA Climate Prediction Center (CPC)",
+      "role": "project",
+      "description": "Producer. Its server now holds only the monthly packages it hands to NCEI (January to June 2026 on 7 December 2026); its full V1.0 data folders were removed in 2025. It also serves the real-time CMORPH"
+    },
+    {
+      "name": "NSF NCAR Geoscience Data Exchange (GDEX)",
+      "role": "secondary",
+      "description": "Copy of NCEI's CDR (dataset d502002, 1998-01-01 to 2026-06-30), with HTTPS, Globus, THREDDS, OPeNDAP and subsetting"
+    },
+    {
+      "name": "NOAA Open Data on Amazon Web Services (AWS)",
+      "role": "mirror",
+      "description": "Cloud copy made from NCEI's files"
+    },
+    {
+      "name": "Google Cloud",
+      "role": "mirror",
+      "description": "Cloud copy made from NCEI's files"
+    },
+    {
+      "name": "Microsoft Azure",
+      "role": "mirror",
+      "description": "Cloud copy (container noaacdr/precip-cmorph), made from NCEI's files"
+    }
+  ],
+  "access_endpoints": [
+    {
+      "name": "NOAA NCEI CMORPH CDR page",
+      "url": "https://www.ncei.noaa.gov/products/climate-data-records/precipitation-cmorph",
+      "role": "primary",
+      "type": "landing-page"
+    },
+    {
+      "name": "NCEI 30-minute files (8 km)",
+      "url": "https://www.ncei.noaa.gov/data/cmorph-high-resolution-global-precipitation-estimates/access/30min/",
+      "role": "alternative",
+      "type": "download"
+    },
+    {
+      "name": "NCEI hourly files (0.25°)",
+      "url": "https://www.ncei.noaa.gov/data/cmorph-high-resolution-global-precipitation-estimates/access/hourly/",
+      "role": "alternative",
+      "type": "download"
+    },
+    {
+      "name": "NCEI daily files (0.25°)",
+      "url": "https://www.ncei.noaa.gov/data/cmorph-high-resolution-global-precipitation-estimates/access/daily/",
+      "role": "alternative",
+      "type": "download"
+    },
+    {
+      "name": "NOAA CMORPH CDR on AWS",
+      "url": "https://noaa-cdr-precip-cmorph-pds.s3.amazonaws.com/index.html",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "NOAA CMORPH CDR on Google Cloud",
+      "url": "https://console.cloud.google.com/storage/browser/noaa-cdr-precip-cmorph",
+      "role": "alternative",
+      "type": "cloud"
+    },
+    {
+      "name": "NOAA CMORPH CDR on Microsoft Azure",
+      "url": "https://microsoft.github.io/AIforEarthDataSets/data/noaa-cdr.html",
+      "role": "alternative",
+      "type": "cloud",
+      "purpose": "Container noaacdr/precip-cmorph"
+    },
+    {
+      "name": "NSF NCAR GDEX: CMORPH Version 1 (d502002)",
+      "url": "https://gdex.ucar.edu/datasets/d502002/dataaccess/",
+      "role": "alternative",
+      "type": "download",
+      "purpose": "HTTPS, Globus, THREDDS, OPeNDAP and subsetting"
+    },
+    {
+      "name": "CPC CMORPH description (operational product)",
+      "url": "https://www.cpc.ncep.noaa.gov/products/janowiak/cmorph_description.html",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "CPC CMORPH data download instructions",
+      "url": "https://www.cpc.ncep.noaa.gov/products/janowiak/cmorph_get_data.html",
+      "role": "documentation",
+      "type": "documentation"
+    },
+    {
+      "name": "NCEI ISO metadata record (C00948)",
+      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00948",
+      "role": "documentation",
+      "type": "metadata"
+    },
+    {
+      "name": "NOAA CMORPH CDR documents (C-ATBD, technical note, source code, use agreement)",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/",
+      "role": "documentation",
+      "type": "documentation"
+    }
+  ],
+  "access_note": "No route needs a login, except GDEX's subsetting. On 7 December 2026 NCEI's 30-minute folder for June 2026 held 12 of 30 days, and the cloud copies matched it; the daily and hourly files were complete.",
+  "people": {
+    "curator": {
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "organization": "NOAA NCEI",
+      "role": "Archive and CDR stewardship"
+    },
+    "leads": [
+      {
+        "name": "Pingping Xie",
+        "organization": "NOAA Climate Prediction Center",
+        "role": "Principal Investigator for the CMORPH CDR (still named and active in 2026)"
+      }
+    ],
+    "contributors": [
+      "Robert Joyce",
+      "John E. Janowiak",
+      "Shaorong Wu",
+      "S.-H. Yoo",
+      "Yelena Yarosh",
+      "Fengying Sun",
+      "Roger Lin"
+    ],
+    "note": "Joyce and Janowiak developed CMORPH; the others are in the CDR's citation. Of the citation's authors, only Xie and Shaorong Wu (production in 2018) are in CPC's current directory; the others were contractors with no CMORPH work after 2017-2020. Contacts: precipitation.cmorph.contacts@noaa.gov and cdr-ipt-cmorph@noaa.gov."
+  },
+  "instruments": {
+    "summary": "Passive microwave imagers and sounders on polar-orbiting satellites give the rain rates; CPC's merged geostationary infrared gives the motion between passes; CPC's gauge analysis and GPCP pentads correct the bias.",
+    "categories": [
+      {
+        "name": "Passive microwave (PMW) imagers and sounders",
+        "type": "satellite microwave",
+        "role": "The rain rates, retrieved by NASA GPROF (and by NOAA MSPPS for sounders until 2020)"
+      },
+      {
+        "name": "Geostationary infrared (IR) sensors",
+        "type": "satellite infrared",
+        "role": "CPC's own 4 km, 30-minute merged IR from five geostationary satellites, for motion vectors"
+      },
+      {
+        "name": "Rain gauges (CPC's daily gauge analysis)",
+        "type": "in-situ gauge",
+        "role": "Bias correction over land"
+      },
+      {
+        "name": "GPCP pentad analysis",
+        "type": "merged analysis",
+        "role": "Bias correction over ocean"
+      }
+    ],
+    "platforms": [
+      {
+        "platform": "TRMM",
+        "instrument": "TMI"
+      },
+      {
+        "platform": "NASA Aqua",
+        "instrument": "AMSR-E"
+      },
+      {
+        "platform": "DMSP F13, F14, F15",
+        "instrument": "SSM/I"
+      },
+      {
+        "platform": "DMSP F16, F17, F18",
+        "instrument": "SSMIS"
+      },
+      {
+        "platform": "NOAA-15, -16, -17",
+        "instrument": "AMSU-B"
+      },
+      {
+        "platform": "NOAA-18, -19, MetOp-A, MetOp-B",
+        "instrument": "MHS"
+      },
+      {
+        "platform": "FY-3B",
+        "instrument": "MWRI"
+      }
+    ],
+    "note": "The CDR's input list from its C-ATBD and Xie et al. (2017). Which sensors it has used since 2021, when all retrievals switched to NASA GPROF, is not published: the files carry the same fixed platform list. AMSR2, GMI and ATMS are not listed. NOAA-15/18/19 data ended in June 2025."
+  },
+  "temporal": {
+    "start": "1998-01-01",
+    "end": "present",
+    "frequency": "30-minute",
+    "update_frequency": "Monthly",
+    "latency": "About 4-5 months (NCEI says 3-4); June 2026 reached NCEI on 11-13 November 2026",
+    "note": "Hourly and daily files are made from the 30-minute estimates; daily values are daily totals.",
+    "other_frequencies": [
+      {
+        "frequency": "Hourly",
+        "availability": "NCEI, 0.25° grid"
+      },
+      {
+        "frequency": "Daily",
+        "availability": "NCEI, 0.25° grid"
+      },
+      {
+        "frequency": "3-hourly",
+        "availability": "CPC's operational CMORPH only, 0.25° grid"
+      }
+    ]
+  },
+  "spatial": {
+    "coverage": "60°S–60°N, all longitudes",
+    "extent": {
+      "lat_min": -60,
+      "lat_max": 60,
+      "lon_min": -180,
+      "lon_max": 180
+    },
+    "land_ocean": "Land and ocean",
+    "resolution": "About 8 km at the equator (30-minute); 0.25° × 0.25° (hourly and daily)",
+    "grid": {
+      "spacing_deg": 0.25,
+      "type": "Regular latitude-longitude (hourly and daily files; the 30-minute files use an 8 km grid)"
+    },
+    "note": "The 8 km grid is finer than the satellite estimates themselves, about 12 × 15 km according to CPC; the finer grid comes from interpolation. No polar coverage beyond 60°."
+  },
+  "data_format": {
+    "format": "NetCDF-4 (.nc)",
+    "variable": "Surface precipitation rate",
+    "units": "mm/hour (30-minute and hourly); mm/day (daily)",
+    "formats": [
+      {
+        "format": "NetCDF-4",
+        "extension": ".nc",
+        "description": "CF-1.6 and ACDD-1.3, served by NCEI, GDEX and the cloud copies; no quality-flag variable, missing values -999"
+      }
+    ],
+    "note": "CPC's own flat binary files with GrADS descriptors were removed from its server in 2025. NSF NCAR GDEX can subset the files. Licences differ by route but are all open (NCEI: no constraints; GDEX: CC BY 4.0)."
+  },
+  "status": {
+    "state": "Ongoing",
+    "label": "Ongoing / NOAA CDR (not real time)",
+    "evidence": [
+      "CPC delivered January to June 2026 to NCEI between June and November 2026, one month at a time",
+      "NCEI's metadata says \"Ongoing ... Monthly\"; no retirement notice was found",
+      "CPC still runs the real-time CMORPH and is reprocessing its successor, CMORPH2, back to 1998 (due 2027)"
+    ]
+  },
+  "versions": [
+    {
+      "version": "CDR Version 1",
+      "status": "current",
+      "doi": "10.25921/w9va-q159",
+      "start": "1998-01-01"
+    },
+    {
+      "version": "CPC V1.0 (GDEX d502003)",
+      "status": "superseded",
+      "doi": "10.5065/B4B7-KB23",
+      "note": "CPC's own V1.0, 0.25° 3-hourly, ending 2017-07-31"
+    },
+    {
+      "version": "0.x",
+      "status": "superseded",
+      "doi": "10.5065/D6CZ356W",
+      "note": "The original operational CMORPH, made with changing algorithms"
+    }
+  ],
+  "related_products": [
+    {
+      "name": "CPC operational CMORPH",
+      "difference": "Near-real-time product from December 3, 2002, with 3-hourly 0.25° estimates; not reprocessed"
+    },
+    {
+      "name": "CMORPH2",
+      "difference": "CPC's next-generation CMORPH, in real-time production since 2023; a reprocessing back to 1998 is due in 2027. No NOAA source says it will replace the V1 CDR"
+    }
+  ],
+  "references": [
+    {
+      "title": "NOAA NCEI – CMORPH Climate Data Record",
+      "url": "https://www.ncei.noaa.gov/products/climate-data-records/precipitation-cmorph",
+      "type": "documentation"
+    },
+    {
+      "title": "NOAA CPC – CMORPH description (algorithm, instruments, resolution)",
+      "url": "https://www.cpc.ncep.noaa.gov/products/janowiak/cmorph_description.html",
+      "type": "documentation"
+    },
+    {
+      "title": "Joyce et al. (2004), CMORPH: A method that produces global precipitation estimates from passive microwave and infrared data at high spatial and temporal resolution, Journal of Hydrometeorology",
+      "url": "https://doi.org/10.1175/1525-7541(2004)005%3C0487:CAMTPG%3E2.0.CO;2",
+      "doi": "10.1175/1525-7541(2004)005<0487:CAMTPG>2.0.CO;2",
+      "type": "paper"
+    },
+    {
+      "title": "NSF NCAR GDEX – CMORPH Version 1 (d502002)",
+      "url": "https://gdex.ucar.edu/datasets/d502002/",
+      "type": "overview"
+    },
+    {
+      "title": "Xie et al. (2017), Reprocessed, bias-corrected CMORPH global high-resolution precipitation estimates from 1998, Journal of Hydrometeorology",
+      "url": "https://doi.org/10.1175/JHM-D-16-0168.1",
+      "doi": "10.1175/JHM-D-16-0168.1",
+      "type": "paper"
+    },
+    {
+      "title": "NOAA CDR Program, CMORPH C-ATBD (CDRP-ATBD-0812, 2018)",
+      "url": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/Precipitation-CMORPH/AlgorithmDescription_01B-23.pdf",
+      "type": "documentation"
+    }
+  ]
+}

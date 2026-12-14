@@ -1,0 +1,10 @@
+{
+  "question": "How is nClimGrid-Daily precipitation processed, quality-controlled and calibrated, what software produces it, and how open are its formats and access routes (D-4, P-3, DIRS-1, DIRS-4)?",
+  "searched_on": [
+    "How are stations selected, how are observation times handled, how are values interpolated and adjusted, and how are preliminary values replaced? Which checks are automated and which manual, what flags are used, and who does each step?",
+    "What does calibration rest on: the monthly reference, undercatch, WMO intercomparisons and RICs, and gauge calibration?",
+    "What software and facilities produce it: the gridding code, ANUSPLIN's supplier and terms, and the computers?",
+    "Would the documentation (the product page, user guide, C01589, any ATBD and Durre (2022)) let a newcomer run it?",
+    "How FAIR is each format and access route?"
+  ]
+}

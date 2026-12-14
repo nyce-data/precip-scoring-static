@@ -1,0 +1,11 @@
+{
+  "question": "Which inputs to CMORPH-CDR (the NOAA CDR of CPC Morphing Technique precipitation, V1) faced funding cuts, termination, end of life, operational disruptions or news about these between January 2024 and December 2026? Does the CDR use each input and show the loss, what could replace the inputs or the dataset, and how do they rate against DIRS-1, DIRS-2, DIRS-3 and DIRS-5?",
+  "searched_on": [
+    "Which microwave sensors and IR does the CDR use now (2021–2026)?",
+    "Does the CDR's own record show the loss, 2024–2026?",
+    "What happened from January 2024 to December 2026 to its satellite and IR inputs, and what replaced them?",
+    "What happened to its bias-correction inputs, CPC Unified's gauges and GPCP's pentads, in 2024–2026?",
+    "What could substitute for CMORPH-CDR, and what are each substitute's coverage, status and independence?",
+    "How does each input rate (imminent, emerging or none), and how do the findings map to DIRS-1, DIRS-2, DIRS-3 and DIRS-5?"
+  ]
+}

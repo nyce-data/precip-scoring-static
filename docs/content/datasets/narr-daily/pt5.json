@@ -1,0 +1,9 @@
+{
+  "question": "Which inputs to NARR Daily (the daily files of NCEP's North American Regional Reanalysis) faced funding cuts, termination, end of life, operational disruptions or news about these between January 2024 and December 2026, and what could replace them or the dataset (DIRS-1, DIRS-2, DIRS-3, DIRS-5)? How does each input rate (imminent, emerging or no current threat): the US, Canadian and Mexican gauge analyses, CMAP, the PRISM climatology, weather balloons, aircraft and satellite data as types, the boundary-condition source, NCEP's operational supercomputers and any calibration facility? How do the substitutes compare (ERA5, ERA5-Land, MERRA-2, CONUS404, AORC, Canada's regional reanalysis, any NCEP replacement)?",
+  "searched_on": [
+    "What threats did the precipitation inputs (CPC CONUS gauges, Canada, Mexico, CMAP, PRISM, CMORPH) face in 2024-2026?",
+    "What threats did the radiosondes, aircraft, satellites, boundary source, WCOSS2 and calibration face?",
+    "What does NARR's own record show, and is there an end date or successor?",
+    "Which datasets could substitute for NARR Daily?"
+  ]
+}
