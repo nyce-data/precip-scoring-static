@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<link rel="stylesheet" href="static/static-mode.css?v=3ba49803a2">
+<script src="static/static-mode.js?v=3ba49803a2"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R* Guide · R* Vulnerability Scoring</title>
+  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=3ba49803a2">
+  <link rel="stylesheet" href="assets/styles.css?v=3ba49803a2">
+  <link rel="stylesheet" href="assets/topnav.css?v=3ba49803a2">
+  <link rel="stylesheet" href="assets/dataset-chooser.css?v=3ba49803a2">
+  <link rel="stylesheet" href="assets/guide.css?v=3ba49803a2">
+</head>
+<!-- The R* Guide (the user, 2026-12-14): where a new user starts, one who knows precipitation datasets but hasn't
+     scored one. The text is here; assets/rstar-guide.js fills in the parts made from the framework (rstar-data.js:
+     the categories, their weights and points; app.js: the tiers) and the chosen dataset's starting scores, so they
+     can't drift from the forms. The UReDI Guide is the UReDI Scoring page's first tab (uredi/index.html?tab=guide). -->
+<body data-page="guide">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="dashboard">
+  <!-- The top bar (the user, 2026-12-09): assets/topnav.js points its links at this dataset. -->
+  <nav class="top-nav" id="topNav" aria-label="Site sections" data-dataset-param="dataset">
+    <ul>
+      <li><a data-to="dashboard" href="index.html">Home</a></li>
+      <li><a data-to="rstar" href="scores.html?dataset=asos" aria-current="page">R<sup>*</sup> Vulnerability Scoring</a></li>
+      <li><a data-to="uredi" href="uredi/index.html?dataset=asos">UReDI Scoring</a></li>
+    </ul>
+  </nav>
+  <script src="assets/topnav.js?v=3ba49803a2"></script>
+  <header class="site-header dashboard-header" id="site-header"></header>
+  <main id="main" class="content-panel rstar-main guide-panel" tabindex="-1" aria-labelledby="guideTitle">
+    <h1 id="guideTitle">R* Guide</h1>
+    <p class="guide-lede">
+      Start here if you know precipitation datasets but haven't scored one before. This page explains what R*
+      measures, how a score is built from 19 statements about a dataset, what the web research has already done for
+      you, and how to save your scores.
+    </p>
+
+    <nav class="guide-toc" aria-label="On this page">
+      <h2 class="guide-toc-title">On this page</h2>
+      <ol>
+        <li><a href="#what">What R* measures</a></li>
+        <li><a href="#categories">The four categories</a></li>
+        <li><a href="#formula">How the four add up</a></li>
+        <li><a href="#statement">Scoring one statement</a></li>
+        <li><a href="#prefill">What's done for you</a></li>
+        <li><a href="#dataset">The dataset you chose</a></li>
+        <li><a href="#pages">Which page to use</a></li>
+        <li><a href="#steps">Your first score, step by step</a></li>
+        <li><a href="#words">Words used on these pages</a></li>
+      </ol>
+    </nav>
+
+    <section class="guide-section" id="what" aria-labelledby="what-title">
+      <h2 id="what-title">What R* measures</h2>
+      <p>
+        R* (said “R star”) is a score from 0 to 100 for how likely a dataset is to become unavailable in the next
+        few years: no longer produced, no longer served, or no longer usable. <strong>The higher the score, the
+        greater the risk.</strong>
+      </p>
+      <p>
+        It doesn't judge how good or how important a dataset is. A well-made, widely used dataset can still have a
+        high R* if, for example, a single program pays for it and that program's budget is cut. How much a dataset is
+        worth keeping and how hard it would be to get back if it were lost is what UReDI asks: see the
+        <a class="guide-uredi-link" href="uredi/index.html?tab=guide">UReDI Guide</a>.
+      </p>
+      <p>Each R* falls in one of three triage tiers, which say what to do about the dataset:</p>
+      <div id="guideTiers" class="guide-tiers"></div>
+    </section>
+
+    <section class="guide-section" id="categories" aria-labelledby="categories-title">
+      <h2 id="categories-title">The four categories</h2>
+      <p>
+        R* looks at four kinds of risk. Each is a short list of statements about the dataset (the
+        <em>subcategories</em>), 19 in all. Each statement is worth some points, and each category's points add up to
+        100. The categories are listed in the formula's order, the heaviest first.
+      </p>
+      <div id="guideCategories" class="guide-categories">
+        <p class="guide-needs-js">This part needs JavaScript to list the categories.</p>
+      </div>
+    </section>
+
+    <section class="guide-section" id="formula" aria-labelledby="formula-title">
+      <h2 id="formula-title">How the four add up</h2>
+      <p id="guideFormula" class="calc-formula guide-formula">R* = 0.40·D + 0.30·P + 0.20·(100 − RRS) + 0.10·DIRS</p>
+      <p>
+        D, P, RRS and DIRS are the categories' <em>raw totals</em>, each from 0 to 100: the points of the statements
+        scored as true. Data risk counts most, then people, the repositories and dependent infrastructure.
+      </p>
+      <p>
+        <strong>Repository resilience works the other way round.</strong> Its statements describe strengths, such as
+        copies kept in two places, so a high RRS total means the repositories are safe. The formula uses 100 − RRS, so
+        a strong repository lowers R*.
+      </p>
+      <div id="guideDemo" class="guide-demo">
+        <p class="guide-needs-js">This part needs JavaScript to show the example.</p>
+      </div>
+    </section>
+
+    <section class="guide-section" id="statement" aria-labelledby="statement-title">
+      <h2 id="statement-title">Scoring one statement</h2>
+      <p>
+        Each subcategory is a statement about the dataset, such as P-1, “No documented succession plan”. You give it
+        one of three scores:
+      </p>
+      <dl class="guide-choices">
+        <div><dt>Its points</dt><dd>The statement is true for this dataset (P-1: 35 points).</dd></div>
+        <div><dt>0</dt><dd>The statement is false.</dd></div>
+        <div>
+          <dt>NA</dt>
+          <dd>
+            You can't tell. A category with any NA has no total, so R* shows NA until every statement has a score.
+          </dd>
+        </div>
+      </dl>
+      <p>
+        For Repository resilience the statements are strengths (RRS-1, “Geographic redundancy”), so giving one its
+        points means the repositories have that strength.
+      </p>
+
+      <h3>The evidence under each statement</h3>
+      <p>On a category page, each statement lists what the web research found about it. Each item is marked with:</p>
+      <ul class="guide-list">
+        <li>
+          <strong>a stance:</strong> “for” (it supports the statement), “against” (it contradicts it) or “context”
+          (background that doesn't decide it);
+        </li>
+        <li>
+          <strong>a confidence:</strong> high, moderate or low, from how direct and reliable the source is.
+        </li>
+      </ul>
+      <p>The cards count them with these marks:</p>
+      <div id="guideMarks" class="guide-marks"></div>
+      <p>
+        Only high- and moderate-confidence “for” and “against” items set a statement's starting score:
+      </p>
+      <table class="guide-table" id="guideStartTable">
+        <caption>How the web research set each starting score</caption>
+        <thead>
+          <tr><th scope="col">High- or moderate-confidence evidence</th><th scope="col">Starting score</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Only “for” items</td><td>The statement's points</td></tr>
+          <tr><td>Only “against” items</td><td>0</td></tr>
+          <tr><td>Both “for” and “against” items</td><td>NA</td></tr>
+          <tr><td>None: only low-confidence or context items, or nothing found</td><td>NA</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Each statement also lists its <em>gaps</em>: what the research looked for and didn't find, couldn't see
+        because it isn't public, or never searched.
+      </p>
+    </section>
+
+    <section class="guide-section" id="prefill" aria-labelledby="prefill-title">
+      <h2 id="prefill-title">What's done for you</h2>
+      <p>
+        Before the workshop, each dataset's documentation, papers, archive pages and news were searched, and every
+        finding was filed under the statement it bears on. Each statement then got its starting score by the rule
+        above. So you don't start from nothing: your job is to check the scores and decide the ones the research
+        couldn't.
+      </p>
+      <ul class="guide-list">
+        <li>Read the evidence and change any score you disagree with.</li>
+        <li>
+          Decide the NAs. These are the statements where the research found evidence both ways, or none it could rely
+          on. You may know things a web search can't find.
+        </li>
+        <li>
+          Add a note when you change a score or use what you know. Notes are saved with your scores.
+        </li>
+      </ul>
+    </section>
+
+    <section class="guide-section" id="dataset" aria-labelledby="dataset-title">
+      <h2 id="dataset-title">The dataset you chose</h2>
+      <div id="guideDataset" class="guide-dataset" aria-live="polite">
+        <p class="guide-needs-js">This part needs JavaScript to show the dataset's starting scores.</p>
+      </div>
+    </section>
+
+    <section class="guide-section" id="pages" aria-labelledby="pages-title">
+      <h2 id="pages-title">Which page to use</h2>
+      <p>The tabs under the header lead to these pages. Each opens on the dataset you chose.</p>
+      <table class="guide-table guide-pages-table">
+        <caption>The R* pages and what each is for</caption>
+        <thead>
+          <tr><th scope="col">Page</th><th scope="col">What it's for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a data-guide-page="scores.html" href="scores.html">R* Scoring App</a></th>
+            <td>
+              Your main form. Its four boxes show each category's total and R*, with the triage tier, and its “Save your scores” panel downloads them as a file to email. <strong>Start here.</strong>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a data-guide-page="data-risk.html" href="data-risk.html">Data Risk</a>,
+              <a data-guide-page="people-risk.html" href="people-risk.html">People Risk</a>,
+              <a data-guide-page="repository-resilience.html" href="repository-resilience.html">Repository Resilience</a>,
+              <a data-guide-page="dependent-infrastructure.html" href="dependent-infrastructure.html">Dependent Infrastructure Resilience</a>
+            </th>
+            <td>
+              One page per category: each statement, its evidence and gaps, and under “Your score” its points, 0 or
+              NA, with your notes. The scores you set here are the R* Scoring App's.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><a data-guide-page="calculator.html" href="calculator.html">R* Scoring Calculator</a></th>
+            <td>
+              The same scores as a quick checklist, without the evidence: a ticked statement gets its points. It counts
+              an NA as 0, so it always shows an R*. Its Download score gives a file of its own.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row"><a data-guide-page="graph.html" href="graph.html">R* Score Graph</a></th>
+            <td>A picture of how your scores add up: the statements, their categories, then R*.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="guide-section" id="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">Your first score, step by step</h2>
+      <ol class="guide-steps">
+        <li>Choose a dataset, on the Home page or with “Change dataset” at the top of any R* page.</li>
+        <li>Open the <strong>R* Scoring App</strong>. Its boxes show which categories are complete and which have NAs.</li>
+        <li>
+          Open a category, for example <strong>Data Risk</strong>. Click a statement's card to read its evidence,
+          then choose its points, 0 or NA under “Your score”, and add a note if you like.
+        </li>
+        <li>
+          Work through the four categories. The boxes on the R* Scoring App update as you go, and R* and its tier
+          appear once every statement has a score.
+        </li>
+        <li>
+          Under “Save your scores”, tick your <strong>Dataset experience</strong> (Expert, Heavy user, Light user or
+          Never used) and press <strong>Download score</strong>, then email the file to the workshop organizer. Your name and email are optional. If some statements are still NA, the page asks before downloading.
+        </li>
+        <li>
+          Your <strong>scorer ID</strong>, made by this browser, goes in every file you download, so your files are kept together. To go on scoring on another computer, open your file there with <strong>Open a score file</strong>: that browser then takes on the file's scorer ID.
+        </li>
+      </ol>
+      <p>
+        Your scores are kept in this browser as you work, so you can leave a page and come back. Download again whenever you change them, and send the newest file.
+      </p>
+    </section>
+
+    <section class="guide-section" id="words" aria-labelledby="words-title">
+      <h2 id="words-title">Words used on these pages</h2>
+      <dl class="guide-words">
+        <div><dt>Category</dt><dd>One of the four kinds of risk: D, P, RRS and DIRS.</dd></div>
+        <div><dt>Subcategory, statement</dt><dd>One of the 19 statements, such as D-1 or RRS-3, that you score.</dd></div>
+        <div><dt>Points</dt><dd>What a statement is worth when it's true. A category's points add up to 100.</dd></div>
+        <div><dt>Raw total</dt><dd>A category's points from the statements scored as true, 0 to 100.</dd></div>
+        <div><dt>Evidence item</dt><dd>One finding from the web research, with its source.</dd></div>
+        <div><dt>For, against, context</dt><dd>Whether an item supports the statement, contradicts it, or only gives background.</dd></div>
+        <div><dt>Confidence</dt><dd>High, moderate or low: how direct and reliable an item's source is. Low-confidence items don't set the score.</dd></div>
+        <div><dt>Gap</dt><dd>Something the research looked for and didn't find, couldn't see, or never searched.</dd></div>
+        <div><dt>NA</dt><dd>Not enough information to decide. The scorer decides.</dd></div>
+        <div><dt>Triage tier</dt><dd>Mirror now, Stabilize &amp; mirror or Monitor: what R* says to do about the dataset.</dd></div>
+        <div><dt>Scorer ID</dt><dd>A code this browser makes, or takes from the last score file you opened, to keep your files together. It doesn't say who you are.</dd></div>
+        <div><dt>Dataset experience</dt><dd>How well you know the dataset: Expert, Heavy user, Light user or Never used. Saved with your scores.</dd></div>
+      </dl>
+      <p class="guide-next">
+        Next: the <a class="guide-uredi-link" href="uredi/index.html?tab=guide">UReDI Guide</a> explains the other
+        score, how much a dataset is worth and how hard it would be to recover.
+      </p>
+    </section>
+  </main>
+  <footer class="site-footer dashboard-footer">
+    PRECIPITATION WORKSHOP — 2026
+  </footer>
+  </div>
+  <script src="assets/rstar-sup.js?v=3ba49803a2"></script>
+  <script src="data/rstar-data.js?v=3ba49803a2"></script>
+  <script src="assets/save-core.js?v=3ba49803a2"></script>
+  <script src="assets/dataset-chooser.js?v=3ba49803a2"></script>
+  <script src="assets/rstar-guide.js?v=3ba49803a2"></script>
+  <script src="assets/app.js?v=3ba49803a2"></script>
+</body>
+</html>

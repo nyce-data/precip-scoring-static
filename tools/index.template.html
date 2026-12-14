@@ -25,6 +25,9 @@
     .start-panel .static-open-error { color: #A32020; }
     .start-panel .start-error { color: #A32020; font-weight: 600; margin: 10px 0 0; }
     .start-choose.has-error select { border-color: #A32020; outline: 2px solid #A32020; }
+    /* As the main site's "New to scoring a dataset?" line (.dataset-index-new): links in the heading colour. */
+    .start-guides a { color: var(--deep-ocean); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .start-guides a:hover { text-decoration-thickness: 2px; }
   </style>
 </head>
 <body data-page="start">
@@ -41,8 +44,8 @@
     </div>
     <h1 class="dashboard-title">Precipitation Dataset Scoring Forms</h1>
     <p class="dashboard-description">
-      Score a precipitation dataset with the R* Scoring Calculator, which asks how likely we are to lose it, or the
-      UReDI Calculator, which asks what it is worth keeping and how hard it would be to get back.
+      Score a precipitation dataset with R*, which asks how likely we are to lose it, or with the UReDI Calculator,
+      which asks what it is worth keeping and how hard it would be to get back.
     </p>
     <div class="header-divider"></div>
   </header>
@@ -56,18 +59,28 @@
 
       <h2>How it works</h2>
       <ol>
-        <li>Choose a dataset below and open one of the two forms.</li>
+        <li>Choose a dataset below and open one of the forms.</li>
         <li>Fill in the form. Its starting answers come from the workshop's web research: change any you disagree with.</li>
         <li>Under <strong>Save your scores</strong>, tick at least one Dataset experience box and press
           <strong>Download score</strong>. The file goes to your Downloads folder.</li>
         <li>Email the file to the workshop organizer. Each form and dataset gives its own file.</li>
       </ol>
       <p>
-        Both forms keep your answers in this browser, so you can close a form and come back to it later on this
+        The forms keep your answers in this browser, so you can close a form and come back to it later on this
         computer. They aren't sent anywhere until you download them and email the file.
       </p>
 
       <h2 id="choose-title">Choose a dataset</h2>
+      <p>
+        R* has two forms that give the same scores: the <strong>R* Scoring Calculator</strong>, a quick checklist,
+        and the <strong>R* Scoring App</strong>, which shows the web research's evidence for each statement on four
+        category pages. Use either one.
+      </p>
+      <p class="start-guides">
+        New to scoring a dataset? Start with the <a id="guide-rstar" href="rstar-guide.html?dataset=asos">R* Guide</a>
+        and the <a id="guide-uredi" href="uredi/index.html?dataset=asos&amp;tab=guide">UReDI Guide</a>: what each score
+        means and how to give one.
+      </p>
       <form class="start-choose" id="start-form" aria-labelledby="choose-title" novalidate>
         <label for="start-dataset">Dataset</label>
         <select id="start-dataset" aria-describedby="start-error">
@@ -75,6 +88,7 @@
         </select>
         <div class="start-buttons">
           <button class="btn primary" type="submit" data-form="calculator.html">Open the R* Scoring Calculator</button>
+          <button class="btn primary" type="submit" data-form="scores.html">Open the R* Scoring App</button>
           <button class="btn primary" type="submit" data-form="uredi/index.html">Open the UReDI Calculator</button>
         </div>
         <p class="start-error" id="start-error" role="alert" hidden></p>
@@ -122,6 +136,7 @@
           });
           select.append(group);
         });
+        pointGuides();
         document.documentElement.dataset.ready = "true";
       })
       .catch(() => {
@@ -134,7 +149,16 @@
       error.textContent = text;
       form.classList.toggle("has-error", !!text);
     }
-    select.addEventListener("change", () => select.value && showError(""));
+    // The guides' links follow the chosen dataset (the main site's open on ASOS, its top bar's default).
+    function pointGuides() {
+      const id = encodeURIComponent(select.value || "asos");
+      document.getElementById("guide-rstar").href = "rstar-guide.html?dataset=" + id;
+      document.getElementById("guide-uredi").href = "uredi/index.html?dataset=" + id + "&tab=guide";
+    }
+    select.addEventListener("change", () => {
+      pointGuides();
+      if (select.value) showError("");
+    });
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!select.value) {

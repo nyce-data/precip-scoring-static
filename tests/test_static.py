@@ -1,4 +1,4 @@
-"""The download-only copy in docs/: the landing page, and both forms with no server.
+"""The download-only copy in docs/: the landing page, the three forms and the other R* pages, with no server.
 
 Run with:  bash .work/run-e2e.sh   (from this repo's top folder; it uses the main project's venv)
 """
@@ -26,6 +26,7 @@ DATASETS = ["ghcn-daily", "aorc"]
 FORMS = {
     # page, what shows the save area is drawn, the form's key in the record, its name in split's files
     "rstar": ("calculator.html", ".calc-save .save-actions", "rstar_calculator", "rstar-calculator"),
+    "app": ("scores.html", ".save-section .save-actions", "rstar_scoring_page", "rstar-scoring-page"),
     "uredi": ("uredi/index.html", "#urediSave[data-ready='true']", "uredi_calculator", "uredi-calculator"),
 }
 
@@ -39,6 +40,27 @@ class Watch:
         page.on("response", lambda r: r.status >= 400 and self.failed.append(f"{r.status} {r.url}"))
         page.on("console", lambda m: m.type == "error" and self.errors.append(m.text))
         page.on("pageerror", lambda e: self.errors.append(str(e)))
+
+
+# The R* pages without a form of their own (step 3), and what shows each is drawn.
+OTHER_PAGES = {
+    "rstar-guide.html": "#guideTitle",
+    "graph.html": ".g-svg",
+    "data-risk.html": "#page-nav",
+    "people-risk.html": "#page-nav",
+    "repository-resilience.html": "#page-nav",
+    "dependent-infrastructure.html": "#page-nav",
+}
+R_TABS = ["R* Guide", "R* Scoring Calculator", "R* Score Graph", "R* Scoring App", "Data Risk", "People Risk",
+          "Repository Resilience", "Dependent Infrastructure Resilience"]
+
+
+def press_download(page: Page):
+    """Download score; the R* Scoring App page asks first when statements are NA (its dialog opens at once)."""
+    page.get_by_role("button", name="Download score", exact=True).click()
+    anyway = page.get_by_role("button", name="Download anyway")
+    if anyway.is_visible():
+        anyway.click()
 
 
 def open_form(page: Page, form: str, dataset: str) -> Watch:
@@ -106,6 +128,11 @@ def test_form_has_no_server_parts(page: Page, form, dataset):
 @pytest.mark.parametrize("form", FORMS)
 def test_every_shown_link_is_in_the_copy(page: Page, form):
     open_form(page, form, "ghcn-daily")
+    assert missing_links(page) == []
+
+
+def missing_links(page: Page) -> list:
+    """The links shown on the page that lead to a page of this site that isn't in the copy."""
     hrefs = page.eval_on_selector_all(
         "a[href]",
         "as => as.filter(a => a.getClientRects().length && getComputedStyle(a).visibility !== 'hidden')"
@@ -122,7 +149,7 @@ def test_every_shown_link_is_in_the_copy(page: Page, form):
             rel += "index.html"
         if not (DOCS / rel).is_file():
             missing.append(href)
-    assert missing == []
+    return missing
 
 
 @pytest.mark.parametrize("form", FORMS)
@@ -149,7 +176,7 @@ def test_downloaded_file_is_a_valid_scoring_record(page: Page, form, dataset, tm
     open_form(page, form, dataset)
     page.get_by_label("Heavy user", exact=True).check()
     with page.expect_download() as info:
-        page.get_by_role("button", name="Download score", exact=True).click()
+        press_download(page)
     file = tmp_path / info.value.suggested_filename
     info.value.save_as(file)
 
@@ -159,7 +186,7 @@ def test_downloaded_file_is_a_valid_scoring_record(page: Page, form, dataset, tm
     assert record["record"]["dataset_id"] == dataset
     assert list(record["forms"]) == [key]
     assert record["forms"][key]["supplement"]["scorer"]["experience"] == ["heavy_user"]
-    if form == "rstar":
+    if form in ("rstar", "app"):
         framework = page.evaluate("window.RSTAR_STATIC.framework")
         assert framework and record["forms"][key]["submission"]["framework_version"] == framework
 
@@ -177,7 +204,7 @@ def test_downloaded_file_is_a_valid_scoring_record(page: Page, form, dataset, tm
 def download(page: Page, folder: Path) -> Path:
     page.get_by_label("Heavy user", exact=True).check()
     with page.expect_download() as info:
-        page.get_by_role("button", name="Download score", exact=True).click()
+        press_download(page)
     file = folder / info.value.suggested_filename
     info.value.save_as(file)
     return file
@@ -295,8 +322,10 @@ def test_rstar_file_opens_on_the_calculator_from_any_page(page: Page, browser, b
 @pytest.mark.parametrize("content, message", [
     ("not json at all", "This file isn't a score file"),
     ('{"hello": 1}', "This isn't a score file from Download score."),
-    ('{"record": {"format": "precip-scoring-record", "dataset_id": "asos"}, "forms": {"rstar_scoring_page": {}}}',
-     "R* Vulnerability Scoring App page, which isn't in this copy"),
+    ('{"record": {"format": "precip-scoring-record"}, "forms": {"rstar_scoring_page": {}}}',
+     "wasn't made for a dataset"),
+    ('{"record": {"format": "precip-scoring-record", "dataset_id": "asos"}, "forms": {"another_form": {}}}',
+     "has no form that this copy of the site can open"),
 ])
 def test_open_refuses_other_files(page: Page, tmp_path: Path, content, message):
     file = tmp_path / "other.json"
@@ -311,7 +340,9 @@ def test_open_refuses_other_files(page: Page, tmp_path: Path, content, message):
 
 def test_scripts_and_styles_carry_the_build_version(page: Page):
     """GitHub Pages lets browsers keep files for 10 minutes: each page asks for this build's scripts and styles."""
-    for path in ["index.html", "calculator.html?dataset=ghcn-daily", "uredi/index.html?dataset=ghcn-daily"]:
+    paths = ["index.html", "uredi/index.html?dataset=ghcn-daily"]
+    paths += [f"{p}?dataset=ghcn-daily" for p in ["calculator.html", "scores.html", *OTHER_PAGES]]
+    for path in paths:
         page.goto(path)
         version = page.evaluate("window.RSTAR_STATIC.version")
         assert version
@@ -320,3 +351,101 @@ def test_scripts_and_styles_carry_the_build_version(page: Page):
         )
         local = [r for r in refs if not re.match(r"^(?:[a-z]+:|//)", r)]
         assert local and all(r.endswith(f"?v={version}") for r in local), local
+
+
+# ------------------------------------------------------------------ step 3: the rest of the R* pages
+
+@pytest.mark.parametrize("path", OTHER_PAGES)
+def test_other_rstar_pages_work_with_no_server(page: Page, path):
+    watch = Watch(page)
+    page.goto(f"{path}?dataset=ghcn-daily")
+    page.locator(OTHER_PAGES[path]).first.wait_for()
+    page.wait_for_load_state("networkidle")
+
+    # Every R* tab is in the copy now, and shown.
+    tabs = page.locator("#page-nav a")
+    expect(tabs).to_have_text(R_TABS)
+    nav = page.locator("#topNav")
+    expect(nav.get_by_role("link", name="View Scores")).to_have_count(0)
+    expect(nav.get_by_role("link", name="Metadata")).to_have_count(0)
+    expect(nav.get_by_role("link", name="Home")).to_be_visible()
+    expect(page.locator("#static-footer")).to_contain_text("framework")
+    assert missing_links(page) == []
+
+    assert not [u for u in watch.requests if "/api/" in u], "a request reached for the server"
+    assert watch.failed == []
+    assert watch.errors == []
+
+
+def test_top_bar_rstar_link_opens_the_scoring_app(page: Page):
+    """With the R* Scoring App page in the copy, the top bar's R* link leads there, as on the main site."""
+    open_form(page, "uredi", "ghcn-daily")
+    page.locator("#topNav").get_by_role("link", name=re.compile(r"^R\*? ?Vulnerability Scoring")).click()
+    expect(page).to_have_url(re.compile(r"/docs/scores\.html\?dataset=ghcn-daily"))
+
+
+def test_rstar_guide_speaks_of_downloads(page: Page):
+    page.goto("rstar-guide.html?dataset=ghcn-daily")
+    main = page.locator("main")
+    expect(main).to_contain_text("press Download score, then email the file to the workshop organizer")
+    expect(main).to_contain_text("Open a score file")
+    expect(main).not_to_contain_text("View Scores")
+    expect(main).not_to_contain_text("Save score")
+    expect(main).not_to_contain_text("Datasets page")
+    # Its links to the other R* pages and the UReDI Guide are links in the copy.
+    pages = main.locator(".guide-pages-table")
+    expect(pages.get_by_role("link", name="R* Scoring App")).to_have_attribute("href", re.compile(r"^scores\.html"))
+    expect(pages.get_by_role("link", name="Data Risk")).to_have_attribute("href", re.compile(r"^data-risk\.html"))
+    expect(main.get_by_role("link", name="UReDI Guide").first).to_have_attribute(
+        "href", re.compile(r"^uredi/index\.html\?dataset=ghcn-daily&tab=guide$"))
+
+
+def test_uredi_guide_links_the_rstar_guide(page: Page):
+    page.goto("uredi/index.html?dataset=ghcn-daily&tab=guide")
+    link = page.locator("#urediGuidePanel").get_by_role("link", name="R* Guide").first
+    expect(link).to_be_visible()
+    link.click()
+    expect(page).to_have_url(re.compile(r"/docs/rstar-guide\.html"))
+
+
+def test_landing_links_the_guides_and_the_scoring_app(page: Page):
+    page.goto("index.html")
+    expect(page.locator("html[data-ready='true']")).to_have_count(1)
+    expect(page.get_by_role("link", name="R* Guide")).to_have_attribute("href", "rstar-guide.html?dataset=asos")
+    page.get_by_label("Dataset", exact=True).select_option("ghcn-daily")
+    expect(page.get_by_role("link", name="R* Guide")).to_have_attribute("href", "rstar-guide.html?dataset=ghcn-daily")
+    expect(page.get_by_role("link", name="UReDI Guide")).to_have_attribute(
+        "href", "uredi/index.html?dataset=ghcn-daily&tab=guide")
+    page.get_by_role("button", name="Open the R* Scoring App").click()
+    expect(page).to_have_url(re.compile(r"/docs/scores\.html\?dataset=ghcn-daily$"))
+
+
+def test_scoring_app_file_opens_in_a_fresh_browser(page: Page, browser, base_url, tmp_path: Path):
+    # A score changed on a category page goes in the R* Scoring App page's file.
+    page.goto("data-risk.html?dataset=ghcn-daily")
+    group = page.get_by_role("group", name="Your score for D-1")
+    group.get_by_role("radio", name="0", exact=True).check()
+    open_form(page, "app", "ghcn-daily")
+    expect(page.get_by_text("Your name and email are optional; tick at least one Dataset experience box")).to_be_visible()
+    file = download(page, tmp_path)
+    assert list(json.loads(file.read_text())["forms"]) == ["rstar_scoring_page"]
+
+    other = browser.new_context(base_url=base_url)
+    try:
+        fresh = other.new_page()
+        fresh.goto("index.html")
+        open_file(fresh, file)
+        expect(fresh).to_have_url(re.compile(r"/docs/scores\.html\?dataset=ghcn-daily$"))
+        expect(fresh.locator("html[data-saved='opened']")).to_have_count(1)
+        notice = fresh.locator("#savedNotice")
+        expect(notice).to_contain_text("Opened your score file from")
+        expect(notice).not_to_contain_text("Save replaces it")
+        theirs = json.loads(file.read_text())["record"]["scorer_id"]
+        expect(notice).to_contain_text(f"Your scorer ID in this browser is now {theirs}")
+        expect(fresh.get_by_label("Heavy user", exact=True)).to_be_checked()
+
+        fresh.goto("data-risk.html?dataset=ghcn-daily")
+        group = fresh.get_by_role("group", name="Your score for D-1")
+        expect(group.get_by_role("radio", name="0", exact=True)).to_be_checked()
+    finally:
+        other.close()

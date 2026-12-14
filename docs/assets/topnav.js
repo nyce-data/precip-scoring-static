@@ -55,7 +55,7 @@
       dashboard,
       // The Dataset graph tab, as the card's "Metadata" button opens (the user, 2026-12-08).
       metadata: `${base}metadata.html?id=${enc}&tab=dataset-graph${tail}`,
-      rstar: `${base}calculator.html?dataset=${enc}${tail}`,
+      rstar: `${base}scores.html?dataset=${enc}${tail}`,
       // "UReDI Scoring" ("UReDI Calculator" until 2026-12-10, decision T-2 of notes/uredi-scoring-tabs-plan.md):
       // the UReDI page on its Calculator tab (no tab=).
       uredi: `${base}uredi/index.html?dataset=${enc}${tail}`,

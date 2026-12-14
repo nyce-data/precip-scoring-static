@@ -1,7 +1,8 @@
 # Precipitation dataset scoring forms (static copy)
 
-A temporary copy of the R* Scoring Calculator and the UReDI Calculator, for people whose computers can't open the
-main scoring site. It runs on GitHub Pages with no server: fill in a form, press **Download score**, and email the
+A temporary copy of the scoring forms (the R* Scoring Calculator, the R* Scoring App page with its four category
+pages, the UReDI Calculator) and the R* and UReDI Guides and the R* Score Graph, for people whose computers can't open
+the main scoring site. It runs on GitHub Pages with no server: fill in a form, press **Download score**, and email the
 file to the workshop organizer.
 
 Site: https://nyce-data.github.io/precip-scoring-static/

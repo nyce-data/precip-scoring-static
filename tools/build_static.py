@@ -34,8 +34,19 @@ OUT = REPO / "docs"
 TOOLS = REPO / "tools"
 DEFAULT_SOURCE = REPO.parent / "precipitation_rstar_scoring" / "app"
 
-# The pages in the copy, relative to app/. Step 1: the two calculators.
-PAGES = ["calculator.html", "uredi/index.html"]
+# The pages in the copy, relative to app/. Step 1: the two calculators. Step 3: the rest of the R* pages (the R*
+# Guide, the R* Scoring App page, its four category pages and the R* Score Graph), which all read rstar-data.js.
+PAGES = [
+    "calculator.html",
+    "uredi/index.html",
+    "rstar-guide.html",
+    "scores.html",
+    "data-risk.html",
+    "people-risk.html",
+    "repository-resilience.html",
+    "dependent-infrastructure.html",
+    "graph.html",
+]
 
 # Files the pages load from their scripts rather than from a <script> or <link> tag.
 EXTRA = [
@@ -75,6 +86,31 @@ def patches(pages):
         "press <strong>Download score</strong>, then email the file to the workshop organizer.",
         True,
     ))
+    if "rstar-guide.html" in pages:
+        # The R* Guide's words about saving to the server and View Scores, said for the copy.
+        guide = "rstar-guide.html"
+        out += [
+            (guide, r"its\s+“Save your scores” panel saves them\.",
+             "its “Save your scores” panel downloads them as a file to email.", True),
+            (guide, r"It is saved as a form of its own; View Scores shows whichever of\s+the two you saved last\.",
+             "Its Download score gives a file of its own.", True),
+            (guide, r'\n\s*<tr>\s*<th scope="row"><a href="view-scores\.html">View Scores</a></th>\s*<td>[^<]*</td>'
+                    r"\s*</tr>", "", True),
+            (guide, "on the Datasets page or with", "on the Home page or with", False),
+            (guide, r"press <strong>Save score</strong>\. Your name and email are optional\. If some statements are"
+                    r"\s+still NA, the page asks before saving\.",
+             "press <strong>Download score</strong>, then email the file to the workshop organizer. Your name and "
+             "email are optional. If some statements are still NA, the page asks before downloading.", True),
+            (guide, r"keeps your saves together\. Copy it to see your scores\s+on View Scores from another computer\.",
+             "goes in every file you download, so your files are kept together. To go on scoring on another "
+             "computer, open your file there with <strong>Open a score file</strong>: that browser then takes on "
+             "the file's scorer ID.", True),
+            (guide, r"Save again whenever\s+you change them: View Scores shows your latest save\.",
+             "Download again whenever you change them, and send the newest file.", True),
+            (guide, "A code this browser makes to keep your saves together.",
+             "A code this browser makes, or takes from the last score file you opened, to keep your files together.",
+             False),
+        ]
     return out
 
 

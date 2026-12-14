@@ -5,8 +5,8 @@
      network. Two exceptions, for a form's "open my save" request (GET api/scorers/<id>/saves/<form>/<dataset>):
        · a score file the person just opened ("Open a score file") is answered as that save, once;
        · on the UReDI page, the answers this browser kept (below) are answered as the save.
-     So the forms' own code puts the answers back: app.js openFromSave() on the R* Scoring Calculator (with
-     ?from=save) and uredi/open-save.js on the UReDI page (on every visit);
+     So the forms' own code puts the answers back: app.js openFromSave() on the R* Scoring Calculator and the R*
+     Scoring App page (with ?from=save) and uredi/open-save.js on the UReDI page (on every visit);
    - keeps the UReDI form's answers in this browser (localStorage) as they change, as the R* forms already do;
    - adds "Open a score file" beside Download score, and on the landing page (#static-open-here). It reads a file from
      Download score and opens the right form and dataset with it. The browser takes on the file's scorer ID, so
@@ -72,8 +72,11 @@
   // "open my save" request.
   const FORMS = {
     rstar_calculator: { source: "calculator", page: "calculator.html", fromSave: true, name: "R* Scoring Calculator" },
+    rstar_scoring_page: { source: "app_score_page", page: "scores.html", fromSave: true, name: "R* Scoring App" },
     uredi_calculator: { source: "uredi_calculator", page: "uredi/index.html", fromSave: false, name: "UReDI Calculator" },
   };
+  // The form a page's own Open a score file prefers, when a file holds more than one (body[data-page]).
+  const PAGE_FORM = { calculator: "rstar_calculator", scores: "rstar_scoring_page" };
   const ON_UREDI = /\/uredi\/(index\.html)?$/.test(location.pathname);
   let served = null; // what answered this page's "open my save": "file" or "browser"
 
@@ -173,13 +176,7 @@
       throw new Error("This isn't a score file from Download score.");
     const keys = Object.keys(data.forms);
     const key = (prefer && keys.includes(prefer) && prefer) || Object.keys(FORMS).find((k) => keys.includes(k));
-    if (!key) {
-      throw new Error(
-        keys.includes("rstar_scoring_page")
-          ? "This file is from the R* Vulnerability Scoring App page, which isn't in this copy of the site yet."
-          : "This score file has no form that this copy of the site can open."
-      );
-    }
+    if (!key) throw new Error("This score file has no form that this copy of the site can open.");
     const dataset = data.record.dataset_id;
     if (!dataset) throw new Error("This score file wasn't made for a dataset, so it can't be opened here.");
     const block = data.forms[key] || {};
@@ -252,7 +249,7 @@
   }
 
   function addOpenControls() {
-    const prefer = ON_UREDI ? "uredi_calculator" : document.body && document.body.dataset.page === "calculator" ? "rstar_calculator" : null;
+    const prefer = ON_UREDI ? "uredi_calculator" : (document.body && PAGE_FORM[document.body.dataset.page]) || null;
     document.querySelectorAll(".save-actions, #static-open-here").forEach((place) => {
       if (place.querySelector(".static-open")) return;
       const { box, error } = openControl(prefer);
@@ -266,6 +263,11 @@
     "This copy of the site can't save to the workshop's server. Press Download score to keep this form as a file on " +
     "your computer, then email the file to the workshop organizer. Tick at least one Dataset experience box first. " +
     "Open a score file opens a file you downloaded, to carry on with it.";
+  // The R* Scoring App page's, which also asks for a name and email.
+  const APP_INTRO = INTRO.replace(
+    "Tick at least one Dataset experience box first.",
+    "Your name and email are optional; tick at least one Dataset experience box first."
+  );
   const ID_HINT =
     "Made by this browser, or taken from the last score file you opened, and written into every file you download, " +
     "so your files can be kept together. It doesn't say who you are.";
@@ -380,8 +382,8 @@
       else if (t === "Download score" && !b.classList.contains("primary")) b.classList.add("primary");
     });
     document.querySelectorAll(".save-last").forEach(off);
-    document.querySelectorAll(".calc-save .score-intro, #urediSave .save-intro").forEach((p) => {
-      setText(p, INTRO);
+    document.querySelectorAll(".calc-save .score-intro, .save-section .score-intro, #urediSave .save-intro").forEach((p) => {
+      setText(p, p.closest(".save-section") ? APP_INTRO : INTRO);
       if (!p.classList.contains("static-note")) p.classList.add("static-note");
     });
     document.querySelectorAll("#scorer-id-hint, #uredi-scorer-id-hint").forEach((p) => setText(p, ID_HINT));
