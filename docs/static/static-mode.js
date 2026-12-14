@@ -23,7 +23,7 @@
 (function () {
   "use strict";
 
-  const BUILD = {"built": "2026-12-14", "commit": "6d7e38a", "framework": "79c35a55a8e2", "pages": ["calculator.html", "uredi/index.html", "index.html"]} || { built: "", commit: "", framework: "", pages: [] };
+  const BUILD = {"built": "2026-12-14", "commit": "6d7e38a", "framework": "79c35a55a8e2", "version": "0c986bd01f", "pages": ["calculator.html", "uredi/index.html", "index.html"]} || { built: "", commit: "", framework: "", pages: [] };
   const ROOT = new URL("../", document.currentScript.src); // static/ is one folder below the site's top
   const PAGES = new Set(BUILD.pages);
   const DATASET = new URLSearchParams(location.search).get("dataset");

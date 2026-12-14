@@ -305,3 +305,18 @@ def test_open_refuses_other_files(page: Page, tmp_path: Path, content, message):
     open_file(page, file)
     expect(page.locator(".static-open-error")).to_contain_text(message)
     expect(page).to_have_url(re.compile(r"/docs/index\.html$"))
+
+
+# ------------------------------------------------------------------ updates load as one set
+
+def test_scripts_and_styles_carry_the_build_version(page: Page):
+    """GitHub Pages lets browsers keep files for 10 minutes: each page asks for this build's scripts and styles."""
+    for path in ["index.html", "calculator.html?dataset=ghcn-daily", "uredi/index.html?dataset=ghcn-daily"]:
+        page.goto(path)
+        version = page.evaluate("window.RSTAR_STATIC.version")
+        assert version
+        refs = page.eval_on_selector_all(
+            "script[src], link[rel='stylesheet'][href]", "els => els.map(e => e.getAttribute('src') || e.getAttribute('href'))"
+        )
+        local = [r for r in refs if not re.match(r"^(?:[a-z]+:|//)", r)]
+        assert local and all(r.endswith(f"?v={version}") for r in local), local

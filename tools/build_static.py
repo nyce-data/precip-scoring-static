@@ -11,12 +11,16 @@ changes), with every script, stylesheet, font and data file they load, then:
   ask for the Dataset experience box before "Download score";
 - makes a few text changes in the copied files (PATCHES). Each must match exactly once, so if a page in app/ has
   changed, the build stops with an error instead of making a copy that is quietly wrong;
-- writes the landing page (tools/index.template.html) as docs/index.html.
+- writes the landing page (tools/index.template.html) as docs/index.html;
+- adds ?v=<version> to every script and stylesheet the pages load, the version being a hash of everything built.
+  GitHub Pages lets browsers keep a file for 10 minutes, so without it a page fetched just after an update could
+  run new HTML with old scripts.
 
 Nothing in docs/ is deleted. A file there that this build didn't write is listed at the end, so it can be put in
 the Trash by hand.
 """
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -76,6 +80,8 @@ def patches(pages):
 
 REF_RE = re.compile(r"""<(?:script|link)\b[^>]*?\b(?:src|href)=["']([^"'#?]+)""", re.I)
 CSS_URL_RE = re.compile(r"""url\(\s*["']?([^"')#?]+)""")
+# A local script or stylesheet in a <script> or <link> tag, for its ?v=.
+ASSET_TAG_RE = re.compile(r"""(<(?:script|link)\b[^>]*?\b(?:src|href)=")((?![a-z]+:|//)[^"#?]+\.(?:js|css))(")""", re.I)
 
 
 def local(ref):
@@ -166,11 +172,37 @@ def main():
         if not n:
             sys.exit(f"{page}: no <meta charset> to put the static layer after")
 
+    js_src = (TOOLS / "static-mode.js").read_text(encoding="utf-8")
+    css_src = (TOOLS / "static-mode.css").read_text(encoding="utf-8")
+    landing = (TOOLS / "index.template.html").read_text(encoding="utf-8")
+
+    # The version: a hash of everything the copy is made of, so it changes only when a file does.
+    digest = hashlib.sha1()
+    for rel in sorted(files):
+        digest.update(rel.encode())
+        digest.update(texts[rel].encode() if rel in texts else (source / rel).read_bytes())
+    for part in (js_src, css_src, landing):
+        digest.update(part.encode())
+    version = digest.hexdigest()[:10]
+
+    def versioned(text):
+        return ASSET_TAG_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}?v={version}{m.group(3)}", text)
+
+    for page in PAGES:
+        texts[page] = versioned(texts[page])
+    landing = versioned(landing)
+    # uredi/save.js adds save-core.js itself.
+    old = 'core.src = "../assets/save-core.js";'
+    if texts.get("uredi/save.js", "").count(old) != 1:
+        sys.exit("uredi/save.js: expected 1 match for its save-core.js line; app/ has changed: update the build.")
+    texts["uredi/save.js"] = texts["uredi/save.js"].replace(old, f'core.src = "../assets/save-core.js?v={version}";')
+
     built = date.today().isoformat()
     info = {
         "built": built,
         "commit": source_commit(source),
         "framework": framework_version(source),
+        "version": version,
         "pages": PAGES + ["index.html"],
     }
 
@@ -188,17 +220,15 @@ def main():
     for rel in sorted(files):
         write(rel, texts[rel] if rel in texts else source / rel)
 
-    js = (TOOLS / "static-mode.js").read_text(encoding="utf-8")
-    js = js.replace("/*BUILD_INFO*/null", json.dumps(info))
-    write("static/static-mode.js", js)
-    write("static/static-mode.css", (TOOLS / "static-mode.css").read_text(encoding="utf-8"))
-    write("index.html", (TOOLS / "index.template.html").read_text(encoding="utf-8"))
+    write("static/static-mode.js", js_src.replace("/*BUILD_INFO*/null", json.dumps(info)))
+    write("static/static-mode.css", css_src)
+    write("index.html", landing)
     write(".nojekyll", "")
 
     stale = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*")
                    if p.is_file() and p.relative_to(OUT).as_posix() not in written)
     print(f"Built {len(written)} files in {OUT} (from {source}, commit {info['commit'] or '?'}, "
-          f"framework {info['framework'] or '?'}).")
+          f"framework {info['framework'] or '?'}, version {version}).")
     if stale:
         print("Not from this build (put them in the Trash if they're no longer needed):")
         for rel in stale:
