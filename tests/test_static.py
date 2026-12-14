@@ -107,6 +107,12 @@ def test_datasets_link_opens_the_dataset_card(page: Page):
 
 # ------------------------------------------------------------------ both forms
 
+def expect_no_footer(page: Page):
+    """The build line ("Download-only copy … built … R* framework …") was removed at the user's request (2026-12-14)."""
+    expect(page.locator("#static-footer")).to_have_count(0)
+    expect(page.get_by_text("Download-only copy of the workshop's scoring site")).to_have_count(0)
+
+
 @pytest.mark.parametrize("dataset", DATASETS)
 @pytest.mark.parametrize("form", FORMS)
 def test_form_has_no_server_parts(page: Page, form, dataset):
@@ -121,7 +127,7 @@ def test_form_has_no_server_parts(page: Page, form, dataset):
     nav = page.locator("#topNav")
     expect(nav.get_by_role("link", name="View Scores")).to_have_count(0)
     expect(nav.get_by_role("link", name="Metadata")).to_be_visible()
-    expect(page.locator("#static-footer")).to_contain_text("framework")
+    expect_no_footer(page)
 
     assert not [u for u in watch.requests if "/api/" in u], "a request reached for the server"
     assert watch.failed == []
@@ -373,7 +379,7 @@ def test_other_rstar_pages_work_with_no_server(page: Page, path):
     expect(nav.get_by_role("link", name="View Scores")).to_have_count(0)
     expect(nav.get_by_role("link", name="Metadata")).to_be_visible()
     expect(nav.get_by_role("link", name="Datasets")).to_be_visible()
-    expect(page.locator("#static-footer")).to_contain_text("framework")
+    expect_no_footer(page)
     assert missing_links(page) == []
 
     assert not [u for u in watch.requests if "/api/" in u], "a request reached for the server"
@@ -465,7 +471,7 @@ def check_page(page: Page, watch: Watch):
     page.wait_for_load_state("networkidle")
     nav = page.locator("#topNav")
     expect(nav.get_by_role("link", name="View Scores")).to_have_count(0)
-    expect(page.locator("#static-footer")).to_contain_text("How this copy works")
+    expect_no_footer(page)
     assert missing_links(page) == []
     assert not [u for u in watch.requests if "/api/" in u], "a request reached for the server"
     assert watch.failed == []

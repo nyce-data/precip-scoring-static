@@ -15,16 +15,18 @@
      main button, and says to email the file; rewords the few lines that speak of the server or a save;
    - asks for at least one Dataset experience box before Download score, as the site asks before Save score, since
      the file is the submission here;
-   - hides links to pages that aren't in the copy (tabs and the top bar), and turns other such links into plain text;
-   - adds a footer with the build date and the framework version, so a file sent in can be matched to its copy, and
-     a link to "How this copy works" (start.html; the landing page until step 4 put the dashboard first).
+   - hides links to pages that aren't in the copy (tabs and the top bar), and turns other such links into plain text.
+
+   It adds no footer: the line with the build date, framework version and "How this copy works" was removed at the
+   user's request (2026-12-14). A downloaded file still carries the framework version in its submission block, and
+   window.RSTAR_STATIC still has the build's date and commit.
 
    The pages draw their headers and save areas from script, and again when the dataset changes, so the changes are
    made again on every change to the page (a MutationObserver). Each change checks first, so it settles at once. */
 (function () {
   "use strict";
 
-  const BUILD = {"built": "2026-12-14", "commit": "cbf6f02", "framework": "79c35a55a8e2", "version": "8711112890", "pages": ["index.html", "metadata.html", "archive.html", "dataset.html", "overview.html", "calculator.html", "uredi/index.html", "rstar-guide.html", "scores.html", "data-risk.html", "people-risk.html", "repository-resilience.html", "dependent-infrastructure.html", "graph.html", "start.html"], "start": "start.html"} || { built: "", commit: "", framework: "", pages: [] };
+  const BUILD = {"built": "2026-12-14", "commit": "89d82d4", "framework": "79c35a55a8e2", "version": "46ec4b6afc", "pages": ["index.html", "metadata.html", "archive.html", "dataset.html", "overview.html", "calculator.html", "uredi/index.html", "rstar-guide.html", "scores.html", "data-risk.html", "people-risk.html", "repository-resilience.html", "dependent-infrastructure.html", "graph.html", "start.html"], "start": "start.html"} || { built: "", commit: "", framework: "", pages: [] };
   const ROOT = new URL("../", document.currentScript.src); // static/ is one folder below the site's top
   const PAGES = new Set(BUILD.pages);
   const DATASET = new URLSearchParams(location.search).get("dataset");
@@ -390,30 +392,11 @@
     document.querySelectorAll("#scorer-id-hint, #uredi-scorer-id-hint").forEach((p) => setText(p, ID_HINT));
   }
 
-  function addFooter() {
-    if (!document.body || document.getElementById("static-footer")) return;
-    const parts = ["Download-only copy of the workshop's scoring site"];
-    if (BUILD.built) parts.push("built " + BUILD.built + (BUILD.commit ? " from " + BUILD.commit : ""));
-    if (BUILD.framework) parts.push("R* framework " + BUILD.framework);
-    const footer = document.createElement("footer");
-    footer.id = "static-footer";
-    footer.className = "static-footer";
-    footer.textContent = parts.join(" · ");
-    if (BUILD.start && !location.pathname.endsWith("/" + BUILD.start)) {
-      const a = document.createElement("a");
-      a.href = new URL(BUILD.start, ROOT).href;
-      a.textContent = "How this copy works";
-      footer.append(" · ", a);
-    }
-    document.body.append(footer);
-  }
-
   function fixAll() {
     fixLinks();
     fixSaveAreas();
     addOpenControls();
     reword();
-    addFooter();
   }
 
   // ------------------------------------------------- Dataset experience first
