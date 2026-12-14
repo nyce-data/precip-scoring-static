@@ -1,0 +1,221 @@
+/* The header's dataset box and its "Change dataset" panel (dataset-chooser.js; the user, 2026-12-11), on the R*
+   pages, the Metadata page and the UReDI page. Every rule is under .dsc, with fonts, margins and box sizing set here,
+   since the UReDI page's own CSS resets every element ("* { margin: 0; padding: 0 }") and the Metadata and UReDI
+   pages don't load styles.css (.btn). Colours are the site's: the header label #A0B6C0 (6.6:1 on the navy), the
+   buttons #2F79A6 with white text (4.8:1), the dashboard's data-source tag colours. */
+
+.dsc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.dsc-label {
+  font: 500 0.6875rem 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #A0B6C0;
+}
+/* The name on two lines at most; the whole name is its tooltip and is read in full by screen readers. */
+.dsc-name {
+  max-width: 24rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #FFFFFF;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dsc-open,
+.dsc-close {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 6px 12px;
+  font: 500 0.875rem 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.4;
+  color: #FFFFFF;
+  background: #2F79A6;
+  border: 1px solid #FFFFFF;
+  border-radius: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dsc-open:hover,
+.dsc-close:hover { background: #24668E; }
+.dsc-open:focus-visible,
+.dsc-close:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
+/* ------------------------------------------------------------ the panel */
+.dsc-dialog {
+  box-sizing: border-box;
+  width: min(860px, 94vw);
+  max-width: 94vw;
+  max-height: 86vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #D5E0E4;
+  border-radius: 0;
+  background: #FFFFFF;
+  color: #183346;
+  font: 400 0.9375rem/1.45 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow: hidden;
+}
+.dsc-dialog[open] { display: flex; flex-direction: column; }
+.dsc-dialog::backdrop { background: rgba(11, 22, 32, 0.55); }
+.dsc-dialog *,
+.dsc-dialog *::before,
+.dsc-dialog *::after { box-sizing: border-box; }
+
+.dsc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 18px;
+  background: #1F3244;
+}
+.dsc-title {
+  margin: 0;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #FFFFFF;
+}
+
+.dsc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 16px;
+  margin: 0;
+  padding: 14px 18px;
+  background: #EDF3F5;
+  border-bottom: 1px solid #D5E0E4;
+}
+.dsc-field { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.dsc-field-search { flex: 1 1 16rem; }
+.dsc-field-label {
+  font: 500 0.6875rem 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #46606F;
+}
+.dsc-field input,
+.dsc-field select {
+  margin: 0;
+  padding: 6px 8px;
+  font: 500 0.875rem 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1F3244;
+  background: #FFFFFF;
+  border: 1px solid #46606F;
+  border-radius: 0;
+}
+.dsc-field input:focus-visible,
+.dsc-field select:focus-visible,
+.dsc-source:focus-visible { outline: 2px solid #2A5367; outline-offset: 2px; }
+
+.dsc-sources { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.dsc-sources .dsc-field-label { margin-right: 4px; }
+.dsc-source {
+  margin: 0;
+  padding: 3px 10px;
+  font: 500 0.8125rem 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1F3244;
+  background: #FFFFFF;
+  border: 1px solid #46606F;
+  border-radius: 0;
+  cursor: pointer;
+}
+.dsc-source[aria-pressed="true"] { color: #FFFFFF; background: #1F3244; border-color: #1F3244; }
+
+.dsc-count {
+  margin: 0;
+  padding: 8px 18px;
+  font-size: 0.8125rem;
+  color: #46606F;
+  border-bottom: 1px solid #D5E0E4;
+}
+
+.dsc-results {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+.dsc-results li { margin: 0; padding: 0; }
+.dsc-result {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: start;
+  margin: 0;
+  padding: 9px 18px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: #FFFFFF;
+  border: 0;
+  border-bottom: 1px solid #D5E0E4;
+  border-radius: 0;
+  cursor: pointer;
+}
+.dsc-result:hover { background: #E3EDF0; }
+.dsc-result:focus-visible { outline: 2px solid #2A5367; outline-offset: -2px; }
+.dsc-result[aria-current="true"] { background: #E0F2FF; box-shadow: inset 4px 0 0 #1F3244; }
+.dsc-result-text { display: flex; flex-direction: column; min-width: 0; }
+.dsc-short { font-size: 0.9375rem; font-weight: 600; color: #183346; }
+.dsc-long { font-size: 0.8125rem; color: #46606F; }
+.dsc-now {
+  margin-top: 2px;
+  font: 500 0.6875rem 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #1F3244;
+}
+.dsc-result mark { background: #FFE58A; color: inherit; padding: 0; }
+.dsc-empty { padding: 14px 18px !important; font-size: 0.875rem; color: #46606F; }
+
+.dsc-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 17rem; }
+.dsc-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  font: 500 0.6875rem 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #434343;
+  background: #FFFFFF;
+  border: 1px solid transparent;
+}
+/* The dashboard's data-source tag colours (--tag-*-bg in dashboard.css), #434343 text on each (4.9:1 or more). */
+.dsc-tag-source[data-source="Gauge-based"] { background: #79D49B; }
+.dsc-tag-source[data-source="Satellite"] { background: #B0ECFF; }
+.dsc-tag-source[data-source="Reanalysis"] { background: #C6B9FB; }
+.dsc-tag-source[data-source="Merged / blended"] { background: #FFD28A; }
+.dsc-tag-coverage { color: #46606F; border-color: #D5E0E4; }
+.dsc-tag-status { color: #6B5300; border-color: #8A6D00; }
+
+/* ------------------------------------------------------------ phone */
+@media (max-width: 600px) {
+  .dsc { width: 100%; }
+  .dsc-name { flex: 1 1 12rem; max-width: none; }
+  .dsc-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+  }
+  .dsc-result { grid-template-columns: 1fr; }
+  .dsc-tags { justify-content: flex-start; max-width: none; }
+}

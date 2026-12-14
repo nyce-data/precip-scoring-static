@@ -1,0 +1,108 @@
+/* The top bar on every page (the user, 2026-12-09): links to the site's four sections, Dashboard, Metadata,
+   R* Vulnerability Scoring and UReDI Scoring ("UReDI Calculator" until 2026-12-10).
+   White on #21293A (14.5:1); the current section on a #1F3244 block
+   with a #C6C6C6 line under it (the user's CSS, 2026-12-09; #3B5E80 with a #3971A7 block, then #292A2C with #33415C,
+   before).
+   topnav.js points each link at the dataset being looked at. Loaded by the dashboard, Metadata, archive and R*
+   pages and by uredi/index.html, so it carries its own font and sizes rather than any page's variables. */
+
+.top-nav {
+  background: #21293A;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  position: relative;
+  z-index: 2;
+}
+
+.top-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.top-nav li {
+  margin: 0;
+  padding: 0;
+}
+
+.top-nav a {
+  display: block;
+  /* Every link has the current one's padding and a line's room under it (transparent but for the current one), so
+     the words stay put when another section is the current one (the user, 2026-12-09). The 20px sides space the
+     links 40px apart. */
+  padding: 10px 20px;
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  border: 0;
+  border-bottom: 4px solid transparent;
+}
+
+.top-nav a:hover {
+  /* Hovering a link shows a 4px line in the current link's place, near white (#E8ECF1, 12.3:1 on the bar), with no
+     block behind it (the user's "hover 4", lighter, 2026-12-09; a 1px underline before). */
+  color: #FFFFFF;
+  text-decoration: none;
+  border-bottom-color: #E8ECF1;
+}
+
+.top-nav a[aria-current="page"],
+.top-nav a[aria-current="page"]:hover {
+  /* The current section (the user, 2026-12-09): a #1F3244 block, white text 13.1:1, and a 4px #C6C6C6 line under it
+     that stands out 8.5:1 from the bar, as the block alone doesn't. */
+  background-color: #1F3244;        /* the header's navy */
+  border-bottom-color: #C6C6C6;
+  text-decoration: none;
+}
+
+.top-nav a:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.top-nav sup {
+  font-size: 0.6em;
+  line-height: 0;
+}
+
+/* In the navy frame (.dashboard has 32px sides): the bar spans the frame's whole width and its links line up with
+   the header's text (32px frame + 32px header padding). */
+.dashboard > .top-nav {
+  margin: 0 -32px;
+}
+
+.dashboard > .top-nav ul {
+  padding: 0 44px;                  /* + the links' 20px = 64px */
+}
+
+/* The header under the bar needs less room above it (it had 72px, or 40px on the R* pages, with nothing above). */
+.dashboard > .top-nav ~ .dashboard-header {
+  padding-top: 32px;
+  /* "Back to top" (#top, the Metadata page's header) scrolls the bar into view too. */
+  scroll-margin-top: 52px;
+}
+
+@media (max-width: 700px) {
+  .dashboard > .top-nav {
+    margin: 0 -16px;
+  }
+
+  .dashboard > .top-nav ul {
+    padding: 0 6px;
+  }
+
+  .top-nav a {
+    font-size: 1rem;
+    padding: 8px 14px;
+  }
+}
+
+@media print {
+  .top-nav {
+    display: none;
+  }
+}

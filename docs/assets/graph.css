@@ -1,0 +1,196 @@
+/* The R* score graph (assets/graph.js): its colours and rules, used by graph.html (through styles.css, which
+   imports this file) and by the View Scores page (view-scores.html, under its table; G3 of
+   notes/view-scores-graphs-plan.md). Moved here from styles.css on 2026-12-09, unchanged, so View Scores can draw
+   the graph without styles.css's page-wide rules. The general colours they use (--surface, --text, --muted,
+   --border, --font, ...) come from styles.css's :root on the R* pages and from .vs-graph in view-scores.css. */
+
+:root {
+  --na-bg: #000000;
+  --na-text: #ffffff;
+  --na-border: #000000;
+  --score-bg: #2B5FB4;      /* white text 6:1; blue, so a score never looks like a black NA */
+  --score-text: #ffffff;
+  /* Score graph category colours (checked with the dataviz palette validator). */
+  --cat-p: #2a78d6;
+  --cat-d: #eb6834;
+  --cat-dirs: #1baf7a;
+  --cat-rrs: #6250d6;
+  /* The R* node once it has a value, by triage tier, black text on each (the user's colours, 2026-12-08; always
+     red #c62828 before, then solid red, yellow and green earlier that day): red R* ≥ 70, yellow 40–69, green < 40.
+     The score graph's summary line and triage box use the same fills. Since 2026-12-11 the tier tints (the user's
+     CSS, as the calculator's and View Scores' tiers; #ff723b, #fffc92, #a3f19d before). */
+  --rstar-bg: #ff8672;
+  --rstar-border: #943915;
+  --rstar-text: #000000;
+  --rstar-mid-bg: #fffdb8;
+  --rstar-mid-border: #949228;
+  --rstar-low-bg: #b8ffb2;
+  --rstar-low-border: #2b8723;
+  /* Stance colours, on the score graph's evidence nodes and the evidence tags: green "for", red "against"
+     (5.4:1 and 5.6:1 on white). The tags are solid, like the graph's filled dots. */
+  --ev-for: #1d7a46;
+  --ev-against: #c62828;
+  --ev-on: #ffffff;
+  /* A formal RCS score's subcategory nodes and lines (G-12). */
+  --rcs-edge: #6b6b6b;
+  --rcs-fill: #e6e6e6;
+}
+
+.graph-formula { font-weight: 500; }  /* as .score-formula, which graph.html's formula box also has */
+.graph-formula .formula-times { font-size: 0.75em; margin: 0 0.1em; }
+
+/* The user, 2026-12-08: the R* node's colour behind it once R* has a value (black text), navy-blue #37678d with
+   white text (6.0:1) while it is NA. */
+.graph-summary { margin: 0 0 16px; font-size: 1rem; padding: 5px 5px 5px 10px; background-color: #37678d; color: #fff; }
+.graph-summary-note { margin: 10px 0 0; color: var(--body); }
+.graph-summary.tier-high { background: var(--rstar-bg); color: #000; }
+.graph-summary.tier-mid { background: var(--rstar-mid-bg); color: #000; }
+.graph-summary.tier-low { background: var(--rstar-low-bg); color: #000; }
+/* The intro text with the triage tiers in a box on its right (the user, 2026-12-08). */
+/* A grid, not a max-width on the text (the user, 2026-12-08): the text column takes the room the triage box
+   leaves; under 860px the box goes below the text. */
+.graph-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); align-items: start; gap: 16px 40px; margin: 0 0 20px; }
+@media (max-width: 860px) { .graph-intro { grid-template-columns: minmax(0, 1fr); } }
+.graph-intro .lede { max-width: none; margin: 0 0 26px; }  /* 10px more room above the R* box (the user, 2026-12-08) */
+/* One width for every score and triage label (the user, 2026-12-08; the full column, then 26rem, before): the
+   longest, "R* = 69.5 (triage: Stabilize and mirror)", measures 30ch with the padding, plus about 2ch of room on the
+   right. In ch, so it follows the font and text size. Narrower only when the column is. */
+.graph-intro .graph-summary { margin: 0; width: 32ch; max-width: 100%; box-sizing: border-box; }
+.graph-tiers { margin: 0; padding: 0; list-style: none; border: 1px solid #B8CAD1; background: var(--surface); font-size: 0.88rem; }
+.graph-tiers li { display: grid; grid-template-columns: 6.5em 1fr; gap: 2px 10px; padding: 6px 10px; border-left: 6px solid var(--tier-edge); background: var(--tier-fill); color: #000; }
+.graph-tiers li + li { border-top: 1px solid var(--surface); }
+/* The tier box's tints the user's CSS of 2026-12-11, the same as the calculator's tiers (styles.css .tier-red /
+   -amber / -green) and, since later that day, the R* node's; the edges stay. */
+.graph-tiers .tier-high { --tier-fill: var(--rstar-bg); --tier-edge: var(--rstar-border); }
+.graph-tiers .tier-mid { --tier-fill: var(--rstar-mid-bg); --tier-edge: var(--rstar-mid-border); }
+.graph-tiers .tier-low { --tier-fill: var(--rstar-low-bg); --tier-edge: var(--rstar-low-border); }
+.graph-tier-range { grid-row: span 2; font-family: var(--mono); font-weight: 700; }
+.graph-tier-label { font-weight: 700; }
+.graph-panel { margin: 0 0 16px; background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--card-rule); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow); }
+.graph-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin: 0 0 8px; }
+.graph-controls .graph-options { margin: 0; }
+/* The R* formula, boxed (.graph-controls in the selector so it wins over .score-formula in styles.css, which comes
+   after this file), on the right of the "Repository resilience subcategory lines show" row (the user, 2026-12-08). */
+.graph-controls .graph-formula { margin: 0 0 0 auto; padding: 6px 14px; font-size: 1rem; border: 1px solid #B8CAD1; border-radius: var(--radius); background: white; color: var(--text); white-space: nowrap; }  /* the user, 2026-12-08 (#BFD8EC earlier that day) */
+/* Zoom in / Zoom out / Fit (the Dataset graph's .rg-controls buttons), on the right of the switch's row. */
+.graph-ev-control .graph-zoom { margin: 0 0 0 auto; }
+/* Own row, so the switch stays put whether or not the "Showing N evidence items" status is shown. */
+.graph-ev-control { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.graph-ev-status { margin: 0; font-size: 0.85rem; color: var(--muted); }
+/* While the switch is off: the message's room, hidden, so turning it on doesn't move the graph (2026-12-11). */
+.graph-ev-status:empty::before { content: attr(data-reserve); visibility: hidden; }
+.graph-note { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); max-width: 90ch; }
+
+/* What the RRS subcategory lines show: a fixed note now (the radio buttons were removed, user, 2026-11-28). */
+.graph-options { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 8px; min-width: 0; font-size: 0.92rem; }
+.graph-options-label { font-weight: 600; }
+.graph-options-label::after { content: ":"; }
+.graph-wrap { position: relative; overflow-x: auto; }
+/* The evidence nodes' key in the graph's upper right (the user's images, 2026-12-11): a narrow box in the room right
+   of the graph, over the frame, so the graph stays centred where it is with the evidence off and the switch never
+   moves it. One item a line, left aligned, each mark beside its item's first line, in the page's text colour. Where
+   that room is too small (under 1200px) or a zoom makes the graph wider than its own size (.is-zoomed, graph.js), the
+   key goes above the graph, its items side by side on the right; there it keeps its room while the switch is off
+   (.is-off, hidden), so the graph doesn't move either. */
+.graph-stage { position: relative; }
+.graph-ev-key { position: absolute; top: 0; right: 0; z-index: 1; width: 11em; display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: 0.9rem; line-height: 1.35; color: var(--text); text-align: start; }
+.graph-ev-key li { display: flex; align-items: flex-start; gap: 10px; }
+.graph-ev-key .g-key-mark { margin-top: 0.15em; }
+.graph-ev-key.is-off { visibility: hidden; }
+@media (max-width: 1200px) {
+  .graph-ev-key { position: static; width: auto; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 10px 22px; margin: 0 0 10px; }
+  .graph-ev-key li { width: 11em; }
+}
+.graph-stage.is-zoomed .graph-ev-key { position: static; width: auto; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; gap: 10px 22px; margin: 0 0 10px; }
+.graph-stage.is-zoomed .graph-ev-key li { width: 11em; }
+.graph-scroll-hint { display: none; margin: 0 0 6px; font-size: 0.85rem; color: var(--muted); }
+/* The hint shows while a zoom makes the graph wider than its frame (graph.js, applyZoom). Under 700px the graph
+   fits the panel at first and after "Fit", and the formula box wraps inside the panel (the user, 2026-12-08: it
+   was at least 551px wide and scrolled, and the formula ran past the panel). */
+.graph-scroll-hint:not([hidden]) { display: block; }
+@media (max-width: 700px) {
+  .graph-wrap .g-svg { min-width: 0; }
+  .graph-controls .graph-formula { white-space: normal; margin-left: 0; max-width: 100%; }
+}
+@media (max-width: 660px) { .graph-panel { padding: 12px; } }
+/* One size with or without the evidence dots (the drawing always leaves room for them), so the switch doesn't move it.
+   90% of the earlier 720-980px (user, 2026-11-28: it ran past a laptop screen), then 85% of that (551-750px,
+   user, 2026-11-28). */
+.g-svg { display: block; width: 100%; min-width: 551px; max-width: 750px; height: auto; margin: 0 auto; font-family: var(--font); }
+/* The R* Score Graph page 10% smaller again (496-675px; the user, 2026-12-10: its frame fits the screen better). View
+   Scores' R* graph uses the same size (G-27, view-scores.css). On a phone (700px and under) the rule above's min-width 0 still applies. */
+body[data-page="graph"] .g-svg { max-width: 675px; }
+@media (min-width: 701px) { body[data-page="graph"] .g-svg { min-width: 496px; } }
+
+/* Evidence nodes: shape = stance, filled = sets the score, outline = low confidence, grey ring = context */
+.g-evidence { animation: g-fade-in 0.15s ease-out; }
+.g-ev-line { stroke: var(--muted); stroke-width: 0.75; stroke-opacity: 0.5; }
+/* Stance colour: green "for", red "against". Shape says the same (circle, diamond), so it never rests on colour alone. */
+.g-ev.for, .k-ev.for { --ev: var(--ev-for); }
+.g-ev.against, .k-ev.against { --ev: var(--ev-against); }
+.g-ev { fill: var(--ev); stroke: var(--surface); stroke-width: 1; }
+.g-ev.hollow { fill: var(--surface); stroke: var(--ev); stroke-width: 1.5; }
+.g-ev.context { fill: none; stroke: var(--muted); stroke-width: 1.25; }
+.g-ev-hit { fill: transparent; }
+.g-ev-dot { cursor: pointer; }
+.g-ev-dot:hover .g-ev { stroke: var(--text); stroke-width: 1.5; }
+.g-ev-group { transition: opacity 0.15s ease; }
+.g-evidence.has-active .g-ev-group:not(.is-active) { opacity: 0.2; }
+@keyframes g-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.g-key-mark .k-ev { fill: var(--ev); stroke: none; }
+.g-key-mark .k-ev.hollow { fill: none; stroke: var(--ev); stroke-width: 1.5; }
+.g-key-mark .k-ev.context { fill: none; stroke: var(--muted); stroke-width: 1.25; }
+.g-edge { stroke: var(--c); stroke-linecap: round; }
+.g-edge.na { stroke: var(--na-border); stroke-dasharray: 5 4; stroke-linecap: butt; }
+/* A formal RCS score's subcategories (a saved form on View Scores; G-12 of notes/view-scores-graphs-plan.md): grey,
+   not the category's colour and not NA's black. Edge #6b6b6b is 5.3:1 on white; text keeps --text (#183346), 11:1
+   on the #e6e6e6 fill. */
+.g-edge.rcs { stroke: var(--rcs-edge); }
+.g-circle.sub.rcs { stroke: var(--rcs-edge); fill: var(--rcs-fill); }
+.g-rcs-note { font-size: 10px; }  /* "RCS score" fits inside the 62px circle on its third line */
+.g-circle { stroke: var(--c); stroke-width: 3; fill: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+.g-circle.cat { stroke-width: 4; }
+.g-circle.center { stroke: var(--text); stroke-width: 4; fill: var(--surface); }
+.g-circle.na { fill: var(--na-bg); }
+.g-circle.center.na { stroke: var(--na-border); }
+.g-center.scored .g-circle.center { fill: var(--rstar-bg); }
+.g-center.scored text { fill: var(--rstar-text); }
+.g-center.scored.tier-mid .g-circle.center { fill: var(--rstar-mid-bg); }
+.g-center.scored.tier-low .g-circle.center { fill: var(--rstar-low-bg); }
+/* A near-black edge on the scored R* node, whatever its tier, so it stands apart from the category nodes, whose
+   edges are a darker shade of their fill (the user, 2026-12-08). */
+.g-center.scored .g-circle.center { stroke: #1f1f1f; }
+.g-node { cursor: pointer; }
+.g-node:hover .g-circle { stroke-width: 5; }
+.g-node:focus { outline: none; }
+.g-node:focus-visible .g-circle { stroke: var(--focus); stroke-width: 6; }
+.g-svg text { fill: var(--text); pointer-events: none; }
+.g-svg text.on-na { fill: var(--na-text); }
+/* The graph's labels sit in fixed-size SVG circles, so they stay in px (the graph has its own Zoom buttons);
+   rem would let a larger browser text size push them out of the circles (2026-12-09). */
+.g-id { font: 700 12px var(--mono); }
+/* R* and the four category nodes: names larger, scores smaller (the user, 2026-12-08: names 15px, scores 18px
+   and 22px before). */
+.g-id.big { font: 700 19px var(--mono); }
+.g-id.bigger { font: 700 22px var(--mono); }
+.g-val { font-weight: 700; font-size: 14px; }
+.g-val.big { font-size: 14px; }
+.g-val.bigger { font-size: 16px; }
+.g-small { font-size: 14px; }  /* the user, 2026-12-08 (12px earlier that day, 11px before) */
+.g-svg text.g-small:not(.on-na) { fill: #414040; }  /* the user, 2026-12-08 (var(--muted) before) */
+.g-tip { position: absolute; z-index: 2; max-width: 320px; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; font-size: 0.84rem; line-height: 1.4; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 2px 10px rgba(20, 30, 45, 0.18); pointer-events: none; }
+.g-tip[hidden] { display: none; }
+.graph-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--border); list-style: none; font-size: 0.85rem; color: var(--muted); }
+.graph-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.g-key-dot { width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--c) 16%, var(--surface)); border: 3px solid var(--c); flex: none; }
+/* The R* colours with a black outline (the user, 2026-12-11; each colour's darker edge before). */
+.g-key-dot.rstar { background: var(--rstar-bg); border: 1.5px solid #000; }
+.g-key-dot.rstar.tier-mid { background: var(--rstar-mid-bg); }
+.g-key-dot.rstar.tier-low { background: var(--rstar-low-bg); }
+.g-key-mark { display: inline-flex; flex: none; }
+.g-key-mark .k-line { stroke: var(--text); stroke-linecap: round; }
+.g-key-mark .k-line.na { stroke: var(--na-border); stroke-dasharray: 5 4; stroke-linecap: butt; }
+.g-key-mark .k-line.rcs { stroke: var(--rcs-edge); }
+.graph-table-box { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; overflow-x: auto; }
+.graph-table-box[hidden] { display: none; }
+.graph-table tr.is-cat th, .graph-table tr.is-cat td { font-weight: 700; background: var(--surface-2); }

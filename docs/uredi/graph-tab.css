@@ -1,0 +1,278 @@
+/* The UReDI Graph tab (S2 and S2b of notes/uredi-scoring-tabs-plan.md; graph-tab.js): graph.html's layout and CSS
+   (decision T-12). The graph is drawn by ../assets/uredi-graph.js with ../assets/graph.css and
+   ../assets/uredi-graph.css, as on graph.html; the R* pages' own rules it relies on (styles.css's :root colours, its
+   white content panel .rstar-main, h1 and h2, the dataset box .dataset-strip, .lede, the table and its button; the
+   Zoom buttons' .rg-controls in dashboard.css) are copied here with their values, under .uredi-graph-panel. The page
+   doesn't load styles.css or dashboard.css whole: their page-wide rules would restyle the colleague's form, and the
+   colleague's (body, *, a) would reach in here. e2e/test_uredi_tabs.py compares the computed styles with graph.html's. */
+
+.uredi-graph-panel {
+  /* styles.css's :root */
+  --surface: #FFFFFF;
+  --surface-2: #EDF3F5;
+  --text: #183346;
+  --body: #405B68;
+  --muted: #46606F;
+  --border: #D5E0E4;
+  --control-border: #5C7A8C;
+  --accent: #1F3244;
+  --accent-soft: #E3EDF0;
+  --link: #2B5FB4;
+  --link-hover: #1D4785;
+  --focus: #2A5367;
+  --card-rule: #235C70;
+  --radius: 0;
+  --shadow: none;
+  --font: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* .content-panel.rstar-main, with the R* pages' body text */
+  display: block;
+  background: var(--surface);
+  padding: 28px 24px 36px;
+  font: 0.9375rem/1.55 var(--font);
+  color: var(--body);
+}
+
+.uredi-graph-panel :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.uredi-graph-panel h1 {
+  font-family: var(--font);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+
+.uredi-graph-panel h1:focus {
+  outline: none;                   /* focused by tabs.js when the tab is shown; not a control */
+}
+
+.uredi-graph-panel h2 {
+  font-family: var(--font);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #1a5e9e;
+  margin: 0 0 8px;
+}
+
+.uredi-graph-panel p,
+.uredi-graph-panel figure {
+  margin: 0;
+}
+
+.uredi-graph-panel a {
+  color: var(--link);
+  border-bottom: 0;                /* the colleague's "a" rule's underline */
+}
+
+/* The dataset box, as the R* pages' .dataset-strip. */
+.uredi-graph-panel .dataset-strip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--card-rule);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.uredi-graph-panel .dataset-strip[hidden] {
+  display: none;
+}
+
+.uredi-graph-panel .dataset-strip h2 {
+  margin-bottom: 6px;
+}
+
+.uredi-graph-panel .dataset-strip dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px 20px;
+  margin: 0;
+}
+
+.uredi-graph-panel .dataset-strip dt,
+.uredi-graph-panel .score-table thead th {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #304450;
+}
+
+.uredi-graph-panel .dataset-strip dd {
+  margin: 2px 0 0;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* The intro: graph.css's .graph-intro and .graph-intro .lede over styles.css's .lede. */
+.uredi-graph-panel .lede {
+  color: var(--body);
+  max-width: 72ch;
+  margin: 0 0 20px;
+}
+
+.uredi-graph-panel .graph-intro .lede {
+  max-width: none;
+  margin: 0 0 26px;
+}
+
+/* The state line (graph-tab.js) between the lede and the Priority line. */
+.uredi-graph-panel .graph-intro .lede + .uredi-graph-state {
+  margin: -14px 0 16px;
+}
+
+.uredi-graph-state {
+  color: var(--muted);
+}
+
+.uredi-graph-panel .graph-tiers li {
+  margin: 0;
+}
+
+/* Zoom in / Zoom out / Fit: the Dataset graph's .rg-controls buttons (dashboard.css). */
+.uredi-graph-panel .rg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 12px;
+}
+
+.uredi-graph-panel .rg-zoom {
+  display: inline-flex;
+}
+
+.uredi-graph-panel .rg-controls button {
+  background: #E3EDF0;
+  border: 1px solid #2A5367;
+  padding: 8px 14px;
+  color: #1F3244;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: normal;
+  cursor: pointer;
+}
+
+.uredi-graph-panel .rg-controls button + button {
+  border-left: none;
+}
+
+.uredi-graph-panel .rg-controls button:hover {
+  background: #B1DAFB;
+}
+
+.uredi-graph-panel .rg-controls button:focus-visible {
+  outline: 3px solid #2A5367;
+  outline-offset: 2px;
+}
+
+/* "The graph as a table": styles.css's button, table and hidden caption. */
+.uredi-graph-panel .score-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.uredi-graph-panel .details-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.uredi-graph-panel .details-toggle:hover {
+  background: var(--accent-soft);
+}
+
+.uredi-graph-panel .details-toggle svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.uredi-graph-panel .details-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.uredi-graph-panel .score-intro {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.uredi-graph-panel .score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.uredi-graph-panel .score-table th,
+.uredi-graph-panel .score-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 8px;
+  border-top: 1px solid var(--border);
+}
+
+.uredi-graph-panel .score-table thead th {
+  border-top: none;
+}
+
+.uredi-graph-panel .score-table td:nth-child(3) {
+  white-space: nowrap;
+}
+
+.uredi-graph-panel .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.uredi-graph-panel sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+@media (max-width: 700px) {
+  .uredi-graph-panel {
+    padding: 20px 16px 28px;
+  }
+  .uredi-graph-panel h1 {
+    font-size: 1.45rem;
+  }
+}
+
+@media print {
+  .uredi-graph-panel .score-actions,
+  .uredi-graph-panel .rg-controls {
+    display: none;
+  }
+}
+
+/* The UReDI Graph tab's graph 20% smaller (656px wide at most, from uredi-graph.css's 820px; min-width 441px from
+   graph.css's 551px; the user, 2026-12-10): the Priority formula above it, the formulas under it and the key fit on
+   the screen together. View Scores' UReDI graph uses the same size (G-27, view-scores.css); on a phone graph.css's min-width 0 still applies. */
+.uredi-graph-panel .g-svg.ug-svg { max-width: 656px; }
+@media (min-width: 701px) { .uredi-graph-panel .g-svg.ug-svg { min-width: 441px; } }

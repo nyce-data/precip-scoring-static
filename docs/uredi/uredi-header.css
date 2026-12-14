@@ -1,0 +1,218 @@
+/* The UReDI Scoring page's frame, header and tabs (S1 and S2b of notes/uredi-scoring-tabs-plan.md; decisions T-11,
+   T-13 and T-14). They are the R* pages' own: the navy frame (.dashboard in ../assets/dashboard/dashboard.css), the
+   header (.dashboard-header, .header-top, .header-label, .header-divider there; .site-header, .rstar-bar, .brand,
+   .dataset-picker and .cat-nav in ../assets/styles.css) and the footer (.site-footer, .dashboard-footer). The page
+   doesn't load those files, which would restyle the colleague's form, so the rules it needs are copied here with
+   their values. ../assets/topnav.css's ".dashboard > .top-nav" rules place the top bar in the frame, as elsewhere.
+
+   The colleague's CSS (in index.html) styles the page's body, every <header> and <footer>, and "a": the rules here
+   are more specific, or come after it with the same weight. Its paper (#f4f2ec) and dots stay inside the frame, on
+   the Calculator tab (T-11). */
+
+/* ---------- The page and the frame ---------- */
+html body {
+  background: #DAE4E5;          /* the app's --page-bg around the frame (#DCE5EC before 2026-12-11) */
+}
+
+body::before {
+  display: none;                /* the colleague's dots over the whole window: on the Calculator panel instead */
+}
+
+.uredi-frame {
+  box-sizing: content-box;      /* 1200px of content, as .dashboard on the other pages */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 32px;
+  background: #1F3244;          /* --deep-ocean */
+}
+
+/* ---------- The header ---------- */
+.uredi-site-header {
+  background: #1F3244;
+  color: #FFFFFF;
+  padding: 40px 32px 0;         /* topnav.css makes the top 32px under the bar, as on the R* pages */
+  border-bottom: 0;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.9375rem;         /* the R* pages' body text, so the tabs are as tall */
+  line-height: 1.55;
+}
+
+.uredi-site-header :focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.uredi-site-header .header-top {
+  display: flex;
+  justify-content: flex-start;   /* the label on the left, as on every page (the user, 2026-12-11; on the right before) */
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.uredi-site-header .header-label,
+.uredi-site-header .dataset-picker label {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #A0B6C0;               /* --header-label, 6.6:1 on the navy */
+}
+
+.uredi-site-header .header-label {
+  font-family: 'IBM Plex Mono', monospace;   /* dashboard.css's; the list's label has styles.css's --mono */
+}
+
+.uredi-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+/* The site name, a link to the Calculator tab, as the R* pages' "R* Vulnerability Scoring" (.brand). */
+.uredi-site-header .uredi-brand {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFFFF;
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+.uredi-site-header .uredi-brand:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.uredi-site-header .dataset-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.uredi-site-header .dataset-picker select {
+  font: 500 0.875rem 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1F3244;
+  background: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  border-radius: 0;
+  padding: 7px 8px;
+  max-width: 320px;
+}
+
+.uredi-site-header .header-divider {
+  height: 1px;
+  background: #5C7A8C;          /* --header-rule */
+  margin: 20px 0 0;
+}
+
+/* ---------- The tabs: the R* pages' .cat-nav (T-13) ---------- */
+.uredi-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-top: 12px;
+}
+
+.uredi-tabs a {
+  text-decoration: none;
+  color: #C8D6DE;               /* --header-text, 9.4:1 on the navy */
+  padding: 9px 12px;           /* the R* tabs' (14px before 2026-12-14, when the R* Guide tab came) */
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+
+.uredi-tabs a:hover {
+  color: #FFFFFF;
+  border-color: #5C7A8C;
+}
+
+.uredi-tabs a[aria-current="page"] {
+  background: #FFFFFF;
+  color: #1F3244;               /* --accent, 12.6:1 on white */
+  font-weight: 600;
+  border-color: #FFFFFF;
+}
+
+/* ---------- The Calculator tab: the colleague's paper and dots, inside the frame ---------- */
+.uredi-calc-panel {
+  position: relative;
+  background-color: #f4f2ec;    /* the colleague's --paper */
+  background-image: radial-gradient(rgba(28, 42, 44, .025) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+#urediCalcTitle:focus {
+  outline: none;                /* focused by tabs.js when its tab is shown; not a control */
+}
+
+/* ---------- The tabs' parts ---------- */
+/* tabs.js sets <html data-tab> in the head, so the other tabs' parts are hidden from the first paint. No data-tab,
+   or "calculator", shows the Calculator tab. */
+html[data-tab="graph"] [data-panel="calculator"],
+html[data-tab="guide"] [data-panel="calculator"],
+html:not([data-tab="graph"]) [data-panel="graph"],
+html:not([data-tab="guide"]) [data-panel="guide"] {
+  display: none;
+}
+
+/* ---------- The site's footer, as the R* pages' ---------- */
+.uredi-frame > .uredi-site-footer {
+  margin-top: 32px;
+  padding: 8px 0 28px;
+  border-top: 0;
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 1px;
+  line-height: 1.55;
+  color: #DFDFDF;               /* 9.9:1 on the navy */
+}
+
+/* ---------- A phone, as the R* pages ---------- */
+@media (max-width: 700px) {
+  .uredi-frame {
+    padding: 0 16px 16px;
+  }
+  .uredi-site-header {
+    padding: 28px 4px 0;
+  }
+  .uredi-site-header .header-top {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .uredi-site-header .uredi-brand {
+    font-size: 1.5rem;
+  }
+  .uredi-site-header .dataset-picker {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .uredi-site-header .dataset-picker select {
+    max-width: 100%;
+    width: 100%;
+  }
+  .uredi-tabs a {
+    padding: 8px 10px;
+  }
+}
+
+@media print {
+  html body {
+    background: #FFFFFF;
+  }
+  .uredi-frame {
+    background: #FFFFFF;
+    padding: 0;
+  }
+  .uredi-tabs,
+  .uredi-site-header .dataset-picker,
+  .uredi-frame > .uredi-site-footer {
+    display: none;
+  }
+}

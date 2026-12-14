@@ -1,0 +1,2683 @@
+/* IBM Plex Sans and Mono, served by the site itself (2026-12-10; Google Fonts before). fonts.css is written by
+   .work/get_plex_fonts.py; app/README.md, "Fonts". */
+@import url('../fonts/fonts.css');
+
+/* Based on my_docs/html_css_design/styles.css */
+
+
+/* 1. COLOR VARIABLES */
+
+:root {
+  --navy: #0B1620;
+  --deep-ocean: #1F3244;     /* header, headings, active filters */
+  --ocean-slate: #2A5367;
+  --steel-blue: #5C7A8C;
+  --mist-blue: #9AB7C1;
+  --ice-blue: #E3EDF0;
+
+  --page-bg: #DAE4E5;       /* light blue page around the navy dashboard (the user, 2026-12-11; #DCE5EC from
+                               2026-12-08, #D5E3EF before) */
+
+  /* Dataset cards */
+  --dataset-card-bg: #B9D5EC;      /* the user's colours, 2026-12-08 (#E4EBF0 and #CAD8E3 before; #A9D0EC and
+                                      #9FD4F9, then #B3D3ED, earlier that day) */
+  --dataset-card-hover: #B1DAFB;   /* hover and open (selected) card header */
+  --dataset-card-rule: #235C70;    /* 4px line under each card */
+  --dataset-details-bg: #FFFFFF;
+  --dataset-label-text: #3F5664;   /* darkened to pass AA on the blue cards (5.06:1; #46606F before) */
+  --dataset-description-text: #3D5663; /* --body-text darkened for the blue cards (5.09:1) */
+  --card-bg: #FFFFFF;
+  --panel-bg: #EDF3F5;
+
+  --heading-text: #183346;
+  --body-text: #405B68;
+  --muted-text: #5C7A8C;     /* 4.55:1 on white (was #637C88, 4.4:1) */
+
+  --divider: #D5E0E4;
+
+  /* Header text on the navy band */
+  --header-label: #A0B6C0;
+  --header-text: #C8D6DE;
+  --header-rule: #5C7A8C;
+
+  /* Footer text on the navy dashboard background */
+  --on-navy-text: #A0B6C0;
+
+  --tag-blue-bg: #D5E5EA;
+  --tag-blue-text: #315D76;
+
+  --tag-slate-bg: #FFFFFF;    /* white so tags stand out on the grey cards */
+  --tag-slate-text: #405B68;
+
+  --tag-neutral-bg: #FFFFFF;
+  --tag-neutral-text: #405B68;
+
+  /* Category tag colors (one per data-source type) */
+  /* Bright backgrounds with one dark text color; #434343 is
+     5.5:1 or better on each (WCAG AA) */
+  --tag-category-text: #434343;
+  --tag-gauge-bg: #79D49B;
+  --tag-gauge-text: var(--tag-category-text);
+  --tag-satellite-bg: #B0ECFF;
+  --tag-satellite-text: var(--tag-category-text);
+  --tag-reanalysis-bg: #C6B9FB;
+  --tag-reanalysis-text: var(--tag-category-text);
+  --tag-merged-bg: #FFD28A;
+  --tag-merged-text: var(--tag-category-text);
+  --tag-cdr-bg: #1F3244;
+  --tag-cdr-text: #FFFFFF;
+
+  --focus-ring: #2A5367;
+
+  /* Links in the access-endpoints table */
+  --link-text: #2B5FB4;        /* 6:1 on white */
+  --link-hover: #1D4785;
+}
+
+
+/* 2. DASHBOARD */
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--body-text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 32px;
+  background: var(--deep-ocean);   /* the whole dashboard sits on navy */
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+
+/* 3. HEADER */
+
+.dashboard-header {
+  background: var(--deep-ocean);
+  color: #FFFFFF;
+  padding: 72px 32px 56px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* The "Precipitation workshop / …" label starts on the left on every page, as on the dashboard (the user,
+   2026-12-11; a row with only its label, on the R*, archive and UReDI pages, kept it on the right from 2026-12-09). */
+
+.header-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--header-label);
+}
+
+.dashboard-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin: 0 0 12px;
+}
+
+.dashboard-description {
+  font-size: 0.9375rem;
+  color: var(--header-text);
+  max-width: 650px;
+  margin: 0;
+}
+
+.header-divider {
+  height: 1px;
+  background: var(--header-rule);
+  margin: 24px 0 16px;
+}
+
+.header-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--header-text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.5px;
+}
+
+
+/* 4. SEARCH BAR */
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+  background: #FFFFFF;
+  border: 1px solid #7D93A3;     /* the sort list's edge, 3.19:1 on the white panel (on the navy before, 2026-12-08) */
+  margin: 24px 24px 0;           /* in the white panel, just above the dataset index (the user, 2026-12-08) */
+}
+
+.search-container:focus-within {
+  border-color: var(--ocean-slate);
+}
+
+.search-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--steel-blue);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px 14px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--heading-text);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.9375rem;
+}
+
+.search-input::placeholder {
+  color: var(--muted-text);
+}
+
+
+/* 5. FILTER SECTION */
+
+/* One white panel holds the filters and the dataset index */
+.content-panel {
+  background: var(--card-bg);
+}
+
+.filter-section {
+  padding: 24px 24px 8px;
+  display: grid;
+  gap: 18px;
+}
+
+.filter-heading {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;                 /* the user, 2026-12-08 (11px, var(--steel-blue) before); 7.4:1 */
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #305A72;
+  margin: 0 0 10px;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-button {
+  background: var(--ice-blue);
+  border: 1px solid var(--ice-blue);
+  border-radius: 0;
+  padding: 8px 13px;
+  color: var(--deep-ocean);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.filter-button:hover {
+  border-color: var(--ocean-slate);
+}
+
+.filter-button[aria-pressed="true"] {
+  background: var(--deep-ocean);
+  border-color: var(--deep-ocean);
+  color: #FFFFFF;
+}
+
+.filter-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  opacity: 0.7;
+  margin-left: 4px;
+}
+
+/* A coverage with no dataset of the chosen data source (count 0, 2026-12-08): white with a dashed edge, still
+   clickable. */
+.filter-button-empty:not([aria-pressed="true"]) {
+  background: #FFFFFF;
+  border: 1px dashed var(--steel-blue);
+}
+
+
+/* 6. DATASET INDEX */
+
+.dataset-index-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 40px 24px 16px;
+}
+
+/* The count and the "Sort by" list, on the right above the cards (2026-12-08). */
+.dataset-index-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 24px;
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sort-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #305A72;
+}
+
+.sort-select {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #7D93A3;   /* the user's #A3B5C2 darkened to the 3:1 a control's edge needs (3.19:1), 2026-12-08 */
+  border-radius: 0;
+  background: #FFFFFF;
+  color: var(--deep-ocean);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sort-select:hover {
+  border-color: var(--ocean-slate);
+}
+
+.dataset-index-heading h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--deep-ocean);
+  margin: 0;
+}
+
+/* What a card and its buttons do, under the heading (the user, 2026-12-11) */
+.dataset-index-intro {
+  max-width: 820px;
+  margin: -4px 24px 18px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--body-text);     /* #344654 on the dashboard: 6.9:1 on its #CFDAE2 panel */
+}
+
+.dataset-index-intro strong {
+  font-weight: 600;
+  color: var(--deep-ocean);    /* 9.3:1 on the panel */
+}
+
+/* The two guides' line under it (the user, 2026-12-14), in the same text; its links in the heading colour, underlined,
+   as #2B5FB4 is under 4.5:1 on the panel. */
+.dataset-index-new {
+  max-width: 820px;
+  margin: -10px 24px 18px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--body-text);     /* 6.9:1 on the panel */
+}
+
+.dataset-index-new a {
+  font-weight: 600;
+  color: var(--deep-ocean);    /* 9.3:1 on the panel */
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dataset-index-new a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.dataset-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--steel-blue);
+}
+
+.status-message {
+  background: var(--card-bg);
+  padding: 22px 24px;
+  margin: 0;
+}
+
+.status-message code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  background: var(--panel-bg);
+  padding: 2px 5px;
+}
+
+
+/* 7. DATASET CARD */
+
+.dataset-card {
+  background: var(--dataset-card-bg);
+  border-bottom: 6px solid var(--dataset-card-rule);   /* the user, 2026-12-11 (4px before) */
+}
+
+.dataset-card:last-child {
+  border-bottom: none;
+}
+
+/* The header is not itself a button; the title button's ::after
+   stretches over the whole header so any click on it toggles. */
+.dataset-header {
+  position: relative;
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 32px;
+}
+
+/* Left half: label, title, description and tags (phone width; wider screens: section 9b). */
+.dataset-header > :not(.card-rstar) {
+  grid-column: 1;
+}
+
+/* Right half: the "Metadata", "R* Vulnerability Scoring" and "UReDI Scoring" buttons (dashboard.js
+   cardLinksHtml), one above the other, a note under one when it has one (phone width; side by side on wider
+   screens, section 9b).
+   They sit above the title button's ::after, which covers the whole
+   header, so a click on one follows the link instead of opening the card. */
+.card-rstar {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  padding: 6px 56px 6px 28px;   /* right: clear of the expand icon */
+  border-left: 1px solid var(--steel-blue);
+}
+
+/* The two buttons stacked, one width (the wider one's), left edges lined
+   up (the user, 2026-12-07; side by side text links with a rule between
+   them before). Two colours from the palette, white text on each: the
+   card rule's teal for Metadata (7.4:1), the link blue for R* Vulnerability Scoring
+   (6.2:1); a darker shade of each on hover. */
+.card-links {
+  display: inline-grid;
+  grid-template-columns: minmax(0, max-content);
+  gap: 12px;
+}
+
+.card-button {
+  --button-bg: #0D7EA4;         /* the user, 2026-12-09 (#15627C on 2026-12-08, the card rule's #235C70 before); white text 4.6:1 */
+  --button-hover: #0A6583;      /* 2026-12-09: the user's #1C97C1 gave white text 3.4:1, and no lighter shade passes
+                                   4.5:1 (the button is 4.6:1), so a darker one at the user's request; white text 6.6:1 */
+  display: block;               /* not flex: rstar-sup.js splits "R* Vulnerability Scoring", and flex would drop the space */
+  padding: 12px 28px;           /* 48px tall with the 24px line */
+  border-radius: 6px;
+  background-color: var(--button-bg);
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(11, 22, 32, 0.25);
+}
+
+.card-button-rstar {
+  --button-bg: #1E4973;         /* the user, 2026-12-09 (#2957A3 on 2026-12-08, the link blue #2B5FB4 before); white text 9.3:1 */
+  --button-hover: #1D65AA;      /* the user, 2026-12-09; white text 6.0:1 */
+}
+
+.card-button-uredi {
+  --button-bg: #0D5C63;         /* the user, 2026-12-09 (the UReDI page's own primary; #9A4A1C, Claude's choice, before); white text 7.7:1 */
+  --button-hover: #10747D;      /* the user, 2026-12-09; white text 5.5:1 */
+}
+
+.card-button:hover {
+  background-color: var(--button-hover);
+  color: #FFFFFF;
+}
+
+.card-button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.card-rstar-na {
+  margin: 0;
+  padding: 10px 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--deep-ocean);
+}
+
+.card-rstar-note {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--dataset-label-text);
+  margin: 8px 0 0;
+}
+
+.dataset-header:hover,
+.dataset-card.expanded .dataset-header {
+  background: var(--dataset-card-hover);
+}
+
+.dataset-number {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--dataset-label-text);
+  margin-bottom: 8px;
+}
+
+.dataset-title {
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--deep-ocean);
+  margin: 0 40px 6px 0;
+}
+
+.dataset-toggle {
+  all: unset;
+  cursor: pointer;
+}
+
+.dataset-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.dataset-toggle:focus-visible {
+  outline: none;
+}
+
+.dataset-toggle:focus-visible::after {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.dataset-description {
+  max-width: 820px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--dataset-description-text);
+  margin: 0 40px 14px 0;
+}
+
+
+/* 8. DATASET TAGS */
+
+.dataset-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 5px 9px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.tag-slate {
+  background: var(--tag-slate-bg);
+  color: var(--tag-slate-text);
+}
+
+.tag-neutral {
+  background: var(--tag-neutral-bg);
+  color: var(--tag-neutral-text);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.tag-gauge      { background: var(--tag-gauge-bg);      color: var(--tag-gauge-text); }
+.tag-satellite  { background: var(--tag-satellite-bg);  color: var(--tag-satellite-text); }
+.tag-reanalysis { background: var(--tag-reanalysis-bg); color: var(--tag-reanalysis-text); }
+.tag-merged     { background: var(--tag-merged-bg);     color: var(--tag-merged-text); }
+
+.tag-cdr {
+  background: var(--tag-cdr-bg);
+  color: var(--tag-cdr-text);
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.4px;
+}
+
+
+/* 9. EXPAND / COLLAPSE ICON */
+
+.expand-icon {
+  position: absolute;
+  right: 24px;
+  top: 20px;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--deep-ocean);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.expand-icon .icon-close { display: none; }
+
+.dataset-card.expanded .expand-icon .icon-open  { display: none; }
+.dataset-card.expanded .expand-icon .icon-close { display: inline; }
+
+/* "DETAILS" left of a closed card's +, "HIDE" left of an open card's arrow (the user, 2026-12-11: nothing said the
+   cards open). dashboard.js setExpanded() sets the word; aria-hidden, as the title button says expanded or not.
+   Phone width: beside the icon at the top, the "Dataset 001" label kept clear of it. */
+.expand-label {
+  position: absolute;
+  right: 54px;                 /* the icon's 24px + its 22px + 8px */
+  top: 20px;
+  line-height: 22px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--dataset-label-text);
+  pointer-events: none;
+}
+
+.dataset-number {
+  margin-right: 96px;          /* clear of the label */
+}
+
+
+/* 9b. THE CARD HEADER ON WIDER SCREENS: TWO LINES
+   The user, 2026-12-11 (version C of three mockups; 228px tall cards before, now about 70px, 105px with a long
+   description). Line 1: the title, the three buttons side by side on the right. Line 2: the tags, then the
+   description. The "Dataset 001 / Gauge-based" label is left out (the first tag names the data source). From 701px
+   to 1149px the buttons, still side by side, go on a third line, since beside the tags they would squeeze the
+   description into a narrow column (it needs the 1150px). At phone width (section 14) the card keeps its one-column
+   layout, label and stacked buttons. */
+
+@media (min-width: 701px) {
+  .dataset-header {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "title title"
+      "tags  desc"
+      "links links";
+    column-gap: 14px;
+    align-items: center;
+    padding: 10px 116px 10px 20px;  /* right: clear of the "Details" label and the expand icon (56px before 2026-12-11) */
+  }
+
+  .dataset-header > .dataset-number { display: none; }
+
+  .dataset-header > .dataset-title {
+    grid-area: title;
+    font-size: 1.0625rem;
+    line-height: 1.25;
+    margin: 0 0 3px;
+  }
+
+  .dataset-header > .dataset-description {
+    grid-area: desc;
+    align-self: start;
+    padding-top: 1px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .dataset-header > .dataset-tags {
+    grid-area: tags;
+    align-self: start;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .dataset-tags .tag {
+    font-size: 0.6875rem;
+    padding: 3px 7px;
+  }
+
+  .card-rstar {
+    grid-area: links;
+    justify-self: start;
+    margin-top: 8px;
+    padding: 0;
+    border-left: none;
+  }
+
+  .card-links {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  /* A note ("Not categorized yet") goes under its button. */
+  .card-link-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card-button {
+    font-size: 0.8125rem;
+    padding: 6px 12px;   /* 28px tall */
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .card-rstar-na {
+    font-size: 0.8125rem;
+    padding: 0;
+  }
+
+  .card-rstar-note {
+    font-size: 0.625rem;
+    margin: 3px 0 0;
+  }
+
+  .expand-icon {
+    top: 50%;
+    right: 20px;
+    width: 18px;
+    height: 18px;
+    transform: translateY(-50%);
+  }
+
+  .expand-label {
+    top: 50%;
+    right: 46px;               /* the icon's 20px + its 18px + 8px */
+    line-height: 18px;
+    transform: translateY(-50%);
+  }
+}
+
+@media (min-width: 1150px) {
+  .dataset-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title title links"
+      "tags  desc  links";
+  }
+
+  .card-rstar {
+    justify-self: auto;
+    align-self: center;
+    margin-top: 0;
+    padding-left: 10px;
+  }
+}
+
+
+/* 9c. THE DASHBOARD'S COLOURS (scheme C)
+   The user, 2026-12-11: scheme C of three mockups made from docs/ideas/layout_ideas/dataset_cards_redesign.md.
+   The navy frame and header stay; the white panel turns cool gray (#F3F6F8) and each dataset is its own white card,
+   its left edge in its data source's colour so the classification reads before the tag; soft data-source tags;
+   pill buttons from the doc's palette (teal for R* Vulnerability Scoring, the main action). The doc's navy #233043
+   is the site's #1F3244 here (one navy on every page). Only the dashboard (index.html, body data-page="datasets"):
+   the Metadata, archive and research pages load this file too and keep their colours.
+   Before: #B9D5EC cards with a 6px #235C70 line between them, #B1DAFB open; buttons #0D7EA4, #1E4973, #0D5C63.
+   Then the user's CSS, the same day: the panel #CFDAE2, titles #314A60, filter headings and "Sort by" #233043,
+   inactive filters #496477 with white text (the chosen one white with navy text, the user's choice, since navy beside
+   #496477 was only 2.1:1 apart), buttons with 5px corners in place of pills: Metadata #4A7C9C (the user's #4D82A3,
+   whose white text was 4.17:1, darkened to 4.5:1), UReDI Scoring #4C6A7F. Scheme C's were #F3F6F8, #3B576B (headings),
+   white filters with a navy chosen one, Metadata #E8F0F5 with navy text and UReDI #3B576B. */
+
+body[data-page="datasets"] {
+  --ds-slate: #3B576B;          /* white text 7.6:1 */
+  --ds-slate-hover: #2D4555;    /* white text 10.0:1 */
+  --ds-teal: #397C83;           /* white text 4.8:1 */
+  --ds-teal-hover: #2E6870;     /* white text 6.3:1 */
+  --ds-pale: #E8F0F5;           /* open or hovered card header */
+  --ds-panel: #CFDAE2;          /* the panel behind the cards (the user; #F3F6F8 in scheme C) */
+  --ds-border: #D6E0E6;         /* each card's edge */
+  --ds-control-edge: #B9C7D1;   /* inactive filters, the card buttons */
+
+  --body-text: #344654;                     /* 9.8:1 on white, 8.5:1 on #E8F0F5 */
+  --muted-text: #56697A;                    /* the doc's #647785 darkened: it is 4.0:1 on #E8F0F5 */
+  --dataset-label-text: #56697A;
+  --dataset-description-text: #344654;
+  --divider: var(--ds-border);
+  --focus-ring: var(--ds-teal);
+
+  /* Soft data-source tags with darker text, each 5.1:1 or better */
+  --tag-gauge-bg: #E3F1E7;      --tag-gauge-text: #2F6B45;
+  --tag-satellite-bg: #E2EEF8;  --tag-satellite-text: #2B5E8A;
+  --tag-reanalysis-bg: #ECE7F6; --tag-reanalysis-text: #5B4A8B;
+  --tag-merged-bg: #F8EEDC;     --tag-merged-text: #8A5A12;
+  --tag-slate-text: #344654;
+  --tag-neutral-text: #344654;
+}
+
+/* White tags now sit on white cards: a thin edge keeps them apart */
+[data-page="datasets"] .tag-slate,
+[data-page="datasets"] .tag-neutral {
+  box-shadow: inset 0 0 0 1px var(--ds-border);
+}
+
+[data-page="datasets"] .filter-heading,
+[data-page="datasets"] .sort-label {
+  color: #233043;               /* the user's; 9.4:1 on the panel */
+}
+
+/* "22 OF 22 DATASETS": slate, 5.4:1 on the panel (the steel-blue it had was 3.2:1 there) */
+[data-page="datasets"] .dataset-count {
+  color: var(--ds-slate);
+}
+
+[data-page="datasets"] .dataset-title {
+  color: #314A60;               /* the user's; 9.2:1 on white, 8.0:1 on an open card's header */
+}
+
+[data-page="datasets"] .content-panel {
+  background: var(--ds-panel);
+}
+
+/* Inactive filters: the user's #496477, white text 6.2:1; the count 5.1:1 at 0.85 opacity (3.99:1 at 0.7) */
+[data-page="datasets"] .filter-button {
+  background: #496477;
+  border-color: var(--ds-control-edge);
+  color: #FFFFFF;
+}
+
+[data-page="datasets"] .filter-count {
+  opacity: 0.85;
+}
+
+/* Hovered (the user, 2026-12-11: little showed they were buttons): lighter, #5A7A90 (white text 4.5:1), a white edge,
+   lifted 1px with a shadow. The chosen one keeps its colour and ring and lifts too. */
+[data-page="datasets"] .filter-button {
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+[data-page="datasets"] .filter-button:hover {
+  background: #5A7A90;
+  border-color: #FFFFFF;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+/* The chosen filter: the user's #293C3E, white text 11.6:1, a navy edge (white with navy text before, which blended
+   into the panel). #293C3E is only 1.9:1 from the others' #496477, and two dark filters with white text can't differ
+   by 3:1, so a 2px white ring inside its edge (11.6:1) marks it. */
+[data-page="datasets"] .filter-button[aria-pressed="true"] {
+  background: #293C3E;
+  border-color: var(--deep-ocean);
+  color: #FFFFFF;
+  box-shadow: inset 0 0 0 2px #FFFFFF;
+}
+
+[data-page="datasets"] .filter-button[aria-pressed="true"]:hover {
+  background: #293C3E;
+  border-color: var(--deep-ocean);
+  box-shadow: inset 0 0 0 2px #FFFFFF, 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+/* A coverage with no dataset of the chosen data source: the panel behind it, a dashed slate edge (5.4:1), navy text */
+[data-page="datasets"] .filter-button-empty:not([aria-pressed="true"]) {
+  background: transparent;
+  border: 1px dashed var(--ds-slate);
+  color: var(--deep-ocean);
+}
+
+/* Hovered: a light tint and a solid edge (navy text 8.0:1 or better on it) */
+[data-page="datasets"] .filter-button-empty:not([aria-pressed="true"]):hover {
+  background: rgba(255, 255, 255, 0.6);
+  border-style: solid;
+  border-color: var(--ds-slate);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-page="datasets"] .filter-button:hover,
+  [data-page="datasets"] .card-button:hover {
+    transform: none;
+  }
+}
+
+[data-page="datasets"] .dataset-list {
+  display: grid;
+  gap: 10px;
+  padding: 0 24px 28px;
+}
+
+[data-page="datasets"] .dataset-card,
+[data-page="datasets"] .dataset-card:last-child {
+  --stripe: var(--ds-slate);
+  background: #FFFFFF;
+  border: 1px solid var(--ds-border);
+  border-left: 6px solid var(--stripe);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(31, 50, 68, 0.08);
+}
+
+/* The stripe in the data source's colour, 3.3:1 or better on white */
+[data-page="datasets"] .dataset-card:has(.tag-gauge)      { --stripe: #4E9A68; }
+[data-page="datasets"] .dataset-card:has(.tag-satellite)  { --stripe: #4A86B8; }
+[data-page="datasets"] .dataset-card:has(.tag-reanalysis) { --stripe: #8470B8; }
+[data-page="datasets"] .dataset-card:has(.tag-merged)     { --stripe: #B98228; }
+
+[data-page="datasets"] .dataset-header:hover,
+[data-page="datasets"] .dataset-card.expanded .dataset-header {
+  background: var(--ds-pale);
+}
+
+[data-page="datasets"] .expand-icon {
+  stroke: var(--ds-slate);
+}
+
+/* The user's buttons: white text on each, 5px corners. Metadata #4A7C9C (4.5:1; the user's #4D82A3 was 4.17:1);
+   R* Vulnerability Scoring teal; UReDI Scoring #4C6A7F (5.7:1). Hovered (the user, 2026-12-11: R* and UReDI barely
+   changed, Metadata too much, to #D9E5EE with navy text): each a darker shade of its own colour (white text 6.5:1,
+   7.2:1, 8.6:1), lifted 1px with a shadow, as the filters are. */
+[data-page="datasets"] .card-button {
+  --button-bg: #4A7C9C;
+  --button-hover: #36637F;
+  border-radius: 5px;
+  color: #FFFFFF;
+  box-shadow: inset 0 0 0 1px var(--ds-control-edge);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+[data-page="datasets"] .card-button:hover {
+  color: #FFFFFF;
+  box-shadow: inset 0 0 0 1px var(--ds-control-edge), 0 3px 8px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+[data-page="datasets"] .card-button-rstar,
+[data-page="datasets"] .card-button-uredi {
+  box-shadow: none;
+}
+
+[data-page="datasets"] .card-button-rstar:hover,
+[data-page="datasets"] .card-button-uredi:hover {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+[data-page="datasets"] .card-button-rstar {
+  --button-bg: var(--ds-teal);
+  --button-hover: #285F65;
+}
+
+[data-page="datasets"] .card-button-uredi {
+  --button-bg: #4C6A7F;
+  --button-hover: #344F62;
+}
+
+/* 10. EXPANDED PANEL
+   Animates open by transitioning the grid row from 0fr to 1fr. */
+
+.dataset-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+  background: var(--dataset-details-bg);
+}
+
+.dataset-card.expanded .dataset-details {
+  grid-template-rows: 1fr;
+}
+
+.details-inner {
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0.25s;
+}
+
+.dataset-card.expanded .details-inner {
+  visibility: visible;
+}
+
+.details-content {
+  padding: 26px 24px;
+  border-top: 1px solid var(--divider);
+}
+
+.details-heading {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--deep-ocean);
+  margin: 0 0 8px;
+}
+
+.details-heading.details-subheading {
+  margin-top: 18px;
+}
+
+.details-heading.caps {
+  font-size: 0.8125rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.details-description {
+  max-width: 820px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--body-text);
+  margin: 0;
+}
+
+.details-notes .details-description + .details-description {
+  margin-top: 12px;
+}
+
+
+/* 11. METADATA GRID */
+
+.metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin: 0;
+}
+
+.metadata-item dt {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  margin-bottom: 5px;
+}
+
+.metadata-item dd {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--deep-ocean);
+}
+
+
+/* 11b. DATA ACCESS ENDPOINTS TABLE */
+
+.endpoints-table {
+  width: 100%;
+  max-width: 820px;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.endpoints-table th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  text-align: left;
+  padding: 0 16px 8px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.endpoints-table td {
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--divider);
+  vertical-align: top;
+  color: var(--deep-ocean);
+  font-weight: 500;
+}
+
+.endpoints-table th:first-child,
+.endpoints-table td:first-child {
+  width: 40%;
+}
+
+.endpoints-table a {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 400;
+  color: var(--link-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.endpoints-table a:hover {
+  color: var(--link-hover);
+}
+
+/* The "Data archive(s)" table uses the same look; its links are names,
+   not addresses, so they keep the body font. */
+.archives-table a {
+  font-family: inherit;
+  font-weight: 500;
+}
+
+/* No line under the last archive: the section divider follows right after, and two lines read as a double rule
+   (the user, 2026-12-08). */
+.archives-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* 12. DIVIDERS */
+
+.section-divider {
+  height: 1px;
+  background: var(--divider);
+  border: none;
+  margin: 20px 0;
+}
+
+
+/* 13. FOOTER */
+
+.dashboard-footer {
+  margin-top: 32px;
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 1px;
+  color: var(--on-navy-text);
+}
+
+
+/* 13b. ARCHIVE PAGE (archive.html) */
+
+.archive-header :focus-visible {
+  outline-color: #FFFFFF;
+}
+
+.archive-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 24px 24px 0 40px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.archive-tabs[hidden] {
+  display: none;
+}
+
+.archive-tab {
+  background: var(--ice-blue);
+  border: 1px solid var(--ice-blue);
+  border-bottom: none;
+  border-radius: 0;
+  padding: 10px 16px;
+  color: var(--deep-ocean);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.archive-tab:hover {
+  border-color: var(--ocean-slate);
+}
+
+.archive-tab[aria-selected="true"] {
+  background: var(--deep-ocean);
+  border-color: var(--deep-ocean);
+  color: #FFFFFF;
+}
+
+/* 13c. METADATA PAGE (metadata.html, 2026-12-06) */
+
+/* Title on the left, the "R* score" link on the right. */
+.metadata-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+/* The top row: the label on the left, the dataset box (assets/dataset-chooser.css styles it) on the right, above the
+   title (the user, 2026-12-11; the box then the label, both on the right, from 2026-12-08). The row keeps the box's
+   height (two lines of name at most) while metadata.js fills it, so the header doesn't move. */
+.metadata-header .header-top {
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 2.5rem;
+}
+
+.metadata-picker {
+  margin-left: auto;
+}
+
+.metadata-picker[hidden] {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .metadata-header .header-top {
+    align-items: flex-start;   /* the label and the box on the left, one under the other */
+  }
+
+  .metadata-picker {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+.metadata-header .header-divider {
+  margin-bottom: 0;
+}
+
+/* One header height on every tab and dataset (the user, 2026-12-08): the full-name line and the status line (such as
+   "ONGOING · VERSION 3" or "9 PAGES OF WEB RESEARCH") keep a line's room when a tab or dataset has none. */
+.metadata-header #pageSubtitle,
+.metadata-header .header-meta {
+  min-height: 1lh;
+}
+
+/* The Metadata page draws its header and content together (2026-12-08): until metadata.js has everything (it then
+   removes "page-loading" from <body>), the parts it fills in are hidden. visibility, not display, so they keep their
+   place and size, and the graphs and "Back to top" links can still measure them. "Loading…" shows only if the wait
+   passes 0.6 s, so a quick load doesn't flash it. */
+.page-loading #pageTitle,
+.page-loading #pageSubtitle,
+.page-loading #pageMeta,
+.page-loading #rstarLink,
+.page-loading #datasetPicker,
+.page-loading #pageTabs,
+.page-loading #researchSearchBox,
+.page-loading #searchResults,
+.page-loading #pageContent > * {
+  visibility: hidden;
+}
+
+/* The frame has its full size from the first paint (2026-12-08): hidden text alone still let the empty frame grow in
+   steps as the tab row, the search bar and the content came in, which the user's filmstrip of the live site showed
+   as the page going up a section at a time. The tab row and the "R* scoring" link have placeholders in
+   metadata.html; the Web research search bar keeps its room (the tab is set on <html> before the first paint); the
+   white panel reaches the bottom of the window. */
+html[data-metadata-tab="research"] .page-loading #researchSearchBox[hidden] {
+  display: block;
+}
+
+.page-loading .content-panel {
+  min-height: 100vh;
+}
+
+.page-loading #pageContent > .page-loading-note {
+  visibility: visible;
+  animation: page-loading-note 0s 0.6s both;
+}
+
+@keyframes page-loading-note {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Overview / Web research / Archives: page links drawn as tabs; the
+   current one is white and joins the white panel below (as on the R*
+   pages' header). */
+.metadata-header {
+  padding-bottom: 0;
+}
+
+.page-tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 12px 0 0;
+}
+
+.page-tabs a {
+  display: block;
+  padding: 10px 18px;
+  color: var(--header-text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+
+.page-tabs a:hover {
+  color: #FFFFFF;
+  border-color: var(--header-rule);
+}
+
+.page-tabs a[aria-current="page"] {
+  background: var(--card-bg);
+  border-color: var(--card-bg);
+  color: var(--deep-ocean);
+  font-weight: 600;
+}
+
+/* Phone menu (the user, 2026-12-08): on a phone the page tabs of the
+   Metadata page and the R* pages (.cat-nav in styles.css) fold into a
+   "Menu" button that names the current page (metadata.js, app.js). */
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    margin: 12px 0;
+    padding: 8px 12px;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: transparent;
+    border: 1px solid var(--header-rule);
+    cursor: pointer;
+  }
+
+  .menu-toggle[hidden] {
+    display: none;
+  }
+
+  .menu-toggle:hover {
+    border-color: var(--header-text);
+  }
+
+  .menu-icon {
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+
+  .menu-current {
+    margin-left: auto;
+    font-weight: 500;
+    color: var(--header-text);
+  }
+
+  .menu-nav:not(.is-open) {
+    display: none;
+  }
+
+  .menu-nav.is-open,
+  .menu-nav.is-open ul {
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 0;
+  }
+
+  .menu-nav.is-open {
+    padding-bottom: 12px;
+  }
+
+  .menu-nav.is-open a {
+    padding: 10px 12px;
+    font-size: 0.9375rem;
+    border: 1px solid transparent;
+  }
+}
+
+/* The research search sits between the header and the panel, as on the
+   old research page. */
+#researchSearchBox[hidden] {
+  display: none;
+}
+
+/* The Web research search bar is as wide as the white panel under it (the user, 2026-12-11): no side margins, at
+   every width (the id outranks the phone rule's 16px). */
+#researchSearchBox .search-container {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* An archive's own pages: a second, smaller row of tabs inside the
+   archive's tab. */
+.archive-page-tabs {
+  padding-top: 20px;
+}
+
+.archive-page-tab {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  background: #FFFFFF;
+  border-color: var(--divider);
+}
+
+.archive-page-tab[aria-selected="true"] {
+  background: var(--ocean-slate);
+  border-color: var(--ocean-slate);
+}
+
+.archive-site {
+  margin: 0;
+  padding: 20px 24px 0 40px;
+  font-size: 0.875rem;
+}
+
+.archive-site a {
+  color: var(--link-text);
+}
+
+.archive-site a:hover {
+  color: var(--link-hover);
+}
+
+.archive-dataset-list a[aria-current="page"] {
+  font-weight: 600;
+}
+
+/* Text rendered from the Markdown pages */
+.prose {
+  max-width: 860px;
+  padding: 32px 24px 40px 40px;
+  color: var(--body-text);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.page-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  margin: 0 0 12px;
+}
+
+.prose h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--deep-ocean);
+  margin: 0 0 20px;
+}
+
+.prose h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--deep-ocean);
+  margin: 36px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+}
+
+.prose h4 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--deep-ocean);
+  margin: 24px 0 8px;
+}
+
+.prose p {
+  margin: 0 0 14px;
+}
+
+/* R* query statement (from the page's query file) */
+.rstar-query {
+  background: var(--panel-bg);
+  border-left: 4px solid var(--dataset-card-rule);
+  padding: 14px 18px 2px;
+  margin: 0 0 20px;
+}
+
+/* Same size as the other h3s (18px): between h2 (24px) and body text (15px) */
+.prose .rstar-query h3 {
+  margin: 0 0 8px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.rstar-query p {
+  margin-bottom: 12px;
+}
+
+/* Research question and "Searched on" list (from the page's record file) */
+.research-scope {
+  margin: 0 0 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--divider);
+}
+
+/* Same sizes on the archive, instrument and dataset pages; the element
+   levels differ (h3/h4 under an archive report's h2 title, h2/h3 on a
+   dataset part page) so each page's headings stay in order. */
+.prose .question-heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.prose .searched-on-heading {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 16px 0 8px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.searched-on {
+  margin-bottom: 0;
+}
+
+.searched-on li {
+  margin-bottom: 4px;
+}
+
+.prose strong {
+  color: var(--heading-text);
+  font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.prose li {
+  margin-bottom: 8px;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin: 8px 0 0;
+}
+
+.prose a {
+  color: var(--link-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.prose a:hover {
+  color: var(--link-hover);
+}
+
+.prose code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8125rem;
+  background: var(--panel-bg);
+  padding: 1px 5px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin: 0 0 20px;
+}
+
+.prose table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.prose th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  text-align: left;
+  padding: 0 14px 8px 0;
+  border-bottom: 1px solid var(--divider);
+}
+
+.prose td {
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--divider);
+  vertical-align: top;
+  color: var(--deep-ocean);
+}
+
+.archive-datasets {
+  background: var(--dataset-card-bg);
+  border-top: 4px solid var(--dataset-card-rule);
+  padding: 28px 24px 32px 40px;
+}
+
+.archive-datasets h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--deep-ocean);
+  margin: 0 0 14px;
+}
+
+.archive-dataset-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.archive-dataset-list a {
+  color: var(--link-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.archive-dataset-list a:hover {
+  color: var(--link-hover);
+}
+
+.archive-dataset-archives {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  color: var(--dataset-label-text);
+}
+
+/* 13c. DATASET WEB RESEARCH PAGES (dataset.html) */
+
+/* The answers' sections are <h2>s here (the page title is the <h1>),
+   at 1.5rem. */
+.dataset-prose h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 36px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+}
+
+.dataset-prose h3 {
+  font-size: 0.9375rem;
+  margin: 24px 0 8px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.dataset-prose .research-part:first-child h2,
+.search-results > h2:first-child,
+.dataset-prose article > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.research-part {
+  margin-bottom: 8px;
+}
+
+/* Web research: buttons at the top that jump to a part or a section of
+   the page (the user, 2026-12-08). */
+.jump-nav {
+  margin: 0 0 28px;
+}
+
+.jump-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prose .jump-nav li {
+  margin: 0;
+}
+
+.prose .jump-btn {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #FFFFFF;
+  background: #2F79A6;          /* the R* pages' button blue; white text 4.9:1 */
+  border: 1px solid #2F79A6;
+  text-decoration: none;
+}
+
+.prose .jump-btn:hover {
+  background: var(--link-hover);
+  border-color: var(--link-hover);
+  color: #FFFFFF;
+}
+
+.research-part-link,
+.summary-link {
+  font-weight: 500;
+}
+
+.summary-link {
+  margin-bottom: 20px;
+}
+
+.part-nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+  font-weight: 500;
+}
+
+.part-nav-next {
+  margin-left: auto;
+}
+
+/* Search across one dataset's research (dataset-search.js) */
+.search-results .search-summary {
+  color: var(--muted-text);
+  margin-bottom: 8px;
+}
+
+.dataset-prose .search-group h3 {
+  font-size: 1.1rem;
+  margin: 28px 0 10px;
+}
+
+.search-hits {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.prose .search-hits li {
+  margin: 0 0 16px;
+  padding-left: 14px;
+  border-left: 3px solid var(--divider);
+}
+
+.search-hit-link {
+  font-weight: 500;
+}
+
+.search-hit-count {
+  margin-left: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.prose .search-snippet {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+}
+
+/* Matched words: dark text on yellow (over 9:1) */
+.prose mark {
+  background: #FFE08A;
+  color: var(--heading-text);
+  padding: 0 1px;
+}
+
+.search-note {
+  background: var(--panel-bg);
+  border-left: 4px solid var(--dataset-card-rule);
+  padding: 10px 14px;
+}
+
+.search-note a {
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+/* Section links from search results land below the top edge */
+.dataset-prose [id] {
+  scroll-margin-top: 16px;
+}
+
+/* 13d. DATASET OVERVIEW PAGES (overview.html) */
+
+/* "On this page": the section links drawn as buttons (user's request,
+   2026-12-06), in the Web research tab's jump buttons' colours (the
+   user, 2026-12-11; the dashboard's ice-blue filter colours before).
+   They stay links: each jumps to its section, nothing is switched on
+   or off. */
+.overview-toc {
+  margin: 0 0 8px;
+}
+
+.dataset-prose .overview-toc-heading {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  margin: 0 0 8px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.overview-toc ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.overview-toc li {
+  margin: 0;
+}
+
+.prose .overview-toc a {
+  display: inline-block;
+  background: #2F79A6;          /* .jump-btn's blue; white text 4.9:1 */
+  border: 1px solid #2F79A6;
+  padding: 8px 13px;
+  color: #FFFFFF;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.prose .overview-toc a:hover {
+  background: var(--link-hover);
+  border-color: var(--link-hover);
+  color: #FFFFFF;
+}
+
+.prose .overview-toc a:active {
+  background: var(--deep-ocean);
+  border-color: var(--deep-ocean);
+  color: #FFFFFF;
+}
+
+/* "Back to top" at the end of a long overview section (overview.js addBackToTop). */
+.prose .back-to-top {
+  margin: 4px 0 0;
+  text-align: right;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* Label / value tables: no minimum width, so they fit narrow screens */
+.prose .facts-table {
+  min-width: 0;
+  margin: 0 0 20px;
+}
+
+.prose .facts-table th {
+  width: 30%;
+  padding: 10px 14px 10px 0;
+  vertical-align: top;
+}
+
+.fact-note {
+  color: var(--muted-text);
+  font-size: 0.75rem;
+}
+
+.reference-list li {
+  margin-bottom: 10px;
+}
+
+/* Metadata page, Dataset details tab (named "Relationships" until 2026-12-07; metadata.js) */
+.relationships-summary {
+  margin: 0 0 28px;
+}
+
+.prose .relationship-table td {
+  vertical-align: top;
+}
+
+.prose .relationship-table td:first-child {
+  width: 28%;
+}
+
+.prose .relationship-table td:nth-child(2) {
+  width: 18%;
+}
+
+/* The relation type ("Direct input"), set off before its note */
+.relation-label {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6875rem;
+  background: var(--panel-bg);
+  white-space: nowrap;
+}
+
+/* The text that explains a table, right under it (2026-12-06) */
+.relationship-notes > h3:first-child {
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.used-by-list li,
+.answer-claims li {
+  margin-bottom: 8px;
+}
+
+/* The tab's tables fit the page: no minimum width */
+.relationships-prose .table-scroll table {
+  min-width: 0;
+}
+
+/* At phone width each relationship is a block: name, organization, note */
+@media (max-width: 600px) {
+  .prose .relationship-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .prose .relationship-table tr,
+  .prose .relationship-table td {
+    display: block;
+    width: auto;
+  }
+
+  .prose .relationship-table tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .prose .relationship-table td {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .prose .relationship-table td:first-child {
+    width: auto;
+    font-weight: 600;
+  }
+
+  .prose .relationship-table td:nth-child(2) {
+    width: auto;
+    color: var(--muted-text);
+    font-size: 0.75rem;
+  }
+
+  .prose .relationship-table td[data-label]::before {
+    content: attr(data-label) ": ";
+  }
+}
+
+
+/* 14. RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .metadata-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard {
+    padding: 0 16px 16px;
+  }
+
+  .dashboard-header {
+    padding: 32px 4px 32px;
+  }
+
+  .dataset-index-heading {
+    padding: 28px 16px 8px;
+  }
+
+  .dataset-index-intro {
+    margin: 4px 16px 16px;     /* lined up with the heading */
+  }
+
+  .dataset-index-new {
+    margin: -8px 16px 16px;    /* lined up with the line above */
+  }
+
+  .dashboard-title {
+    font-size: 1.75rem;
+  }
+
+  .header-top,
+  .header-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .dataset-header {
+    padding: 18px 16px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One column: the R* link goes under the tags. */
+  .card-rstar {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 16px;
+    padding: 14px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--steel-blue);
+  }
+
+  .card-button,
+  .card-rstar-na {
+    font-size: 1.125rem;
+  }
+
+  .expand-icon {
+    right: 16px;
+    top: 16px;
+  }
+
+  .expand-label {
+    right: 46px;               /* the icon's 16px + its 22px + 8px */
+    top: 16px;
+  }
+
+  .dataset-title {
+    font-size: 1.125rem;
+  }
+
+  .details-content {
+    padding: 20px 16px;
+  }
+
+  .metadata-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .endpoints-table th:first-child,
+  .endpoints-table td:first-child {
+    width: 45%;
+  }
+
+  .filter-section {
+    padding: 16px;
+  }
+
+  .search-container {
+    margin: 16px 16px 0;
+  }
+
+  .archive-tabs {
+    padding: 16px 16px 0;
+  }
+
+  .archive-site {
+    padding: 16px 16px 0;
+  }
+
+  .page-tabs a {
+    padding: 8px 10px;
+    font-size: 0.875rem;
+  }
+
+  .metadata-header {
+    padding-bottom: 0;
+  }
+
+  .prose {
+    padding: 24px 16px 32px;
+  }
+
+  .archive-datasets {
+    padding: 24px 16px;
+  }
+
+  .prose .facts-table th {
+    width: 38%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dataset-details,
+  .details-inner,
+  .prose .overview-toc a {
+    transition: none;
+  }
+}
+
+/* The star in "R*" as a superscript, on every page (assets/rstar-sup.js wraps it; user, 2026-11-28). */
+sup.rstar-star { font-size: 0.75em; line-height: 0; vertical-align: 0.35em; }
+
+/* 13d. DATA FLOW TAB, named "Relationships graph" until 2026-12-06 (metadata.html?tab=graph, 2026-12-06; relationship-graph.js;
+   plan: notes/relationships-graph-plan.md). The graph flows downward and fits the page's width; a
+   click on a box opens a tooltip above and to its right, over the page (the user, 2026-12-06). Node colours avoid red and green (they mean stance on this site); each
+   node also says its kind in words, so colour isn't the only cue. */
+
+.rg {
+  padding: 24px 24px 40px 40px;
+  color: var(--body-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.rg-intro {
+  max-width: 860px;
+  margin: 0 0 16px;
+}
+
+.rg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 12px;
+}
+
+.rg-zoom {
+  display: inline-flex;
+}
+
+.rg-controls button {
+  background: var(--ice-blue);
+  border: 1px solid var(--ocean-slate);
+  padding: 8px 14px;
+  color: var(--deep-ocean);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rg-controls button + button {
+  border-left: none;
+}
+
+.rg-controls button:hover {
+  background: var(--dataset-card-hover);
+}
+
+.rg-controls button:focus-visible,
+.rg-tip-close:focus-visible,
+.rg-tip:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.rg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.rg-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rg-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 12px;
+  border: 1px solid;
+  border-left-width: 5px;
+}
+
+.rg-graph {
+  position: relative;
+}
+
+.rg-frame {
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--divider);
+  background: #FFFFFF;
+}
+
+.rg-frame .rg-svg {
+  margin: 0 auto;
+}
+
+.rg-svg {
+  display: block;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.rg-tip {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 20;
+  width: 380px;
+  max-width: calc(100% - 8px);
+  max-height: 60vh;
+  overflow: auto;
+  padding: 12px 44px 12px 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--ocean-slate);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(31, 50, 68, 0.22);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.rg-tip-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.rg-tip-close:hover {
+  background: var(--panel-bg);
+  border-color: var(--ocean-slate);
+}
+
+.rg-tip-close path {
+  stroke: var(--deep-ocean);
+  stroke-width: 2;
+}
+
+.rg-tip-name {
+  margin: 0 0 4px;
+  color: var(--heading-text);
+  font-size: 1.0625rem;
+}
+
+.rg-tip-kind {
+  margin: 0 0 10px;
+  color: var(--dataset-label-text);
+}
+
+.rg-claims {
+  margin: 0 0 10px;
+  padding-left: 18px;
+}
+
+.rg-claims li {
+  margin-bottom: 8px;
+}
+
+.rg-tip-link {
+  margin: 0;
+}
+
+/* The Algorithms box's details: each method in order, its step and organization under its name */
+.rg-algorithms {
+  margin: 0 0 10px;
+  padding-left: 22px;
+}
+
+.rg-algorithms > li {
+  margin-bottom: 10px;
+}
+
+.rg-algorithm-name {
+  display: block;
+  font-weight: 600;
+}
+
+.rg-algorithms .rg-tip-kind {
+  display: block;
+  margin: 0 0 4px;
+}
+
+.rg-algorithms .rg-claims {
+  margin: 0;
+}
+
+/* Colours, by level (the user, 2026-12-06): each level's boxes take the next colour of the palette, in its order,
+   starting again after the last (relationship-graph.js, LEVEL_COLOURS); the dataset's archive takes the one after the
+   dataset's. Three palettes are kept (the user, 2026-12-07): relationship-graph.js's LEVEL_PALETTE picks one, and the
+   <svg>'s data-palette says which. Each sets, per level N: --lvl-N-fill (the boxes), --lvl-N-line (lines, arrowheads,
+   stage outlines) and --lvl-N-edge (each box's border and left stripe). Text #1A1A1A passes 4.5:1 on every fill.
+
+   "pastels-9" (in use since 2026-12-07): all nine "Spring Pastels" colours, red and green included (the colour only
+   marks a level here, the user, 2026-12-07), each 5 points less saturated in HSL, in the palette's order from blue.
+   Lines and outlines: the colour darkened to 3.3:1 or more on white; borders and stripes to 5.4:1 or more, as in
+   "spring-pastels". Text 5.7:1 or more on every fill.
+     lvl-0  fill #80AED0  line #6B92AF  edge #516D83  (blue)
+     lvl-1  fill #B0DB66  line #7A9746  edge #5B7135  (green)
+     lvl-2  fill #B883B9  line #AF7CB0  edge #835D84  (purple)
+     lvl-3  fill #FBB560  line #B68346  edge #896234  (orange)
+     lvl-4  fill #FBEA6A  line #998F41  edge #736B31  (yellow)
+     lvl-5  fill #BFBBD8  line #8E8BA1  edge #6B6879  (lavender)
+     lvl-6  fill #FCCFE6  line #A28594  edge #7A6470  (pink)
+     lvl-7  fill #90D0C6  line #68968F  edge #4E706B  (teal)
+     lvl-8  fill #F98171  line #D76F62  edge #A15449  (red)
+
+   "dataset-graph" (tried on 2026-12-07; the user kept "spring-pastels"): the Dataset graph's eight branch colours (section 13e), in its order,
+   starting with Organizations and funders' blue. Each colour is the line, outline, border and stripe (4.0:1 or more
+   on white); the fill is a light tint of it (the same hue and saturation, 75% lightness), since #1A1A1A text gets
+   only 3.2-4.4:1 on the colours themselves. Text on the tints: 8.2:1 or more.
+     lvl-0  fill #A2C2DD  line #4280B2  (Organizations and funders, blue)
+     lvl-1  fill #D5A9D5  line #A752A8  (People, purple)
+     lvl-2  fill #EDC492  line #B2701E  (Archives, amber)
+     lvl-3  fill #A2DCD3  line #358D7F  (Derived datasets, teal)
+     lvl-4  fill #B2AED0  line #6D65A6  (Predecessors, lavender)
+     lvl-5  fill #AAC3D4  line #456D88  (Input datasets, slate)
+     lvl-6  fill #EDE391  line #8D8017  (Observing platforms, olive)
+     lvl-7  fill #D4AABC  line #AC5A7D  (Instruments, mauve)
+
+   "spring-pastels" (2026-12-06 to 2026-12-07): the "Spring Pastels" palette without its red (#fd7f6f) and green
+   (#b2e061), which mean stance on this site. Text 5.7:1 or more on every fill; lines and outlines a darker shade of
+   the level's colour (3.2:1 or more on white), each box's border and stripe a darker one still.
+     lvl-0  fill #7EB0D5  line #6993B2  edge #4E6E85  (blue)
+     lvl-1  fill #BD7EBE  line #B578B6  edge #875A88  (purple)
+     lvl-2  fill #FFB55A  line #B78240  edge #896130  (orange)
+     lvl-3  fill #FFEE65  line #988E3C  edge #726A2D  (yellow)
+     lvl-4  fill #BEB9DB  line #908CA6  edge #6C697C  (lavender)
+     lvl-5  fill #FDCCE5  line #A68697  edge #7C6471  (pink)
+     lvl-6  fill #8BD3C7  line #64978F  edge #4B716B  (teal)
+*/
+
+.rg-svg[data-palette="pastels-9"] {
+  --lvl-0-fill: #80AED0; --lvl-0-line: #6B92AF; --lvl-0-edge: #516D83;
+  --lvl-1-fill: #B0DB66; --lvl-1-line: #7A9746; --lvl-1-edge: #5B7135;
+  --lvl-2-fill: #B883B9; --lvl-2-line: #AF7CB0; --lvl-2-edge: #835D84;
+  --lvl-3-fill: #FBB560; --lvl-3-line: #B68346; --lvl-3-edge: #896234;
+  --lvl-4-fill: #FBEA6A; --lvl-4-line: #998F41; --lvl-4-edge: #736B31;
+  --lvl-5-fill: #BFBBD8; --lvl-5-line: #8E8BA1; --lvl-5-edge: #6B6879;
+  --lvl-6-fill: #FCCFE6; --lvl-6-line: #A28594; --lvl-6-edge: #7A6470;
+  --lvl-7-fill: #90D0C6; --lvl-7-line: #68968F; --lvl-7-edge: #4E706B;
+  --lvl-8-fill: #F98171; --lvl-8-line: #D76F62; --lvl-8-edge: #A15449;
+}
+
+.rg-svg[data-palette="dataset-graph"] {
+  --lvl-0-fill: #A2C2DD; --lvl-0-line: #4280B2; --lvl-0-edge: #4280B2;
+  --lvl-1-fill: #D5A9D5; --lvl-1-line: #A752A8; --lvl-1-edge: #A752A8;
+  --lvl-2-fill: #EDC492; --lvl-2-line: #B2701E; --lvl-2-edge: #B2701E;
+  --lvl-3-fill: #A2DCD3; --lvl-3-line: #358D7F; --lvl-3-edge: #358D7F;
+  --lvl-4-fill: #B2AED0; --lvl-4-line: #6D65A6; --lvl-4-edge: #6D65A6;
+  --lvl-5-fill: #AAC3D4; --lvl-5-line: #456D88; --lvl-5-edge: #456D88;
+  --lvl-6-fill: #EDE391; --lvl-6-line: #8D8017; --lvl-6-edge: #8D8017;
+  --lvl-7-fill: #D4AABC; --lvl-7-line: #AC5A7D; --lvl-7-edge: #AC5A7D;
+}
+
+.rg-svg[data-palette="spring-pastels"] {
+  --lvl-0-fill: #7EB0D5; --lvl-0-line: #6993B2; --lvl-0-edge: #4E6E85;
+  --lvl-1-fill: #BD7EBE; --lvl-1-line: #B578B6; --lvl-1-edge: #875A88;
+  --lvl-2-fill: #FFB55A; --lvl-2-line: #B78240; --lvl-2-edge: #896130;
+  --lvl-3-fill: #FFEE65; --lvl-3-line: #988E3C; --lvl-3-edge: #726A2D;
+  --lvl-4-fill: #BEB9DB; --lvl-4-line: #908CA6; --lvl-4-edge: #6C697C;
+  --lvl-5-fill: #FDCCE5; --lvl-5-line: #A68697; --lvl-5-edge: #7C6471;
+  --lvl-6-fill: #8BD3C7; --lvl-6-line: #64978F; --lvl-6-edge: #4B716B;
+}
+
+/* Lines: all one width (the user, 2026-12-06: none thinner for another dataset's file); a line has the colour
+   of the box it comes from */
+.rg-edge {
+  fill: none;
+  stroke: var(--steel-blue);   /* 4.55:1 on white; the legend's sample lines */
+  stroke-width: 2.6;
+}
+
+.rg-edge.is-dashed {
+  stroke-dasharray: 7 5;
+}
+
+.rg-arrowhead {
+  fill: var(--steel-blue);
+}
+
+.rg-edge.from-lvl-0 { stroke: var(--lvl-0-line); }
+.rg-edge.from-lvl-1 { stroke: var(--lvl-1-line); }
+.rg-edge.from-lvl-2 { stroke: var(--lvl-2-line); }
+.rg-edge.from-lvl-3 { stroke: var(--lvl-3-line); }
+.rg-edge.from-lvl-4 { stroke: var(--lvl-4-line); }
+.rg-edge.from-lvl-5 { stroke: var(--lvl-5-line); }
+.rg-edge.from-lvl-6 { stroke: var(--lvl-6-line); }
+.rg-edge.from-lvl-7 { stroke: var(--lvl-7-line); }
+.rg-edge.from-lvl-8 { stroke: var(--lvl-8-line); }
+.rg-arrowhead.from-lvl-0 { fill: var(--lvl-0-line); }
+.rg-arrowhead.from-lvl-1 { fill: var(--lvl-1-line); }
+.rg-arrowhead.from-lvl-2 { fill: var(--lvl-2-line); }
+.rg-arrowhead.from-lvl-3 { fill: var(--lvl-3-line); }
+.rg-arrowhead.from-lvl-4 { fill: var(--lvl-4-line); }
+.rg-arrowhead.from-lvl-5 { fill: var(--lvl-5-line); }
+.rg-arrowhead.from-lvl-6 { fill: var(--lvl-6-line); }
+.rg-arrowhead.from-lvl-7 { fill: var(--lvl-7-line); }
+.rg-arrowhead.from-lvl-8 { fill: var(--lvl-8-line); }
+.rg-arrowhead.from-grey { fill: #CBD0D5; }
+
+/* A box chosen: its lines keep their colour and get bolder; every other line turns grey */
+.rg-svg.has-selection .rg-edge:not(.is-lit) {
+  stroke: #CBD0D5;
+}
+
+.rg-svg.has-selection .rg-edge.is-lit {
+  stroke-width: 3.4;
+}
+
+/* Stage boxes: white, outlined in their level's colour (the user, 2026-12-06) */
+.rg-stage {
+  fill: #FFFFFF;
+  stroke: var(--steel-blue);
+  stroke-width: 2;
+}
+
+.rg-stage.outline-lvl-0 { stroke: var(--lvl-0-line); }
+.rg-stage.outline-lvl-1 { stroke: var(--lvl-1-line); }
+.rg-stage.outline-lvl-2 { stroke: var(--lvl-2-line); }
+.rg-stage.outline-lvl-3 { stroke: var(--lvl-3-line); }
+.rg-stage.outline-lvl-4 { stroke: var(--lvl-4-line); }
+.rg-stage.outline-lvl-5 { stroke: var(--lvl-5-line); }
+.rg-stage.outline-lvl-6 { stroke: var(--lvl-6-line); }
+.rg-stage.outline-lvl-7 { stroke: var(--lvl-7-line); }
+.rg-stage.outline-lvl-8 { stroke: var(--lvl-8-line); }
+
+/* The Data flow's SVG text stays in px: its boxes have fixed sizes, and the graph has its own Zoom buttons
+   (2026-12-09; it was 0.85rem, 0.8rem and 0.9rem). */
+.rg-stage-label {
+  fill: #314652;   /* darker than the card labels (the user, 2026-12-06) */
+  font-size: 13.6px;
+  font-weight: 600;
+  /* A white halo hides the lines that pass under the label */
+  stroke: #FFFFFF;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Nodes: a box in its level's colour, its border and left stripe in the same darker shade (the user, 2026-12-06),
+   its kind in small capitals above its name */
+.rg-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.rg-box {
+  stroke-width: 1.5;
+}
+
+/* All the text in a box is black, for the most contrast on every level's colour (the user, 2026-12-06) */
+.rg-kind {
+  font-size: 12.8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  fill: #000000;
+}
+
+.rg-label {
+  fill: #000000;
+  font-size: 14.4px;
+}
+
+.rg-node.is-focus .rg-box { stroke-width: 3.5; }   /* its level's border colour, thicker (the user, 2026-12-06) */
+.rg-node.is-focus .rg-label { font-weight: 700; }
+.rg-node.is-sample .rg-box { stroke-width: 2.5; }
+
+.rg-node:hover .rg-box {
+  stroke-width: 3;
+}
+
+.rg-node:focus-visible .rg-box {
+  stroke: var(--focus-ring);
+  stroke-width: 4;
+  stroke-dasharray: none;
+}
+
+.rg-node.is-selected .rg-box {
+  stroke: #1F3244;
+  stroke-width: 4;
+  stroke-dasharray: none;
+}
+
+.lvl-0 .rg-box { fill: var(--lvl-0-fill); stroke: var(--lvl-0-edge); }
+.lvl-0 .rg-stripe { fill: var(--lvl-0-edge); }
+.lvl-1 .rg-box { fill: var(--lvl-1-fill); stroke: var(--lvl-1-edge); }
+.lvl-1 .rg-stripe { fill: var(--lvl-1-edge); }
+.lvl-2 .rg-box { fill: var(--lvl-2-fill); stroke: var(--lvl-2-edge); }
+.lvl-2 .rg-stripe { fill: var(--lvl-2-edge); }
+.lvl-3 .rg-box { fill: var(--lvl-3-fill); stroke: var(--lvl-3-edge); }
+.lvl-3 .rg-stripe { fill: var(--lvl-3-edge); }
+.lvl-4 .rg-box { fill: var(--lvl-4-fill); stroke: var(--lvl-4-edge); }
+.lvl-4 .rg-stripe { fill: var(--lvl-4-edge); }
+.lvl-5 .rg-box { fill: var(--lvl-5-fill); stroke: var(--lvl-5-edge); }
+.lvl-5 .rg-stripe { fill: var(--lvl-5-edge); }
+.lvl-6 .rg-box { fill: var(--lvl-6-fill); stroke: var(--lvl-6-edge); }
+.lvl-6 .rg-stripe { fill: var(--lvl-6-edge); }
+.lvl-7 .rg-box { fill: var(--lvl-7-fill); stroke: var(--lvl-7-edge); }
+.lvl-7 .rg-stripe { fill: var(--lvl-7-edge); }
+.lvl-8 .rg-box { fill: var(--lvl-8-fill); stroke: var(--lvl-8-edge); }
+.lvl-8 .rg-stripe { fill: var(--lvl-8-edge); }
+
+@media (max-width: 600px) {
+  .rg {
+    padding: 20px 16px 32px;
+  }
+}
+
+/* 13e. DATASET GRAPH TAB (metadata.html?tab=dataset-graph, 2026-12-06; dataset-graph.js;
+   plan: notes/dataset-graph-plan.md). The dataset as a hub, a node per branch around it, the branch's nodes
+   beyond. It reuses the Data flow tab's frame, zoom buttons, legend and tooltip (.rg-*). Each branch has its own
+   colour, no red or green (they mean stance on this site); every colour is 4.0:1 or more on white, so the lines
+   and squares pass 3:1 (each 10 points more saturated in HSL than the first set, the user, 2026-12-07), and the labels are near-black, so colour is never the only cue (each node's details and
+   its accessible name say its branch).
+     organizations #4280B2 (blue)    people #A752A8 (purple)      archives #B2701E (amber)
+     derived       #358D7F (teal)    predecessors #6D65A6 (lavender)  inputs #456D88 (slate)
+     platforms     #8D8017 (olive)   instruments #AC5A7D (mauve) */
+
+.dg-b-organizations { --dg: #4280B2; }
+.dg-b-people        { --dg: #A752A8; }
+.dg-b-archives      { --dg: #B2701E; }
+.dg-b-derived       { --dg: #358D7F; }
+.dg-b-predecessors  { --dg: #6D65A6; }
+.dg-b-inputs        { --dg: #456D88; }
+.dg-b-platforms     { --dg: #8D8017; }
+.dg-b-instruments   { --dg: #AC5A7D; }
+
+.dg-svg {
+  display: block;
+  margin: 0 auto;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.dg-line {
+  fill: none;
+  stroke: var(--dg, var(--steel-blue));
+  stroke-width: 1.8;
+}
+
+.dg-line.is-dashed {
+  stroke-dasharray: 6 4;
+}
+
+.dg-line.dg-key {
+  stroke: var(--deep-ocean);
+  stroke-width: 2;
+}
+
+/* A chosen node's path keeps its colour, drawn thicker; the other lines turn light grey */
+.has-selection .dg-line {
+  stroke: #C9D3DA;
+}
+
+.has-selection .dg-line.is-lit {
+  stroke: var(--dg, var(--steel-blue));
+  stroke-width: 3;
+}
+
+.dg-node {
+  cursor: pointer;
+}
+
+.dg-node:focus {
+  outline: none;
+}
+
+.dg-node:focus-visible .dg-shape,
+.dg-node.is-selected .dg-shape {
+  stroke: var(--focus-ring);
+  stroke-width: 3;
+}
+
+.dg-hub .dg-shape {
+  fill: var(--deep-ocean);
+  stroke: #FFFFFF;
+  stroke-width: 2;
+}
+
+.dg-branch .dg-shape {
+  fill: var(--dg);
+  stroke: #FFFFFF;
+  stroke-width: 2;
+}
+
+.dg-middle .dg-shape {
+  fill: #FFFFFF;
+  stroke: var(--dg);
+  stroke-width: 2.5;
+}
+
+.dg-leaf .dg-shape {
+  fill: var(--dg);
+}
+
+.dg-leaf.is-weak .dg-shape {
+  fill: #FFFFFF;
+  stroke: var(--dg);
+  stroke-width: 2;
+}
+
+.dg-ring {
+  fill: none;
+  stroke: var(--deep-ocean);
+  stroke-width: 1.5;
+}
+
+.dg-key-square {
+  fill: var(--steel-blue);
+}
+
+/* Labels: near-black, with a white halo so a line passing behind never runs through the words */
+.dg-svg text {
+  fill: #1A1A1A;
+  paint-order: stroke;
+  stroke: #FFFFFF;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* The Dataset graph's labels stay in px: its layout places them at fixed SVG positions, and the graph has its
+   own Zoom buttons (2026-12-09). */
+.dg-leaf-label {
+  font-size: 13px;
+}
+
+.dg-branch-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dg-middle-label {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.dg-hub-label {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dg-node:hover .dg-leaf-label,
+.dg-node.is-selected text {
+  text-decoration: underline;
+}
+
+.dg-tip p {
+  margin: 0 0 8px;
+}
+
+.dg-tip-kind {
+  color: var(--dataset-label-text);
+}
+
+.dg-tip-full,
+.dg-tip-weak,
+.dg-tip-source {
+  color: var(--muted-text);
+  font-size: 0.8125rem;
+}
+
+.dg-tip-sub {
+  margin: 10px 0 4px;
+  font-size: 0.875rem;
+  color: var(--heading-text);
+}
+
+.dg-tip-list {
+  margin: 0 0 8px;
+  padding-left: 18px;
+}
+
+.dg-legend li {
+  max-width: 100%;
+}
+
+/* A row's source or sources on the Dataset details tab; each source stays on one line */
+.relation-source {
+  color: var(--muted-text);
+  font-size: 0.75rem;
+}
+
+.relation-source-item {
+  white-space: nowrap;
+}
+
+.dg-legend svg {
+  flex-shrink: 0;
+}

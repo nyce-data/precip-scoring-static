@@ -2,19 +2,142 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="stylesheet" href="static/static-mode.css">
+  <script src="static/static-mode.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Precipitation dataset scoring forms</title>
+  <title>Precipitation Dataset Scoring Forms</title>
+  <link rel="stylesheet" href="assets/dashboard/dashboard.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/topnav.css">
   <style>
-    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; color: #1f2933;
-           max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; }
-    h1 { font-size: 1.6rem; margin-bottom: .5rem; }
+    .start-panel { max-width: 46rem; padding: 32px; }
+    @media (max-width: 600px) { .start-panel { padding: 24px 18px; } }
+    .start-panel h2 { color: var(--heading-text); font-size: 1.15rem; margin: 28px 0 8px; }
+    .start-panel h2:first-child { margin-top: 0; }
+    .start-panel p, .start-panel li { color: var(--body-text); line-height: 1.55; }
+    .start-panel ol { padding-left: 1.4rem; }
+    .start-panel li + li { margin-top: 6px; }
+    .start-choose { background: var(--panel-bg); border: 1px solid var(--divider); border-radius: 8px; padding: 18px 20px; margin-top: 12px; }
+    .start-choose label { display: block; font-weight: 600; color: var(--heading-text); margin-bottom: 6px; }
+    .start-choose select { font: inherit; font-size: 1rem; width: 100%; max-width: 32rem; padding: 6px 8px; border: 1px solid #5C7A8C; border-radius: 6px; background: #FFFFFF; color: var(--heading-text); }
+    .start-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .start-buttons .btn { font-size: 1rem; padding: 8px 16px; }
+    .start-panel .start-error { color: #A32020; font-weight: 600; margin: 10px 0 0; }
+    .start-choose.has-error select { border-color: #A32020; outline: 2px solid #A32020; }
   </style>
 </head>
-<body>
-  <main>
-    <h1>Precipitation dataset scoring forms</h1>
-    <p>The R<sup>*</sup> Scoring Calculator and the UReDI Calculator will be here soon.</p>
-    <p>If you can read this page, your computer can open this site.</p>
+<body data-page="start">
+<div class="dashboard">
+  <nav class="top-nav" id="topNav" aria-label="Site sections">
+    <ul>
+      <li><a href="index.html" aria-current="page">Home</a></li>
+    </ul>
+  </nav>
+  <header class="dashboard-header">
+    <div class="header-top">
+      <span class="header-label">Precipitation workshop / Dataset scoring</span>
+      <span class="header-label">2026</span>
+    </div>
+    <h1 class="dashboard-title">Precipitation Dataset Scoring Forms</h1>
+    <p class="dashboard-description">
+      Score a precipitation dataset with the R* Scoring Calculator, which asks how likely we are to lose it, or the
+      UReDI Calculator, which asks what it is worth keeping and how hard it would be to get back.
+    </p>
+    <div class="header-divider"></div>
+  </header>
+
+  <main id="main" class="content-panel">
+    <div class="start-panel">
+      <p class="static-note">
+        This is a copy of the workshop's scoring site for computers that can't open the main site. It has no server:
+        your scores aren't sent anywhere until you download them and email the file.
+      </p>
+
+      <h2>How it works</h2>
+      <ol>
+        <li>Choose a dataset below and open one of the two forms.</li>
+        <li>Fill in the form. Its starting answers come from the workshop's web research: change any you disagree with.</li>
+        <li>Under <strong>Save your scores</strong>, tick at least one Dataset experience box and press
+          <strong>Download score</strong>. The file goes to your Downloads folder.</li>
+        <li>Email the file to the workshop organizer. Each form and dataset gives its own file.</li>
+      </ol>
+      <p>
+        The R* Scoring Calculator keeps your answers in this browser if you close the page. The UReDI Calculator
+        doesn't yet: download your score before you close or reload it.
+      </p>
+
+      <h2 id="choose-title">Choose a dataset</h2>
+      <form class="start-choose" id="start-form" aria-labelledby="choose-title" novalidate>
+        <label for="start-dataset">Dataset</label>
+        <select id="start-dataset" aria-describedby="start-error">
+          <option value="">Choose a dataset…</option>
+        </select>
+        <div class="start-buttons">
+          <button class="btn primary" type="submit" data-form="calculator.html">Open the R* Scoring Calculator</button>
+          <button class="btn primary" type="submit" data-form="uredi/index.html">Open the UReDI Calculator</button>
+        </div>
+        <p class="start-error" id="start-error" role="alert" hidden></p>
+      </form>
+      <noscript><p class="notice">The forms need JavaScript. Turn it on for this site, then reload the page.</p></noscript>
+    </div>
   </main>
+</div>
+<script>
+  /* The dataset list from data/datasets.json, grouped by data source as on the main site's dashboard. A dataset in
+     the address (?dataset=, or #dataset-<id> from a form's "Home" link) is chosen already. */
+  (function () {
+    "use strict";
+    const form = document.getElementById("start-form");
+    const select = document.getElementById("start-dataset");
+    const error = document.getElementById("start-error");
+    const here = new URLSearchParams(location.search);
+    const fromHash = (/^#dataset-(.+)$/.exec(location.hash) || [])[1];
+    const wanted = here.get("dataset") || (fromHash && decodeURIComponent(fromHash)) || "";
+
+    fetch("data/datasets.json")
+      .then((r) => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then((json) => {
+        const groups = new Map();
+        (json.datasets || []).forEach((d) => {
+          const key = d.data_source || "Other";
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(d);
+        });
+        groups.forEach((list, source) => {
+          const group = document.createElement("optgroup");
+          group.label = source;
+          list.sort((a, b) => a.name.localeCompare(b.name)).forEach((d) => {
+            group.append(new Option(d.name, d.id, false, d.id === wanted));
+          });
+          select.append(group);
+        });
+        document.documentElement.dataset.ready = "true";
+      })
+      .catch(() => {
+        error.hidden = false;
+        error.textContent = "The dataset list didn't load. Reload the page to try again.";
+      });
+
+    function showError(text) {
+      error.hidden = !text;
+      error.textContent = text;
+      form.classList.toggle("has-error", !!text);
+    }
+    select.addEventListener("change", () => select.value && showError(""));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!select.value) {
+        showError("Choose a dataset first.");
+        select.focus();
+        return;
+      }
+      const page = (e.submitter && e.submitter.dataset.form) || "calculator.html";
+      location.href = page + "?dataset=" + encodeURIComponent(select.value);
+    });
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,1494 @@
+{
+  "datasets": [
+    {
+      "id": "asos",
+      "name": "ASOS: Automated Surface Observing System",
+      "data_archive": "NOAA NCEI",
+      "precipitation_basis": "Gauge-based (heated tipping-bucket and AWPAG weighing gauges)",
+      "period_of_record": "June 1998 - Present (1-minute data; hourly reports go back further at some stations)",
+      "formal_cdr": null,
+      "update_status": "Ongoing; NCEI's 1-minute files and GHCNh are updated daily.",
+      "spatial_coverage": "United States: 50 states, Puerto Rico, U.S. Virgin Islands and some Pacific territories",
+      "resolution": "Station points (no fixed grid)",
+      "temporal_frequency": "1-minute, hourly (METAR/SPECI), daily and monthly products",
+      "curator": "NWS ASOS program office (Kenneth Boutin, National Program Manager in 2024); NOAA NCEI archives the data",
+      "doi": null,
+      "notes": "Network of about 950 automated weather stations, mostly at airports, run jointly by NWS, FAA and DoD, and scored here as one dataset across its products. Precipitation comes from a heated tipping-bucket gauge or the newer AWPAG weighing gauge, with freezing-rain and present-weather sensors. Amounts are in the 1-minute page 2 files (DSI 6406) and the hourly METAR/SPECI reports, now archived in GHCNh (ISD, which held them before, stopped updating in August 2025). NCEI is the archive of record; the Iowa Environmental Mesonet keeps an independent archive.\n\nNo DOI covers the ASOS network as a whole.\n\n10.26023/N3M4-1A0T-ZE0N (NCAR/EOL; 1-minute pages 1 and 2, with precipitation amounts; June 1 to July 31, 2015, about 860 stations)\n10.5067/IMPACTS/ASOS/DATA101 (NASA GHRC DAAC; 176 stations in the northeastern U.S. for NASA's IMPACTS winter-storm campaign; December 29, 2019 to March 1, 2023, daily NetCDF-4 files)",
+      "access_endpoints": [
+        {
+          "name": "NOAA NCEI ASOS/AWOS overview and access",
+          "url": "https://www.ncei.noaa.gov/products/land-based-station/automated-surface-weather-observing-systems",
+          "role": "primary"
+        },
+        {
+          "name": "ASOS 1-minute page 2 data, with precipitation (NCEI)",
+          "url": "https://www.ncei.noaa.gov/data/automated-surface-observing-system-one-minute-pg2/",
+          "role": "alternative"
+        },
+        {
+          "name": "GHCNh hourly data: Registry of Open Data on AWS",
+          "url": "https://registry.opendata.aws/noaa-ghcnh/",
+          "role": "alternative"
+        },
+        {
+          "name": "Iowa Environmental Mesonet ASOS data download",
+          "url": "https://mesonet.agron.iastate.edu/request/download.phtml",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=asos",
+      "overview_url": "overview.html?id=asos",
+      "scores_url": "scores.html?dataset=asos",
+      "data_source": "Gauge-based",
+      "coverage_group": "CONUS"
+    },
+    {
+      "id": "hpd",
+      "name": "COOP HPD v2: Cooperative Observer Program Hourly Precipitation Data",
+      "data_archive": "NOAA NCEI",
+      "precipitation_basis": "Gauge-based (Fischer & Porter weighing recording gauges of the NWS Cooperative Observer Program)",
+      "period_of_record": "January 1940 - Present (start varies by station; many from 1948)",
+      "formal_cdr": null,
+      "update_status": "Ongoing; NCEI's metadata says monthly. Stations are read on monthly site visits, so recent data arrive one to two months late (the 1 December 2026 build runs to 12 November 2026).",
+      "spatial_coverage": "United States: contiguous U.S., Alaska and Hawaii, plus Puerto Rico, the U.S. Virgin Islands, Guam, the Northern Mariana Islands and American Samoa",
+      "resolution": "Station points (no fixed grid)",
+      "temporal_frequency": "Hourly (summed from 15-minute gauge readings), with daily totals",
+      "curator": "NOAA NCEI (dataset authors David Wuertz, Jay Lawrimore and Bryant Korzeniewski, 2018)",
+      "doi": "10.25921/p7j8-2170",
+      "notes": "Hourly precipitation from nearly 2,000 Fischer & Porter recording gauges of the NWS Cooperative Observer Program, in the United States and its Caribbean and Pacific territories. The gauges record bucket depth every 15 minutes, on paper punch tape until data loggers replaced it from 2004; NCEI turns the readings into hourly totals and quality-controls them automatically. Station visits are monthly, so the newest data lag by one to two months.\n\nVersion 2 (revision v02r02 since October 2019) joins the legacy DSI-3240 record (Version 1, superseded) to the digital logger data; Version 1 has no DOI. Values are in hundredths of an inch, but the gauges are only accurate to a tenth of an inch, so NCEI has less confidence in smaller amounts. NCEI also calls it \"COOP Precipitation Data - Hourly\" (CPD - Hourly).",
+      "access_endpoints": [
+        {
+          "name": "COOP HPD v2 direct download directory (NCEI)",
+          "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/",
+          "role": "primary"
+        },
+        {
+          "name": "NCEI dataset landing page (C00988)",
+          "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00988",
+          "role": "alternative"
+        },
+        {
+          "name": "COOP HPD v2 whole record as one .tar.gz (NCEI)",
+          "url": "https://www.ncei.noaa.gov/data/coop-hourly-precipitation/v2/archive/",
+          "role": "alternative"
+        },
+        {
+          "name": "NCEI hourly observations map viewer",
+          "url": "https://www.ncei.noaa.gov/maps/hourly/?layers=0001",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=hpd",
+      "scores_url": "scores.html?dataset=hpd",
+      "data_source": "Gauge-based",
+      "coverage_group": "CONUS"
+    },
+    {
+      "id": "nclimgrid-daily",
+      "name": "nClimGrid-Daily: NOAA Daily Gridded Temperature and Precipitation",
+      "data_archive": "NOAA NCEI",
+      "precipitation_basis": "Gauge-based (interpolated from GHCN-Daily stations)",
+      "period_of_record": "January 1951 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing; updated daily.",
+      "spatial_coverage": "Contiguous United States (CONUS)",
+      "resolution": "1/24° (about 5 km)",
+      "temporal_frequency": "Daily",
+      "curator": "NOAA NCEI",
+      "doi": "10.25921/c4gt-r169",
+      "notes": "Daily precipitation and temperature grids and regional averages for the contiguous U.S., interpolated from GHCN-Daily station observations with thin-plate smoothing splines (ANUSPLIN). Preliminary data are usually available 2-3 days after the observation date. Archived by NOAA NCEI, with cloud copies.",
+      "access_endpoints": [
+        {
+          "name": "Daily grids and area averages (NCEI)",
+          "url": "https://www.ncei.noaa.gov/data/nclimgrid-daily/access/",
+          "role": "primary"
+        },
+        {
+          "name": "nClimGrid-Daily landing page (NCEI)",
+          "url": "https://www.ncei.noaa.gov/products/land-based-station/nclimgrid-daily",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA nClimGrid-Daily on Amazon S3",
+          "url": "https://noaa-nclimgrid-daily-pds.s3.amazonaws.com/index.html",
+          "role": "alternative"
+        },
+        {
+          "name": "Daily grids THREDDS catalog",
+          "url": "https://www.ncei.noaa.gov/thredds/catalog/nclimgrid-daily/catalog.html",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=nclimgrid-daily",
+      "overview_url": "overview.html?id=nclimgrid-daily",
+      "scores_url": "scores.html?dataset=nclimgrid-daily",
+      "data_source": "Gauge-based",
+      "coverage_group": "CONUS"
+    },
+    {
+      "id": "pmp",
+      "name": "PMP: NOAA Probable Maximum Precipitation Studies (Hydrometeorological Reports)",
+      "data_archive": "NOAA NWS Office of Water Prediction (HDSC web pages); NOAA Institutional Repository (copies of some reports)",
+      "precipitation_basis": "Gauge-based storm analyses, maximized: design estimates, not measurements",
+      "period_of_record": "Reports published 1961 - 1999",
+      "formal_cdr": null,
+      "update_status": "Legacy: the NWS stopped its PMP work when funding ended, and the reports stay as published (the newest, HMR 59, is from 1999). NOAA's modernization, led by NOAA PSL, is to issue new estimates by June 2030 if fully funded.",
+      "spatial_coverage": "United States, by region: east of the 105th meridian, the Rockies to the 103rd meridian, the Colorado River and Great Basin, the Pacific Northwest, California, Alaska, Hawaii, Puerto Rico and the Virgin Islands; plus some single river basins",
+      "resolution": "No fixed grid: isoline (contour) maps by storm area; digitized grids and shapefiles for HMR 51 and HMR 58/59 only",
+      "temporal_frequency": "Not a time series: depths for storm durations, about 1 to 72 hours depending on the report",
+      "curator": "NOAA NWS Office of Water Prediction, Hydrometeorological Design Studies Center (HDSC) (legacy reports); NOAA PSL (leads the modernization)",
+      "doi": null,
+      "notes": "NOAA's probable maximum precipitation (PMP) studies: design estimates of the greatest rain depth meteorologically possible over an area for a given duration, used to design dams and nuclear plants. They are not measurements. Each report analyses large past storms from rain-gauge records, maximizes them for moisture and moves them across a region, and gives the results as maps of depths in reports.\n\nThe Hydrometeorological Reports (HMRs) and Technical Papers on the HDSC page date from 1961 (TP 42) to 1999 (HMR 59); HMR 51 (1978) and HMR 52 (1982) cover the United States east of the 105th meridian. NOAA is modernizing PMP after a National Academies report (June 2024): NOAA PSL leads the research, the NWS Office of Water Prediction will host the new estimates, and the law asks for them by June 2030. No DOI.",
+      "access_endpoints": [
+        {
+          "name": "HDSC PMP documents (NWS Office of Water Prediction)",
+          "url": "https://www.weather.gov/owp/hdsc_pmp",
+          "role": "primary"
+        },
+        {
+          "name": "HMR 51 digitized maps: grids, plates and shapefiles (HDSC server)",
+          "url": "https://hdsc.nws.noaa.gov/pub/hdsc/data/HMR51/",
+          "role": "alternative"
+        },
+        {
+          "name": "HMR 58 and HMR 59 shapefiles (zip)",
+          "url": "https://www.weather.gov/source/owp/HMR58_HMR59_Shapefiles.zip",
+          "role": "alternative"
+        },
+        {
+          "name": "HDSC papers folder (HMR 55A and HMR 57 PDFs)",
+          "url": "https://hdsc.nws.noaa.gov/pub/hdsc/data/papers/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=pmp",
+      "scores_url": "scores.html?dataset=pmp",
+      "data_source": "Gauge-based",
+      "coverage_group": "CONUS"
+    },
+    {
+      "id": "prism",
+      "name": "PRISM: Parameter-elevation Regressions on Independent Slopes Model",
+      "data_archive": "PRISM Climate Group, Oregon State University; NSF NCAR GDEX (copy)",
+      "precipitation_basis": "Gauge-based (interpolated from about 40 station networks), with NWS Stage IV radar east of the Rockies from 2002",
+      "period_of_record": "Daily: January 1981 - Present; monthly: 1895 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing; a first daily grid about a day after the day ends. Each grid is remade up to 8 times (daily) or 7 times (monthly) over six months, each release overwriting the last.",
+      "spatial_coverage": "Contiguous United States (CONUS)",
+      "resolution": "800 m and 4 km",
+      "temporal_frequency": "Daily, monthly and annual",
+      "curator": "PRISM Group (named PRISM Climate Group until 2025), NACSE, Oregon State University",
+      "doi": "10.5065/MHPX-GW20",
+      "notes": "Gridded precipitation (ppt) interpolated from roughly 40 station networks, led by CoCoRaHS and NWS COOP, using PRISM's own 30-year normals as the first guess. The all-networks (AN) version also blends NWS Stage IV radar east of the Rocky Mountains from 2002. Daily totals run from 12:00 to 12:00 UTC. The 800 m grids have been free since March 2025. The DOI is for NCAR GDEX's copy, which holds only the daily grids for 1981-2024 and is not updated.",
+      "access_endpoints": [
+        {
+          "name": "PRISM time series data",
+          "url": "https://prism.oregonstate.edu/data/",
+          "role": "primary"
+        },
+        {
+          "name": "PRISM Climate Group website",
+          "url": "https://prism.oregonstate.edu/",
+          "role": "alternative"
+        },
+        {
+          "name": "PRISM data directory",
+          "url": "https://data.prism.oregonstate.edu/",
+          "role": "alternative"
+        },
+        {
+          "name": "PRISM Grids (NCAR GDEX)",
+          "url": "https://gdex.ucar.edu/datasets/d382413/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=prism",
+      "overview_url": "overview.html?id=prism",
+      "scores_url": "scores.html?dataset=prism",
+      "data_source": "Gauge-based",
+      "coverage_group": "CONUS"
+    },
+    {
+      "id": "uscrn-daily",
+      "name": "USCRN Daily: U.S. Climate Reference Network Daily Products",
+      "data_archive": "NOAA NCEI",
+      "precipitation_basis": "Gauge-based (Geonor T-200B weighing gauges)",
+      "period_of_record": "November 2000 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing; updated daily.",
+      "spatial_coverage": "United States: contiguous U.S., Alaska and Hawaii",
+      "resolution": "Station points (no fixed grid)",
+      "temporal_frequency": "Daily (5-minute, hourly and monthly products also available)",
+      "curator": "Howard Diamond (NOAA ARL), USCRN Program Manager",
+      "doi": "10.7289/V5H13007",
+      "notes": "Reference-quality climate network: 141 stations (114 in the contiguous U.S., 25 in Alaska, 2 in Hawaii), run by NOAA's Atmospheric Turbulence and Diffusion Division (ATDD). Precipitation comes from a Geonor T-200B weighing gauge with three sensors, read every 5 minutes and summed into daily values; a tipping-bucket gauge is for comparison only. The daily files also hold temperature, humidity, solar radiation and soil values. Archived and served by NOAA NCEI.",
+      "access_endpoints": [
+        {
+          "name": "USCRN Daily01 data archive (NCEI)",
+          "url": "https://www.ncei.noaa.gov/pub/data/uscrn/products/daily01/",
+          "role": "primary"
+        },
+        {
+          "name": "USCRN Data Portal",
+          "url": "https://www.ncei.noaa.gov/access/crn/",
+          "role": "alternative"
+        },
+        {
+          "name": "USCRN daily, hourly, monthly and sub-hourly products",
+          "url": "https://www.ncei.noaa.gov/access/crn/products.html",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA NCEI dataset record (USCRN Quality Controlled Datasets)",
+          "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00546",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=uscrn-daily",
+      "overview_url": "overview.html?id=uscrn-daily",
+      "scores_url": "scores.html?dataset=uscrn-daily",
+      "data_source": "Gauge-based",
+      "coverage_group": "CONUS"
+    },
+    {
+      "id": "cpc-unified",
+      "name": "CPC Unified: Gauge-Based Analysis of Global Daily Precipitation",
+      "data_archive": "NOAA PSL; NOAA CPC",
+      "precipitation_basis": "Gauge-based (optimal interpolation of station reports)",
+      "period_of_record": "January 1979 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing; updated daily.",
+      "spatial_coverage": "Global land",
+      "resolution": "0.5°",
+      "temporal_frequency": "Daily",
+      "curator": "NOAA CPC (producer); NOAA PSL (distributor)",
+      "doi": null,
+      "notes": "Daily land precipitation interpolated from rain-gauge reports, with an adjustment for terrain. It has two parts, both labelled V1.0: 1979-2005 (more than 30,000 gauges) and 2006 to the present (real time, about 17,000 gauges). CPC's own files also give the number of gauges in each grid box; PSL's netCDF copy has the precipitation only. Recent values can be revised as more reports arrive. No dataset DOI.",
+      "access_endpoints": [
+        {
+          "name": "CPC Global Daily Precipitation (NOAA PSL)",
+          "url": "https://www.psl.noaa.gov/data/gridded/data.cpc.globalprecip.html",
+          "role": "primary"
+        },
+        {
+          "name": "CPC Global Precipitation THREDDS catalog",
+          "url": "https://psl.noaa.gov/thredds/catalog/Datasets/cpc_global_precip/catalog.html",
+          "role": "alternative"
+        },
+        {
+          "name": "CPC Unified global files (NOAA CPC server)",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/",
+          "role": "alternative"
+        },
+        {
+          "name": "CPC Precipitation on Google Earth Engine",
+          "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_CPC_Precipitation",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=cpc-unified",
+      "overview_url": "overview.html?id=cpc-unified",
+      "scores_url": "scores.html?dataset=cpc-unified",
+      "data_source": "Gauge-based",
+      "coverage_group": "Global land"
+    },
+    {
+      "id": "ghcn-daily",
+      "name": "GHCN-D: Global Historical Climatology Network Daily",
+      "data_archive": "NOAA NCEI",
+      "precipitation_basis": "Gauge-based",
+      "period_of_record": "January 1880 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing; updated daily, with the full dataset rebuilt about each weekend.",
+      "spatial_coverage": "Global land",
+      "resolution": "Station points (no fixed grid)",
+      "temporal_frequency": "Daily",
+      "curator": "NOAA NCEI GHCNd Operations Team",
+      "doi": "10.7289/V5D21VHZ",
+      "notes": "Point observations from more than 100,000 land stations in 180 countries and territories, compiled from more than 25 source networks. Not a gridded product, and not homogenized for changes in instruments or observing practice.",
+      "access_endpoints": [
+        {
+          "name": "GHCN-D: Registry of Open Data on AWS",
+          "url": "https://registry.opendata.aws/noaa-ghcn/",
+          "role": "primary"
+        },
+        {
+          "name": "Global Historical Climatology Network daily (GHCNd)",
+          "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA NCEI direct download directory",
+          "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA Daily Summaries data access",
+          "url": "https://www.ncei.noaa.gov/access/search/data-search/daily-summaries/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=ghcn-daily",
+      "overview_url": "overview.html?id=ghcn-daily",
+      "scores_url": "scores.html?dataset=ghcn-daily",
+      "data_source": "Gauge-based",
+      "coverage_group": "Global land"
+    },
+    {
+      "id": "ghcn-m",
+      "name": "GHCNm: Global Historical Climatology Network Monthly Precipitation",
+      "data_archive": "NOAA NCEI; Figshare (published copy to November 2023)",
+      "precipitation_basis": "Gauge-based (station rain gauges: monthly totals summed from GHCN-Daily, with monthly-total sources where daily values are missing)",
+      "period_of_record": "1697 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing: NCEI rebuilds the whole record each month, in the first week (the 4 December 2026 file has data through November 2026). NCEI's product page still calls Version 4 precipitation a beta release.",
+      "spatial_coverage": "Global land",
+      "resolution": "Station points (no fixed grid)",
+      "temporal_frequency": "Monthly",
+      "curator": "Scott Applequist, NOAA NCEI (dataset point of contact)",
+      "doi": "10.25921/67zp-5m03",
+      "notes": "Monthly precipitation totals for more than 120,000 land stations worldwide, more than 33,000 of them still reporting, from NOAA's National Centers for Environmental Information (NCEI). Most monthly totals are sums of GHCN-Daily values; other monthly-total collections fill in where there are no daily values. Each value has measurement, quality-control and source flags. The earliest values are from Kew, England, in 1697; each station's record length differs.\n\nThis is the precipitation product of GHCNm Version 4, separate from the better-known GHCNm temperature dataset; the version number skipped 3 to match the temperature product. DOI 10.25921/67zp-5m03 is the precipitation dataset's. NCEI's product page still calls it a beta release, and its metadata record lists its status as \"Complete\" although it is updated every month. Not a gridded product.",
+      "access_endpoints": [
+        {
+          "name": "GHCNm product page (NOAA NCEI)",
+          "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-monthly",
+          "role": "primary"
+        },
+        {
+          "name": "GHCNm Version 4 precipitation data directory (NOAA NCEI)",
+          "url": "https://www.ncei.noaa.gov/data/ghcnm/v4/precipitation/",
+          "role": "alternative"
+        },
+        {
+          "name": "Figshare: GHCNm Precipitation Version 4 as published (to November 2023)",
+          "url": "https://doi.org/10.6084/m9.figshare.c.6970797.v1",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=ghcn-m",
+      "scores_url": "scores.html?dataset=ghcn-m",
+      "data_source": "Gauge-based",
+      "coverage_group": "Global land"
+    },
+    {
+      "id": "gpcc",
+      "name": "GPCC Monthly V2025: Global Precipitation Climatology Centre Monthly Analysis",
+      "data_archive": "DWD Open Data (GPCC at Deutscher Wetterdienst); NOAA PSL (copy, 0.5° to 2.5°)",
+      "precipitation_basis": "Gauge-based (quality-controlled rain-gauge reports from more than 190 countries, interpolated to a grid)",
+      "period_of_record": "January 1891 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing: extended by one month each month, about two months behind (September 2026 was posted on 30 November 2026); GPCC plans a full revision every three to four years.",
+      "spatial_coverage": "Global land, 90°S-90°N",
+      "resolution": "0.25°, 0.5°, 1.0° and 2.5°",
+      "temporal_frequency": "Monthly",
+      "curator": "Global Precipitation Climatology Centre (GPCC) at Deutscher Wetterdienst (producer and archive; Markus Ziese, head of GPCC); NOAA PSL (netCDF copy)",
+      "doi": "10.5676/DWD_GPCC/MONTHLY_V2025_025",
+      "notes": "Monthly precipitation totals over global land from the Global Precipitation Climatology Centre, run by Germany's weather service (DWD) under the auspices of the World Meteorological Organization. It is made from rain-gauge reports gathered from national weather and hydrological services in more than 190 countries, global collections and the real-time SYNOP and CLIMAT exchange. Anomalies from GPCC's climatology are interpolated to a grid and added back to it. The files also give the number of gauges in each cell, an interpolation error and, from 1982, a gauge undercatch correction factor and the liquid and solid fractions.\n\nVersion 2025 (published December 2025) joins the former Full Data Monthly and Monitoring products, so unlike Full Data V2022 (1891–2020) it is extended every month. Each resolution has its own DOI: 10.5676/DWD_GPCC/MONTHLY_V2025_025 (0.25°, used here), 10.5676/DWD_GPCC/MONTHLY_V2025_050, 10.5676/DWD_GPCC/MONTHLY_V2025_100 and 10.5676/DWD_GPCC/MONTHLY_V2025_250. Early decades have few gauges: GPCC advises the precip_infill variable where no gauge lies within about 5°.",
+      "access_endpoints": [
+        {
+          "name": "GPCC Precipitation Analysis Monthly V2025: DOI and download page (DWD)",
+          "url": "https://opendata.dwd.de/climate_environment/GPCC/html/gpcc_precipitation_analysis_monthly_v2025_doi_download.html",
+          "role": "primary"
+        },
+        {
+          "name": "V2025 0.25° files (DWD Open Data)",
+          "url": "https://opendata.dwd.de/climate_environment/GPCC/GPCC_Precipitation_Analysis_Monthly/Version_2025/025_degree/",
+          "role": "alternative"
+        },
+        {
+          "name": "GPCC Download Gate: all products and versions (DWD)",
+          "url": "https://opendata.dwd.de/climate_environment/GPCC/html/download_gate.html",
+          "role": "alternative"
+        },
+        {
+          "name": "GPCC V2025 netCDF copy (NOAA PSL)",
+          "url": "https://downloads.psl.noaa.gov/Datasets/gpcc/full_v2025/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=gpcc",
+      "scores_url": "scores.html?dataset=gpcc",
+      "data_source": "Gauge-based",
+      "coverage_group": "Global land"
+    },
+    {
+      "id": "precl",
+      "name": "PREC/L: NOAA Precipitation Reconstruction over Land",
+      "data_archive": "NOAA PSL; NOAA CPC",
+      "precipitation_basis": "Gauge-based (optimal interpolation of station data)",
+      "period_of_record": "January 1948 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing, monthly: CPC's 2026 files held January-November 2026 (rewritten 4 December 2026), and PSL had data through November 2026, in early December 2026.",
+      "spatial_coverage": "Global land",
+      "resolution": "0.5°, 1.0° and 2.5°",
+      "temporal_frequency": "Monthly",
+      "curator": "NOAA CPC (producer); NOAA PSL (distributor)",
+      "doi": null,
+      "notes": "Monthly land precipitation made by NOAA's Climate Prediction Center (CPC): rain-gauge reports interpolated (optimal interpolation) on a 0.5° grid, then averaged to 1.0° and 2.5°. The gauges came from GHCN version 2 and CPC's CAMS until 2009, CAMS alone since (more than 17,000 stations in the original analysis). It is the land part of PREC. No dataset DOI.",
+      "access_endpoints": [
+        {
+          "name": "PREC/L dataset page (NOAA PSL)",
+          "url": "https://psl.noaa.gov/data/gridded/data.precl.html",
+          "role": "primary"
+        },
+        {
+          "name": "PREC/L THREDDS catalog",
+          "url": "https://psl.noaa.gov/thredds/catalog/Datasets/precl/catalog.html",
+          "role": "alternative"
+        },
+        {
+          "name": "PREC/L files (NOAA CPC server)",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/gauge/",
+          "role": "alternative"
+        },
+        {
+          "name": "PREC/L 1.0° OPeNDAP access",
+          "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/precl/1.0deg/precip.mon.mean.1x1.nc.html",
+          "role": "alternative"
+        },
+        {
+          "name": "PREC/L 2.5° OPeNDAP access",
+          "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/precl/2.5deg/precip.mon.mean.2.5x2.5.nc.html",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=precl",
+      "overview_url": "overview.html?id=precl",
+      "scores_url": "scores.html?dataset=precl",
+      "data_source": "Gauge-based",
+      "coverage_group": "Global land"
+    },
+    {
+      "id": "cocorahs",
+      "name": "CoCoRaHS: Community Collaborative Rain, Hail and Snow Network",
+      "data_archive": "CoCoRaHS (Colorado State University); NOAA NCEI (copy in GHCN-Daily)",
+      "precipitation_basis": "Gauge-based (volunteer-read manual 4-inch gauges)",
+      "period_of_record": "1998 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing; daily reports, entered through the day as volunteers submit them.",
+      "spatial_coverage": "North America: U.S. (with Puerto Rico, the U.S. Virgin Islands and Guam), Canada and the Bahamas",
+      "resolution": "Station points (no fixed grid)",
+      "temporal_frequency": "Daily (plus event reports for hail and intense rain)",
+      "curator": "CoCoRaHS headquarters, Colorado Climate Center (Colorado State University)",
+      "doi": null,
+      "notes": "Volunteer citizen-science network started in Colorado in 1998. About 28,000 observers read a standard 4-inch manual rain gauge at about 7 a.m. each day, and also report snowfall, snow depth and hail. Point observations, not gridded. The CoCoRaHS database is the archive of record; NOAA NCEI receives a daily stream into GHCN-Daily. No DOI or version number.",
+      "access_endpoints": [
+        {
+          "name": "CoCoRaHS Data Export Portal",
+          "url": "https://data.cocorahs.org/",
+          "role": "primary"
+        },
+        {
+          "name": "CoCoRaHS Data Reports",
+          "url": "https://www.cocorahs.org/ViewData/",
+          "role": "alternative"
+        },
+        {
+          "name": "CoCoRaHS Data Explorer (station histories)",
+          "url": "https://dex.cocorahs.org/",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA NCEI GHCN-Daily (copy of the CoCoRaHS reports)",
+          "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=cocorahs",
+      "overview_url": "overview.html?id=cocorahs",
+      "scores_url": "scores.html?dataset=cocorahs",
+      "data_source": "Gauge-based",
+      "coverage_group": "North America"
+    },
+    {
+      "id": "daymet-daily",
+      "name": "Daymet V4 R1: Daily Surface Weather Data on a 1-km Grid for North America",
+      "data_archive": "NASA ORNL DAAC",
+      "precipitation_basis": "Gauge-based (interpolated from GHCN-Daily stations)",
+      "period_of_record": "1980 - 2025 (Puerto Rico: 1950 - 2025)",
+      "formal_cdr": null,
+      "update_status": "Ongoing; a new year is added after each calendar year ends (2025 was published in May 2026, 2024 in late September 2025, both later than planned).",
+      "spatial_coverage": "North America, Hawaii and Puerto Rico",
+      "resolution": "1 km",
+      "temporal_frequency": "Daily",
+      "curator": "Oak Ridge National Laboratory (ORNL DAAC archives it)",
+      "doi": "10.3334/ORNLDAAC/2129",
+      "notes": "Daily gridded precipitation, temperature, shortwave radiation, vapor pressure, snow water equivalent and day length. Precipitation is interpolated from weather-station observations, mainly GHCN-Daily; for 2024 and 2025 the Canadian stations came straight from Environment and Climate Change Canada. Made by ORNL's Environmental Sciences Division and archived by NASA's ORNL DAAC in Earthdata Cloud. ORNL DAAC's THREDDS server was shut down in August 2025; use Earthdata Search, NASA's OPeNDAP, AppEEARS or the Single Pixel tool.",
+      "access_endpoints": [
+        {
+          "name": "Daymet: Get Data",
+          "url": "https://daymet.ornl.gov/getdata",
+          "role": "primary"
+        },
+        {
+          "name": "Daymet V4 R1 in NASA's Earthdata catalog",
+          "url": "https://www.earthdata.nasa.gov/data/catalog/ornl-cloud-daymet-daily-v4r1-2129-4.1",
+          "role": "alternative"
+        },
+        {
+          "name": "Daymet in NASA Earthdata Search",
+          "url": "https://search.earthdata.nasa.gov/search?q=Daymet_Daily_V4R1_2129&ac=true",
+          "role": "alternative"
+        },
+        {
+          "name": "Daymet Single Pixel Extraction Tool (guide)",
+          "url": "https://daac.ornl.gov/DAYMET/guides/Daymet_SPET.html",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=daymet-daily",
+      "overview_url": "overview.html?id=daymet-daily",
+      "scores_url": "scores.html?dataset=daymet-daily",
+      "data_source": "Gauge-based",
+      "coverage_group": "North America"
+    },
+    {
+      "id": "gpm-gv",
+      "name": "GPM GV: NASA Global Precipitation Measurement Ground Validation",
+      "data_archive": "NASA GHRC DAAC (Earthdata Cloud); NASA GSFC Wallops Precipitation Research Facility and PMM GV server (Validation Network)",
+      "precipitation_basis": "Ground-based instruments (weather radars, disdrometers, and rain and snow gauges), with aircraft radars and probes in some field campaigns",
+      "period_of_record": "Nov 2005 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing program: the UConn 2026 winter campaign began in November 2026, and GHRC's newest files are Kwajalein radar scans to 1 April 2026. Most campaign collections are complete.",
+      "spatial_coverage": "Sites, not a continuous area: field campaigns in the United States (Oklahoma, Iowa, North Carolina, Washington State, Connecticut), Canada (Ontario), Finland, South Korea, and southern France and northern Italy; standing sites at Wallops (Virginia), Huntsville (Alabama) and Kwajalein (Marshall Islands); and ground radars matched to satellite overpasses (Validation Network)",
+      "resolution": "Varies: point instruments (gauges, disdrometers) and radar scans; no common grid",
+      "temporal_frequency": "Varies by instrument: about 1-minute gauge and disdrometer records, radar volume scans every few minutes (about 9 minutes for Kwajalein), and matchups at each satellite overpass (Validation Network)",
+      "curator": "NASA GHRC DAAC (archive and publisher); data from NASA's GPM Ground Validation program (GPM GV System Manager David B. Wolff, NASA GSFC Wallops), with each campaign's investigators",
+      "doi": null,
+      "notes": "The data of NASA's GPM Ground Validation program, which checks the GPM and TRMM satellites' rain and snow estimates against instruments on the ground. It is a collection, not one dataset: GHRC DAAC lists 256 GPM GV collections (December 2026), from field campaigns (C3VP, LPVEx, MC3E, GCPEx, IFloodS, IPHEx, OLYMPEX, ICE-POP, UConn and others), standing sites at Wallops, Huntsville and Kwajalein, and the Validation Network, which matches ground radars to satellite overpasses.\n\nThere is no DOI for the whole program: each campaign has a collection DOI and each dataset its own (for example OLYMPEX, 10.5067/GPMGV/OLYMPEX/DATA101). Periods, file formats and resolutions differ from dataset to dataset. GHRC's old site (ghrc.nsstc.nasa.gov) did not answer in December 2026; its pages are now on NASA Earthdata, and download needs a free NASA Earthdata login.",
+      "access_endpoints": [
+        {
+          "name": "GPM GV at NASA Earthdata (GHRC DAAC project page)",
+          "url": "https://www.earthdata.nasa.gov/data/projects/gpm-gv",
+          "role": "primary"
+        },
+        {
+          "name": "GPM Ground Validation collections (NASA Earthdata Search)",
+          "url": "https://search.earthdata.nasa.gov/search?q=GPM%20Ground%20Validation",
+          "role": "alternative"
+        },
+        {
+          "name": "GPM Validation Network data (NASA PMM GV server)",
+          "url": "https://pmm-gv.gsfc.nasa.gov/pub/gpm-validation/data/gpmgv/",
+          "role": "alternative"
+        },
+        {
+          "name": "GPM Precipitation Research Facility at Wallops (gauge, disdrometer and radar data)",
+          "url": "https://wallops-prf.gsfc.nasa.gov/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=gpm-gv",
+      "scores_url": "scores.html?dataset=gpm-gv",
+      "data_source": "Gauge-based",
+      "coverage_group": "Sites"
+    },
+    {
+      "id": "gv-pacific-island",
+      "name": "GV Pacific Island series: TRMM Ground Validation Kwajalein Rain Gauge Rain Rates (2A56)",
+      "data_archive": "NASA GES DISC; NASA GPM Ground Validation archive at GSFC (gauge network KWA)",
+      "precipitation_basis": "Gauge-based (tipping-bucket rain gauges on Kwajalein Atoll and nearby Marshall Islands atolls)",
+      "period_of_record": "Jan 1997 - Apr 2015",
+      "formal_cdr": null,
+      "update_status": "Legacy: complete. The last files are from April 2015, when TRMM ended; GES DISC marks the collection complete.",
+      "spatial_coverage": "Sites on tropical Pacific islands: Kwajalein Atoll and nearby atolls and islands of the Republic of the Marshall Islands, within about 200 km of the Kwajalein radar",
+      "resolution": "Station points (no fixed grid)",
+      "temporal_frequency": "1-minute rain rates (interpolated from gauge tips), in one file per gauge per month",
+      "curator": "David B. Wolff (NASA GSFC Wallops Flight Facility, TRMM Ground Validation; technical contact); NASA GES DISC archives the files",
+      "doi": "10.5067/JNWQ3L5UJG7O",
+      "notes": "Rain gauge records from the Pacific island site of NASA's TRMM Ground Validation program: tipping-bucket gauges on Kwajalein Atoll (network KWA, run by Aeromet) and on other Marshall Islands atolls (network RMI, run by the Republic of the Marshall Islands weather service). The program turned each gauge's tips into 1-minute rain rates (product 2A56) to check TRMM satellite rain estimates.\n\nNo collection is named \"GV Pacific Island series\"; this card is the Kwajalein part of NASA GES DISC's TRMM_2A56 collection, which also holds Florida, Texas and Australia gauges, so its DOI is the whole collection's. KWA files run from June 1997 to April 2015 and RMI files from January 1997 to June 2001; downloads need a free Earthdata login. The Kwajalein radar (KPOL) data are a different product.",
+      "access_endpoints": [
+        {
+          "name": "TRMM_2A56 V7 collection (NASA Earthdata catalog)",
+          "url": "https://www.earthdata.nasa.gov/data/catalog/ges-disc-trmm-2a56-7",
+          "role": "primary"
+        },
+        {
+          "name": "Earthdata Search: TRMM_2A56 files (Kwajalein files are named 2A56_KWAJ_…)",
+          "url": "https://search.earthdata.nasa.gov/search/granules?p=C1332654213-GES_DISC",
+          "role": "alternative"
+        },
+        {
+          "name": "NASA GES DISC TRMM_2A56 V7 data folder (Earthdata login)",
+          "url": "https://data.gesdisc.earthdata.nasa.gov/data/TRMM_GV_L2/TRMM_2A56.7/",
+          "role": "alternative"
+        },
+        {
+          "name": "NASA GPM Ground Validation rain gauge archive (network KWA)",
+          "url": "https://gpm-gv.gsfc.nasa.gov/Gauge/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=gv-pacific-island",
+      "scores_url": "scores.html?dataset=gv-pacific-island",
+      "data_source": "Gauge-based",
+      "coverage_group": "Sites"
+    },
+    {
+      "id": "aorc",
+      "name": "AORC: Analysis of Record for Calibration",
+      "data_archive": "NOAA NODD on AWS; NOAA NWS Office of Water Prediction (4-km RFC files and NWRFC 1-km files)",
+      "precipitation_basis": "Merged: weather radar (NEXRAD) + rain gauges + satellite (CMORPH) + model and reanalysis precipitation, bias-corrected to gauge-based climatologies (PRISM)",
+      "period_of_record": "1 Feb 1979 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing: OWP's server has files through October 2026 (posted 17 November 2026); the 1-km AWS copy runs to December 2025 and is added to about once a year.",
+      "spatial_coverage": "Contiguous United States with the parts of Canada and Mexico that drain into it; Alaska only as 4-km precipitation and temperature, 1981-2019",
+      "resolution": "30 arc-seconds (1/120°, about 800 m); 4-km RFC subsets",
+      "temporal_frequency": "Hourly (1-hour accumulations)",
+      "curator": "NOAA NWS Office of Water Prediction (producer; Greg Fall, OWP, first author of the version 1.1 description)",
+      "doi": null,
+      "notes": "An hourly, 30 arc-second (about 800 m) record of precipitation and seven other near-surface weather variables from NOAA's National Weather Service Office of Water Prediction (OWP), made to calibrate and drive hydrologic models such as the National Water Model. Precipitation is built from many inputs that change over the record: digitized radar before 1996, NEXRAD Stage II and Stage IV after, NLDAS-2, CFSR, GDAS and CMORPH, bias-corrected to gauge-based climatologies such as PRISM. It covers the contiguous United States and the parts of Canada and Mexico that drain into it, from February 1979.\n\nVersion 1.1 is current; version 1.0 was finished in November 2019. The dataset has no DOI; the version 1.1 paper is 10.1111/1752-1688.13143. The 1-km grid is public only as Zarr on AWS, which ends December 2025; OWP's own server has 4-km precipitation and temperature by River Forecast Center through October 2026. Alaska's 1-km grid is not public. The paper reports that the bias changes after 2015, when the climatological constraint is missing.",
+      "access_endpoints": [
+        {
+          "name": "NOAA AORC on AWS (Registry of Open Data)",
+          "url": "https://registry.opendata.aws/noaa-nws-aorc/",
+          "role": "primary"
+        },
+        {
+          "name": "NOAA AORC v1.1 AWS S3 bucket (1 km, Zarr)",
+          "url": "https://noaa-nws-aorc-v1-1-1km.s3.amazonaws.com/",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA NWS OWP AORC v1.1 files (4-km RFC subsets, NWRFC 1 km)",
+          "url": "https://hydrology.nws.noaa.gov/pub/AORC/V1.1/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=aorc",
+      "scores_url": "scores.html?dataset=aorc",
+      "data_source": "Merged / blended",
+      "coverage_group": "CONUS"
+    },
+    {
+      "id": "gv-mrms",
+      "name": "GV-MRMS: GPM Ground Validation MRMS Reanalysis for Satellite Validation",
+      "data_archive": "NASA GHRC DAAC",
+      "precipitation_basis": "Merged: weather radar (NEXRAD and Canadian radars) + rain gauges, from NOAA's MRMS, reprocessed by NASA GPM GV to check satellite estimates",
+      "period_of_record": "2 Mar 2014 - 30 Oct 2018",
+      "formal_cdr": null,
+      "update_status": "Ended: Version 1 at GHRC is complete (March 2014 to October 2018). NASA's later GV-MRMS processing at Wallops, open only to PMM science team members, has been paused since 21 April 2026.",
+      "spatial_coverage": "The contiguous United States (CONUS) and nearby parts of Canada, Mexico and the oceans (20–55°N, 130–60°W)",
+      "resolution": "0.01° (about 1 km)",
+      "temporal_frequency": "2-minute precipitation rates at satellite overpass times (Level 2); 30-minute products (Level 3, at GHRC only from 30 November 2017); hourly gauge correction factors",
+      "curator": "Pierre-Emmanuel Kirstetter (University of Oklahoma / NOAA NSSL, principal investigator, with Jonathan J. Gourley and Walter A. Petersen); NASA GHRC DAAC archives and publishes it",
+      "doi": "10.5067/GPMGV/MRMS/DATA101",
+      "notes": "Precipitation rate, precipitation type, radar quality and gauge correction grids for the contiguous United States, made by NASA's GPM Ground Validation program from NOAA's Multi-Radar Multi-Sensor (MRMS) system to check satellite precipitation estimates. The Level 2 files are 2-minute snapshots around the overpasses of GPM, TRMM and other satellites; the Level 3 files are 30-minute totals. The files are gzip-compressed text grids at 0.01°.\n\nVersion 1, DOI 10.5067/GPMGV/MRMS/DATA101, covers 2 March 2014 to 30 October 2018 and is complete; GHRC's 30-minute files start only on 30 November 2017. It is not the operational MRMS MultiSensor QPE: that is NOAA's hourly GRIB2 product, from October 2020 and still running, while GV-MRMS was reprocessed with extra quality control for satellite validation and stops in 2018. Download needs a free NASA Earthdata login.",
+      "access_endpoints": [
+        {
+          "name": "GV-MRMS V1 at NASA GHRC DAAC (DOI landing page)",
+          "url": "https://doi.org/10.5067/GPMGV/MRMS/DATA101",
+          "role": "primary"
+        },
+        {
+          "name": "GV-MRMS V1 granules (NASA Earthdata Search)",
+          "url": "https://search.earthdata.nasa.gov/search/granules?p=C1980955793-GHRC_DAAC",
+          "role": "alternative"
+        },
+        {
+          "name": "GHRC HTTPS data folder gpmmrms__1 (Earthdata login)",
+          "url": "https://data.ghrc.earthdata.nasa.gov/ghrcw-protected/gpmmrms__1/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=gv-mrms",
+      "scores_url": "scores.html?dataset=gv-mrms",
+      "data_source": "Merged / blended",
+      "coverage_group": "CONUS"
+    },
+    {
+      "id": "mrms-qpe",
+      "name": "MRMS MultiSensor QPE: Multi-Radar Multi-Sensor Quantitative Precipitation Estimate",
+      "data_archive": "NOAA NODD on AWS; NOAA NCEP (real-time); Microsoft Planetary Computer (copy)",
+      "precipitation_basis": "Merged: weather radar (NEXRAD WSR-88D and Canadian radars) + rain gauges; model forecasts and Mountain Mapper fill where radar coverage is poor",
+      "period_of_record": "14 Oct 2020 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing: new files every hour in two passes; MRMS v12.3.2 (June 2026) is current and v12.4.0 is planned for December 2026.",
+      "spatial_coverage": "United States: the contiguous United States (CONUS), with separate Alaska, Hawaii, Caribbean and Guam domains",
+      "resolution": "0.01° (about 1 km)",
+      "temporal_frequency": "Hourly (1-hour accumulations every hour; also 3, 6, 12, 24, 48 and 72 hours)",
+      "curator": "NOAA National Severe Storms Laboratory (develops MRMS, with the University of Oklahoma's CIWRO); NOAA NCEP Central Operations runs it operationally",
+      "doi": null,
+      "notes": "Gridded precipitation for the United States from NOAA's Multi-Radar Multi-Sensor system, which combines NEXRAD and Canadian weather radars with rain gauges every hour. Where radar coverage is poor (mountains, far from radars) it fills in with gauge-based Mountain Mapper estimates and HRRR/RAP model forecasts. Each hour comes in two passes: Pass 1 about 20 minutes after the hour, with fewer gauges, and Pass 2 about 60 minutes after, with more.\n\nMultiSensor QPE started on 14 October 2020 with MRMS v12.0; MRMS itself has run at NCEP since 29 September 2014, with earlier gauge-corrected products. It is not the same as MRMS RadarOnly QPE, which uses radar alone. The dataset has no DOI and no NCEI archive: NCEP's own server keeps only about a day of files, and the full record is in NOAA's NODD bucket on AWS (its October 2020 to June 2022 files were loaded in March 2023). NODD's Google Cloud and Azure copies start on 21 July 2022.",
+      "access_endpoints": [
+        {
+          "name": "NOAA MRMS on AWS (Registry of Open Data)",
+          "url": "https://registry.opendata.aws/noaa-mrms-pds/",
+          "role": "primary"
+        },
+        {
+          "name": "NOAA MRMS AWS S3 bucket",
+          "url": "https://noaa-mrms-pds.s3.amazonaws.com/",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA NCEP MRMS 2D products (real-time, about one day)",
+          "url": "https://mrms.ncep.noaa.gov/data/2D/",
+          "role": "alternative"
+        },
+        {
+          "name": "Microsoft Planetary Computer: MRMS QPE 1-hour Pass 2 (from July 2022)",
+          "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/noaa-mrms-qpe-1h-pass2",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=mrms-qpe",
+      "overview_url": "overview.html?id=mrms-qpe",
+      "scores_url": "scores.html?dataset=mrms-qpe",
+      "data_source": "Merged / blended",
+      "coverage_group": "CONUS"
+    },
+    {
+      "id": "stage4-qpe",
+      "name": "Stage IV QPE: NCEP Stage IV Quantitative Precipitation Estimate",
+      "data_archive": "NSF NCAR GDEX; NSF NCAR EOL; NOAA NCEP (real-time); NOAA NWPS; USGS (copy)",
+      "precipitation_basis": "Merged: NEXRAD weather radar + rain gauges, analysed and quality-controlled by the NWS River Forecast Centers",
+      "period_of_record": "1 Jan 2002 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing: new hourly analyses every hour (NCEP's NOMADS had 11 December 2026); NSF NCAR GDEX's archive is current to October 2026.",
+      "spatial_coverage": "Contiguous United States (CONUS); Alaska and Puerto Rico since spring 2017",
+      "resolution": "About 4 km (HRAP grid: 4.7625 km at 60°N)",
+      "temporal_frequency": "Hourly, 6-hourly and 24-hourly (12Z–12Z); Alaska 6-hourly and 24-hourly only",
+      "curator": "NOAA NCEP Environmental Modeling Center (mosaics the River Forecast Centers' analyses; Ying Lin, contact); NSF NCAR (archive)",
+      "doi": "10.5065/D6PG1QDD",
+      "notes": "Hourly precipitation for the contiguous United States from NOAA's National Centers for Environmental Prediction (NCEP): a national mosaic of the analyses made by the 12 CONUS River Forecast Centers (RFCs), which combine NEXRAD radar estimates with rain gauges and check them by hand. The RFCs now use different methods (MPE at most, Mountain Mapper in the West, P1 at ABRFC), so the analyses can jump at RFC borders, and some RFCs' hourly analyses get no manual check. Alaska (6-hourly and 24-hourly, qualitative) and Puerto Rico were added in spring 2017. The files changed from GRIB1 to GRIB2 on 20 July 2020.\n\nThe DOI 10.5065/D6PG1QDD is NSF NCAR EOL's Stage IV record (dataset 21.093); NSF NCAR GDEX's collection (d507005, DOI 10.5065/D69Z93M3) holds Stage IV with Stage II and the pre-2002 national analysis, and is where EOL sends users.",
+      "access_endpoints": [
+        {
+          "name": "NSF NCAR GDEX: NCEP/CPC Four Kilometer Precipitation Set, Gauge and Radar (d507005)",
+          "url": "https://gdex.ucar.edu/datasets/d507005/",
+          "role": "primary"
+        },
+        {
+          "name": "NSF NCAR GDEX d507005 data access",
+          "url": "https://gdex.ucar.edu/datasets/d507005/dataaccess/",
+          "role": "alternative"
+        },
+        {
+          "name": "NCEP Stage IV real-time files (NOMADS pcpanl, about two weeks)",
+          "url": "https://nomads.ncep.noaa.gov/pub/data/nccf/com/pcpanl/prod/",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA NWPS Stage IV daily files (from 2016)",
+          "url": "https://water.noaa.gov/resources/downloads/precip/stageIV/",
+          "role": "alternative"
+        },
+        {
+          "name": "USGS United States Stage IV Quantitative Precipitation Archive",
+          "url": "https://water.usgs.gov/catalog/datasets/8e72f0f7-f97c-4b39-8bcf-3a7ff1d772a8/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=stage4-qpe",
+      "overview_url": "overview.html?id=stage4-qpe",
+      "scores_url": "scores.html?dataset=stage4-qpe",
+      "data_source": "Merged / blended",
+      "coverage_group": "CONUS"
+    },
+    {
+      "id": "cmap",
+      "name": "CMAP: CPC Merged Analysis of Precipitation",
+      "data_archive": "NOAA PSL; NOAA CPC; NSF NCAR GDEX (copy)",
+      "precipitation_basis": "Merged: rain-gauge analyses + satellite estimates (infrared and microwave); the enhanced version adds model (reanalysis) precipitation",
+      "period_of_record": "January 1979 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing: CPC posts a new monthly version each month (v2611, to October 2026, posted 10 November 2026) and rewrites the real-time pentad every five days; the standard and enhanced pentads stopped in 2017.",
+      "spatial_coverage": "Global land + ocean, 90°S-90°N",
+      "resolution": "2.5°",
+      "temporal_frequency": "Monthly; pentad (5-day) to 2017; real-time pentad from 2000",
+      "curator": "NOAA CPC (producer; serves the original files; Pingping Xie the only named contact); NOAA PSL (netCDF copy)",
+      "doi": "10.5065/4QKP-PF57",
+      "notes": "Monthly and 5-day precipitation for the whole globe from NOAA's Climate Prediction Center, made by merging a rain-gauge analysis with five satellite estimates: geostationary infrared (GPI), outgoing longwave radiation (OPI), SSM/I scattering and emission microwave estimates from July 1987, and MSU microwave over the oceans before that. The mix of inputs changes over the record, and CPC warns of discontinuities before and after 2009. The \"enhanced\" version also fills gaps with model (reanalysis) precipitation; the \"standard\" version does not. Since NCEP retired its CDAS reanalysis in March 2026, no source says what model fills the enhanced field.\n\nCPC still extends the monthly analysis and the real-time pentad (standard only, from 2000); the standard and enhanced pentads stopped in 2017. No archive of record holds CMAP. The DOI is for NSF NCAR GDEX's historical copy, which ends in June 2006 and whose files are not publicly accessible now; NOAA's own copies have no DOI.",
+      "access_endpoints": [
+        {
+          "name": "CMAP dataset page (NOAA PSL)",
+          "url": "https://psl.noaa.gov/data/gridded/data.cmap.html",
+          "role": "primary"
+        },
+        {
+          "name": "CMAP THREDDS catalog (NOAA PSL)",
+          "url": "https://psl.noaa.gov/thredds/catalog/Datasets/cmap/catalog.html",
+          "role": "alternative"
+        },
+        {
+          "name": "CMAP files on CPC's server (NOAA CPC)",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/cmap/",
+          "role": "alternative"
+        },
+        {
+          "name": "CMAP product description (NOAA CPC)",
+          "url": "https://www.cpc.ncep.noaa.gov/products/global_precip/html/wpage.cmap.html",
+          "role": "alternative"
+        },
+        {
+          "name": "NSF NCAR GDEX: CMAP (d728001)",
+          "url": "https://gdex.ucar.edu/datasets/d728001/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=cmap",
+      "overview_url": "overview.html?id=cmap",
+      "scores_url": "scores.html?dataset=cmap",
+      "data_source": "Merged / blended",
+      "coverage_group": "Global"
+    },
+    {
+      "id": "prec",
+      "name": "PREC: NOAA Precipitation Reconstruction",
+      "data_archive": "NOAA PSL; NOAA CPC",
+      "precipitation_basis": "Merged: land gauges, with an ocean reconstruction from gauges and satellite estimates",
+      "period_of_record": "January 1948 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing, monthly: both CPC and PSL had data through November 2026 in early December 2026.",
+      "spatial_coverage": "Global land + ocean",
+      "resolution": "2.5°",
+      "temporal_frequency": "Monthly",
+      "curator": "NOAA CPC (producer); NOAA PSL (distributor)",
+      "doi": null,
+      "notes": "Monthly precipitation anomalies for land and ocean, made by NOAA's Climate Prediction Center (CPC). Land values are interpolated from rain gauges: GHCN version 2 and CPC's CAMS until 2009, CAMS alone since. Ocean values (PREC/O) are reconstructed from island and land gauges, using patterns fixed from 1979-1998 satellite estimates. Published as anomalies only, at 2.5°. PREC/L, the land part, is listed separately. No dataset DOI.",
+      "access_endpoints": [
+        {
+          "name": "PREC dataset page (NOAA PSL)",
+          "url": "https://www.psl.noaa.gov/data/gridded/data.prec.html",
+          "role": "primary"
+        },
+        {
+          "name": "PREC THREDDS catalog",
+          "url": "https://psl.noaa.gov/thredds/catalog/Datasets/prec/catalog.html",
+          "role": "alternative"
+        },
+        {
+          "name": "PREC files (NOAA CPC server)",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/50yr/land_ocean/",
+          "role": "alternative"
+        },
+        {
+          "name": "PREC OPeNDAP access",
+          "url": "https://psl.noaa.gov/thredds/dodsC/Datasets/prec/precip.mon.anom.nc.html",
+          "role": "alternative"
+        },
+        {
+          "name": "PREC on NOAA ERDDAP",
+          "url": "https://upwell.pfeg.noaa.gov/erddap/griddap/noaa_psl_073c_dc5d_113f.html",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=prec",
+      "overview_url": "overview.html?id=prec",
+      "scores_url": "scores.html?dataset=prec",
+      "data_source": "Merged / blended",
+      "coverage_group": "Global"
+    },
+    {
+      "id": "terraclimate",
+      "name": "TerraClimate: Monthly Climate and Water Balance for Global Land",
+      "data_archive": "Climatology Lab (UC Merced); Northwest Knowledge Network (University of Idaho)",
+      "precipitation_basis": "Blended: reanalysis anomalies on a gauge-adjusted climatology (v1.1: ERA5 on CHELSA v2.1); v1.0 used station-based CRU TS with JRA-55 reanalysis",
+      "period_of_record": "1950 - 2025 (v1.1); 1958 - 2024 in v1.0",
+      "formal_cdr": null,
+      "update_status": "Ongoing, yearly: the v1.1 files (1950-2025) were rewritten on 14-15 November 2026, and the lab plans annual updates. v1.0 is frozen at December 2024 and now by request.",
+      "spatial_coverage": "Global land",
+      "resolution": "1/30° (about 3.7 km) in v1.1; 1/24° (about 4.6 km) in v1.0",
+      "temporal_frequency": "Monthly",
+      "curator": "John T. Abatzoglou and Katherine C. Hegewisch, Climatology Lab, UC Merced",
+      "doi": "10.7923/G43J3B0R",
+      "notes": "Monthly climate and water-balance data, including precipitation, made from other gridded datasets. v1.1 lays ERA5 monthly anomalies onto CHELSA v2.1 normals (CRU TS only corrects vapor pressure); v1.0 used WorldClim, CRU TS4.0 and JRA-55, and the lab advises against mixing the two. v1.1 is held only on the University of Idaho's THREDDS server. The DOI is for the original 1958-2015 release.",
+      "access_endpoints": [
+        {
+          "name": "TerraClimate project page",
+          "url": "https://www.climatologylab.org/terraclimate.html",
+          "role": "primary"
+        },
+        {
+          "name": "TerraClimate v1.1 THREDDS catalog (University of Idaho)",
+          "url": "http://thredds.northwestknowledge.net:8080/thredds/terraclimate_catalog.html",
+          "role": "alternative"
+        },
+        {
+          "name": "TerraClimate v1.0 on Google Earth Engine (to December 2024)",
+          "url": "https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE",
+          "role": "alternative"
+        },
+        {
+          "name": "TerraClimate v1.0 on Microsoft Planetary Computer (to December 2021)",
+          "url": "https://planetarycomputer.microsoft.com/dataset/terraclimate",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=terraclimate",
+      "overview_url": "overview.html?id=terraclimate",
+      "scores_url": "scores.html?dataset=terraclimate",
+      "data_source": "Merged / blended",
+      "coverage_group": "Global land"
+    },
+    {
+      "id": "chirps-v3-daily",
+      "name": "CHIRPS v3 Daily: Climate Hazards Center Infrared Precipitation with Stations",
+      "data_archive": "UC Santa Barbara Climate Hazards Center (CHC)",
+      "precipitation_basis": "Blended: satellite infrared + gauges; daily values split using ERA5 or IMERG",
+      "period_of_record": "RNL: January 1981 - Present; SAT: January 1998 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing; preliminary data (SAT only) about two days after each 5-day period, final data monthly (RNL and SAT).",
+      "spatial_coverage": "Quasi-global land, 60°S-60°N",
+      "resolution": "0.05° (about 5.5 km at the equator)",
+      "temporal_frequency": "Daily (5-day, 10-day, monthly and longer also available)",
+      "curator": "Climate Hazards Center, UC Santa Barbara",
+      "doi": "10.15780/G2JQ0P",
+      "notes": "Blends satellite infrared rainfall estimates (GridSat-B1 for 1981-2000, NOAA CPC's merged infrared from 2000) with rain-gauge data. CHIRPS is basically a 5-day and monthly product: the daily values split 5-day totals using ERA5 (Daily RNL) or IMERG Late (Daily SAT), so use them with care for daily extremes. Preliminary daily data is SAT only, because ERA5 arrives too late. Version 3 replaced version 2, whose last month is December 2026.",
+      "access_endpoints": [
+        {
+          "name": "CHIRPS v3 data repository",
+          "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+          "role": "primary"
+        },
+        {
+          "name": "CHIRPS v3 page (UCSB)",
+          "url": "https://www.chc.ucsb.edu/data/chirps3",
+          "role": "alternative"
+        },
+        {
+          "name": "CHIRPS v3 Daily RNL on Google Earth Engine",
+          "url": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_RNL",
+          "role": "alternative"
+        },
+        {
+          "name": "CHIRPS v3 Daily SAT on Google Earth Engine",
+          "url": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_SAT",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=chirps-v3-daily",
+      "overview_url": "overview.html?id=chirps-v3-daily",
+      "scores_url": "scores.html?dataset=chirps-v3-daily",
+      "data_source": "Merged / blended",
+      "coverage_group": "Quasi-global"
+    },
+    {
+      "id": "20cr",
+      "name": "20CRv3: NOAA-CIRES-DOE Twentieth Century Reanalysis Version 3",
+      "data_archive": "NOAA PSL; NSF NCAR GDEX; NERSC (DOE; every ensemble member)",
+      "precipitation_basis": "Reanalysis (precipitation is model output; only surface pressure observations are assimilated, with prescribed sea surface temperature and sea ice)",
+      "period_of_record": "1836 - 2015 (an experimental extension covers 1806 - 1835)",
+      "formal_cdr": null,
+      "update_status": "Legacy: completed in 2019 and extended back to 1806 in 2020; no new years are added, and NSF NCAR GDEX lists it as completed.",
+      "spatial_coverage": "Global",
+      "resolution": "1° × 1° (NOAA PSL files); native T254 Gaussian grid, about 0.7° (about 75 km), at NSF NCAR GDEX",
+      "temporal_frequency": "3-hourly (also daily and monthly at PSL and NERSC; 6-hourly at GDEX)",
+      "curator": "Gilbert P. Compo and Laura C. Slivinski (CIRES, University of Colorado, and NOAA PSL; the contacts NERSC names); the project is led by NOAA PSL and CIRES",
+      "doi": "10.5065/H93G-WS83",
+      "notes": "A global atmospheric reanalysis from 1836 to 2015, made by NOAA's Physical Sciences Laboratory and CIRES with computing from the U.S. Department of Energy. An 80-member ensemble of the NCEP Global Forecast System model assimilated only surface pressure observations (International Surface Pressure Databank v4.7), with prescribed sea surface temperature and sea ice. Its precipitation is model output: no rain gauge, radar or satellite precipitation is assimilated.\n\nVersion 3 (20CRv3), DOI 10.5065/H93G-WS83 (NSF NCAR GDEX). Years 1806-1835 are an experimental extension. NOAA PSL serves the ensemble mean and spread on a 1° grid, in two streams that use different sea surface temperatures (SI, 1806-1980; MO, 1981-2015); NSF NCAR GDEX holds the native grid and NERSC every ensemble member.",
+      "access_endpoints": [
+        {
+          "name": "NOAA PSL 20CRv3 data page",
+          "url": "https://psl.noaa.gov/data/gridded/data.20thC_ReanV3.html",
+          "role": "primary"
+        },
+        {
+          "name": "NOAA PSL 20CRv3 files (HTTPS)",
+          "url": "https://downloads.psl.noaa.gov/Datasets/20thC_ReanV3/",
+          "role": "alternative"
+        },
+        {
+          "name": "NSF NCAR GDEX d131003: NOAA-CIRES-DOE Twentieth Century Reanalysis Version 3",
+          "url": "https://gdex.ucar.edu/datasets/d131003/",
+          "role": "alternative"
+        },
+        {
+          "name": "NERSC 20th Century Reanalysis portal (every ensemble member)",
+          "url": "https://portal.nersc.gov/project/20C_Reanalysis/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=20cr",
+      "scores_url": "scores.html?dataset=20cr",
+      "data_source": "Reanalysis",
+      "coverage_group": "Global"
+    },
+    {
+      "id": "merra-2",
+      "name": "MERRA-2: Modern-Era Retrospective analysis for Research and Applications, Version 2",
+      "data_archive": "NASA GES DISC; AWS Open Data",
+      "precipitation_basis": "Reanalysis; the precipitation reaching the land surface is corrected with gauge (CPC Unified) and satellite-gauge (CMAP, scaled to GPCP v2.1) analyses",
+      "period_of_record": "January 1980 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing; updated monthly, about three weeks after each month ends (17-28 days from May 2024 to October 2026).",
+      "spatial_coverage": "Global",
+      "resolution": "0.5° × 0.625° (about 50 km)",
+      "temporal_frequency": "Hourly and monthly precipitation",
+      "curator": "NASA GMAO (producer); NASA GES DISC (archive)",
+      "doi": null,
+      "notes": "NASA's global atmospheric reanalysis: a frozen weather model and assimilation system (GEOS-5.12.4) combined with past observations. Its total precipitation (PRECTOT) comes from the model. A corrected field (PRECTOTCORR), which drives the land surface, uses CPC Unified gauge analyses over land outside Africa and CMAP pentads over Africa, scaled to a GPCP v2.1 climatology; the correction is full strength equatorward of 42.5° latitude, tapers off to 62.5°, and is model-only beyond that and over the oceans.\n\nNo DOI covers MERRA-2 as a whole: NASA gives each collection its own DOI.\n\n10.5067/7MCPBJ41Y0K6 (NASA GES DISC; M2T1NXFLX, hourly surface flux diagnostics, with total and bias-corrected precipitation)",
+      "access_endpoints": [
+        {
+          "name": "NASA GES DISC: MERRA-2 collections",
+          "url": "https://disc.gsfc.nasa.gov/datasets?project=MERRA-2",
+          "role": "primary"
+        },
+        {
+          "name": "NASA Earthdata: MERRA-2 project page",
+          "url": "https://www.earthdata.nasa.gov/data/projects/merra-2",
+          "role": "alternative"
+        },
+        {
+          "name": "NASA GMAO MERRA-2 project page",
+          "url": "https://gmao.gsfc.nasa.gov/gmao-products/merra-2/",
+          "role": "alternative"
+        },
+        {
+          "name": "MERRA-2 on the Registry of Open Data on AWS",
+          "url": "https://registry.opendata.aws/nasa-merra-2/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=merra-2",
+      "overview_url": "overview.html?id=merra-2",
+      "scores_url": "scores.html?dataset=merra-2",
+      "data_source": "Reanalysis",
+      "coverage_group": "Global"
+    },
+    {
+      "id": "narr-daily",
+      "name": "NARR Daily: North American Regional Reanalysis",
+      "data_archive": "NOAA PSL; NSF NCAR GDEX; NOAA NCEI (to October 2, 2014)",
+      "precipitation_basis": "Reanalysis (assimilates gauge analyses; CMAP, then CMORPH, over oceans)",
+      "period_of_record": "January 1979 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing; PSL lists monthly updates, but its daily files ended on 30 September 2026 when checked in early December 2026 (NCEP's 3-hourly record ran to late November).",
+      "spatial_coverage": "North America and surrounding regions",
+      "resolution": "About 32 km",
+      "temporal_frequency": "Daily (3-hourly and monthly also available)",
+      "curator": "NOAA PSL (makes and serves the daily files); NARR produced by NCEP, continued by CPC",
+      "doi": null,
+      "notes": "Regional reanalysis built by NOAA's National Centers for Environmental Prediction (NCEP); since 2003 CPC has continued it as the Regional Climate Data Assimilation System (R-CDAS). NOAA PSL makes the daily files by summing the eight 3-hourly values, and is the only host of them. Precipitation is model output nudged toward gauge analyses over the contiguous U.S. and Mexico (and Canada before 2003) and toward CMAP (before 2003) or CMORPH (from 2003) over the oceans. No dataset DOI.",
+      "access_endpoints": [
+        {
+          "name": "NOAA PSL NARR data page",
+          "url": "https://psl.noaa.gov/data/gridded/data.narr.html",
+          "role": "primary"
+        },
+        {
+          "name": "NARR daily files (PSL THREDDS)",
+          "url": "https://psl.noaa.gov/thredds/catalog/Datasets/NARR/Dailies/monolevel/catalog.html",
+          "role": "alternative"
+        },
+        {
+          "name": "NCAR GDEX NARR dataset d608000",
+          "url": "https://gdex.ucar.edu/datasets/d608000/",
+          "role": "alternative"
+        },
+        {
+          "name": "NCEI NARR product page (to October 2, 2014)",
+          "url": "https://www.ncei.noaa.gov/products/weather-climate-models/north-american-regional",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=narr-daily",
+      "overview_url": "overview.html?id=narr-daily",
+      "scores_url": "scores.html?dataset=narr-daily",
+      "data_source": "Reanalysis",
+      "coverage_group": "North America"
+    },
+    {
+      "id": "gpcp-daily",
+      "name": "GPCP Daily v3.3: Global Precipitation Climatology Project",
+      "data_archive": "NOAA NCEI; NASA GES DISC",
+      "precipitation_basis": "Satellites; gauges only through the GPCP Monthly it is scaled to",
+      "period_of_record": "January 1998 - Present",
+      "formal_cdr": "YES — NOAA CDR",
+      "update_status": "Ongoing but irregular: paused in 2024 for an infrared recalibration, extended to December 2025 in 2026.",
+      "spatial_coverage": "Global land + ocean, 90°S-90°N",
+      "resolution": "0.5°",
+      "temporal_frequency": "Daily",
+      "curator": "Robert F. Adler (University of Maryland)",
+      "doi": "10.25921/9b5m-ka77",
+      "notes": "Combines IMERG V07 Final between 55°N and 55°S (V07 Late for October–December 2025) with TOVS and AIRS sounder estimates nearer the poles, then scales each day to the GPCP V3.3 Monthly, which holds the GPCC gauges. Computed at the University of Maryland for NOAA NCEI; NASA GES DISC also archives it. Replaces V3.2 and the 1° V1.3 One-Degree Daily product.",
+      "access_endpoints": [
+        {
+          "name": "NOAA NCEI dataset record (DOI)",
+          "url": "https://doi.org/10.25921/9b5m-ka77",
+          "role": "primary"
+        },
+        {
+          "name": "NOAA NCEI V3.3 files (S3)",
+          "url": "https://archive.data.noaa.gov/climatedatarecords#UMD_ESSIC/GPCP/Daily/GPCP-D-CDR_01B-35/",
+          "role": "alternative"
+        },
+        {
+          "name": "NASA GES DISC dataset page",
+          "url": "https://disc.gsfc.nasa.gov/datasets/GPCPDAY_3.3/summary",
+          "role": "alternative"
+        },
+        {
+          "name": "NASA GES DISC dataset record (CMR)",
+          "url": "https://cmr.earthdata.nasa.gov/search/concepts/C3405928682-GES_DISC.html",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=gpcp-daily",
+      "overview_url": "overview.html?id=gpcp-daily",
+      "scores_url": "scores.html?dataset=gpcp-daily",
+      "data_source": "Satellite",
+      "coverage_group": "Global"
+    },
+    {
+      "id": "imerg-late-run",
+      "name": "IMERG Late Run V07: Integrated Multi-satellitE Retrievals for GPM",
+      "data_archive": "NASA GES DISC; NASA PPS",
+      "precipitation_basis": "Satellite (passive microwave + IR); climatological gauge adjustment",
+      "period_of_record": "January 1998 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing; near real time, about 12–14 hours after observation.",
+      "spatial_coverage": "Global land + ocean, 90°S-90°N (small gaps near the poles)",
+      "resolution": "0.1°",
+      "temporal_frequency": "30-minute (daily product also available)",
+      "curator": "George J. Huffman (NASA GSFC)",
+      "doi": "10.5067/GPM/IMERG/3B-HH-L/07",
+      "notes": "NASA Level-3 multi-satellite precipitation from the GPM mission (NASA and JAXA). The Late Run is for near-real-time use and uses a climatological gauge adjustment; the Final Run uses monthly gauge analyses, so the two are different products. Archived at NASA GES DISC and NASA PPS.",
+      "access_endpoints": [
+        {
+          "name": "IMERG Late Run – 30-minute data (GES DISC)",
+          "url": "https://disc.gsfc.nasa.gov/datasets/GPM_3IMERGHHL_07/summary",
+          "role": "primary"
+        },
+        {
+          "name": "IMERG Late Run – daily data (GES DISC)",
+          "url": "https://disc.gsfc.nasa.gov/datasets/GPM_3IMERGDL_07/summary",
+          "role": "alternative"
+        },
+        {
+          "name": "IMERG Late Run – AWS Open Data Registry",
+          "url": "https://registry.opendata.aws/nasa-gpm3imerghhl/",
+          "role": "alternative"
+        },
+        {
+          "name": "IMERG Late Run – NASA PPS near-real-time server",
+          "url": "https://jsimpsonhttps.pps.eosdis.nasa.gov/imerg/late/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=imerg-late-run",
+      "overview_url": "overview.html?id=imerg-late-run",
+      "scores_url": "scores.html?dataset=imerg-late-run",
+      "data_source": "Satellite",
+      "coverage_group": "Global"
+    },
+    {
+      "id": "cmorph-cdr",
+      "name": "CMORPH-CDR v1: CPC Morphing Technique Climate Data Record",
+      "data_archive": "NOAA NCEI; NOAA CPC; NSF NCAR GDEX; AWS, Google Cloud and Microsoft Azure copies",
+      "precipitation_basis": "Satellite passive microwave, moved between passes with geostationary IR",
+      "period_of_record": "1 Jan 1998 - Present",
+      "formal_cdr": "YES — formal NOAA CDR",
+      "update_status": "Ongoing; produced monthly by hand at CPC, about 4-5 months behind real time (June 2026 was posted in November 2026).",
+      "spatial_coverage": "60°S-60°N, all longitudes",
+      "resolution": "About 8 km (30-minute); 0.25° (hourly and daily)",
+      "temporal_frequency": "30-minute (hourly and daily also available)",
+      "curator": "Pingping Xie (NOAA CPC, principal investigator); NOAA NCEI archives the CDR",
+      "doi": "10.25921/w9va-q159",
+      "notes": "Precipitation estimated from passive microwave instruments on polar-orbiting satellites; geostationary infrared imagery tracks how rain systems move between microwave passes, and the estimates are \"morphed\" along those paths. Over land the estimates are bias-corrected against CPC's daily gauge analysis, and over ocean against GPCP pentads. This is NOAA's reprocessed, bias-corrected Climate Data Record, Version 1, starting in 1998. CPC's original operational CMORPH, from December 2002, is a separate product, and CPC is now developing its successor, CMORPH2.",
+      "access_endpoints": [
+        {
+          "name": "NOAA NCEI CMORPH CDR page",
+          "url": "https://www.ncei.noaa.gov/products/climate-data-records/precipitation-cmorph",
+          "role": "primary"
+        },
+        {
+          "name": "NCEI daily CMORPH CDR files (0.25°)",
+          "url": "https://www.ncei.noaa.gov/data/cmorph-high-resolution-global-precipitation-estimates/access/daily/",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA CMORPH CDR on AWS",
+          "url": "https://noaa-cdr-precip-cmorph-pds.s3.amazonaws.com/index.html",
+          "role": "alternative"
+        },
+        {
+          "name": "NSF NCAR GDEX: CMORPH Version 1 (d502002)",
+          "url": "https://gdex.ucar.edu/datasets/d502002/dataaccess/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=cmorph-cdr",
+      "overview_url": "overview.html?id=cmorph-cdr",
+      "scores_url": "scores.html?dataset=cmorph-cdr",
+      "data_source": "Satellite",
+      "coverage_group": "Quasi-global"
+    },
+    {
+      "id": "gpm-2adpr",
+      "name": "GPM 2A-DPR V08: GPM Dual-frequency Precipitation Radar Level 2A Precipitation Profiles",
+      "data_archive": "NASA GES DISC; JAXA G-Portal",
+      "precipitation_basis": "Satellite radar: Ku- and Ka-band Dual-frequency Precipitation Radar (DPR) on the GPM Core Observatory",
+      "period_of_record": "8 Mar 2014 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing: new V08 orbit files every day (orbit 072449, 6 December 2026, posted at GES DISC on 7 December); the GPM Core Observatory is in its extended mission.",
+      "spatial_coverage": "70°S-70°N, along the satellite's orbit swaths (not every place at every time)",
+      "resolution": "About 5 km horizontal; 125 m vertical sampling",
+      "temporal_frequency": "Orbital granules of about 1.5 hours (one orbit each, about 15.5 files a day; swath data, not a regular grid)",
+      "curator": "NASA GES DISC (publisher and archive); made by NASA's Precipitation Processing System (PPS) from JAXA's Level 1 data, and processed separately by JAXA for its own copy",
+      "doi": "10.5067/GPM/DPR/GPM/2A/08",
+      "notes": "Vertical profiles of precipitation measured by the Dual-frequency Precipitation Radar on the NASA-JAXA GPM Core Observatory: a Ku-band radar (13.6 GHz; 245 km swath, 278 km since the orbit was raised in November 2023) and a Ka-band radar (35.5 GHz, about 125 km swath). Since V08 each file holds two swaths: FS (dual-frequency where both radars see, Ku-only in the outer swath before May 2018) and HS (Ka high-sensitivity). The full Ku-only and Ka-only retrievals are the separate 2A-Ku and 2A-Ka products. Each file covers one orbit, about 1.5 hours, so a place is seen only when the satellite passes over it; this is not a gridded daily or monthly product. NASA's copy is in netCDF-4 and needs a free NASA Earthdata login; JAXA's own processing is on G-Portal.",
+      "access_endpoints": [
+        {
+          "name": "GPM_2ADPR V08 at NASA GES DISC",
+          "url": "https://disc.gsfc.nasa.gov/datasets/GPM_2ADPR_08/summary",
+          "role": "primary"
+        },
+        {
+          "name": "GPM_2ADPR V08 granules (NASA Earthdata Search)",
+          "url": "https://search.earthdata.nasa.gov/search/granules?p=C4054954501-GES_DISC&q=GPM_2ADPR_08",
+          "role": "alternative"
+        },
+        {
+          "name": "NASA PPS production archive (arthurhou; registration needed)",
+          "url": "https://arthurhou.pps.eosdis.nasa.gov/",
+          "role": "alternative"
+        },
+        {
+          "name": "JAXA G-Portal (JAXA's own processing; registration needed)",
+          "url": "https://www.gportal.jaxa.jp/?lang=en",
+          "role": "alternative"
+        },
+        {
+          "name": "NASA GPM data directory: 2A DPR",
+          "url": "https://gpm.nasa.gov/data/directory/2a-dpr-ges-disc",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=gpm-2adpr",
+      "overview_url": "overview.html?id=gpm-2adpr",
+      "scores_url": "scores.html?dataset=gpm-2adpr",
+      "data_source": "Satellite",
+      "coverage_group": "Quasi-global"
+    },
+    {
+      "id": "gridsat",
+      "name": "GridSat-B1 v02r01: Gridded Satellite IR Brightness Temperatures from ISCCP B1",
+      "data_archive": "NOAA NCEI; NOAA NODD on AWS (copy); Google Earth Engine (copy to September 2024)",
+      "precipitation_basis": "Satellite imagery (geostationary IR window, water vapor and visible channels as brightness temperatures); not a precipitation estimate",
+      "period_of_record": "1 Jan 1980 - Present",
+      "formal_cdr": "YES — formal NOAA CDR (a Fundamental CDR; only the IR window channel is CDR quality)",
+      "update_status": "Ongoing; in 2026 each month is added early the next month (November 2026 was posted on 4 December 2026). Updates paused from April 2024 to April 2025 while the calibration moved from HIRS to VGAC.",
+      "spatial_coverage": "70°S-70°N, all longitudes (gaps where no geostationary satellite was in view, mostly before 1998)",
+      "resolution": "0.07° (about 8 km at the equator)",
+      "temporal_frequency": "3-hourly (instantaneous images at 00, 03, ..., 21 UTC, not averages)",
+      "curator": "Kenneth R. Knapp (principal investigator; NCEI lists him with Knapp WeatherSat Services LLC); NOAA NCEI archives the CDR",
+      "doi": "10.7289/V59P2ZKR",
+      "notes": "Global images from geostationary weather satellites (GOES, Meteosat, GMS/MTSAT/Himawari and others), taken from the ISCCP B1 archive and put on one 0.07° grid every 3 hours from 1980. Each file holds infrared window (about 11 µm), water vapor (about 6.7 µm) and visible (about 0.6 µm) brightness temperatures; only the infrared window channel is calibrated across satellites to climate-record quality.\n\nThis is not a precipitation estimate: it is satellite imagery that precipitation products use as an input (PERSIANN-CDR is made from it). The current version is v02r01 (called v2.1 in the 2026 user guide), DOI 10.7289/V59P2ZKR. Since 1 October 2024 VIIRS (VGAC) data replace HIRS as the calibration reference.",
+      "access_endpoints": [
+        {
+          "name": "NOAA NCEI GridSat-B1 CDR page",
+          "url": "https://www.ncei.noaa.gov/products/climate-data-records/geostationary-IR-channel-brightness-temperature",
+          "role": "primary"
+        },
+        {
+          "name": "NOAA NCEI GridSat-B1 files (by year)",
+          "url": "https://www.ncei.noaa.gov/data/geostationary-ir-channel-brightness-temperature-gridsat-b1/access/",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA GridSat-B1 AWS S3 bucket",
+          "url": "https://noaa-cdr-gridsat-b1-pds.s3.amazonaws.com/index.html",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA NCEI THREDDS catalog",
+          "url": "https://www.ncei.noaa.gov/thredds/catalog/cdr/gridsat/catalog.html",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=gridsat",
+      "scores_url": "scores.html?dataset=gridsat",
+      "data_source": "Satellite",
+      "coverage_group": "Quasi-global"
+    },
+    {
+      "id": "gsmap-v8",
+      "name": "GSMaP V8 Gauge: Global Satellite Mapping of Precipitation, gauge-adjusted (algorithm version 8)",
+      "data_archive": "JAXA G-Portal; JAXA EORC GSMaP FTP (suspended since November 2026); Google Earth Engine (copy)",
+      "precipitation_basis": "Satellite (passive microwave + IR); daily gauge adjustment with NOAA CPC's gauge analysis",
+      "period_of_record": "1 Jan 1998 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing: new hourly V8 files still arrive (Google Earth Engine's V8 collection ran to 10 December 2026), but V8 is no longer the newest version: JAXA released product version 06 (algorithm version 9) on 19 October 2026. JAXA's EORC websites and GSMaP FTP have been suspended since November 2026 after unauthorized access; G-Portal still serves the data.",
+      "spatial_coverage": "Quasi-global: 60°S–60°N",
+      "resolution": "0.1°",
+      "temporal_frequency": "Hourly (daily and monthly products also available)",
+      "curator": "JAXA Earth Observation Research Center (EORC)",
+      "doi": "10.57746/EO.01gs73bkt358gfpy92y2qns5e9",
+      "notes": "Hourly precipitation on a 0.1° grid from JAXA's Global Satellite Mapping of Precipitation. Passive microwave radiometers on the GPM constellation give the rain estimates, and geostationary infrared images move them forward and backward in time between passes (the standard GSMaP_MVK product). GSMaP_Gauge, this card, adjusts GSMaP_MVK so its daily totals match NOAA CPC's daily gauge analysis. Near-real-time versions (GSMaP_NRT and GSMaP_Gauge_NRT, about 4 hours after observation) are replaced by the standard files later.\n\nAlgorithm version 8 is JAXA's product version 05 (first released 1 December 2021; reprocessed back to January 1998). JAXA warns that the 1998–2000 data, made with GridSat-B1 infrared, have not been fully evaluated. The DOI is JAXA's for the whole \"GSMaP(Hourly)\" collection, which also covers product version 06 (algorithm version 9, from 19 October 2026). Downloads from G-Portal need a free registration.",
+      "access_endpoints": [
+        {
+          "name": "JAXA G-Portal (registration needed)",
+          "url": "https://www.gportal.jaxa.jp/?lang=en",
+          "role": "primary"
+        },
+        {
+          "name": "JAXA DOI landing page: GSMaP(Hourly)",
+          "url": "https://eolp.jaxa.jp/GSMaP_Hourly.html",
+          "role": "alternative"
+        },
+        {
+          "name": "Google Earth Engine: GSMaP V8 operational (hourly)",
+          "url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_GPM_L3_GSMaP_v8_operational",
+          "role": "alternative"
+        },
+        {
+          "name": "JAXA GSMaP site (suspended since November 2026)",
+          "url": "https://sharaku.eorc.jaxa.jp/GSMaP/index.htm",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=gsmap-v8",
+      "scores_url": "scores.html?dataset=gsmap-v8",
+      "data_source": "Satellite",
+      "coverage_group": "Quasi-global"
+    },
+    {
+      "id": "persiann-v3",
+      "name": "PERSIANN V3: Precipitation Estimation from Remotely Sensed Information using ANNs",
+      "data_archive": "UC Irvine CHRS (its own data server, persiann.eng.uci.edu)",
+      "precipitation_basis": "Satellite: geostationary IR only, estimated by a U-Net deep-learning model trained on IMERG V07 Final",
+      "period_of_record": "7 Feb 2000 - Present",
+      "formal_cdr": null,
+      "update_status": "Ongoing: new files every day, about one day behind (checked 11 Dec 2026). A CHRS research product, shown in CHRS's iRain viewer.",
+      "spatial_coverage": "Quasi-global: 60°S–60°N, all longitudes",
+      "resolution": "0.04° (about 4 km)",
+      "temporal_frequency": "Hourly files (the model estimates every 30 minutes); also 3-hourly, 6-hourly, daily, monthly and yearly",
+      "curator": "UC Irvine CHRS (data contact: Phu Nguyen, CHRS Associate Director)",
+      "doi": null,
+      "notes": "Quasi-global precipitation estimates on a 0.04° grid from the Center for Hydrometeorology and Remote Sensing (CHRS) at UC Irvine, also called PUnet. A U-Net deep-learning model estimates rain from geostationary infrared imagery and a monthly climatology; it was trained on NASA's IMERG V07 Final (2016–2021). Files run from February 2000 and are added every day, about a day behind. The methods paper is Nguyen et al. (2026), 10.1175/JHM-D-25-0162.1.\n\nIt is not PERSIANN-CDR, which is daily at 0.25° from 1983, bias-adjusted to GPCP monthly and archived at NOAA NCEI with a DOI. PERSIANN V3 has no DOI, uses no gauge or microwave data directly, and is served only from CHRS's own server as gzip binary files; the CHRS Data Portal does not list it (December 2026). The file dates show the 2000–2025 files were rewritten in May 2026, and some years again in October 2026, with no version notes.",
+      "access_endpoints": [
+        {
+          "name": "CHRS PERSIANN V3 (PUnet) data directory",
+          "url": "https://persiann.eng.uci.edu/CHRSdata/PUnet/",
+          "role": "primary"
+        },
+        {
+          "name": "CHRS PERSIANN V3 hourly files (by year)",
+          "url": "https://persiann.eng.uci.edu/CHRSdata/PUnet/PUnet1hourly/",
+          "role": "alternative"
+        },
+        {
+          "name": "CHRS PERSIANN V3 daily files",
+          "url": "https://persiann.eng.uci.edu/CHRSdata/PUnet/PUnetdaily/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=persiann-v3",
+      "scores_url": "scores.html?dataset=persiann-v3",
+      "data_source": "Satellite",
+      "coverage_group": "Quasi-global"
+    },
+    {
+      "id": "persiann-cdr-daily",
+      "name": "PERSIANN-CDR v1r1 Daily",
+      "data_archive": "NOAA NCEI",
+      "precipitation_basis": "Geostationary IR, bias-adjusted to GPCP monthly (satellite and gauge)",
+      "period_of_record": "1 Jan 1983 - Present",
+      "formal_cdr": "YES — formal NOAA CDR",
+      "update_status": "Ongoing; updated quarterly, about three months behind real time (latest data 31 Jul 2026, posted 13 Oct 2026).",
+      "spatial_coverage": "60°S-60°N, all longitudes",
+      "resolution": "0.25°",
+      "temporal_frequency": "Daily (monthly/yearly aggregations also distributed by CHRS)",
+      "curator": "UC Irvine CHRS (PI: Soroosh Sorooshian)",
+      "doi": "10.7289/V51V5BWQ",
+      "notes": "Daily precipitation estimated from geostationary infrared imagery (GridSat-B1) by an artificial neural network pretrained on NCEP Stage IV, then bias-adjusted month by month to GPCP monthly (v2.2 in files through mid-2015, v2.3 from July 2015 on, as the file headers name them). Long satellite-based record, useful in gauge-sparse regions. Produced at UC Irvine CHRS; archived and distributed by NOAA NCEI.",
+      "access_endpoints": [
+        {
+          "name": "NOAA NCEI dataset record (DOI)",
+          "url": "https://doi.org/10.7289/V51V5BWQ",
+          "role": "primary"
+        },
+        {
+          "name": "UC Irvine CHRS Data Portal",
+          "url": "https://chrsdata.eng.uci.edu/",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA NCEI direct download (daily netCDF files)",
+          "url": "https://www.ncei.noaa.gov/data/precipitation-persiann/access/",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA NCEI ERDDAP data access",
+          "url": "https://www.ncei.noaa.gov/erddap/griddap/cdr_persiann_by_time_lon_lat.html",
+          "role": "alternative"
+        },
+        {
+          "name": "Google Earth Engine – PERSIANN-CDR",
+          "url": "https://developers.google.com/earth-engine/datasets/catalog/NOAA_PERSIANN-CDR",
+          "role": "alternative"
+        },
+        {
+          "name": "NOAA PERSIANN-CDR AWS bucket",
+          "url": "https://noaa-cdr-precip-persiann-pds.s3.amazonaws.com/index.html",
+          "role": "alternative"
+        }
+      ],
+      "about_url": "dataset.html?id=persiann-cdr-daily",
+      "overview_url": "overview.html?id=persiann-cdr-daily",
+      "scores_url": "scores.html?dataset=persiann-cdr-daily",
+      "data_source": "Satellite",
+      "coverage_group": "Quasi-global"
+    },
+    {
+      "id": "tmpa",
+      "name": "TMPA 3B42 V7: TRMM Multi-satellite Precipitation Analysis",
+      "data_archive": "NASA GES DISC; NASA PPS",
+      "precipitation_basis": "Satellite (passive microwave + IR, calibrated to the TRMM radar and microwave imager); monthly gauge adjustment",
+      "period_of_record": "January 1998 - December 2019",
+      "formal_cdr": null,
+      "update_status": "Ended: the last data are for 31 December 2019. NASA replaced it with IMERG, and no further version will be made.",
+      "spatial_coverage": "Quasi-global: 50°S–50°N, land and ocean",
+      "resolution": "0.25°",
+      "temporal_frequency": "3-hourly (monthly 3B43 and a daily sum also available)",
+      "curator": "George J. Huffman (NASA GSFC)",
+      "doi": "10.5067/TRMM/TMPA/3H/7",
+      "notes": "NASA's multi-satellite precipitation analysis from the TRMM era. Passive microwave estimates from many satellites, calibrated to TRMM's radar and microwave imager, are combined every 3 hours on a 0.25° grid between 50°S and 50°N, with gaps filled by geostationary infrared estimates. Each month the 3-hourly values are scaled to sum to the monthly satellite-gauge analysis (3B43), which uses GPCC gauge analyses.\n\nProduction ended with the data for December 2019; NASA points users to IMERG, which was reprocessed back over the TRMM era. From October 2014, after TRMM's radar stopped, 3B42 used a climatological calibration, so its makers recommend January 1998 to September 2014 for the most homogeneous record. The near-real-time 3B42RT is a separate product with its own DOI.",
+      "access_endpoints": [
+        {
+          "name": "TMPA 3B42 V7 – 3-hourly data (GES DISC)",
+          "url": "https://disc.gsfc.nasa.gov/datasets/TRMM_3B42_7/summary",
+          "role": "primary"
+        },
+        {
+          "name": "TMPA 3B43 V7 – monthly data (GES DISC)",
+          "url": "https://disc.gsfc.nasa.gov/datasets/TRMM_3B43_7/summary",
+          "role": "alternative"
+        },
+        {
+          "name": "TMPA 3B42 V7 – daily sums (GES DISC)",
+          "url": "https://disc.gsfc.nasa.gov/datasets/TRMM_3B42_Daily_7/summary",
+          "role": "alternative"
+        },
+        {
+          "name": "TMPA 3B42 V7 – OPeNDAP (GES DISC)",
+          "url": "https://disc2.gesdisc.eosdis.nasa.gov/opendap/TRMM_L3/TRMM_3B42.7/",
+          "role": "alternative"
+        },
+        {
+          "name": "NASA PPS STORM ordering (registration)",
+          "url": "https://storm.pps.eosdis.nasa.gov/",
+          "role": "alternative"
+        }
+      ],
+      "about_url": null,
+      "overview_url": "overview.html?id=tmpa",
+      "scores_url": "scores.html?dataset=tmpa",
+      "data_source": "Satellite",
+      "coverage_group": "Quasi-global"
+    }
+  ]
+}
