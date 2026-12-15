@@ -412,7 +412,7 @@
   if (window.RSTAR_SAVE_CORE) start();
   else {
     const core = document.createElement("script");
-    core.src = "../assets/save-core.js?v=a8026d0987";
+    core.src = "../assets/save-core.js?v=959697fc91";
     core.onload = start;
     core.onerror = () => console.warn("UReDI Save: ../assets/save-core.js did not load");
     document.head.appendChild(core);

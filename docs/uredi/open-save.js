@@ -113,9 +113,10 @@
   function apply(save) {
     const form = save.form || {};
     const ds = form.dataset || {};
-    // The name and PID are the metadata's when prefill.js locked them (decision 97); the curator is the scorer's.
+    // The name is the metadata's when prefill.js locked it (decision 97); the PID (decision 150) and the curator are the
+    // scorer's.
     if (!document.getElementById("f_dsname").readOnly) setField("f_dsname", ds.name);
-    if (!document.getElementById("f_pid").readOnly) setField("f_pid", ds.pid);
+    setField("f_pid", ds.pid);
     setField("f_curname", ds.curator_name);
     setField("f_curemail", ds.curator_email);
     setField("f_curorcid", ds.curator_orcid);

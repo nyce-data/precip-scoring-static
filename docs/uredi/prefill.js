@@ -8,12 +8,13 @@
    Reasoning box itself is left empty, for the scorer's own notes (the user, 2026-12-09). Without a dataset, or for one the file
    doesn't have, the page stays as it came. The colleague's scoring code and export are not changed.
 
-   Part A's dataset name and PID come from the dataset's metadata and can't be edited (the user, 2026-12-10; decision
-   97 in notes/backend-save-milestones.md): the same name and identifier as the R* forms' Dataset box, read from
-   ../data/datasets.json as save.js does (the DOI, else the primary data endpoint's URL; build_data.py gives the R*
-   pages the same). Their labels say "from metadata". The curator's name starts as the R* Scoring Calculator's
-   "Primary data curator": what this browser typed there (rstar-calculator-v1 → datasets[id].info.curator), else the
-   metadata's curator; it stays editable. A dataset on the dashboard but not in uredi-prefill.json gets these three too.
+   Part A's dataset name comes from the dataset's metadata and can't be edited (the user, 2026-12-10; decision 97 in
+   notes/backend-save-milestones.md): the same name as the R* forms' Dataset box, read from ../data/datasets.json as
+   save.js does. Its label says "from metadata". The PID and the curator's name start as the R* Scoring Calculator's
+   "Identifier" and "Primary data curator": what this browser typed there (rstar-calculator-v1 →
+   datasets[id].info.identifier and .curator), else the metadata's (for the PID the DOI, else the primary data
+   endpoint's URL; build_data.py gives the R* pages the same). Both stay editable (the PID since 2026-12-15, decision
+   150). A dataset on the dashboard but not in uredi-prefill.json gets these three too.
 
    <html data-prefill="..."> says what happened: "done", "none" (no entry or no ?dataset=) or "failed".
    window.UREDI_PREFILLED holds the levels it selected ({component key: level}), for reset-scores.js's "Reset dataset score". */
@@ -33,7 +34,7 @@
     ["f_curemail", "curator_email"],
     ["f_curorcid", "curator_orcid"],
   ];
-  const CALC_KEY = "rstar-calculator-v1"; // app.js: { datasets: { "<id>": { info: { curator, curatorEmail } } } }
+  const CALC_KEY = "rstar-calculator-v1"; // app.js: { datasets: { "<id>": { info: {...} } } }
 
   // A note's colours: the page's own --primary-dk text on a light tint of --primary (10.6:1).
   const style = document.createElement("style");
@@ -43,7 +44,7 @@
     ".prefill-note span{display:block}.prefill-note .prefill-evidence{margin-top:3px;color:var(--ink)}" +
     ".prefill-note .prefill-weigh{margin-top:3px;font-style:italic}" +
     ".prefill-note.blank{border-left-color:var(--ink-soft);color:var(--ink-soft)}" +
-    "#f_dsname[readonly],#f_pid[readonly]{background:var(--paper);cursor:default}" +
+    "#f_dsname[readonly]{background:var(--paper);cursor:default}" +
     "#prefillNotice{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--primary);" +
     "border-radius:6px;padding:11px 15px;margin-top:26px;font-size:0.84375rem;color:var(--ink);line-height:1.6}";
   document.head.appendChild(style);
@@ -56,25 +57,25 @@
     el.dispatchEvent(new Event("input", { bubbles: true }));
   }
 
-  // The R* Scoring Calculator's curator for the dataset: as typed in this browser, else the metadata's (app.js's
-  // infoValues(), where an edit to an empty box counts too).
-  function rstarCurator(metaCurator) {
+  // The R* Scoring Calculator's curator or identifier for the dataset: as typed in this browser, else the metadata's
+  // (app.js's infoValues(), where an edit to an empty box counts too).
+  function rstarField(key, metaValue) {
     try {
       const info = ((((JSON.parse(localStorage.getItem(CALC_KEY)) || {}).datasets || {})[id] || {}).info) || {};
-      if (typeof info.curator === "string") return info.curator;
+      if (typeof info[key] === "string") return info[key];
     } catch {
       /* the metadata's */
     }
-    return metaCurator || "";
+    return metaValue || "";
   }
 
-  // Name and PID read only, with "from metadata" in their labels as the page marks its "auto" fields.
+  // The name read only, with "from metadata" in its label as the page marks its "auto" fields.
   function lockField(fieldId, value) {
     const input = document.getElementById(fieldId);
     if (!input) return;
     input.value = value;
     input.readOnly = true;
-    input.dispatchEvent(new Event("input", { bubbles: true })); // the PID type hint
+    input.dispatchEvent(new Event("input", { bubbles: true }));
     const label = input.closest(".field") && input.closest(".field").querySelector("label.flab");
     if (label && !label.querySelector(".opt")) {
       const tag = document.createElement("span");
@@ -89,12 +90,13 @@
     const endpoints = (d.access_endpoints || []).slice().sort((a, b) => (a.role !== "primary") - (b.role !== "primary"));
     const url = (endpoints.find((e) => e.url) || {}).url;
     lockField("f_dsname", d.name || "");
-    lockField("f_pid", d.doi || url || "");
-    const curator = document.getElementById("f_curname");
-    if (curator) {
-      curator.value = rstarCurator(d.curator);
-      curator.dispatchEvent(new Event("input", { bubbles: true }));
-    }
+    // The PID and curator start as the R* Scoring Calculator's, and stay editable (decisions 97 and 150).
+    [["f_pid", "identifier", d.doi || url], ["f_curname", "curator", d.curator]].forEach(function (f) {
+      const input = document.getElementById(f[0]);
+      if (!input) return;
+      input.value = rstarField(f[1], f[2]);
+      input.dispatchEvent(new Event("input", { bubbles: true })); // the PID type hint
+    });
   }
 
   function addNote(key, lead, evidence, blank, weigh) {

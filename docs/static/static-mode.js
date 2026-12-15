@@ -26,7 +26,7 @@
 (function () {
   "use strict";
 
-  const BUILD = {"built": "2026-12-15", "commit": "0d42448", "framework": "79c35a55a8e2", "version": "a8026d0987", "pages": ["index.html", "metadata.html", "archive.html", "dataset.html", "overview.html", "calculator.html", "uredi/index.html", "rstar-guide.html", "scores.html", "data-risk.html", "people-risk.html", "repository-resilience.html", "dependent-infrastructure.html", "graph.html", "start.html"], "start": "start.html"} || { built: "", commit: "", framework: "", pages: [] };
+  const BUILD = {"built": "2026-12-15", "commit": "f0822ce", "framework": "79c35a55a8e2", "version": "959697fc91", "pages": ["index.html", "metadata.html", "archive.html", "dataset.html", "overview.html", "calculator.html", "uredi/index.html", "rstar-guide.html", "scores.html", "data-risk.html", "people-risk.html", "repository-resilience.html", "dependent-infrastructure.html", "graph.html", "start.html"], "start": "start.html"} || { built: "", commit: "", framework: "", pages: [] };
   const ROOT = new URL("../", document.currentScript.src); // static/ is one folder below the site's top
   const PAGES = new Set(BUILD.pages);
   const DATASET = new URLSearchParams(location.search).get("dataset");

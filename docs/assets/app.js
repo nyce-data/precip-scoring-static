@@ -428,12 +428,13 @@
 
   // ------------------------------------------------------- the Dataset box
   // The calculator's "Dataset" box, on it and on the R* Vulnerability Scoring page (decision 90 in
-  // notes/backend-save-milestones.md). Name and identifier are always the header's dataset (read only); the curator
-  // starts from its metadata and can be edited, with the email, which the metadata doesn't have. What is typed is kept
-  // per dataset in the calculator's store (CALC_KEY → datasets[id].info), so both pages show and save the same.
+  // notes/backend-save-milestones.md). The name is always the header's dataset (read only); the identifier and the
+  // curator start from its metadata and can be edited (the identifier since 2026-12-15, decision 150), with the email,
+  // which the metadata doesn't have. What is typed is kept per dataset in the calculator's store
+  // (CALC_KEY → datasets[id].info), so both pages show and save the same.
   const INFO_FIELDS = [
     ["name", "Dataset name", "text", true],
-    ["identifier", "Identifier", "text", true],
+    ["identifier", "Identifier", "text", false],
     ["curator", "Primary data curator", "text", false],
     ["curatorEmail", "Curator email", "email", false],
   ];
@@ -442,12 +443,18 @@
     return (((readKey(CALC_KEY).datasets || {})[dataset.id] || {}).info) || {};
   }
 
+  // The metadata's identifier, else its DOI: what the box shows until something is typed in it.
+  function metaIdentifier() {
+    const m = dataset.meta || {};
+    return m.identifier || m.doi || "";
+  }
+
   function infoValues() {
     const m = dataset.meta || {};
     const edits = infoEdits();
     return {
       name: dataset.name,
-      identifier: m.identifier || m.doi || "",
+      identifier: edits.identifier ?? metaIdentifier(),
       curator: edits.curator ?? (m.curator || ""),
       curatorEmail: edits.curatorEmail ?? "",
     };
@@ -494,6 +501,12 @@
     };
   }
 
+  // The identifier the same way (decision 150).
+  function identifierOf(calcForm) {
+    const info = (calcForm || {}).info || {};
+    return String(info.identifier ?? metaIdentifier()).trim();
+  }
+
   const round2 = (x) => Math.round(x * 100) / 100;
 
   // The chosen scores and notes, to tell whether anything changed since the last save.
@@ -504,6 +517,9 @@
     const state = { scores: s ? s.subcategories : null, notes: datasetNotes() };
     const who = curatorOf({ info: infoEdits() });
     if (who.curator !== ((dataset.meta || {}).curator || "").trim() || who.email) state.curator = who;
+    // The identifier likewise, once it differs from the metadata's (decision 150).
+    const identifier = identifierOf({ info: infoEdits() });
+    if (identifier !== metaIdentifier().trim()) state.identifier = identifier;
     return JSON.stringify(state);
   }
 
@@ -540,7 +556,8 @@
         factors,
       };
     }
-    // The Dataset box's identifier and curator (decision 90; the metadata's identifier and curator, empty email, before).
+    // The Dataset box's identifier and curator (decisions 90 and 150; the metadata's identifier and curator, empty email,
+    // before).
     const info = infoValues();
     return {
       assessmentTimestamp: now.toISOString(),
@@ -2106,10 +2123,12 @@
         if (picked || v !== researchScore(sub.id)) plan.choices[sub.id] = v;
       }
     }
-    // Both forms carry the Dataset box's curator and email, which the two pages share (decision 90); only the
-    // calculator's save has the calculator's own fields.
+    // Both forms carry the Dataset box's identifier, curator and email, which the two pages share (decisions 90 and
+    // 150); only the calculator's save has the calculator's own fields.
     const who = form.primaryDataCurator || {};
     const info = { curator: who.name || "", curatorEmail: who.email || "" };
+    const ident = (form.dataset || {}).identifier;
+    if (typeof ident === "string") info.identifier = ident;
     plan.calc = saveSource() === "calculator" ? { ...calcForm, info } : { info };
     return plan;
   }
@@ -2133,7 +2152,8 @@
         justification: trimmed(f.justification),
       };
     }
-    return JSON.stringify({ scores, notes: trimmed(notes), calc, curator: curatorOf(calcForm) });
+    const curator = curatorOf(calcForm);
+    return JSON.stringify({ scores, notes: trimmed(notes), calc, curator, identifier: identifierOf(calcForm) });
   }
 
   function browserState() {
