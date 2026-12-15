@@ -16,7 +16,7 @@
     "#urediSave .uredi-reset-actions .btn{width:auto;margin:0;padding:9px 18px}" +
     "#urediSave .uredi-reset-note{font-size:0.78125rem;color:var(--ink-soft);line-height:1.5;margin:8px 0 0}" +
     "#urediSave .uredi-reset-status{font-size:0.78125rem;color:var(--primary-dk);margin:6px 0 0}" +
-    "#urediSave .uredi-reset-status:empty{display:none}";
+    "#urediSave .uredi-reset-status:empty{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}";
   document.head.appendChild(style);
 
   // The page's component keys, from its question blocks (qb-U, qb-Rs, ...).

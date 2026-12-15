@@ -176,7 +176,7 @@
     "#urediSave .field-error{font-size:0.78125rem;color:#a3261b;margin:0 0 8px}" +
     "#urediSave .save-last,#urediSave .save-status{font-size:0.78125rem;color:var(--ink-soft);margin:6px 0 0;line-height:1.5}" +
     "#urediSave .save-status{color:var(--primary-dk)}" +
-    "#urediSave .save-status:empty{display:none}" +
+    "#urediSave .save-status:empty{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
     "#urediSave .save-error{font-size:0.78125rem;color:#a3261b;background:#fbeeec;border:1px solid #e9c3bd;" +
     "border-radius:5px;padding:7px 9px;margin:8px 0 0;line-height:1.5}" +
     // The Dataset experience box to the left of the scorer ID section; one column on a phone.
@@ -412,7 +412,7 @@
   if (window.RSTAR_SAVE_CORE) start();
   else {
     const core = document.createElement("script");
-    core.src = "../assets/save-core.js?v=959697fc91";
+    core.src = "../assets/save-core.js?v=070afc07a6";
     core.onload = start;
     core.onerror = () => console.warn("UReDI Save: ../assets/save-core.js did not load");
     document.head.appendChild(core);

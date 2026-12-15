@@ -122,8 +122,7 @@
     else block.appendChild(note);
     const opts = block.querySelector(".opts");
     if (opts) {
-      opts.setAttribute("role", "radiogroup");
-      opts.setAttribute("aria-label", "Rubric level");
+      // a11y.js makes it a radiogroup named by its component (AX-M1); the note describes it.
       opts.setAttribute("aria-describedby", note.id);
     }
     const why = document.getElementById("why-" + key);

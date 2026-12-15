@@ -1,0 +1,89 @@
+/* The UReDI Calculator for keyboard and screen reader users (AX-M1 of notes/accessibility-plan.md): the styles for
+   a11y.js, beside the colleague's page (decision AX-2). Scoped to his page's own classes; styles.css is never loaded
+   here. Contrast: focus rings use his --primary (#0d5c63), 7.6:1 on white. */
+
+/* Hidden from sight, still read by screen readers. */
+.uredi-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* The skip link: off screen until focused, as on the R* pages. */
+.uredi-skip-link {
+  position: absolute; left: -999px; top: 8px; z-index: 100;
+  background: #fff; color: #0d5c63; padding: 8px 12px; font-weight: 600;
+}
+.uredi-skip-link:focus { left: 8px; outline: 2px solid #0d5c63; outline-offset: 2px; }
+
+/* The section heading's button looks like the heading text it holds. */
+.uredi-calc-panel .sec-head h2 .uredi-sec-toggle {
+  all: unset; display: block; width: 100%; cursor: pointer;
+  font: inherit; color: inherit; letter-spacing: inherit; text-align: left;
+}
+/* The card has overflow:hidden, so the ring sits inside the heading row. */
+.uredi-calc-panel .sec-head:has(.uredi-sec-toggle:focus-visible) {
+  outline: 3px solid var(--primary); outline-offset: -3px;
+}
+.uredi-calc-panel .sec-head h2 .uredi-sec-toggle:focus-visible { outline: none; }
+
+/* A focus ring that can be seen: the page's own input:focus sets outline:none with a faint 1.2:1 glow. */
+.uredi-calc-panel input:focus-visible,
+.uredi-calc-panel textarea:focus-visible,
+.uredi-calc-panel select:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 2px;
+}
+.uredi-calc-panel .opt-row:has(input:focus-visible) { box-shadow: inset 0 0 0 2px var(--primary); }
+.uredi-calc-panel .export-card .btn:focus-visible,
+.uredi-calc-panel a:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ AX-M2: what you see
+   The colleague's colours, darkened here, not in his file (decision AX-6). */
+
+/* Faint text was #8a9698, 2.9:1 on his card. #56646a is 5.5:1 on the paper, 5.9:1 on the card, 4.8:1 on --line-soft.
+   It is used for the level numbers, "required", hints, the Reasoning label, the references, the Breakdown and Export
+   headings and his footer. */
+:root { --ink-faint: #56646a; }
+
+/* The tier pill's white text: High was 4.1:1 on #c2622b, Moderate 3.2:1 on #b08a24. The UReDI Graph and Guide tabs'
+   own darker tiers, 4.9:1 and 5.0:1; tierFor() reads these variables. */
+:root { --tier-high: #B3561F; --tier-mod: #8C6B14; }
+
+/* Text box edges were #dcd8cc, 1.4:1 on white; #7d7869 is 4.4:1. Placeholders were the browser's pale grey. */
+.uredi-calc-panel input[type=text],
+.uredi-calc-panel input[type=email],
+.uredi-calc-panel textarea,
+.uredi-calc-panel select { border-color: #7d7869; }
+.uredi-calc-panel input::placeholder,
+.uredi-calc-panel textarea::placeholder { color: #56646a; opacity: 1; }
+
+/* A narrow window (1.4.10 Reflow): at 320px the one-column grid kept its content's widest line, so every card ran
+   40px past the window. The column may shrink; each heading row wraps its "N components" and chevron under the title;
+   the Reasoning box and the references take the full width rather than keep their 220px / 230px. */
+@media (max-width: 920px) {
+  .uredi-calc-panel .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .uredi-calc-panel .sec-head { flex-wrap: wrap; row-gap: 2px; padding: 14px 16px; }
+  .uredi-calc-panel .sec-head h2 { flex: 1 1 calc(100% - 46px); min-width: 0; overflow-wrap: anywhere; }
+  .uredi-calc-panel .sec-head .meta { margin-left: 42px; }
+  .uredi-calc-panel .sec-head .chev { margin-left: auto; }
+  .uredi-calc-panel .sec-body { padding-left: 16px; padding-right: 16px; }
+  .uredi-calc-panel .reason { min-width: 0; flex: 1 1 100%; }
+  .uredi-calc-panel .refs { flex: 1 1 100%; max-width: none; }
+  .uredi-calc-panel .field-grid { grid-template-columns: minmax(0, 1fr); }
+  .uredi-calc-panel .exp-row input[type=range] { min-width: 0; flex: 1 1 auto; }
+  /* The worked example's four columns: fixed widths, the names wrap, the scores keep 2.5rem. */
+  .uredi-calc-panel .ex-table { table-layout: fixed; }
+  .uredi-calc-panel .ex-table th, .uredi-calc-panel .ex-table td { padding: 4px 5px; overflow-wrap: anywhere; }
+  .uredi-calc-panel .ex-table th:nth-child(even), .uredi-calc-panel .ex-table td.s { width: 2.5rem; }
+}
+
+/* Less motion when the system asks for it. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .uredi-calc-panel .sec-head .chev,
+  .uredi-calc-panel .opt-row,
+  .uredi-calc-panel .cbar i { transition: none; }
+}

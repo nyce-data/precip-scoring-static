@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<link rel="stylesheet" href="../static/static-mode.css?v=959697fc91">
-<script src="../static/static-mode.js?v=959697fc91"></script>
+<link rel="stylesheet" href="../static/static-mode.css?v=070afc07a6">
+<script src="../static/static-mode.js?v=070afc07a6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UReDI Calculator — UReDI Scoring</title>
 <!-- The page's two tabs (notes/uredi-scoring-tabs-plan.md): tabs.js marks the shown one on <html> before the
      first paint, so it loads here, in the head. -->
-<script src="tabs.js?v=959697fc91"></script>
-<link rel="stylesheet" href="../assets/fonts/fonts.css?v=959697fc91">
+<script src="tabs.js?v=070afc07a6"></script>
+<link rel="stylesheet" href="../assets/fonts/fonts.css?v=070afc07a6">
 <style>
   :root{
     --paper:#f4f2ec;
@@ -308,16 +308,18 @@
     .result-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
-<link rel="stylesheet" href="../assets/topnav.css?v=959697fc91">
-<link rel="stylesheet" href="dataset-box.css?v=959697fc91">
-<link rel="stylesheet" href="uredi-header.css?v=959697fc91">
-<link rel="stylesheet" href="../assets/dataset-chooser.css?v=959697fc91">
+<link rel="stylesheet" href="../assets/topnav.css?v=070afc07a6">
+<link rel="stylesheet" href="dataset-box.css?v=070afc07a6">
+<link rel="stylesheet" href="uredi-header.css?v=070afc07a6">
+<link rel="stylesheet" href="../assets/dataset-chooser.css?v=070afc07a6">
 <!-- The UReDI Graph tab: the UReDI graph (graph.css's classes, uredi-graph.css's colours) on graph.html's layout and
      CSS (graph-tab.css). -->
-<link rel="stylesheet" href="../assets/graph.css?v=959697fc91">
-<link rel="stylesheet" href="../assets/uredi-graph.css?v=959697fc91">
-<link rel="stylesheet" href="graph-tab.css?v=959697fc91">
-<link rel="stylesheet" href="../assets/guide.css?v=959697fc91">
+<link rel="stylesheet" href="../assets/graph.css?v=070afc07a6">
+<link rel="stylesheet" href="../assets/uredi-graph.css?v=070afc07a6">
+<link rel="stylesheet" href="graph-tab.css?v=070afc07a6">
+<link rel="stylesheet" href="../assets/guide.css?v=070afc07a6">
+<!-- Keyboard and screen reader fixes beside the colleague's page (AX-M1, notes/accessibility-plan.md). -->
+<link rel="stylesheet" href="a11y.css?v=070afc07a6">
 </head>
 <body>
 
@@ -334,7 +336,7 @@
       <li><a data-to="uredi" href="../uredi/index.html?dataset=asos" aria-current="page">UReDI Scoring</a></li>
     </ul>
   </nav>
-  <script src="../assets/topnav.js?v=959697fc91"></script>
+  <script src="../assets/topnav.js?v=070afc07a6"></script>
 
 <!-- The UReDI Scoring header (the user's image, 2026-12-10; notes/uredi-scoring-tabs-plan.md, S1 and S2b), the R*
      pages' header (renderHeader() in ../assets/app.js) with their rules and colours (uredi-header.css): the site name
@@ -1259,15 +1261,16 @@ function fallbackCopy(text,flash){
   ta.remove(); flash(ok);
 }
 </script>
-<script src="prefill.js?v=959697fc91"></script>
-<script src="save.js?v=959697fc91"></script>
-<script src="reset-scores.js?v=959697fc91"></script>
-<script src="../assets/dataset-chooser.js?v=959697fc91"></script>
-<script src="dataset-box.js?v=959697fc91"></script>
-<script src="open-save.js?v=959697fc91"></script>
-<script src="open-at.js?v=959697fc91"></script>
-<script src="../assets/uredi-graph.js?v=959697fc91"></script>
-<script src="graph-tab.js?v=959697fc91"></script>
-<script src="guide-tab.js?v=959697fc91"></script>
+<script src="prefill.js?v=070afc07a6"></script>
+<script src="save.js?v=070afc07a6"></script>
+<script src="reset-scores.js?v=070afc07a6"></script>
+<script src="../assets/dataset-chooser.js?v=070afc07a6"></script>
+<script src="dataset-box.js?v=070afc07a6"></script>
+<script src="open-save.js?v=070afc07a6"></script>
+<script src="open-at.js?v=070afc07a6"></script>
+<script src="../assets/uredi-graph.js?v=070afc07a6"></script>
+<script src="graph-tab.js?v=070afc07a6"></script>
+<script src="guide-tab.js?v=070afc07a6"></script>
+<script src="a11y.js?v=070afc07a6"></script>
 </body>
 </html>
