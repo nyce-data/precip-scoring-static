@@ -1821,6 +1821,13 @@
     const setAll = (open) => list.querySelectorAll(".sub-card").forEach((c) => setOpen(c, open));
     refreshCategoryPanel = () => {};
     const scores = categoryScorePanel(cat);
+    // The menu at the bottom: its last-page summary follows the scores as the panel does.
+    const pager = categoryPager(cat);
+    const refreshPanel = refreshCategoryPanel;
+    refreshCategoryPanel = () => {
+      refreshPanel();
+      pager.refresh();
+    };
 
     main.replaceChildren(
       // No "All categories /" breadcrumb since 2026-12-08 (the user): the header's tabs lead back.
@@ -1841,10 +1848,110 @@
         el("button", { class: "btn", type: "button", onclick: () => setAll(true), text: "Expand all" }),
         el("button", { class: "btn", type: "button", onclick: () => setAll(false), text: "Collapse all" }),
       ]),
-      list
+      list,
+      pager.node
     );
     document.title = `${cat.title} · R* Vulnerability Scoring`;
     openFromHash();
+  }
+
+  // The Previous / Next menu at the bottom of each category page (notes/category-pager-plan.md; the user, 2026-12-15:
+  // option C of three mockups without its D · P · RRS · DIRS strip). "Category N of 4", then Previous on the left, the
+  // R* Scoring App in the middle and Next on the right, in the formula's order as the header's tabs; Data Risk has no
+  // Previous. The last page has a summary and "Finish scoring" in place of the app and Next links: it opens the R*
+  // Scoring App page's "Save your scores" section, since scores chosen here are saved only by Save score there.
+  // Each link's name says what it does ("Previous category: D: Data Risk"); the arrows are hidden from screen readers.
+  function categoryPager(cat) {
+    const cats = formulaCategories();
+    const i = cats.findIndex((c) => c.key === cat.key);
+    const prev = cats[i - 1];
+    const next = cats[i + 1];
+    const last = !next;
+    const arrow = (ch) => el("span", { class: "cat-pager-arrow", "aria-hidden": "true", text: ch });
+    const srOnly = (text) => el("span", { class: "sr-only", text });
+    const item = (kind, link) => el("li", { class: `cat-pager-item cat-pager-item-${kind}` }, link);
+    const pageLink = (c, kind) =>
+      item(
+        kind,
+        el("a", { class: `cat-pager-link cat-pager-${kind}`, href: withDataset(c.page), rel: kind }, [
+          el("span", { class: "cat-pager-dir" }, [kind === "prev" ? "Previous" : "Next", srOnly(" category: ")]),
+          el(
+            "span",
+            { class: "cat-pager-name" },
+            kind === "prev" ? [arrow("←"), " ", titleCase(c.heading)] : [titleCase(c.heading), " ", arrow("→")]
+          ),
+        ])
+      );
+
+    const summary = last ? el("p", { class: "cat-pager-summary" }) : null;
+    function refresh() {
+      if (!summary) return;
+      const s = currentScores();
+      const parts = ["That's all four categories. "];
+      if (s && isNA(s.rstar)) {
+        const subs = Object.values(s.subcategories);
+        parts.push(`R* is NA until every subcategory has a score: ${subs.filter(isNA).length} of ${subs.length} are NA. `);
+      } else if (s) {
+        // The R* Scoring App page's tier names ("Stabilize & mirror"), since "Finish scoring" leads there.
+        parts.push("R* is now ", el("strong", { text: String(s.rstar) }), ` (${tierFor(s.rstar).label}). `);
+      }
+      parts.push("To send your scores, press Download score on the R* Scoring App page, then email the file to the workshop organizer.");
+      summary.replaceChildren(...parts);
+    }
+    refresh();
+
+    const links = [];
+    if (prev) links.push(pageLink(prev, "prev"));
+    if (last) {
+      links.push(
+        item(
+          "finish",
+          // aria-label, not hidden spans (a hidden span read as "Finish scoring : Go…"); it starts with the words
+          // shown, so speech users can say them (WCAG 2.5.3).
+          el(
+            "a",
+            {
+              class: "cat-pager-link cat-pager-finish",
+              href: withDataset("scores.html#save-title"),
+              "aria-label": "Finish scoring: Go to Download score on the R* Scoring App page",
+            },
+            [
+              el("span", { class: "cat-pager-dir", text: "Finish scoring" }),
+              el("span", { class: "cat-pager-name" }, ["Go to Download score ", arrow("→")]),
+            ]
+          )
+        )
+      );
+    } else {
+      // The text in one span: as flex items, "R", its superscript star and the rest would be read "R * Scoring App".
+      links.push(
+        item(
+          "app",
+          el("a", { class: "cat-pager-link cat-pager-app", href: withDataset("scores.html") }, [
+            el("span", { class: "cat-pager-name", text: "R* Scoring App" }),
+          ])
+        )
+      );
+      links.push(pageLink(next, "next"));
+    }
+
+    const node = el("nav", { class: last ? "cat-pager is-last" : "cat-pager", "aria-label": "Category pages" }, [
+      el("p", { class: "cat-pager-step", text: `Category ${i + 1} of ${cats.length}` }),
+      summary,
+      el("ul", { class: "cat-pager-links" }, links),
+    ]);
+    return { node, refresh };
+  }
+
+  // "Finish scoring" on the last category page opens scores.html#save-title: the "Save your scores" heading takes
+  // focus, so keyboard and screen reader users start there too (notes/category-pager-plan.md, CP-5).
+  function focusSaveFromHash() {
+    if (location.hash !== "#save-title") return;
+    const heading = document.getElementById("save-title");
+    if (!heading) return;
+    heading.setAttribute("tabindex", "-1");
+    heading.scrollIntoView({ block: "start" });
+    heading.focus({ preventScroll: true });
   }
 
   function openFromHash() {
@@ -2196,5 +2303,6 @@
     else render();
   });
   render();
+  if (body.dataset.page === "scores") focusSaveFromHash();
   if (FROM_SAVE) openFromSave();
 })();

@@ -410,6 +410,26 @@ def test_rstar_guide_speaks_of_downloads(page: Page):
         "href", re.compile(r"^uredi/index\.html\?dataset=ghcn-daily&tab=guide$"))
 
 
+def test_category_menu_speaks_of_downloads(page: Page):
+    """The category pages' bottom menu (the main site's notes/category-pager-plan.md), its words patched for the copy."""
+    page.goto("people-risk.html?dataset=ghcn-daily")
+    nav = page.get_by_role("navigation", name="Category pages")
+    expect(nav.get_by_role("link", name="R* Scoring App", exact=True)).to_have_attribute("href", re.compile(r"^scores\.html"))
+
+    page.goto("dependent-infrastructure.html?dataset=ghcn-daily")
+    nav = page.get_by_role("navigation", name="Category pages")
+    expect(nav.locator(".cat-pager-summary")).to_contain_text(
+        "To send your scores, press Download score on the R* Scoring App page, then email the file to the workshop "
+        "organizer.")
+    expect(nav).not_to_contain_text("Save score")
+    finish = nav.get_by_role("link", name="Finish scoring: Go to Download score on the R* Scoring App page")
+    expect(finish).to_contain_text("Go to Download score")
+    finish.click()
+    expect(page).to_have_url(re.compile(r"/docs/scores\.html\?dataset=ghcn-daily#save-title$"))
+    expect(page.get_by_role("heading", name="Save your scores")).to_be_focused()
+    expect(page.get_by_role("button", name="Download score")).to_be_visible()
+
+
 def test_uredi_guide_links_the_rstar_guide(page: Page):
     page.goto("uredi/index.html?dataset=ghcn-daily&tab=guide")
     link = page.locator("#urediGuidePanel").get_by_role("link", name="R* Guide").first

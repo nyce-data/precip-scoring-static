@@ -583,3 +583,35 @@ body[data-page="scores"] .score-note { font-size: 0.85rem; }
 
 /* The star in "R*" as a superscript, on every page (assets/rstar-sup.js wraps it; user, 2026-11-28). */
 sup.rstar-star { font-size: 0.75em; line-height: 0; vertical-align: 0.35em; }
+
+/* The Previous / Next menu at the bottom of each category page (assets/app.js categoryPager(); the user,
+   2026-12-15, notes/category-pager-plan.md). Previous left, the R* Scoring App in the middle, Next right; on the last
+   page a summary, Previous and a green "Finish scoring". Text 4.5:1 or more, edges 3:1 or more on the #EEF3F6 band,
+   links 44px tall at least, a 3px focus ring; stacked on a phone in reading order. */
+.cat-pager { margin: 28px 0 0; padding: 14px 16px 16px; background: #EEF3F6; border-radius: var(--radius); }  /* square, as the site's corners */
+.cat-pager-step { margin: 0 0 10px; text-align: center; font-weight: 600; color: var(--muted); }
+.cat-pager-summary { margin: 0 0 12px; padding: 10px 14px; background: var(--surface); border: 1px solid #B8CAD1; border-radius: var(--radius); color: var(--text); }
+.cat-pager-links { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cat-pager-item-prev { grid-column: 1; }
+.cat-pager-item-app { grid-column: 2; align-self: center; }
+.cat-pager-item-next { grid-column: 3; }
+.cat-pager.is-last .cat-pager-links { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cat-pager.is-last .cat-pager-item-finish { grid-column: 2; }
+.cat-pager-link { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 2px; height: 100%; min-height: 44px; padding: 10px 16px; color: var(--text); background: var(--surface); border: 1px solid var(--control-border); border-radius: var(--radius); text-decoration: none; }
+.cat-pager-link:hover { background: #E0F2FF; }
+.cat-pager-link:hover .cat-pager-name, .cat-pager-app:hover { text-decoration: underline; }
+.cat-pager-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cat-pager-dir { font-size: 0.85rem; color: var(--muted); }
+.cat-pager-name { font-size: 1.05rem; font-weight: 600; }
+.cat-pager-app { align-items: center; font-weight: 600; text-align: center; white-space: nowrap; }
+.cat-pager-next, .cat-pager-finish { align-items: flex-end; text-align: right; }
+/* Green as the Save score button (#147F5C), since it leads there; dark green text, 7.3:1. */
+.cat-pager-finish { background: #E6F4EE; border-color: #147F5C; color: #0E5A41; }
+.cat-pager-finish .cat-pager-dir { color: #0E5A41; }
+.cat-pager-finish:hover { background: #D3EDE2; }
+@media (max-width: 700px) {
+  .cat-pager-links, .cat-pager.is-last .cat-pager-links { grid-template-columns: minmax(0, 1fr); }
+  .cat-pager-links > li, .cat-pager.is-last .cat-pager-item-finish { grid-column: 1; }
+  .cat-pager-item-app { align-self: stretch; }
+  .cat-pager-link, .cat-pager-next, .cat-pager-finish, .cat-pager-app { align-items: flex-start; text-align: left; }
+}

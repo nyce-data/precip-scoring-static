@@ -113,6 +113,18 @@ def patches(pages, texts):
         "press <strong>Download score</strong>, then email the file to the workshop organizer.",
         True,
     ))
+    if "assets/app.js" in texts:
+        # The category pages' bottom menu (the main site's notes/category-pager-plan.md): on the last page its
+        # summary and "Finish scoring" name Save score, which the copy hides; here they name Download score.
+        app = "assets/app.js"
+        out += [
+            (app, "Your scores aren't saved until you press Save score on the R* Scoring App page.",
+             "To send your scores, press Download score on the R* Scoring App page, then email the file to the "
+             "workshop organizer.", False),
+            (app, '"aria-label": "Finish scoring: Go to Save score on the R* Scoring App page"',
+             '"aria-label": "Finish scoring: Go to Download score on the R* Scoring App page"', False),
+            (app, '["Go to Save score ", arrow("→")]', '["Go to Download score ", arrow("→")]', False),
+        ]
     if "rstar-guide.html" in pages:
         # The R* Guide's words about saving to the server and View Scores, said for the copy.
         guide = "rstar-guide.html"
